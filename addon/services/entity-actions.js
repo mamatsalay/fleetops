@@ -1,6 +1,7 @@
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
 import { action } from '@ember/object';
 import { debug } from '@ember/debug';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class EntityActionsService extends ResourceActionService {
     constructor() {
@@ -23,7 +24,9 @@ export default class EntityActionsService extends ResourceActionService {
         edit: (entity, options = {}, saveOptions = {}) => {
             return this.modalsManager.show('modals/resource', {
                 resource: entity,
-                title: entity.isNew ? 'Create new entity' : `Edit: ${entity.name ?? entity.public_id}`,
+                title: entity.isNew
+                    ? translate('fleetops-js.create-new-entity', 'Create new entity')
+                    : translate('fleetops-js.edit-publicid', 'Edit: {publicid}', { publicid: entity.name ?? entity.public_id }),
                 acceptButtonText: this.intl.t('common.save-changes'),
                 saveButtonIcon: 'save',
                 component: 'entity/form',

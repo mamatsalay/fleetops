@@ -4,6 +4,7 @@ import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementVehiclesIndexController extends Controller {
     @service vehicleActions;
@@ -98,7 +99,7 @@ export default class ManagementVehiclesIndexController extends Controller {
                     },
                 ],
                 renderInPlace: true,
-                helpText: 'Change the layout',
+                helpText: translate('fleetops-js.change-the-layout', 'Change the layout'),
             },
             {
                 id: 'refresh',
@@ -330,7 +331,7 @@ export default class ManagementVehiclesIndexController extends Controller {
                 sortable: true,
                 filterable: true,
                 filterParam: 'created_at',
-                filterLabel: 'Created Between',
+                filterLabel: translate('fleetops-js.created-between', 'Created Between'),
                 filterComponent: 'filter/date',
             },
             {
@@ -342,7 +343,7 @@ export default class ManagementVehiclesIndexController extends Controller {
                 sortable: true,
                 hidden: true,
                 filterParam: 'updated_at',
-                filterLabel: 'Last Updated Between',
+                filterLabel: translate('fleetops-js.last-updated-between', 'Last Updated Between'),
                 filterable: true,
                 filterComponent: 'filter/date',
             },

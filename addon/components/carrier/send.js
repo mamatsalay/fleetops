@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { carrierMoney, carrierTime } from '../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DONE = ['completed', 'canceled', 'cancelled'];
 
@@ -50,9 +51,11 @@ export default class CarrierSendComponent extends Component {
     get title() {
         const { order } = this;
         if (!order) {
-            return 'Send to a carrier';
+            return translate('fleetops-js.send-to-a-carrier', 'Send to a carrier');
         }
-        return this.isSeveral ? `Send to a carrier · ${this.index + 1} of ${this.orders.length}` : `Send ${order.tracking ?? order.public_id ?? 'the order'} to a carrier`;
+        return this.isSeveral
+            ? translate('fleetops-js.send-to-a-carrier-value-of-count', 'Send to a carrier · {value} of {count}', { value: this.index + 1, count: this.orders.length })
+            : `Send ${order.tracking ?? order.public_id ?? 'the order'} to a carrier`;
     }
 
     get leftOutLine() {
@@ -60,7 +63,9 @@ export default class CarrierSendComponent extends Component {
         if (!count) {
             return null;
         }
-        return count === 1 ? '1 of the selected orders has a driver or is over, and is left out.' : `${count} of the selected orders have a driver or are over, and are left out.`;
+        return count === 1
+            ? '1 of the selected orders has a driver or is over, and is left out.'
+            : translate('fleetops-js.count-of-the-selected-orders-have-a', '{count} of the selected orders have a driver or are over, and are left out.', { count });
     }
 
     get summary() {
@@ -120,21 +125,29 @@ export default class CarrierSendComponent extends Component {
 
     get dearerLine() {
         const { dearer, selected } = this;
-        return dearer && selected ? `${selected.offer.carrier_name} now asks ${selected.cost} instead of ${carrierMoney(dearer.seen, selected.rate.currency)}. Nothing was booked.` : null;
+        return dearer && selected
+            ? translate('fleetops-js.carriername-now-asks-cost-instead-of-carriermone', '{carriername} now asks {cost} instead of {carrierMoney}. Nothing was booked.', {
+                  carriername: selected.offer.carrier_name,
+                  cost: selected.cost,
+                  carrierMoney: carrierMoney(dearer.seen, selected.rate.currency),
+              })
+            : null;
     }
 
     get footLine() {
         if (!this.order) {
-            return this.booked ? `${this.booked} sent to a carrier.` : '';
+            return this.booked ? translate('fleetops-js.booked-sent-to-a-carrier', '{booked} sent to a carrier.', { booked: this.booked }) : '';
         }
-        return this.isSeveral && this.booked ? `${this.booked} sent so far. Nothing is spent before you book.` : 'Nothing is spent before you book.';
+        return this.isSeveral && this.booked
+            ? translate('fleetops-js.booked-sent-so-far-nothing-is-spent', '{booked} sent so far. Nothing is spent before you book.', { booked: this.booked })
+            : translate('fleetops-js.nothing-is-spent-before-you-book', 'Nothing is spent before you book.');
     }
 
     get laterLabel() {
         if (!this.order) {
             return 'Close';
         }
-        return this.isSeveral ? 'Skip this order' : 'Not now';
+        return this.isSeveral ? translate('fleetops-js.skip-this-order', 'Skip this order') : translate('fleetops-js.not-now', 'Not now');
     }
 
     get bookLabel() {
@@ -142,7 +155,9 @@ export default class CarrierSendComponent extends Component {
         if (!selected) {
             return 'Book';
         }
-        return this.dearer ? `Book at ${selected.cost}` : `Book with ${selected.offer.carrier_name}`;
+        return this.dearer
+            ? translate('fleetops-js.book-at-cost', 'Book at {cost}', { cost: selected.cost })
+            : translate('fleetops-js.book-with-carriername', 'Book with {carriername}', { carriername: selected.offer.carrier_name });
     }
 
     /** The cheapest is picked until somebody picks another; a price that went up stays the one in question. */

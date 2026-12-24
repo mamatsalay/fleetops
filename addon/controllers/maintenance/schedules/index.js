@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const CACHE_KEY = 'fleetops:maintenance-schedules:layout';
 
@@ -194,7 +195,13 @@ export default class MaintenanceSchedulesIndexController extends Controller {
 
     get bulkActions() {
         return [
-            { id: 'bulk-delete', label: 'Delete selected...', class: 'text-red-500', fn: this.maintenanceScheduleActions.bulkDelete, permission: 'fleet-ops delete maintenance-schedule' },
+            {
+                id: 'bulk-delete',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
+                class: 'text-red-500',
+                fn: this.maintenanceScheduleActions.bulkDelete,
+                permission: 'fleet-ops delete maintenance-schedule',
+            },
         ];
     }
 

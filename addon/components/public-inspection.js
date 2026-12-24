@@ -6,6 +6,7 @@ import config from 'ember-get-config';
 import { task } from 'ember-concurrency';
 import { normalizeFieldGroups, flattenFields } from '../utils/inspection-form-structure';
 import { answerRows, seedAnswers, summarize } from '../utils/inspection-answers';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /*
  * FleetOps mounts its API at the application root — `fleetops.api.routing.prefix`
@@ -126,7 +127,7 @@ export default class PublicInspectionComponent extends Component {
         this.error = null;
 
         if (!this.formId || !this.token) {
-            this.error = 'This inspection link is missing its form or its token.';
+            this.error = translate('fleetops-js.this-inspection-link-is-missing-its-form', 'This inspection link is missing its form or its token.');
             return;
         }
 
@@ -190,7 +191,7 @@ export default class PublicInspectionComponent extends Component {
      */
     @action async uploadFile(file, type) {
         if (file?.size > MAX_UPLOAD_BYTES) {
-            this.error = 'That photo is larger than 10 MB. Try a smaller one.';
+            this.error = translate('fleetops-js.that-photo-is-larger-than-10-mb', 'That photo is larger than 10 MB. Try a smaller one.');
             throw new Error(this.error);
         }
 
@@ -219,7 +220,7 @@ export default class PublicInspectionComponent extends Component {
 
         // Laravel's throttle answers with this message and nothing else.
         if (error?.status === 429 || body?.message === 'Too Many Attempts.') {
-            return 'Too many attempts from this device. Wait a minute and try again.';
+            return translate('fleetops-js.too-many-attempts-from-this-device-wait', 'Too many attempts from this device. Wait a minute and try again.');
         }
 
         const message = body?.error ?? body?.errors?.[0] ?? body?.message ?? error?.message;

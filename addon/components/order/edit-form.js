@@ -10,10 +10,11 @@ import orderDraft from '../../utils/order-draft';
 import missingCustomFields from '../../utils/missing-custom-fields';
 import { draftChanges, draftInput, readDraft, toldLine } from '../../utils/order-changes';
 import { draftRouteStops } from '../../utils/route-draft';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const blank = (value) => String(value ?? '').trim();
 const isFile = (value) => /^(file:|data:|\{)/.test(blank(value));
-const fieldLine = (value) => (isFile(value) ? 'A file' : blank(value) || 'Empty');
+const fieldLine = (value) => (isFile(value) ? translate('fleetops-js.a-file', 'A file') : blank(value) || 'Empty');
 
 /**
  * `Order::EditForm`: an order in the new order's form, filled in, in place of its details. It
@@ -124,16 +125,24 @@ export default class OrderEditFormComponent extends OrderNewFormComponent {
         const { rules } = this;
         const driver = this.source.driver_assigned?.name;
         if (this.isOver) {
-            return { title: this.locked.notes, text: 'You can still add files and metadata, comment on it, or correct its activity.' };
+            return {
+                title: this.locked.notes,
+                text: translate('fleetops-js.you-can-still-add-files-and-metadata', 'You can still add files and metadata, comment on it, or correct its activity.'),
+            };
         }
         if (rules?.stage === 'in_transit') {
             return {
-                title: driver ? `${driver} has this order.` : 'This order is on its way.',
+                title: driver
+                    ? translate('fleetops-js.driver-has-this-order', '{driver} has this order.', { driver })
+                    : translate('fleetops-js.this-order-is-on-its-way', 'This order is on its way.'),
                 text: `Items and the schedule are locked. The route, customer and notes can still change${driver ? `, and ${driver.split(' ')[0]} is told` : ''}.`,
             };
         }
         if (rules?.stage === 'ready') {
-            return { title: 'This order is ready.', text: 'Items can only be taken off, and its dispatch time only moved earlier.' };
+            return {
+                title: translate('fleetops-js.this-order-is-ready', 'This order is ready.'),
+                text: translate('fleetops-js.items-can-only-be-taken-off-and', 'Items can only be taken off, and its dispatch time only moved earlier.'),
+            };
         }
         return null;
     }
@@ -152,7 +161,7 @@ export default class OrderEditFormComponent extends OrderNewFormComponent {
             .filter(([id, { value }]) => blank(value) !== blank(this.valuesWere[id]?.value))
             .map(([id, { value }]) => ({
                 key: `field:${id}`,
-                label: manager.getFields().find((field) => field.id === id)?.label ?? 'Custom field',
+                label: manager.getFields().find((field) => field.id === id)?.label ?? translate('fleetops-js.custom-field', 'Custom field'),
                 was: fieldLine(this.valuesWere[id]?.value),
                 now: fieldLine(value),
                 undo: () => {
@@ -177,7 +186,7 @@ export default class OrderEditFormComponent extends OrderNewFormComponent {
             return [];
         }
         const undo = () => this.draft.setProperties({ service_quote_uuid: null, servicable: false });
-        return [{ key: 'quote', label: 'Service Quote', was: this.quoteWas, now: this.quoteLine, undo }];
+        return [{ key: 'quote', label: translate('fleetops-js.service-quote', 'Service Quote'), was: this.quoteWas, now: this.quoteLine, undo }];
     }
 
     /** Listed and undone one by one. Putting back a stop, or when they start, draws the route again. */
@@ -230,7 +239,7 @@ export default class OrderEditFormComponent extends OrderNewFormComponent {
             ...missingCustomFields(this.customFields),
         ];
         const left = labels.filter(Boolean);
-        return left.length ? `Still needed: ${left.join(', ')}` : null;
+        return left.length ? translate('fleetops-js.still-needed-left', 'Still needed: {left}', { left: left.join(', ') }) : null;
     }
 
     get canSave() {
@@ -252,9 +261,9 @@ export default class OrderEditFormComponent extends OrderNewFormComponent {
             return;
         }
         this.modalsManager.confirm({
-            title: `Discard ${this.changesLine}?`,
-            body: 'The order stays as it was.',
-            acceptButtonText: 'Discard',
+            title: translate('fleetops-js.discard-changesline', 'Discard {changesLine}?', { changesLine: this.changesLine }),
+            body: translate('fleetops-js.the-order-stays-as-it-was', 'The order stays as it was.'),
+            acceptButtonText: translate('fleetops-js.discard', 'Discard'),
             acceptButtonType: 'danger',
             confirm: (modal) => {
                 modal.done();

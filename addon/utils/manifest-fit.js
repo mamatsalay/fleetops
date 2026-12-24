@@ -1,4 +1,5 @@
 import { clock } from './order-dispatch';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const STATUS_WORDS = { draft: 'Draft', published: 'Published', active: 'Published', in_progress: 'Under way' };
 
@@ -8,12 +9,12 @@ export const statusWord = (status) => STATUS_WORDS[status] ?? 'Manifest';
 export function spanLine(seconds) {
     const minutes = Math.max(1, Math.round(seconds / 60));
     if (minutes >= 2880) {
-        return `${Math.round(minutes / 1440)} days`;
+        return translate('fleetops-js.round-days', '{round} days', { round: Math.round(minutes / 1440) });
     }
-    return minutes >= 90 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`;
+    return minutes >= 90 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : translate('fleetops-js.minutes-min', '{minutes} min', { minutes });
 }
 
-export const distanceLine = (metres) => `${(metres / 1000).toFixed(1)} km`;
+export const distanceLine = (metres) => translate('fleetops-js.tofixed-km', '{toFixed} km', { toFixed: (metres / 1000).toFixed(1) });
 const added = (value, line) => (value < 0 ? `−${line(-value)}` : `+${line(value)}`);
 
 /** One manifest of the day, as `manifests/best-fit` answers it. */
@@ -82,9 +83,13 @@ export function fitView(fit, position) {
         own: rows.slice(position, position + own.length),
         after: rows.slice(position + own.length),
         facts: [
-            { label: 'Extra distance', value: added(run.added_distance_m, distanceLine) },
-            { label: 'Extra time', value: added(run.added_total_s, spanLine) },
-            { label: 'Late stops', value: fit.runs[position].own_arrives.some(Boolean) ? (late.length ? String(late.length) : 'None') : '–', isLate: late.length > 0 },
+            { label: translate('fleetops-js.extra-distance', 'Extra distance'), value: added(run.added_distance_m, distanceLine) },
+            { label: translate('fleetops-js.extra-time', 'Extra time'), value: added(run.added_total_s, spanLine) },
+            {
+                label: translate('fleetops-js.late-stops', 'Late stops'),
+                value: fit.runs[position].own_arrives.some(Boolean) ? (late.length ? String(late.length) : 'None') : '–',
+                isLate: late.length > 0,
+            },
         ],
         detour: `${added(run.added_distance_m, distanceLine)} · ${added(run.added_total_s, spanLine)}`,
         warning: lateWarning(rows.filter(isLater)),

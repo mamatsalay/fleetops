@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * A new organization's first visit to the map, over the canvas (application.hbs):
@@ -177,7 +178,10 @@ export default class OnboardingCanvasComponent extends Component {
 
     get sampleSummary() {
         const counts = this.sampleData.counts;
-        return `${counts.drivers} drivers and ${counts.orders} orders are sample data`;
+        return translate('fleetops-js.drivers-drivers-and-orders-orders-are-sample', '{drivers} drivers and {orders} orders are sample data', {
+            drivers: counts.drivers,
+            orders: counts.orders,
+        });
     }
 
     get suggestedExtensions() {
@@ -246,7 +250,7 @@ export default class OnboardingCanvasComponent extends Component {
     @action hideSetup() {
         this.setupOpen = false;
         this.gettingStarted.hideSetup();
-        this.notifications.info('Set-up list hidden. Bring it back from Fleet-Ops Settings, Sample data.');
+        this.notifications.info(translate('fleetops-js.set-up-list-hidden-bring-it-back', 'Set-up list hidden. Bring it back from Fleet-Ops Settings, Sample data.'));
     }
 
     /** From the set-up list: the walkthrough, where it was left off. */
@@ -316,7 +320,7 @@ export default class OnboardingCanvasComponent extends Component {
             this.#save({ driverId: driver.id });
             this.goToStep('app');
         } catch (error) {
-            this.failed = error?.message ?? 'You could not be added as a driver.';
+            this.failed = error?.message ?? translate('fleetops-js.you-could-not-be-added-as-a', 'You could not be added as a driver.');
         }
     }
 
@@ -451,11 +455,15 @@ export default class OnboardingCanvasComponent extends Component {
     @action confirmRemoveSample() {
         const counts = this.sampleData.counts;
         this.modalsManager.confirm({
-            title: 'Remove the sample data?',
-            body: `${counts.drivers} drivers, ${counts.vehicles} vehicles, ${counts.orders} orders, ${counts.customers} customers and their history go. Everything you made stays.`,
-            acceptButtonText: 'Remove sample data',
+            title: translate('fleetops-js.remove-the-sample-data', 'Remove the sample data?'),
+            body: translate(
+                'fleetops-js.drivers-drivers-vehicles-vehicles-orders-orders',
+                '{drivers} drivers, {vehicles} vehicles, {orders} orders, {customers} customers and their history go. Everything you made stays.',
+                { drivers: counts.drivers, vehicles: counts.vehicles, orders: counts.orders, customers: counts.customers }
+            ),
+            acceptButtonText: translate('fleetops-js.remove-sample-data', 'Remove sample data'),
             acceptButtonType: 'danger',
-            declineButtonText: 'Keep it for now',
+            declineButtonText: translate('fleetops-js.keep-it-for-now', 'Keep it for now'),
             confirm: async (modal) => {
                 modal.startLoading();
                 try {

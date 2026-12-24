@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action, get } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const warningSeverities = ['warning', 'error', 'critical', 'high'];
 
@@ -113,18 +114,18 @@ export default class DeviceEventDetailsComponent extends Component {
 
     get metrics() {
         return [
-            { label: 'Severity', value: this.severity, tone: this.severityTone },
-            { label: 'Processing', value: this.processedLabel, tone: this.isProcessed ? null : 'warning' },
-            { label: 'Device', value: this.deviceName, meta: this.deviceIdentifier },
-            { label: 'Provider', value: this.providerLabel },
+            { label: translate('fleetops-js.severity', 'Severity'), value: this.severity, tone: this.severityTone },
+            { label: translate('fleetops-js.processing', 'Processing'), value: this.processedLabel, tone: this.isProcessed ? null : 'warning' },
+            { label: translate('fleetops-js.device', 'Device'), value: this.deviceName, meta: this.deviceIdentifier },
+            { label: translate('fleetops-js.provider', 'Provider'), value: this.providerLabel },
         ];
     }
 
     get rawBlocks() {
         return [
-            { title: 'Payload', json: this.payloadJson },
-            { title: 'Data', json: this.dataJson },
-            { title: 'Meta', json: this.metaJson },
+            { title: translate('fleetops-js.payload', 'Payload'), json: this.payloadJson },
+            { title: translate('fleetops-js.data', 'Data'), json: this.dataJson },
+            { title: translate('fleetops-js.meta', 'Meta'), json: this.metaJson },
         ];
     }
 

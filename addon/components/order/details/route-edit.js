@@ -12,6 +12,7 @@ import { customerFields } from '../../../utils/order-customers';
 import { bestInsertIndex, planStops, routeLegs, routeTotals } from '../../../utils/route-plan';
 import preparePlaceForSave from '../../../utils/prepare-place-for-save';
 import routeDraft, { StopDraft, draftRouteStops, reorderLine, routeChanges, routeInput, strandedItems } from '../../../utils/route-draft';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ROUTE_COLOR = '#2563eb';
 const DONE_COLOR = '#15803d';
@@ -272,7 +273,7 @@ export default class OrderDetailsRouteEditComponent extends OrderFormCanvasRoute
     }
 
     get changeLine() {
-        return this.changes.length ? this.changes.join(', ') : 'No changes yet';
+        return this.changes.length ? this.changes.join(', ') : translate('fleetops-js.no-changes-yet', 'No changes yet');
     }
 
     // -------------------------------------------------------------------------
@@ -357,7 +358,7 @@ export default class OrderDetailsRouteEditComponent extends OrderFormCanvasRoute
             const late = added
                 .map((stop, at) => ({ label: stop.label, name: stop.name, reached: after.plan?.[at] }))
                 .filter(({ label, reached }) => label && reached?.state === 'late')
-                .map(({ label, name, reached }) => ({ label, name, note: `${minuteLine(-reached.spare)} late` }));
+                .map(({ label, name, reached }) => ({ label, name, note: translate('fleetops-js.minuteline-late', '{minuteLine} late', { minuteLine: minuteLine(-reached.spare) }) }));
             const more = [after.km - before.km, after.minutes - before.minutes].map((value) => Math.max(0, value));
             this.pick = { ...this.pick, weight: { detour: `+${kmLine(more[0])} · +${minuteLine(more[1])}`, late } };
         } catch {
@@ -429,8 +430,8 @@ export default class OrderDetailsRouteEditComponent extends OrderFormCanvasRoute
             const labels = stops.map(({ label }) => label);
             const now = this.facts;
             const rows = [
-                { key: 'now', label: 'Now', ...now },
-                { key: 'then', label: 'Optimized', isNew: true, ...found },
+                { key: 'now', label: translate('fleetops-js.now', 'Now'), ...now },
+                { key: 'then', label: translate('fleetops-js.optimized', 'Optimized'), isNew: true, ...found },
             ].map((row) => ({ ...row, km: kmLine(row.km), minutes: minuteLine(row.minutes) }));
             const doneLine = this.doneRows.length ? `${stopsLine(this.doneRows.map(({ label }) => label))} ${this.doneRows.length > 1 ? 'are' : 'is'} done and not touched.` : null;
             this.proposal = {
@@ -445,7 +446,7 @@ export default class OrderDetailsRouteEditComponent extends OrderFormCanvasRoute
             this.drawProposal();
         } catch (error) {
             this.clearProposal();
-            this.notifications.serverError(error, 'The best order could not be worked out.');
+            this.notifications.serverError(error, translate('fleetops-js.the-best-order-could-not-be-worked', 'The best order could not be worked out.'));
         }
     }
 
@@ -498,7 +499,12 @@ export default class OrderDetailsRouteEditComponent extends OrderFormCanvasRoute
     markerFor(index) {
         const stop = this.drawnStops[index];
         if (!stop) {
-            return { waypointLabel: 'R', waypointColor: '#c2410c', title: 'Return', caption: { title: 'Return', line: this.payload.return?.name } };
+            return {
+                waypointLabel: 'R',
+                waypointColor: '#c2410c',
+                title: translate('fleetops-js.return', 'Return'),
+                caption: { title: translate('fleetops-js.return', 'Return'), line: this.payload.return?.name },
+            };
         }
         const proposed = this.proposal?.reached?.find(({ key }) => key === stop.key);
         const reached = proposed ? proposed.reached : this.plan?.[stop.index];

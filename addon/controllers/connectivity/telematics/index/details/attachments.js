@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsDetailsAttachmentsController extends Controller {
     @service deviceActions;
@@ -190,8 +191,11 @@ export default class ConnectivityTelematicsDetailsAttachmentsController extends 
                 return {
                     tone: 'danger',
                     icon: 'triangle-exclamation',
-                    title: 'Unable to load device attachments',
-                    message: 'Fleetbase could not load the full provider device list. Refresh the tab or review the connection logs.',
+                    title: translate('fleetops-js.unable-to-load-device-attachments', 'Unable to load device attachments'),
+                    message: translate(
+                        'fleetops-js.fleetbase-could-not-load-the-full-provider',
+                        'Fleetbase could not load the full provider device list. Refresh the tab or review the connection logs.'
+                    ),
                     primaryText: 'Refresh',
                     primaryIcon: 'refresh',
                     primaryAction: this.refresh,
@@ -203,8 +207,8 @@ export default class ConnectivityTelematicsDetailsAttachmentsController extends 
                 return {
                     tone: 'warning',
                     icon: 'satellite-dish',
-                    title: 'Sync devices before mapping vehicles',
-                    message: 'Vehicle attachment starts after provider devices are synced into this connection.',
+                    title: translate('fleetops-js.sync-devices-before-mapping-vehicles', 'Sync devices before mapping vehicles'),
+                    message: translate('fleetops-js.vehicle-attachment-starts-after-provider-devices', 'Vehicle attachment starts after provider devices are synced into this connection.'),
                     primaryText: 'Go to Devices',
                     primaryIcon: 'microchip',
                     primaryAction: this.goToDevices,
@@ -213,8 +217,8 @@ export default class ConnectivityTelematicsDetailsAttachmentsController extends 
                 return {
                     tone: 'info',
                     icon: 'filter',
-                    title: 'No mappings match these filters',
-                    message: 'Clear the search and filters to return to all synced devices and vehicle mappings.',
+                    title: translate('fleetops-js.no-mappings-match-these-filters', 'No mappings match these filters'),
+                    message: translate('fleetops-js.clear-the-search-and-filters-to-return', 'Clear the search and filters to return to all synced devices and vehicle mappings.'),
                     primaryText: 'Clear filters',
                     primaryIcon: 'filter',
                     primaryAction: this.clearFilters,
@@ -223,15 +227,18 @@ export default class ConnectivityTelematicsDetailsAttachmentsController extends 
                 return {
                     tone: 'success',
                     icon: 'check',
-                    title: 'All synced devices are mapped',
-                    message: 'Every synced provider device in this connection is currently attached to a vehicle.',
+                    title: translate('fleetops-js.all-synced-devices-are-mapped', 'All synced devices are mapped'),
+                    message: translate('fleetops-js.every-synced-provider-device-in-this-connection', 'Every synced provider device in this connection is currently attached to a vehicle.'),
                 };
             case 'unattached_only':
                 return {
                     tone: 'warning',
                     icon: 'link-slash',
-                    title: 'Attach synced devices to vehicles',
-                    message: 'Use the unattached devices section below to map each device deliberately. Bulk auto-attachment is intentionally not available here.',
+                    title: translate('fleetops-js.attach-synced-devices-to-vehicles', 'Attach synced devices to vehicles'),
+                    message: translate(
+                        'fleetops-js.use-the-unattached-devices-section-below-to',
+                        'Use the unattached devices section below to map each device deliberately. Bulk auto-attachment is intentionally not available here.'
+                    ),
                 };
             default:
                 return null;
@@ -240,11 +247,16 @@ export default class ConnectivityTelematicsDetailsAttachmentsController extends 
 
     get metrics() {
         return [
-            { label: 'Synced devices', value: this.totalSyncedDevices, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
-            { label: 'Assets mapped', value: this.mappedAssetsCount, icon: 'truck', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
-            { label: 'Attached devices', value: this.attachedDevicesCount, icon: 'link', accentClass: 'fleetops-connectivity-kpi-accent-green' },
-            { label: 'Unattached devices', value: this.unattachedDevicesCount, icon: 'link-slash', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
-            { label: 'Online devices', value: this.onlineDevicesCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
+            { label: translate('fleetops-js.synced-devices', 'Synced devices'), value: this.totalSyncedDevices, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
+            { label: translate('fleetops-js.assets-mapped', 'Assets mapped'), value: this.mappedAssetsCount, icon: 'truck', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
+            { label: translate('fleetops-js.attached-devices', 'Attached devices'), value: this.attachedDevicesCount, icon: 'link', accentClass: 'fleetops-connectivity-kpi-accent-green' },
+            {
+                label: translate('fleetops-js.unattached-devices', 'Unattached devices'),
+                value: this.unattachedDevicesCount,
+                icon: 'link-slash',
+                accentClass: 'fleetops-connectivity-kpi-accent-amber',
+            },
+            { label: translate('fleetops-js.online-devices', 'Online devices'), value: this.onlineDevicesCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
         ];
     }
 

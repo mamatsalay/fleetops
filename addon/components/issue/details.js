@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import { formatDistanceStrict, isValid } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class IssueDetailsComponent extends Component {
     @service hostRouter;
@@ -60,7 +61,7 @@ export default class IssueDetailsComponent extends Component {
     }
 
     get reporterName() {
-        return this.resource?.reporter?.name || this.resource?.reporter_name || 'Unknown reporter';
+        return this.resource?.reporter?.name || this.resource?.reporter_name || translate('fleetops-js.unknown-reporter', 'Unknown reporter');
     }
 
     get reporterInitial() {
@@ -105,26 +106,26 @@ export default class IssueDetailsComponent extends Component {
 
     get resolutionTitle() {
         if (this.isResolved) {
-            return 'Issue closed';
+            return translate('fleetops-js.issue-closed', 'Issue closed');
         }
 
         if (this.isReopened) {
-            return 'Issue re-opened';
+            return translate('fleetops-js.issue-re-opened', 'Issue re-opened');
         }
 
-        return 'Awaiting resolution';
+        return translate('fleetops-js.awaiting-resolution', 'Awaiting resolution');
     }
 
     get resolutionDescription() {
         if (this.isResolved) {
-            return this.resolutionMeta.note || 'This issue has been closed and no further action is currently required.';
+            return this.resolutionMeta.note || translate('fleetops-js.this-issue-has-been-closed-and-no', 'This issue has been closed and no further action is currently required.');
         }
 
         if (this.isReopened) {
-            return this.lastReopen?.note || 'This issue was previously closed and has been re-opened for follow-up.';
+            return this.lastReopen?.note || translate('fleetops-js.this-issue-was-previously-closed-and-has', 'This issue was previously closed and has been re-opened for follow-up.');
         }
 
-        return 'No resolution details have been recorded yet.';
+        return translate('fleetops-js.no-resolution-details-have-been-recorded-yet', 'No resolution details have been recorded yet.');
     }
 
     get resolutionDate() {

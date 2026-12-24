@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { draftAttributes, draftNeeds, kindsFor } from '../../../utils/create-draft';
 import { vendorStatuses, vendorTypes } from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MOST = 100;
 
@@ -50,7 +51,9 @@ export default class OrderFormCreateFlyoutComponent extends Component {
     }
 
     get title() {
-        return this.isEdit ? `Edit ${this.record?.name ?? this.what}` : `New ${this.what}`;
+        return this.isEdit
+            ? translate('fleetops-js.edit-what', 'Edit {what}', { what: this.record?.name ?? this.what })
+            : translate('fleetops-js.new-what', 'New {what}', { what: this.what });
     }
 
     get what() {
@@ -145,7 +148,7 @@ export default class OrderFormCreateFlyoutComponent extends Component {
         if (chosen) {
             this.args.onUse(chosen);
         } else {
-            this.notifications.info(`${record.name} is saved. Choose it from the list.`);
+            this.notifications.info(translate('fleetops-js.record-is-saved-choose-it-from-the', '{record} is saved. Choose it from the list.', { record: record.name }));
             this.args.onClose();
         }
     }

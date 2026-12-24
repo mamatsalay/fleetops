@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { action, get } from '@ember/object';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementDriversIndexController extends Controller {
     @service driverActions;
@@ -99,7 +100,7 @@ export default class ManagementDriversIndexController extends Controller {
                     },
                 ],
                 renderInPlace: true,
-                helpText: 'Change the layout',
+                helpText: translate('fleetops-js.change-the-layout', 'Change the layout'),
             },
             {
                 id: 'refresh',
@@ -425,7 +426,7 @@ export default class ManagementDriversIndexController extends Controller {
         this.issueActions.modal.create({
             driver,
             driver_uuid: driver.id,
-            title: `Issue reported for ${driver.name}`,
+            title: translate('fleetops-js.issue-reported-for-driver', 'Issue reported for {driver}', { driver: driver.name }),
         });
     }
 }

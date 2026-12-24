@@ -1,5 +1,6 @@
 import { get } from '@ember/object';
 import { first, present, relation, icon, fact, relatedFact, money, join, parentOpener, dateLabel } from './helpers';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Records that only make sense through a parent: connections, join rows,
@@ -69,7 +70,9 @@ export default function buildSubRecordDescriptors(owner) {
             icon: 'map-pin',
             modelNames: ['manifest-stop'],
             statusTones: { pending: 'text-gray-400', arrived: 'text-yellow-500', completed: 'text-green-500', skipped: 'text-red-500' },
-            title: (stop) => first(stop, 'stopLabel', 'place.address', 'place.name') ?? (present(get(stop, 'sequence')) ? `Stop ${get(stop, 'sequence')}` : first(stop, 'public_id')),
+            title: (stop) =>
+                first(stop, 'stopLabel', 'place.address', 'place.name') ??
+                (present(get(stop, 'sequence')) ? translate('fleetops-js.stop-get', 'Stop {get}', { get: get(stop, 'sequence') }) : first(stop, 'public_id')),
             identifier: (stop) => first(stop, 'statusLabel', 'status'),
             image: () => icon('map-pin'),
             status: (stop) => first(stop, 'status'),
@@ -88,7 +91,7 @@ export default function buildSubRecordDescriptors(owner) {
             icon: 'boxes-stacked',
             modelNames: ['payload'],
             title: (payload) => first(payload, 'public_id'),
-            identifier: (payload) => (present(get(payload, 'entities_count')) ? `${get(payload, 'entities_count')} entities` : null),
+            identifier: (payload) => (present(get(payload, 'entities_count')) ? translate('fleetops-js.get-entities', '{get} entities', { get: get(payload, 'entities_count') }) : null),
             image: () => icon('boxes-stacked'),
             facts: (payload) => [
                 relatedFact('pickup', relation(owner, payload, 'pickup'), 'place', null),

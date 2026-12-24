@@ -1,4 +1,5 @@
 import Service from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * OrchestrationEngineInterfaceService
@@ -24,7 +25,7 @@ export default class OrchestrationEngineInterfaceService extends Service {
      * Human-readable display name shown in the settings dropdown.
      * @type {string}
      */
-    name = 'Unknown Engine';
+    name = translate('fleetops-js.unknown-engine', 'Unknown Engine');
 
     /**
      * Machine-readable identifier. Must be unique across all registered engines.

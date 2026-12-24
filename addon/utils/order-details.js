@@ -2,6 +2,7 @@ import { format, isSameDay, isSameYear, addDays, subDays } from 'date-fns';
 import { clock, humanize, toDate } from './order-dispatch';
 import { stopCustomers } from './order-customers';
 import { itemTotals, quantityOf } from './item-quantity';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * What the order details say (V1), worked out from the order, its tracker and its proofs. Each
@@ -21,7 +22,7 @@ export function minutesLine(minutes) {
     if (!Number.isFinite(total)) {
         return null;
     }
-    return total < 60 ? `${total} min` : `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`;
+    return total < 60 ? translate('fleetops-js.total-min', '{total} min', { total }) : `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`;
 }
 
 /** `Today 09:20`, `Yesterday 18:00`, `3 Dec, 09:20`. */
@@ -32,13 +33,13 @@ export function dayTime(value, now = new Date()) {
     }
     const time = format(date, 'HH:mm');
     if (isSameDay(date, now)) {
-        return `Today ${time}`;
+        return translate('fleetops-js.today-time', 'Today {time}', { time });
     }
     if (isSameDay(date, subDays(now, 1))) {
-        return `Yesterday ${time}`;
+        return translate('fleetops-js.yesterday-time', 'Yesterday {time}', { time });
     }
     if (isSameDay(date, addDays(now, 1))) {
-        return `Tomorrow ${time}`;
+        return translate('fleetops-js.tomorrow-time', 'Tomorrow {time}', { time });
     }
     return format(date, isSameYear(date, now) ? 'd MMM, HH:mm' : 'd MMM yyyy, HH:mm');
 }
@@ -56,7 +57,7 @@ export function ageLine(seconds) {
         return `${Math.round(age)} s ago`;
     }
     if (age < 3600) {
-        return `${Math.floor(age / 60)} min ago`;
+        return translate('fleetops-js.floor-min-ago', '{floor} min ago', { floor: Math.floor(age / 60) });
     }
     if (age < 86400) {
         return `${Math.floor(age / 3600)} h ago`;
@@ -125,7 +126,9 @@ export function stopsLine(stops) {
         return null;
     }
     const names = stops.map(String);
-    return names.length === 1 ? `Stop ${names[0]}` : `Stops ${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+    return names.length === 1
+        ? translate('fleetops-js.stop-value', 'Stop {value}', { value: names[0] })
+        : translate('fleetops-js.stops-join-and-at', 'Stops {join} and {at}', { join: names.slice(0, -1).join(', '), at: names.at(-1) });
 }
 
 /** A saved place's address starts with its name, which is said above it already. */
@@ -159,10 +162,10 @@ export function stopRows(order, dispatch, now = new Date()) {
             note = 'Done';
             noteTone = 'ok';
         } else if (isLate) {
-            note = `${minutesLine(-stop.spare)} late`;
+            note = translate('fleetops-js.minutesline-late', '{minutesLine} late', { minutesLine: minutesLine(-stop.spare) });
             noteTone = 'critical';
         } else if (stop.tight) {
-            note = `${minutesLine(stop.spare)} to spare`;
+            note = translate('fleetops-js.minutesline-to-spare', '{minutesLine} to spare', { minutesLine: minutesLine(stop.spare) });
             noteTone = 'warn';
         } else if (stop.isNext && stop.eta) {
             note = `in ${minutesLine(minutesBetween(now, stop.eta))}`;
@@ -198,7 +201,7 @@ export function lateAlert(rows) {
     const [stop, ...others] = late;
     return {
         stop,
-        title: `${stop.name} will be ${minutesLine(-stop.spare)} late`,
+        title: translate('fleetops-js.stop-will-be-minutesline-late', '{stop} will be {minutesLine} late', { stop: stop.name, minutesLine: minutesLine(-stop.spare) }),
         detail: [`Expected ${stop.time}, its window closes ${clock(stop.windowEnd)}.`, others.length ? `${others.map(({ name }) => name).join(', ')} will be late too.` : null]
             .filter(Boolean)
             .join(' '),
@@ -230,9 +233,9 @@ export function progressOf(order, dispatch, rows, isClosed = false) {
 
 function stateOfItem(stop, rows) {
     if (stop?.completed && !isPickup(stop)) {
-        return { label: 'Delivered', tone: 'ok' };
+        return { label: translate('fleetops-js.delivered', 'Delivered'), tone: 'ok' };
     }
-    return rows.some((row) => isPickup(row) && row.completed) ? { label: 'On board', tone: 'neutral' } : null;
+    return rows.some((row) => isPickup(row) && row.completed) ? { label: translate('fleetops-js.on-board', 'On board'), tone: 'neutral' } : null;
 }
 
 const itemRow = (entity, stop, rows) => ({
@@ -264,7 +267,12 @@ export function itemGroups(order, rows) {
         .filter(({ items }) => items.length);
     const rest = entitiesOf(order).filter((entity) => !seen.has(entity));
     if (rest.length) {
-        groups.push({ key: 'none', title: groups.length ? 'No stop chosen' : null, stop: null, items: rest.map((entity) => itemRow(entity, null, rows)) });
+        groups.push({
+            key: 'none',
+            title: groups.length ? translate('fleetops-js.no-stop-chosen', 'No stop chosen') : null,
+            stop: null,
+            items: rest.map((entity) => itemRow(entity, null, rows)),
+        });
     }
     return groups;
 }
@@ -280,7 +288,7 @@ export function proofTile(proof) {
         isSignature,
         // Added after the stop was finished: said, with who did it.
         late: proof.data?.added_late ? `Added later${proof.data.added_by ? ` by ${proof.data.added_by}` : ''}` : null,
-        label: proof.remarks || { signature: 'Signature', photo: 'Photo', scan: 'Scan' }[proof.type] || 'Proof',
+        label: proof.remarks || { signature: 'Signature', photo: 'Photo', scan: 'Scan' }[proof.type] || translate('fleetops-js.proof', 'Proof'),
         time: clock(proof.created_at),
     };
 }
@@ -346,7 +354,7 @@ export function labelsOf(order, stops) {
         hasManyStops: own.length > 1,
         hasManyItems: items.length > 1,
         stops: own.map((stop) => ({ id: stop.waypoint.waypoint_public_id, label: `${stop.label} · ${stop.name}` })),
-        items: items.map((entity) => ({ id: entity.public_id, label: entity.name || entity.type || 'Item', entity })),
+        items: items.map((entity) => ({ id: entity.public_id, label: entity.name || entity.type || translate('fleetops-js.item', 'Item'), entity })),
     };
 }
 
@@ -356,7 +364,9 @@ export function proofsToCome(order, rows) {
     if (!wants.length) {
         return null;
     }
-    return rows.some(({ role }) => role === 'waypoint') ? `${stopsLine(wants.map(({ label }) => label))} still to come.` : 'Proof of delivery is still to come.';
+    return rows.some(({ role }) => role === 'waypoint')
+        ? translate('fleetops-js.label-still-to-come', '{label} still to come.', { label: stopsLine(wants.map(({ label }) => label)) })
+        : translate('fleetops-js.proof-of-delivery-is-still-to-come', 'Proof of delivery is still to come.');
 }
 
 const proofName = (method) => ({ photo: 'photo', signature: 'signature', scan: 'scan' })[String(method ?? '').toLowerCase()] ?? 'proof of delivery';
@@ -377,20 +387,20 @@ export function detailFacts(order, now = new Date()) {
     const priority = order?.orchestrator_priority;
 
     return [
-        { key: 'order-id', label: 'Order ID', value: order?.public_id, mono: true },
-        { key: 'internal-id', label: 'Internal ID', value: order?.internal_id, mono: true },
-        { key: 'tracking', label: 'Tracking number', value: order?.tracking, mono: true },
-        { key: 'type', label: 'Order type', value: order?.order_config?.name ?? humanize(order?.type) },
-        { key: 'created', label: 'Created', value: by(dayTime(order?.created_at, now), order?.created_by_name) },
-        { key: 'scheduled', label: 'Scheduled', value: dayTime(order?.scheduled_at, now) },
-        { key: 'dispatched', label: 'Dispatched', value: dayTime(order?.dispatched_at, now) },
-        { key: 'started', label: 'Started', value: dayTime(order?.started_at, now) },
-        { key: 'window', label: 'Deliver between', value: between },
-        { key: 'after', label: 'Deliver after', value: start && !end ? dayTime(start, now) : null },
-        { key: 'before', label: 'Deliver before', value: end && !start ? dayTime(end, now) : null },
-        { key: 'priority', label: 'Priority', value: Number(priority) > 0 ? `${Number(priority)} of 100` : null },
-        { key: 'skills', label: 'Skills', value: skills },
-        { key: 'proof', label: 'Proof', value: order?.pod_required ? humanize(order.pod_method) || 'Required' : null },
+        { key: 'order-id', label: translate('fleetops-js.order-id', 'Order ID'), value: order?.public_id, mono: true },
+        { key: 'internal-id', label: translate('fleetops-js.internal-id', 'Internal ID'), value: order?.internal_id, mono: true },
+        { key: 'tracking', label: translate('fleetops-js.tracking-number', 'Tracking number'), value: order?.tracking, mono: true },
+        { key: 'type', label: translate('fleetops-js.order-type-2', 'Order type'), value: order?.order_config?.name ?? humanize(order?.type) },
+        { key: 'created', label: translate('fleetops-js.created', 'Created'), value: by(dayTime(order?.created_at, now), order?.created_by_name) },
+        { key: 'scheduled', label: translate('fleetops-js.scheduled', 'Scheduled'), value: dayTime(order?.scheduled_at, now) },
+        { key: 'dispatched', label: translate('fleetops-js.dispatched', 'Dispatched'), value: dayTime(order?.dispatched_at, now) },
+        { key: 'started', label: translate('fleetops-js.started', 'Started'), value: dayTime(order?.started_at, now) },
+        { key: 'window', label: translate('fleetops-js.deliver-between', 'Deliver between'), value: between },
+        { key: 'after', label: translate('fleetops-js.deliver-after', 'Deliver after'), value: start && !end ? dayTime(start, now) : null },
+        { key: 'before', label: translate('fleetops-js.deliver-before', 'Deliver before'), value: end && !start ? dayTime(end, now) : null },
+        { key: 'priority', label: translate('fleetops-js.priority', 'Priority'), value: Number(priority) > 0 ? `${Number(priority)} of 100` : null },
+        { key: 'skills', label: translate('fleetops-js.skills', 'Skills'), value: skills },
+        { key: 'proof', label: translate('fleetops-js.proof', 'Proof'), value: order?.pod_required ? humanize(order.pod_method) || 'Required' : null },
     ].filter(({ value }) => present(value));
 }
 
@@ -399,7 +409,7 @@ const kmLine = (metres) => {
         return null;
     }
     const km = Number(metres) / 1000;
-    return Number.isFinite(km) ? `${km < 100 ? km.toFixed(1) : Math.round(km)} km` : null;
+    return Number.isFinite(km) ? translate('fleetops-js.round-km', '{round} km', { round: km < 100 ? km.toFixed(1) : Math.round(km) }) : null;
 };
 
 /**
@@ -419,13 +429,15 @@ export function liveBar(order, dispatch, rows, { isClosed = false, now = new Dat
         const done = rows.filter(({ completed }) => completed).length;
         return {
             mode: 'done',
-            label: order?.status === 'canceled' ? 'Canceled' : 'Finished',
+            label: order?.status === 'canceled' ? translate('fleetops-js.canceled', 'Canceled') : translate('fleetops-js.finished', 'Finished'),
             from: clock(started),
             to: clock(ended),
             at: 1,
             facts: [
-                started && ended && ended > started ? { key: 'took', label: 'Took', value: minutesLine(minutesBetween(started, ended)) } : null,
-                timed.length ? { key: 'on-time', label: 'On time', value: `${onTime} of ${timed.length}` } : { key: 'stops', label: 'Stops done', value: `${done} of ${rows.length}` },
+                started && ended && ended > started ? { key: 'took', label: translate('fleetops-js.took', 'Took'), value: minutesLine(minutesBetween(started, ended)) } : null,
+                timed.length
+                    ? { key: 'on-time', label: translate('fleetops-js.on-time', 'On time'), value: `${onTime} of ${timed.length}` }
+                    : { key: 'stops', label: translate('fleetops-js.stops-done', 'Stops done'), value: `${done} of ${rows.length}` },
             ].filter(Boolean),
         };
     }
@@ -435,14 +447,14 @@ export function liveBar(order, dispatch, rows, { isClosed = false, now = new Dat
         const scheduled = toDate(order?.scheduled_at);
         return {
             mode: 'before',
-            label: order?.dispatched_at ? 'Dispatched, not started' : 'Not started',
+            label: order?.dispatched_at ? translate('fleetops-js.dispatched-not-started', 'Dispatched, not started') : translate('fleetops-js.not-started', 'Not started'),
             from: scheduled && !reaches ? dayTime(scheduled, now) : null,
             to: null,
             at: 0,
             facts: [
-                reaches ? { key: 'first', label: 'At first stop', value: clock(reaches) } : null,
-                Number(route.distance_m) > 0 ? { key: 'route', label: 'Route', value: kmLine(route.distance_m) } : null,
-                Number(seconds) > 0 ? { key: 'driving', label: 'Driving', value: minutesLine(seconds / 60) } : null,
+                reaches ? { key: 'first', label: translate('fleetops-js.at-first-stop', 'At first stop'), value: clock(reaches) } : null,
+                Number(route.distance_m) > 0 ? { key: 'route', label: translate('fleetops-js.route', 'Route'), value: kmLine(route.distance_m) } : null,
+                Number(seconds) > 0 ? { key: 'driving', label: translate('fleetops-js.driving', 'Driving'), value: minutesLine(seconds / 60) } : null,
             ].filter(Boolean),
         };
     }
@@ -452,13 +464,13 @@ export function liveBar(order, dispatch, rows, { isClosed = false, now = new Dat
     const toGo = kmLine(tracker?.progress?.remaining_distance_m ?? route.distance_m);
     return {
         mode: 'live',
-        label: `Live, ${clock(now)}`,
+        label: translate('fleetops-js.live-clock', 'Live, {clock}', { clock: clock(now) }),
         from: clock(started),
         to: clock(ends),
         at: span > 0 ? Math.min(1, Math.max(0, (now.getTime() - started.getTime()) / span)) : null,
         facts: [
-            toGo ? { key: 'to-go', label: 'To go', value: toGo } : null,
-            Number(seconds) > 0 ? { key: 'driving', label: 'Driving left', short: 'Left', value: minutesLine(seconds / 60) } : null,
+            toGo ? { key: 'to-go', label: translate('fleetops-js.to-go', 'To go'), value: toGo } : null,
+            Number(seconds) > 0 ? { key: 'driving', label: translate('fleetops-js.driving-left', 'Driving left'), short: 'Left', value: minutesLine(seconds / 60) } : null,
         ].filter(Boolean),
     };
 }

@@ -7,6 +7,7 @@ import buildFuelDescriptors from './fuel';
 import buildSubRecordDescriptors from './sub-records';
 import buildMapMarkerDescriptors from './map-marker';
 import buildPolymorphicDescriptors from './polymorphic';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Every FleetOps resource descriptor. Model names that are only polymorphic
@@ -15,7 +16,13 @@ import buildPolymorphicDescriptors from './polymorphic';
  * descriptors of their own.
  */
 /** The tag every sample record shows beside its name (server/src/Support/SampleData.php). */
-export const SAMPLE_BADGE = { key: 'sample', label: 'Sample', class: 'fb-sample-badge' };
+export const SAMPLE_BADGE = {
+    key: 'sample',
+    get label() {
+        return translate('fleetops-js.sample', 'Sample');
+    },
+    class: 'fb-sample-badge',
+};
 
 export function isSampleRecord(record) {
     const meta = record?.meta ?? (typeof record?.get === 'function' ? record.get('meta') : null);

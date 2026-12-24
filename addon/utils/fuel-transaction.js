@@ -1,35 +1,107 @@
 import { fuelDate, fuelMoney } from './fuel-integration-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export const transactionStatuses = {
-    imported: { label: 'Imported', tone: 'info' },
-    matched: { label: 'Matched', tone: 'success' },
-    unmatched: { label: 'Unmatched', tone: 'warning' },
-    reviewed: { label: 'Reviewed', tone: 'success' },
-    ignored: { label: 'Ignored', tone: 'default' },
-    duplicate: { label: 'Duplicate', tone: 'warning' },
-    error: { label: 'Error', tone: 'error' },
+    imported: {
+        get label() {
+            return translate('fleetops-js.imported', 'Imported');
+        },
+        tone: 'info',
+    },
+    matched: {
+        get label() {
+            return translate('fleetops-js.matched', 'Matched');
+        },
+        tone: 'success',
+    },
+    unmatched: {
+        get label() {
+            return translate('fleetops-js.unmatched', 'Unmatched');
+        },
+        tone: 'warning',
+    },
+    reviewed: {
+        get label() {
+            return translate('fleetops-js.reviewed', 'Reviewed');
+        },
+        tone: 'success',
+    },
+    ignored: {
+        get label() {
+            return translate('fleetops-js.ignored', 'Ignored');
+        },
+        tone: 'default',
+    },
+    duplicate: {
+        get label() {
+            return translate('fleetops-js.duplicate', 'Duplicate');
+        },
+        tone: 'warning',
+    },
+    error: {
+        get label() {
+            return translate('fleetops-js.error', 'Error');
+        },
+        tone: 'error',
+    },
 };
 
 export const transactionActions = {
     vehicle: {
-        title: 'Match to Vehicle',
-        description: 'Choose the vehicle for this purchase. Confirming replaces the current vehicle match and may create a Fuel Report according to the integration settings.',
+        get title() {
+            return translate('fleetops-js.match-to-vehicle', 'Match to Vehicle');
+        },
+        get description() {
+            return translate(
+                'fleetops-js.choose-the-vehicle-for-this-purchase-confirming',
+                'Choose the vehicle for this purchase. Confirming replaces the current vehicle match and may create a Fuel Report according to the integration settings.'
+            );
+        },
     },
     order: {
-        title: 'Match to Order',
-        description: 'Choose the order or trip for this purchase. Confirming replaces the current order link. The vehicle match and review status are unchanged.',
+        get title() {
+            return translate('fleetops-js.match-to-order', 'Match to Order');
+        },
+        get description() {
+            return translate(
+                'fleetops-js.choose-the-order-or-trip-for-this',
+                'Choose the order or trip for this purchase. Confirming replaces the current order link. The vehicle match and review status are unchanged.'
+            );
+        },
     },
     reprocess: {
-        title: 'Reprocess / Rematch',
-        description:
-            'Run the integration’s matching rules again for missing matches. Existing vehicle and order links are kept. Reviewed or ignored status will be replaced with Matched or Unmatched. A Fuel Report may be created if enabled in the integration settings.',
+        get title() {
+            return translate('fleetops-js.reprocess-rematch', 'Reprocess / Rematch');
+        },
+        get description() {
+            return translate(
+                'fleetops-js.run-the-integration-s-matching-rules-again',
+                'Run the integration’s matching rules again for missing matches. Existing vehicle and order links are kept. Reviewed or ignored status will be replaced with Matched or Unmatched. A Fuel Report may be created if enabled in the integration settings.'
+            );
+        },
     },
     ignored: {
-        title: 'Ignore Transaction',
-        description:
-            'Exclude this purchase from automatic matching while keeping it in the ledger. Existing matches and Fuel Reports are kept. You can reprocess it later to resume matching.',
+        get title() {
+            return translate('fleetops-js.ignore-transaction', 'Ignore Transaction');
+        },
+        get description() {
+            return translate(
+                'fleetops-js.exclude-this-purchase-from-automatic-matching-wh',
+                'Exclude this purchase from automatic matching while keeping it in the ledger. Existing matches and Fuel Reports are kept. You can reprocess it later to resume matching.'
+            );
+        },
     },
-    reviewed: { title: 'Mark Reviewed', description: 'Confirm that you have checked this purchase. This updates its review status without changing its vehicle, order, or Fuel Report.' },
+    reviewed: {
+        get title() {
+            return translate('fleetops-js.mark-reviewed', 'Mark Reviewed');
+        },
+        get description() {
+            return translate(
+                'fleetops-js.confirm-that-you-have-checked-this-purchase',
+                'Confirm that you have checked this purchase. This updates its review status without changing its vehicle, order, or Fuel Report.'
+            );
+        },
+    },
 };
 
 export function openTransactionAction(modalsManager, mode, transactions, onSaved) {
@@ -39,7 +111,7 @@ export function openTransactionAction(modalsManager, mode, transactions, onSaved
         title: transactionActions[mode].title,
         acceptButtonText: transactionActions[mode].title,
         acceptButtonType: mode === 'ignored' ? 'danger' : 'primary',
-        declineButtonText: 'Cancel',
+        declineButtonText: translate('fleetops-js.cancel', 'Cancel'),
         keepOpen: true,
         mode,
         transactions: records,

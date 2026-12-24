@@ -7,6 +7,7 @@ import { task } from 'ember-concurrency';
 import { initials } from '../../../utils/order-dispatch';
 import { allowedPosition, candidateRow, dayFrom, dayWord, fitView, stopWords } from '../../../utils/manifest-fit';
 import ManifestLayer from '../../../utils/manifest-layer';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const NEW = 'new';
 
@@ -63,9 +64,9 @@ export default class OrderDetailsManifestFlyoutComponent extends Component {
         const [today, tomorrow] = [dayFrom(0), dayFrom(1)];
         const isOther = this.isPickingDay || ![today, tomorrow].includes(this.date);
         return [
-            { key: today, label: 'Today', isOn: !isOther && this.date === today },
-            { key: tomorrow, label: 'Tomorrow', isOn: !isOther && this.date === tomorrow },
-            { key: 'other', label: isOther && !this.isPickingDay ? dayWord(this.date) : 'Pick a day', isOn: isOther },
+            { key: today, label: translate('fleetops-js.today', 'Today'), isOn: !isOther && this.date === today },
+            { key: tomorrow, label: translate('fleetops-js.tomorrow', 'Tomorrow'), isOn: !isOther && this.date === tomorrow },
+            { key: 'other', label: isOther && !this.isPickingDay ? dayWord(this.date) : translate('fleetops-js.pick-a-day', 'Pick a day'), isOn: isOther },
         ];
     }
 
@@ -107,7 +108,7 @@ export default class OrderDetailsManifestFlyoutComponent extends Component {
 
     get addLabel() {
         if (this.isNew) {
-            return 'Create and add';
+            return translate('fleetops-js.create-and-add', 'Create and add');
         }
         const { view } = this;
         return view ? `${this.chosen?.isCurrent ? 'Move to' : 'Add as'} ${stopWords(view.numbers)}` : 'Add';
@@ -120,9 +121,9 @@ export default class OrderDetailsManifestFlyoutComponent extends Component {
     /** Who hears of it. */
     get toldLine() {
         if (this.isNew || this.chosen?.isDraft) {
-            return 'A draft, nobody is told';
+            return translate('fleetops-js.a-draft-nobody-is-told', 'A draft, nobody is told');
         }
-        return this.chosen ? `${this.chosen.driver.split(' ')[0]} is told right away` : null;
+        return this.chosen ? translate('fleetops-js.value-is-told-right-away', '{value} is told right away', { value: this.chosen.driver.split(' ')[0] }) : null;
     }
 
     @action chooseDay(key) {

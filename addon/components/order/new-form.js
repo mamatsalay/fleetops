@@ -10,6 +10,7 @@ import { draftStops } from '../../utils/stop-items';
 import missingCustomFields from '../../utils/missing-custom-fields';
 import { draftAttributes, kindsFor } from '../../utils/create-draft';
 import { carrierMoney } from '../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ALWAYS_OPEN = ['order', 'route'];
 
@@ -134,21 +135,24 @@ export default class OrderNewFormComponent extends Component {
     get required() {
         const items = [];
         if (!isNotEmpty(this.order?.order_config_uuid) || !isNotEmpty(this.order?.type)) {
-            items.push({ label: 'Order type', section: 'order' });
+            items.push({ label: translate('fleetops-js.order-type-2', 'Order type'), section: 'order' });
         }
         if (this.isMultiple && this.waypoints.length < 2) {
-            items.push({ label: this.waypoints.length ? 'A second stop' : 'The first stop', section: 'route' });
+            items.push({
+                label: this.waypoints.length ? translate('fleetops-js.a-second-stop', 'A second stop') : translate('fleetops-js.the-first-stop', 'The first stop'),
+                section: 'route',
+            });
         }
         for (const stop of this.stops) {
             if (!isNotEmpty(stop.place)) {
-                items.push({ label: stop.slot ? stop.name : `A place for stop ${stop.label}`, section: 'route' });
+                items.push({ label: stop.slot ? stop.name : translate('fleetops-js.a-place-for-stop-stop', 'A place for stop {stop}', { stop: stop.label }), section: 'route' });
             }
         }
         for (const label of this.missingCustomFields) {
             items.push({ label, section: 'custom' });
         }
         if (this.order?.pod_required && !this.order?.pod_method) {
-            items.push({ label: 'Proof method', section: 'order' });
+            items.push({ label: translate('fleetops-js.proof-method', 'Proof method'), section: 'order' });
         }
         return items;
     }
@@ -160,7 +164,7 @@ export default class OrderNewFormComponent extends Component {
 
     get warningLine() {
         const stop = this.stops.find(({ place }) => place?.hasInvalidCoordinates);
-        return stop ? `${stop.name} is not on the map yet` : null;
+        return stop ? translate('fleetops-js.stop-is-not-on-the-map-yet', '{stop} is not on the map yet', { stop: stop.name }) : null;
     }
 
     get canCreate() {

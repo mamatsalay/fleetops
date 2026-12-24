@@ -2,6 +2,7 @@ import OrderFormDocumentsComponent from './documents';
 import isImageFile from '@fleetbase/ember-ui/utils/is-image-file';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * F1 · What travels with the order: the driver's notes, files and metadata, a line each.
@@ -25,9 +26,9 @@ export default class OrderFormCanvasDocumentsComponent extends OrderFormDocument
             return;
         }
         yield this.modalsManager.confirm({
-            title: `Remove ${file.original_filename}?`,
-            body: 'It is taken off the order at once and cannot be brought back.',
-            acceptButtonText: 'Remove file',
+            title: translate('fleetops-js.remove-originalfilename', 'Remove {originalfilename}?', { originalfilename: file.original_filename }),
+            body: translate('fleetops-js.it-is-taken-off-the-order-at', 'It is taken off the order at once and cannot be brought back.'),
+            acceptButtonText: translate('fleetops-js.remove-file', 'Remove file'),
             acceptButtonType: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();

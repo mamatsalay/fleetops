@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action, get } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AiCreateOrderPreviewComponent extends Component {
     @service router;
@@ -40,11 +41,11 @@ export default class AiCreateOrderPreviewComponent extends Component {
     }
 
     get cancelledMessage() {
-        return this.preview?.error?.message ?? 'This order creation preview was cancelled.';
+        return this.preview?.error?.message ?? translate('fleetops-js.this-order-creation-preview-was-cancelled', 'This order creation preview was cancelled.');
     }
 
     get completedMessage() {
-        return this.preview?.result?.message ?? 'Fleet-Ops order was created.';
+        return this.preview?.result?.message ?? translate('fleetops-js.fleet-ops-order-was-created', 'Fleet-Ops order was created.');
     }
 
     get resultResource() {
@@ -52,7 +53,7 @@ export default class AiCreateOrderPreviewComponent extends Component {
     }
 
     get orderReference() {
-        return this.resultResource?.id ?? this.resultResource?.uuid ?? 'Created order';
+        return this.resultResource?.id ?? this.resultResource?.uuid ?? translate('fleetops-js.created-order', 'Created order');
     }
 
     get canOpenOrder() {
@@ -72,37 +73,37 @@ export default class AiCreateOrderPreviewComponent extends Component {
     }
 
     get orderTypeLabel() {
-        return this.titleize(this.draft.type ?? this.draft.order_config_name ?? this.draft.order_config_uuid) ?? 'Select order type';
+        return this.titleize(this.draft.type ?? this.draft.order_config_name ?? this.draft.order_config_uuid) ?? translate('fleetops-js.select-order-type', 'Select order type');
     }
 
     get scheduledAtLabel() {
         const scheduledAt = this.draft.scheduled_at;
 
         if (!scheduledAt) {
-            return 'Add schedule';
+            return translate('fleetops-js.add-schedule', 'Add schedule');
         }
 
         return String(scheduledAt);
     }
 
     get pickupLabel() {
-        return this.addressLabel(this.payload.pickup) ?? this.payload.pickup_query ?? 'Add pickup';
+        return this.addressLabel(this.payload.pickup) ?? this.payload.pickup_query ?? translate('fleetops-js.add-pickup', 'Add pickup');
     }
 
     get dropoffLabel() {
-        return this.addressLabel(this.payload.dropoff) ?? this.payload.dropoff_query ?? 'Add dropoff';
+        return this.addressLabel(this.payload.dropoff) ?? this.payload.dropoff_query ?? translate('fleetops-js.add-dropoff', 'Add dropoff');
     }
 
     get driverLabel() {
-        return this.draft.driver_query ?? this.draft.driver_name ?? 'Assign driver';
+        return this.draft.driver_query ?? this.draft.driver_name ?? translate('fleetops-js.assign-driver', 'Assign driver');
     }
 
     get vehicleLabel() {
-        return this.draft.vehicle_query ?? this.draft.vehicle_name ?? 'Assign vehicle';
+        return this.draft.vehicle_query ?? this.draft.vehicle_name ?? translate('fleetops-js.assign-vehicle', 'Assign vehicle');
     }
 
     get notesLabel() {
-        return this.draft.notes?.trim?.() || 'Add order notes';
+        return this.draft.notes?.trim?.() || translate('fleetops-js.add-order-notes', 'Add order notes');
     }
 
     get podMethodLabel() {

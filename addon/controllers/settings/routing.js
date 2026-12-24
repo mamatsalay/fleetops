@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsRoutingController extends Controller {
     @service fetch;
@@ -29,8 +30,8 @@ export default class SettingsRoutingController extends Controller {
     @tracked osrmHost = '';
     @tracked osrmSystemHost = null;
     @tracked routingUnitOptions = [
-        { label: 'Kilometers', value: 'km' },
-        { label: 'Miles', value: 'mi' },
+        { label: translate('fleetops-js.kilometers', 'Kilometers'), value: 'km' },
+        { label: translate('fleetops-js.miles', 'Miles'), value: 'mi' },
     ];
     saveTasks = new Map();
 
@@ -40,7 +41,9 @@ export default class SettingsRoutingController extends Controller {
     }
 
     get osrmSystemHelpText() {
-        return this.osrmSystemHost ? `Otherwise this organization uses ${this.osrmSystemHost}.` : 'Otherwise this organization uses the platform OSRM server.';
+        return this.osrmSystemHost
+            ? translate('fleetops-js.otherwise-this-organization-uses-osrmsystemhost', 'Otherwise this organization uses {osrmSystemHost}.', { osrmSystemHost: this.osrmSystemHost })
+            : translate('fleetops-js.otherwise-this-organization-uses-the-platform-os', 'Otherwise this organization uses the platform OSRM server.');
     }
 
     get hasEngineOverrides() {
@@ -74,7 +77,7 @@ export default class SettingsRoutingController extends Controller {
             const routingSettings = yield this.fetch.get('fleet-ops/settings/routing-settings');
             this.currentUser.setOption('routing', routingSettings);
             this.currentUser.setOption('tracking', trackingSettings);
-            this.notifications.success('Routing and tracking settings saved.');
+            this.notifications.success(translate('fleetops-js.routing-and-tracking-settings-saved', 'Routing and tracking settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

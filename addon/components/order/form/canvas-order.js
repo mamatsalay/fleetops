@@ -8,6 +8,7 @@ import { format } from 'date-fns';
 import { podOptions } from '../../../utils/fleet-ops-options';
 import { ALL_PARTS, copiedMeta, copiedOptions } from '../../../utils/copy-order';
 import { hasCustomerPerStop, setOrderCustomer, stopCustomers } from '../../../utils/order-customers';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * F1 · Who the order is for and how it is handled: customer, type, facilitator, the ad hoc,
@@ -55,9 +56,9 @@ export default class OrderFormCanvasOrderComponent extends OrderFormDetailsCompo
     /** Another order to start from, and what of it to take. */
     @action openCopy() {
         this.modalsManager.show('modals/copy-order', {
-            title: 'Copy from an order',
+            title: translate('fleetops-js.copy-from-an-order', 'Copy from an order'),
             modalClass: 'modal-lg',
-            acceptButtonText: 'Copy to this order',
+            acceptButtonText: translate('fleetops-js.copy-to-this-order', 'Copy to this order'),
             acceptButtonIcon: 'copy',
             acceptButtonDisabled: true,
             customer: this.args.resource.customer,
@@ -139,7 +140,7 @@ export default class OrderFormCanvasOrderComponent extends OrderFormDetailsCompo
     get adhocChoices() {
         return this.adhocStrategyOptions.map((option) => ({
             ...option,
-            description: option.name ? option.description : 'As set for this order type, or in Settings, Dispatch.',
+            description: option.name ? option.description : translate('fleetops-js.as-set-for-this-order-type-or', 'As set for this order type, or in Settings, Dispatch.'),
             isOn: option.name === this.adhocStrategy,
         }));
     }

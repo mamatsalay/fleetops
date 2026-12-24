@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class FuelIntegrationFormComponent extends Component {
     @service fetch;
@@ -38,11 +39,11 @@ export default class FuelIntegrationFormComponent extends Component {
 
     get setupSteps() {
         return [
-            { key: 'provider', icon: 'gas-pump', label: 'Provider', complete: Boolean(this.selectedProvider) },
-            { key: 'credentials', icon: 'key', label: 'Credentials', complete: this.hasRequiredCredentials },
-            { key: 'test', icon: 'plug', label: 'Test', complete: this.connectionTestResult?.success === true },
-            { key: 'sync', icon: 'clock-rotate-left', label: 'Sync', complete: Boolean(this.syncSettings.window_days) },
-            { key: 'matching', icon: 'route', label: 'Matching', complete: (this.matchingOrder?.length ?? 0) > 0 },
+            { key: 'provider', icon: 'gas-pump', label: translate('fleetops-js.provider', 'Provider'), complete: Boolean(this.selectedProvider) },
+            { key: 'credentials', icon: 'key', label: translate('fleetops-js.credentials', 'Credentials'), complete: this.hasRequiredCredentials },
+            { key: 'test', icon: 'plug', label: translate('fleetops-js.test', 'Test'), complete: this.connectionTestResult?.success === true },
+            { key: 'sync', icon: 'clock-rotate-left', label: translate('fleetops-js.sync', 'Sync'), complete: Boolean(this.syncSettings.window_days) },
+            { key: 'matching', icon: 'route', label: translate('fleetops-js.matching', 'Matching'), complete: (this.matchingOrder?.length ?? 0) > 0 },
         ]
             .filter((step) => !this.isEditing || step.key !== 'provider')
             .map((step, index) => ({
@@ -134,23 +135,23 @@ export default class FuelIntegrationFormComponent extends Component {
     get connectionStateTitle() {
         switch (this.connectionState) {
             case 'testing':
-                return 'Testing provider credentials...';
+                return translate('fleetops-js.testing-provider-credentials', 'Testing provider credentials...');
             case 'success':
-                return 'Connection verified';
+                return translate('fleetops-js.connection-verified', 'Connection verified');
             case 'failed':
-                return 'Connection failed';
+                return translate('fleetops-js.connection-failed', 'Connection failed');
             default:
-                return 'Ready to test';
+                return translate('fleetops-js.ready-to-test', 'Ready to test');
         }
     }
 
     get connectionStateMessage() {
         if (this.connectionState === 'idle') {
-            return 'Run a live credential test before saving so operators know the integration can import fuel data.';
+            return translate('fleetops-js.run-a-live-credential-test-before-saving', 'Run a live credential test before saving so operators know the integration can import fuel data.');
         }
 
         if (this.connectionState === 'testing') {
-            return 'The configured credentials are being checked with the fuel integration provider.';
+            return translate('fleetops-js.the-configured-credentials-are-being-checked-wit', 'The configured credentials are being checked with the fuel integration provider.');
         }
 
         return this.connectionTestResult?.message;
@@ -168,7 +169,9 @@ export default class FuelIntegrationFormComponent extends Component {
             {
                 time: this.selectedAt,
                 tone: 'info',
-                text: this.selectedProvider ? `Provider selected: ${this.selectedProvider.label}` : 'No provider selected',
+                text: this.selectedProvider
+                    ? translate('fleetops-js.provider-selected-selectedprovider', 'Provider selected: {selectedProvider}', { selectedProvider: this.selectedProvider.label })
+                    : translate('fleetops-js.no-provider-selected', 'No provider selected'),
             },
         ];
 
@@ -176,7 +179,7 @@ export default class FuelIntegrationFormComponent extends Component {
             entries.push({
                 time: this.testedAt,
                 tone: this.connectionTestResult.success ? 'success' : 'danger',
-                text: this.connectionTestResult.message ?? 'Connection test returned without a message',
+                text: this.connectionTestResult.message ?? translate('fleetops-js.connection-test-returned-without-a-message', 'Connection test returned without a message'),
             });
         }
 
@@ -205,12 +208,12 @@ export default class FuelIntegrationFormComponent extends Component {
 
     @task *testConnection() {
         if (!this.selectedProvider) {
-            this.notifications.warning('Choose a fuel integration provider first.');
+            this.notifications.warning(translate('fleetops-js.choose-a-fuel-integration-provider-first', 'Choose a fuel integration provider first.'));
             return;
         }
 
         if (!this.hasRequiredCredentials) {
-            this.notifications.warning('Enter the required credentials before testing.');
+            this.notifications.warning(translate('fleetops-js.enter-the-required-credentials-before-testing', 'Enter the required credentials before testing.'));
             return;
         }
 
@@ -228,7 +231,7 @@ export default class FuelIntegrationFormComponent extends Component {
         } catch (error) {
             this.connectionTestResult = {
                 success: false,
-                message: error.message ?? 'Connection test failed.',
+                message: error.message ?? translate('fleetops-js.connection-test-failed', 'Connection test failed.'),
                 metadata: error.metadata ?? {},
             };
             this.notifications.serverError(error);
@@ -310,7 +313,7 @@ export default class FuelIntegrationFormComponent extends Component {
 
     @action copyDiagnostics() {
         copyToClipboard(this.diagnosticsText)
-            .then(() => this.notifications.success('Connection diagnostics copied.'))
-            .catch(() => this.notifications.error('Unable to copy diagnostics.'));
+            .then(() => this.notifications.success(translate('fleetops-js.connection-diagnostics-copied', 'Connection diagnostics copied.')))
+            .catch(() => this.notifications.error(translate('fleetops-js.unable-to-copy-diagnostics', 'Unable to copy diagnostics.')));
     }
 }

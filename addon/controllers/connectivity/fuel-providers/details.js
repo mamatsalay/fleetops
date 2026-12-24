@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { syncRunView, fuelNumber, fuelMoney } from '../../../utils/fuel-integration-format';
 import { task, timeout } from 'ember-concurrency';
 import { FUEL_INTEGRATION_EDITABLE } from './index/edit';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityFuelProvidersIndexDetailsController extends Controller {
     @service hostRouter;
@@ -37,14 +38,14 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
     get metrics() {
         if (!this.totals) return [];
         return [
-            { label: 'Imported transactions', value: fuelNumber(this.totals.transactions), icon: 'receipt' },
-            { label: 'Needs matching', value: fuelNumber(this.totals.unmatched), icon: 'link' },
-            { label: 'Fuel reports', value: fuelNumber(this.totals.fuel_reports), icon: 'file-lines' },
-            { label: 'Fuel volume', value: `${fuelNumber(this.totals.liters)} L`, icon: 'gas-pump' },
+            { label: translate('fleetops-js.imported-transactions', 'Imported transactions'), value: fuelNumber(this.totals.transactions), icon: 'receipt' },
+            { label: translate('fleetops-js.needs-matching', 'Needs matching'), value: fuelNumber(this.totals.unmatched), icon: 'link' },
+            { label: translate('fleetops-js.fuel-reports', 'Fuel reports'), value: fuelNumber(this.totals.fuel_reports), icon: 'file-lines' },
+            { label: translate('fleetops-js.fuel-volume', 'Fuel volume'), value: `${fuelNumber(this.totals.liters)} L`, icon: 'gas-pump' },
         ];
     }
     get spend() {
-        return (this.totals?.spend ?? []).map((row) => fuelMoney(row.amount, row.currency)).join(' · ') || 'No spend recorded';
+        return (this.totals?.spend ?? []).map((row) => fuelMoney(row.amount, row.currency)).join(' · ') || translate('fleetops-js.no-spend-recorded', 'No spend recorded');
     }
     /** The stat strip under the window bar. */
     get stats() {
@@ -52,33 +53,40 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
         const latest = this.latestRun;
         return [
             {
-                label: 'Last test',
+                label: translate('fleetops-js.last-test', 'Last test'),
                 value: this.model?.last_tested_at ? null : 'Never',
                 date: this.model?.last_tested_at,
                 help: this.environmentLabel,
             },
             {
-                label: 'Last sync',
+                label: translate('fleetops-js.last-sync', 'Last sync'),
                 value: this.model?.last_synced_at ? null : 'Never',
                 date: this.model?.last_synced_at,
-                help: latest ? latest.result : 'No syncs yet',
+                help: latest ? latest.result : translate('fleetops-js.no-syncs-yet', 'No syncs yet'),
             },
             {
-                label: 'Transactions',
+                label: translate('fleetops-js.transactions', 'Transactions'),
                 value: totals ? fuelNumber(totals.transactions) : '–',
-                help: totals ? `${fuelNumber(totals.fuel_reports)} fuel reports · ${fuelNumber(totals.liters)} L` : 'Imported so far',
+                help: totals
+                    ? translate('fleetops-js.fuelnumber-fuel-reports-fuelnumber2-l', '{fuelNumber} fuel reports · {fuelNumber2} L', {
+                          fuelNumber: fuelNumber(totals.fuel_reports),
+                          fuelNumber2: fuelNumber(totals.liters),
+                      })
+                    : translate('fleetops-js.imported-so-far', 'Imported so far'),
             },
             {
-                label: 'Needs matching',
+                label: translate('fleetops-js.needs-matching', 'Needs matching'),
                 value: totals ? fuelNumber(totals.unmatched) : '–',
-                help: 'No vehicle or order yet',
+                help: translate('fleetops-js.no-vehicle-or-order-yet', 'No vehicle or order yet'),
                 isWarning: Boolean(totals?.unmatched),
                 action: totals?.unmatched ? 'Open matching' : null,
             },
         ];
     }
     get environmentLabel() {
-        return this.model?.environment === 'sandbox' ? 'Sandbox / test account' : 'Production account';
+        return this.model?.environment === 'sandbox'
+            ? translate('fleetops-js.sandbox-test-account', 'Sandbox / test account')
+            : translate('fleetops-js.production-account', 'Production account');
     }
 
     @action async refreshActivity() {
@@ -92,7 +100,10 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
             for (const field of ['last_synced_at', 'last_tested_at']) state[field] = state[field] ? new Date(state[field]) : null;
             this.model.setProperties(state);
         } catch (error) {
-            this.activityError = 'Unable to refresh integration activity. Your current view is preserved; try Refresh.';
+            this.activityError = translate(
+                'fleetops-js.unable-to-refresh-integration-activity-your-curr',
+                'Unable to refresh integration activity. Your current view is preserved; try Refresh.'
+            );
         }
     }
 
@@ -106,10 +117,10 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
 
     get tabs() {
         return [
-            { route: 'connectivity.fuel-providers.details.index', label: 'Overview' },
-            { route: 'connectivity.fuel-providers.details.transactions', label: 'Transactions' },
-            { route: 'connectivity.fuel-providers.details.matching', label: 'Matching' },
-            { route: 'connectivity.fuel-providers.details.sync', label: 'Sync runs' },
+            { route: 'connectivity.fuel-providers.details.index', label: translate('fleetops-js.overview', 'Overview') },
+            { route: 'connectivity.fuel-providers.details.transactions', label: translate('fleetops-js.transactions', 'Transactions') },
+            { route: 'connectivity.fuel-providers.details.matching', label: translate('fleetops-js.matching', 'Matching') },
+            { route: 'connectivity.fuel-providers.details.sync', label: translate('fleetops-js.sync-runs', 'Sync runs') },
         ].map((tab) => ({
             ...tab,
             active: this.hostRouter.currentRouteName?.endsWith(tab.route),
@@ -127,7 +138,7 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
             case 'active':
                 return 'Active';
             case 'error':
-                return 'Needs attention';
+                return translate('fleetops-js.needs-attention', 'Needs attention');
             case 'disabled':
                 return 'Disabled';
             default:
@@ -145,10 +156,10 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
 
     @action openConnectionTestDialog() {
         return this.modalsManager.show('modals/fuel-connection-diagnostics', {
-            title: 'Test Fuel Connection',
-            acceptButtonText: 'Run Test',
+            title: translate('fleetops-js.test-fuel-connection', 'Test Fuel Connection'),
+            acceptButtonText: translate('fleetops-js.run-test', 'Run Test'),
             acceptButtonIcon: 'plug',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             connection: this.model,
             onTested: this.refreshActivity,
         });
@@ -176,7 +187,7 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
             yield this.model.save();
             this.settingsSnapshot = null;
             this.settingsStep = null;
-            this.notifications.success('Fuel integration settings saved.');
+            this.notifications.success(translate('fleetops-js.fuel-integration-settings-saved', 'Fuel integration settings saved.'));
             yield this.refreshActivity();
         } catch (error) {
             this.notifications.serverError(error);
@@ -191,7 +202,7 @@ export default class ConnectivityFuelProvidersIndexDetailsController extends Con
         if (this.hasPendingSync || this.model?.status === 'disabled') return;
         try {
             yield this.fetch.post(`fuel-provider-connections/${this.model.id}/sync`, { async: true, from: options.from, to: options.to });
-            this.notifications.success('Fuel transaction sync queued.');
+            this.notifications.success(translate('fleetops-js.fuel-transaction-sync-queued', 'Fuel transaction sync queued.'));
             yield this.refreshActivity();
             this.watchActivity.perform();
         } catch (error) {

@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TILE_ORDER = ['active_orders', 'completed_today', 'drivers_online', 'vehicles_deployed', 'issues_open'];
 
@@ -92,7 +93,7 @@ export default class WidgetOperationsPulseComponent extends Component {
             this.data = yield this.fetch.get('fleet-ops/analytics/operations-pulse');
             this.error = null;
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load operations pulse';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-operations-pulse', 'Failed to load operations pulse');
         }
     }
 

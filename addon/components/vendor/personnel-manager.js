@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class VendorPersonnelManagerComponent extends Component {
     @service fetch;
@@ -19,14 +20,14 @@ export default class VendorPersonnelManagerComponent extends Component {
 
     roleOptions = [
         {
-            label: 'Admin',
+            label: translate('fleetops-js.admin', 'Admin'),
             value: 'admin',
-            description: 'Can manage vendor account settings and personnel.',
+            description: translate('fleetops-js.can-manage-vendor-account-settings-and-personnel', 'Can manage vendor account settings and personnel.'),
         },
         {
-            label: 'Member',
+            label: translate('fleetops-js.member', 'Member'),
             value: 'member',
-            description: 'Can access the vendor customer workspace.',
+            description: translate('fleetops-js.can-access-the-vendor-customer-workspace', 'Can access the vendor customer workspace.'),
         },
     ];
 
@@ -100,7 +101,11 @@ export default class VendorPersonnelManagerComponent extends Component {
         }
 
         if (!this.canSubmit) {
-            this.notifications.warning(this.isAddingExistingContact ? 'Select a contact to add.' : 'Name and email are required.');
+            this.notifications.warning(
+                this.isAddingExistingContact
+                    ? translate('fleetops-js.select-a-contact-to-add', 'Select a contact to add.')
+                    : translate('fleetops-js.name-and-email-are-required', 'Name and email are required.')
+            );
             return;
         }
 
@@ -125,7 +130,7 @@ export default class VendorPersonnelManagerComponent extends Component {
             }
 
             this.clearForm();
-            this.notifications.success('Personnel added.');
+            this.notifications.success(translate('fleetops-js.personnel-added', 'Personnel added.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -135,7 +140,7 @@ export default class VendorPersonnelManagerComponent extends Component {
         try {
             yield this.fetch.delete(`vendors/${this.args.vendor.id}/personnels/${personnel.id}`, {}, { namespace: 'int/v1' });
             this.personnels = this.personnels.filter((item) => item.id !== personnel.id);
-            this.notifications.success('Personnel removed.');
+            this.notifications.success(translate('fleetops-js.personnel-removed', 'Personnel removed.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

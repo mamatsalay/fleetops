@@ -5,6 +5,7 @@ import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import { applyOptimizedIntermediateWaypoints, buildRouteOptimizationInput, canOptimizeIntermediateWaypoints } from '../../../utils/order-route-editing';
 import { buildRoutePointsFromPayload } from '../../../utils/route-visualization';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderDetailsRouteComponent extends Component {
     @service orderActions;
@@ -46,7 +47,7 @@ export default class OrderDetailsRouteComponent extends Component {
                 triggerClass: 'fleetops-btn-xxs',
                 items: [
                     {
-                        text: 'Edit route',
+                        text: translate('fleetops-js.edit-route', 'Edit route'),
                         icon: 'pencil',
                         disabled: !this.args.resource.hasActiveStatus,
                         onClick: () => {
@@ -55,7 +56,7 @@ export default class OrderDetailsRouteComponent extends Component {
                     },
                     this.isMultipleWaypointOrder
                         ? {
-                              text: 'Change destination',
+                              text: translate('fleetops-js.change-destination', 'Change destination'),
                               icon: 'location-dot',
                               disabled: !this.args.resource.hasActiveStatus,
                               onClick: () => {
@@ -147,7 +148,7 @@ export default class OrderDetailsRouteComponent extends Component {
         const optimizationInput = buildRouteOptimizationInput(order);
 
         if (!service) {
-            this.notifications.error('No route optimization engine was selected.');
+            this.notifications.error(translate('fleetops-js.no-route-optimization-engine-was-selected', 'No route optimization engine was selected.'));
             return;
         }
 
@@ -188,10 +189,10 @@ export default class OrderDetailsRouteComponent extends Component {
 
     @action changeDestination() {
         this.modalsManager.show('modals/order-change-destination', {
-            title: 'Change destination',
+            title: translate('fleetops-js.change-destination', 'Change destination'),
             order: this.args.resource,
-            acceptButtonText: 'Change destination',
-            declineButtonText: 'Close',
+            acceptButtonText: translate('fleetops-js.change-destination', 'Change destination'),
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             onChange: async () => {
                 if (typeof this.args.resource?.reload === 'function') {
                     await this.args.resource.reload();
@@ -212,11 +213,11 @@ export default class OrderDetailsRouteComponent extends Component {
 
     @action viewStopActivity(stop) {
         this.modalsManager.show('modals/stop-activity', {
-            title: 'Stop activity',
+            title: translate('fleetops-js.stop-activity', 'Stop activity'),
             stop,
             order: this.args.resource,
             hideAcceptButton: true,
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
         });
     }
 
@@ -224,14 +225,14 @@ export default class OrderDetailsRouteComponent extends Component {
         const waypoint = stop?.place ?? stop;
         const waypointId = waypoint?.waypoint_public_id ?? stop?.waypoint_public_id;
         if (!waypointId) {
-            this.notifications.warning('Labels are only available for waypoint stops.');
+            this.notifications.warning(translate('fleetops-js.labels-are-only-available-for-waypoint-stops', 'Labels are only available for waypoint stops.'));
             return;
         }
 
         this.modalsManager.show(`modals/order-label`, {
-            title: 'Waypoint Label',
+            title: translate('fleetops-js.waypoint-label', 'Waypoint Label'),
             modalClass: 'modal-xl',
-            acceptButtonText: 'Done',
+            acceptButtonText: translate('fleetops-js.done', 'Done'),
             hideDeclineButton: true,
         });
 
@@ -248,7 +249,7 @@ export default class OrderDetailsRouteComponent extends Component {
             };
             fileReader.readAsDataURL(blob);
         } catch (err) {
-            this.notifications.error('Failed to load waypoint label.');
+            this.notifications.error(translate('fleetops-js.failed-to-load-waypoint-label', 'Failed to load waypoint label.'));
             debug('Error loading waypoint label data: ' + err.message);
         }
     }

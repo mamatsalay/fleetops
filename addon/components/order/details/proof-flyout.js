@@ -5,6 +5,7 @@ import { task } from 'ember-concurrency';
 import isImageFile from '@fleetbase/ember-ui/utils/is-image-file';
 import { proofSections, proofSubject } from '../../../utils/order-details';
 import { PHOTO_TYPES } from '../../../utils/activity-steps';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * An order's proof of delivery, stop by stop, and its files; files dropped on it are uploaded.
@@ -27,13 +28,13 @@ export default class OrderDetailsProofFlyoutComponent extends OrderDetailsDocume
 
     @task({ enqueue: true }) *addProof(stop, file) {
         if (!PHOTO_TYPES.includes(file.type)) {
-            this.notifications.warning('Add a photo: JPG, PNG, GIF or WebP.');
+            this.notifications.warning(translate('fleetops-js.add-a-photo-jpg-png-gif-or', 'Add a photo: JPG, PNG, GIF or WebP.'));
             return;
         }
         this.addingTo = stop.key;
         try {
             yield this.orderActions.uploadProof(this.args.order, proofSubject(stop), file);
-            this.notifications.success(`The photo was added to ${stop.name}.`);
+            this.notifications.success(translate('fleetops-js.the-photo-was-added-to-stop', 'The photo was added to {stop}.', { stop: stop.name }));
             this.args.onChange?.();
         } catch (error) {
             this.notifications.serverError(error);

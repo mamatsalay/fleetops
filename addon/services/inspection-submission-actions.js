@@ -2,6 +2,7 @@ import ResourceActionService from '@fleetbase/ember-core/services/resource-actio
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { PANEL_DEFAULTS, closePanelsThen, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class InspectionSubmissionActionsService extends ResourceActionService {
     @service('universe/menu-service') menuService;
@@ -194,7 +195,7 @@ export default class InspectionSubmissionActionsService extends ResourceActionSe
             acceptButtonText: this.intl.t('inspection.follow-up.create-issue-accept'),
             acceptButtonIcon: 'triangle-exclamation',
             endpoint: 'create-issue',
-            message: 'Issue created from failed inspection items.',
+            message: translate('fleetops-js.issue-created-from-failed-inspection-items', 'Issue created from failed inspection items.'),
         });
     }
 
@@ -207,7 +208,7 @@ export default class InspectionSubmissionActionsService extends ResourceActionSe
             acceptButtonIcon: 'clipboard-list',
             dueNote: this.dueNoteFor(submission),
             endpoint: 'create-work-order',
-            message: 'Work order created from failed inspection items.',
+            message: translate('fleetops-js.work-order-created-from-failed-inspection-items', 'Work order created from failed inspection items.'),
         });
     }
 
@@ -219,7 +220,7 @@ export default class InspectionSubmissionActionsService extends ResourceActionSe
             acceptButtonText: this.intl.t('inspection.follow-up.resolve-accept'),
             acceptButtonIcon: 'check',
             endpoint: 'resolve',
-            message: 'Inspection resolved.',
+            message: translate('fleetops-js.inspection-resolved', 'Inspection resolved.'),
         });
     }
 

@@ -6,6 +6,7 @@ import { task } from 'ember-concurrency';
 import { clock, initials, toDate } from '../../../utils/order-dispatch';
 import { isPickup, itemRows, minutesLine, proofsAt, proofTile, proofWanted } from '../../../utils/order-details';
 import { itemTotals } from '../../../utils/item-quantity';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ARRIVED = /arriv/;
 
@@ -29,7 +30,7 @@ export default class OrderDetailsStopFlyoutComponent extends Component {
     get badge() {
         const { stop } = this;
         if (stop.completed) {
-            return { label: isPickup(stop) ? 'Picked up' : 'Done', tone: 'ok' };
+            return { label: isPickup(stop) ? translate('fleetops-js.picked-up', 'Picked up') : translate('fleetops-js.done', 'Done'), tone: 'ok' };
         }
         if (stop.mark === 'late') {
             return { label: stop.note, tone: 'critical' };
@@ -37,7 +38,7 @@ export default class OrderDetailsStopFlyoutComponent extends Component {
         if (stop.noteTone === 'warn') {
             return { label: stop.note, tone: 'warn' };
         }
-        return stop.isNext && this.args.order.started ? { label: 'Next', tone: 'info' } : null;
+        return stop.isNext && this.args.order.started ? { label: translate('fleetops-js.next', 'Next'), tone: 'info' } : null;
     }
 
     /** When the driver got there, from the stop's own history. */
@@ -50,16 +51,20 @@ export default class OrderDetailsStopFlyoutComponent extends Component {
         const { stop, arrivedAt } = this;
         const facts = stop.completed
             ? [
-                  { key: 'arrived', label: 'Arrived', value: clock(arrivedAt) },
-                  { key: 'window', label: 'Window', value: stop.window },
-                  { key: 'done', label: 'Done', value: clock(stop.doneAt) },
-                  { key: 'stayed', label: 'Time at stop', value: arrivedAt && stop.doneAt > arrivedAt ? minutesLine((stop.doneAt - arrivedAt) / 60000) : null },
+                  { key: 'arrived', label: translate('fleetops-js.arrived', 'Arrived'), value: clock(arrivedAt) },
+                  { key: 'window', label: translate('fleetops-js.window', 'Window'), value: stop.window },
+                  { key: 'done', label: translate('fleetops-js.done', 'Done'), value: clock(stop.doneAt) },
+                  {
+                      key: 'stayed',
+                      label: translate('fleetops-js.time-at-stop', 'Time at stop'),
+                      value: arrivedAt && stop.doneAt > arrivedAt ? minutesLine((stop.doneAt - arrivedAt) / 60000) : null,
+                  },
               ]
             : [
-                  { key: 'arrived', label: 'Arrived', value: clock(arrivedAt) },
-                  { key: 'expected', label: 'Expected', value: arrivedAt ? null : stop.time },
-                  { key: 'window', label: 'Window', value: stop.window },
-                  { key: 'service', label: 'Time at stop', value: stop.serviceSeconds ? minutesLine(stop.serviceSeconds / 60) : null },
+                  { key: 'arrived', label: translate('fleetops-js.arrived', 'Arrived'), value: clock(arrivedAt) },
+                  { key: 'expected', label: translate('fleetops-js.expected', 'Expected'), value: arrivedAt ? null : stop.time },
+                  { key: 'window', label: translate('fleetops-js.window', 'Window'), value: stop.window },
+                  { key: 'service', label: translate('fleetops-js.time-at-stop', 'Time at stop'), value: stop.serviceSeconds ? minutesLine(stop.serviceSeconds / 60) : null },
               ];
         return facts.filter(({ value }) => value);
     }
@@ -96,9 +101,11 @@ export default class OrderDetailsStopFlyoutComponent extends Component {
     get proofLine() {
         const wanted = proofWanted(this.stop, this.args.order);
         if (this.stop.completed) {
-            return wanted ? 'None was added.' : 'None.';
+            return wanted ? translate('fleetops-js.none-was-added', 'None was added.') : 'None.';
         }
-        return wanted ? `None yet. The driver must add a ${wanted}.` : 'None yet. This stop does not need one.';
+        return wanted
+            ? translate('fleetops-js.none-yet-the-driver-must-add-a', 'None yet. The driver must add a {wanted}.', { wanted })
+            : translate('fleetops-js.none-yet-this-stop-does-not-need', 'None yet. This stop does not need one.');
     }
 
     get trackingNumber() {

@@ -6,6 +6,7 @@ import { task } from 'ember-concurrency';
 import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
 import formatMoney from '@fleetbase/ember-accounting/utils/format-money';
 import { trendPeriod } from '../../utils/widget-period';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PERIODS = ['7d', '30d', '90d'];
 
@@ -103,7 +104,9 @@ export default class WidgetRevenueTrendComponent extends Component {
                     callbacks: {
                         label: (context) => {
                             if (this.isRevenueDataset(context.dataset)) {
-                                return `Revenue: ${this.formatChartCurrency(context.parsed?.y ?? context.raw)}`;
+                                return translate('fleetops-js.revenue-formatchartcurrency', 'Revenue: {formatChartCurrency}', {
+                                    formatChartCurrency: this.formatChartCurrency(context.parsed?.y ?? context.raw),
+                                });
                             }
 
                             return `${context.dataset?.label ?? 'Value'}: ${context.parsed?.y ?? context.raw}`;
@@ -142,7 +145,7 @@ export default class WidgetRevenueTrendComponent extends Component {
             this.data = yield this.fetch.get('fleet-ops/analytics/revenue-trend', { period: this.period });
             this.error = null;
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load revenue trend';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-revenue-trend', 'Failed to load revenue trend');
         }
     }
 

@@ -1,6 +1,7 @@
 import getModelName from '@fleetbase/ember-core/utils/get-model-name';
 import { isArray } from '@ember/array';
 import { get } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export function buildTrackableOption(resource, modelName = getTrackableModelName(resource)) {
     const deviceLabel = trackableDeviceLabel(resource, modelName);
@@ -47,7 +48,9 @@ export function trackableDeviceLabel(resource, modelName = getTrackableModelName
         return null;
     }
 
-    return labels.length === 1 ? `Device: ${labels[0]}` : `Devices: ${labels.join(', ')}`;
+    return labels.length === 1
+        ? translate('fleetops-js.device-value', 'Device: {value}', { value: labels[0] })
+        : translate('fleetops-js.devices-labels', 'Devices: {labels}', { labels: labels.join(', ') });
 }
 
 export function trackableDevices(resource, modelName = getTrackableModelName(resource)) {

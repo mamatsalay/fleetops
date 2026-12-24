@@ -3,6 +3,7 @@ import { action, get } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import fleetOpsOptions from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function sensorTelematic(sensor) {
     const telematic = get(sensor, 'telematic');
@@ -133,7 +134,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
     @tracked bulkActions = [
         {
             id: 'bulk-delete',
-            label: 'Delete selected...',
+            label: translate('fleetops-js.delete-selected', 'Delete selected...'),
             class: 'text-red-500',
             fn: this.sensorActions.bulkDelete,
             permission: 'fleet-ops delete sensor',
@@ -159,7 +160,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'telematic-provider',
-            label: 'Telematic',
+            label: translate('fleetops-js.telematic', 'Telematic'),
             valuePath: 'telematic.provider',
             cellComponent: 'cell/telematic-identity',
             resourcePath: sensorTelematic,
@@ -175,7 +176,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'device-display-name',
-            label: 'Device',
+            label: translate('fleetops-js.device', 'Device'),
             valuePath: 'device.displayName',
             cellComponent: 'cell/device-identity',
             resourcePath: sensorDevice,
@@ -193,7 +194,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'type',
-            label: 'Type',
+            label: translate('fleetops-js.type', 'Type'),
             valuePath: 'type',
             cellComponent: 'table/cell/base',
             humanize: true,
@@ -208,14 +209,14 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'last-value',
-            label: 'Last Value',
+            label: translate('fleetops-js.last-value', 'Last Value'),
             valuePath: 'last_value',
             resizable: true,
             sortable: true,
         },
         {
             id: 'unit',
-            label: 'Unit',
+            label: translate('fleetops-js.unit', 'Unit'),
             valuePath: 'unit',
             resizable: true,
             sortable: true,
@@ -235,7 +236,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'threshold-status',
-            label: 'Threshold',
+            label: translate('fleetops-js.threshold', 'Threshold'),
             valuePath: 'threshold_status',
             cellComponent: 'table/cell/status',
             resizable: true,
@@ -243,7 +244,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'serial-number',
-            label: 'Serial Number',
+            label: translate('fleetops-js.serial-number-2', 'Serial Number'),
             valuePath: 'serial_number',
             resizable: true,
             sortable: true,
@@ -263,7 +264,7 @@ export default class ConnectivitySensorsIndexController extends Controller {
         },
         {
             id: 'last-reading-at',
-            label: 'Last Reading',
+            label: translate('fleetops-js.last-reading', 'Last Reading'),
             valuePath: 'lastReadingAt',
             sortParam: 'last_reading_at',
             resizable: true,

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { rawTimeout, task } from 'ember-concurrency';
 import { OrderDispatch, clock, toDate } from '../../utils/order-dispatch';
 import { liveBar, thinned } from '../../utils/order-details';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A whole trip replays in about this long. */
 const REPLAY_MS = 40 * 1000;
@@ -129,13 +130,19 @@ export default class OrderLiveBarComponent extends Component {
         try {
             const positions = yield this.loadPositions();
             if (positions.length < 2) {
-                this.notifications.info('No trip was recorded for this order.');
+                this.notifications.info(translate('fleetops-js.no-trip-was-recorded-for-this-order', 'No trip was recorded for this order.'));
                 return;
             }
             this.isFollowing = false;
             this.positions = positions;
             const [first] = positions;
-            yield this.mapManager.addMarker(this.replayId, first.latitude, first.longitude, { iconUrl: CAR, iconSize: [28, 28], iconAnchor: [14, 14], title: 'Replay', zIndexOffset: 3000 });
+            yield this.mapManager.addMarker(this.replayId, first.latitude, first.longitude, {
+                iconUrl: CAR,
+                iconSize: [28, 28],
+                iconAnchor: [14, 14],
+                title: translate('fleetops-js.replay', 'Replay'),
+                zIndexOffset: 3000,
+            });
             // One driver on the map at a time.
             this.mapManager.setMarkerVisible(this.driver.id, false);
             this.positionPlayback.reset();
@@ -226,7 +233,7 @@ export default class OrderLiveBarComponent extends Component {
     @task({ restartable: true }) *follow() {
         if (!this.mapManager.showInView(this.driver, { zoom: FOLLOW_ZOOM })) {
             this.isFollowing = false;
-            this.notifications.info('The driver’s location is not known yet.');
+            this.notifications.info(translate('fleetops-js.the-driver-s-location-is-not-known', 'The driver’s location is not known yet.'));
             return;
         }
         while (this.isFollowing && !this.isDestroying) {

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { buildRouteTypeSummary } from '../../utils/order-route-summary';
 import spreadsheetLibrary from '../../utils/spreadsheet-library';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Orchestrator Import Modal
@@ -26,122 +27,577 @@ import spreadsheetLibrary from '../../utils/spreadsheet-library';
 const FIELD_SECTIONS = [
     {
         key: 'order',
-        label: 'Order Details',
+        get label() {
+            return translate('fleetops-js.order-details', 'Order Details');
+        },
         fields: [
-            { key: 'order_type', label: 'Order Type', required: false, hint: 'pickup_dropoff or multi_waypoint' },
-            { key: 'order_ref', label: 'Order Reference', required: false, hint: 'Groups rows into one multi-waypoint order' },
-            { key: 'internal_id', label: 'Internal ID', required: false },
-            { key: 'type', label: 'Order Config Slug', required: false, hint: 'e.g. default, delivery, transfer' },
-            { key: 'status', label: 'Status', required: false },
-            { key: 'scheduled_at', label: 'Scheduled At', required: false, hint: 'YYYY-MM-DD HH:mm' },
-            { key: 'notes', label: 'Notes', required: false },
-            { key: 'priority', label: 'Priority (0-100)', required: false },
-            { key: 'time_window_start', label: 'Time Window Start', required: false, hint: 'HH:mm' },
-            { key: 'time_window_end', label: 'Time Window End', required: false, hint: 'HH:mm' },
-            { key: 'service_time_min', label: 'Service Time (min)', required: false },
-            { key: 'required_skills', label: 'Required Skills', required: false, hint: 'Comma-separated' },
+            {
+                key: 'order_type',
+                get label() {
+                    return translate('fleetops-js.order-type', 'Order Type');
+                },
+                required: false,
+                hint: 'pickup_dropoff or multi_waypoint',
+            },
+            {
+                key: 'order_ref',
+                get label() {
+                    return translate('fleetops-js.order-reference', 'Order Reference');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.groups-rows-into-one-multi-waypoint-order', 'Groups rows into one multi-waypoint order');
+                },
+            },
+            {
+                key: 'internal_id',
+                get label() {
+                    return translate('fleetops-js.internal-id', 'Internal ID');
+                },
+                required: false,
+            },
+            {
+                key: 'type',
+                get label() {
+                    return translate('fleetops-js.order-config-slug', 'Order Config Slug');
+                },
+                required: false,
+                hint: 'e.g. default, delivery, transfer',
+            },
+            {
+                key: 'status',
+                get label() {
+                    return translate('fleetops-js.status', 'Status');
+                },
+                required: false,
+            },
+            {
+                key: 'scheduled_at',
+                get label() {
+                    return translate('fleetops-js.scheduled-at', 'Scheduled At');
+                },
+                required: false,
+                hint: 'YYYY-MM-DD HH:mm',
+            },
+            {
+                key: 'notes',
+                get label() {
+                    return translate('fleetops-js.notes', 'Notes');
+                },
+                required: false,
+            },
+            {
+                key: 'priority',
+                get label() {
+                    return translate('fleetops-js.priority-0-100', 'Priority (0-100)');
+                },
+                required: false,
+            },
+            {
+                key: 'time_window_start',
+                get label() {
+                    return translate('fleetops-js.time-window-start', 'Time Window Start');
+                },
+                required: false,
+                hint: 'HH:mm',
+            },
+            {
+                key: 'time_window_end',
+                get label() {
+                    return translate('fleetops-js.time-window-end', 'Time Window End');
+                },
+                required: false,
+                hint: 'HH:mm',
+            },
+            {
+                key: 'service_time_min',
+                get label() {
+                    return translate('fleetops-js.service-time-min', 'Service Time (min)');
+                },
+                required: false,
+            },
+            {
+                key: 'required_skills',
+                get label() {
+                    return translate('fleetops-js.required-skills', 'Required Skills');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.comma-separated', 'Comma-separated');
+                },
+            },
         ],
     },
     {
         key: 'pickup',
-        label: 'Pickup / Origin',
+        get label() {
+            return translate('fleetops-js.pickup-origin', 'Pickup / Origin');
+        },
         fields: [
-            { key: 'pickup_name', label: 'Pickup Name', required: false },
-            { key: 'pickup_street1', label: 'Pickup Street 1', required: false },
-            { key: 'pickup_street2', label: 'Pickup Street 2', required: false },
-            { key: 'pickup_city', label: 'Pickup City', required: false },
-            { key: 'pickup_state', label: 'Pickup State', required: false },
-            { key: 'pickup_postal_code', label: 'Pickup Postal Code', required: false },
-            { key: 'pickup_country', label: 'Pickup Country', required: false, hint: 'ISO 3166-1 alpha-2' },
-            { key: 'pickup_phone', label: 'Pickup Phone', required: false },
-            { key: 'pickup_lat', label: 'Pickup Latitude', required: false },
-            { key: 'pickup_lng', label: 'Pickup Longitude', required: false },
+            {
+                key: 'pickup_name',
+                get label() {
+                    return translate('fleetops-js.pickup-name', 'Pickup Name');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_street1',
+                get label() {
+                    return translate('fleetops-js.pickup-street-1', 'Pickup Street 1');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_street2',
+                get label() {
+                    return translate('fleetops-js.pickup-street-2', 'Pickup Street 2');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_city',
+                get label() {
+                    return translate('fleetops-js.pickup-city', 'Pickup City');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_state',
+                get label() {
+                    return translate('fleetops-js.pickup-state', 'Pickup State');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_postal_code',
+                get label() {
+                    return translate('fleetops-js.pickup-postal-code', 'Pickup Postal Code');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_country',
+                get label() {
+                    return translate('fleetops-js.pickup-country', 'Pickup Country');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.iso-3166-1-alpha-2', 'ISO 3166-1 alpha-2');
+                },
+            },
+            {
+                key: 'pickup_phone',
+                get label() {
+                    return translate('fleetops-js.pickup-phone', 'Pickup Phone');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_lat',
+                get label() {
+                    return translate('fleetops-js.pickup-latitude', 'Pickup Latitude');
+                },
+                required: false,
+            },
+            {
+                key: 'pickup_lng',
+                get label() {
+                    return translate('fleetops-js.pickup-longitude', 'Pickup Longitude');
+                },
+                required: false,
+            },
         ],
     },
     {
         key: 'dropoff',
-        label: 'Dropoff / Destination',
+        get label() {
+            return translate('fleetops-js.dropoff-destination', 'Dropoff / Destination');
+        },
         fields: [
-            { key: 'dropoff_name', label: 'Dropoff Name', required: false },
-            { key: 'dropoff_street1', label: 'Dropoff Street 1', required: true },
-            { key: 'dropoff_street2', label: 'Dropoff Street 2', required: false },
-            { key: 'dropoff_city', label: 'Dropoff City', required: false },
-            { key: 'dropoff_state', label: 'Dropoff State', required: false },
-            { key: 'dropoff_postal_code', label: 'Dropoff Postal Code', required: false },
-            { key: 'dropoff_country', label: 'Dropoff Country', required: false, hint: 'ISO 3166-1 alpha-2' },
-            { key: 'dropoff_phone', label: 'Dropoff Phone', required: false },
-            { key: 'dropoff_lat', label: 'Dropoff Latitude', required: false },
-            { key: 'dropoff_lng', label: 'Dropoff Longitude', required: false },
+            {
+                key: 'dropoff_name',
+                get label() {
+                    return translate('fleetops-js.dropoff-name', 'Dropoff Name');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_street1',
+                get label() {
+                    return translate('fleetops-js.dropoff-street-1', 'Dropoff Street 1');
+                },
+                required: true,
+            },
+            {
+                key: 'dropoff_street2',
+                get label() {
+                    return translate('fleetops-js.dropoff-street-2', 'Dropoff Street 2');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_city',
+                get label() {
+                    return translate('fleetops-js.dropoff-city', 'Dropoff City');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_state',
+                get label() {
+                    return translate('fleetops-js.dropoff-state', 'Dropoff State');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_postal_code',
+                get label() {
+                    return translate('fleetops-js.dropoff-postal-code', 'Dropoff Postal Code');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_country',
+                get label() {
+                    return translate('fleetops-js.dropoff-country', 'Dropoff Country');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.iso-3166-1-alpha-2', 'ISO 3166-1 alpha-2');
+                },
+            },
+            {
+                key: 'dropoff_phone',
+                get label() {
+                    return translate('fleetops-js.dropoff-phone', 'Dropoff Phone');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_lat',
+                get label() {
+                    return translate('fleetops-js.dropoff-latitude', 'Dropoff Latitude');
+                },
+                required: false,
+            },
+            {
+                key: 'dropoff_lng',
+                get label() {
+                    return translate('fleetops-js.dropoff-longitude', 'Dropoff Longitude');
+                },
+                required: false,
+            },
         ],
     },
     {
         key: 'payload',
-        label: 'Payload',
+        get label() {
+            return translate('fleetops-js.payload', 'Payload');
+        },
         fields: [
-            { key: 'weight_kg', label: 'Weight (kg)', required: false },
-            { key: 'volume_m3', label: 'Volume (m3)', required: false },
-            { key: 'parcels', label: 'Parcels', required: false },
-            { key: 'cod_amount', label: 'COD Amount', required: false },
-            { key: 'cod_currency', label: 'COD Currency', required: false, hint: 'ISO 4217, e.g. USD' },
+            {
+                key: 'weight_kg',
+                get label() {
+                    return translate('fleetops-js.weight-kg', 'Weight (kg)');
+                },
+                required: false,
+            },
+            {
+                key: 'volume_m3',
+                get label() {
+                    return translate('fleetops-js.volume-m3', 'Volume (m3)');
+                },
+                required: false,
+            },
+            {
+                key: 'parcels',
+                get label() {
+                    return translate('fleetops-js.parcels', 'Parcels');
+                },
+                required: false,
+            },
+            {
+                key: 'cod_amount',
+                get label() {
+                    return translate('fleetops-js.cod-amount', 'COD Amount');
+                },
+                required: false,
+            },
+            {
+                key: 'cod_currency',
+                get label() {
+                    return translate('fleetops-js.cod-currency', 'COD Currency');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.iso-4217-e-g-usd', 'ISO 4217, e.g. USD');
+                },
+            },
         ],
     },
     {
         key: 'customer',
-        label: 'Customer',
+        get label() {
+            return translate('fleetops-js.customer', 'Customer');
+        },
         fields: [
-            { key: 'customer_name', label: 'Customer Name', required: false },
-            { key: 'customer_email', label: 'Customer Email', required: false, hint: 'Used to look up or create a contact' },
-            { key: 'customer_phone', label: 'Customer Phone', required: false },
-            { key: 'customer_type', label: 'Customer Type', required: false, hint: 'contact (default) or vendor' },
+            {
+                key: 'customer_name',
+                get label() {
+                    return translate('fleetops-js.customer-name', 'Customer Name');
+                },
+                required: false,
+            },
+            {
+                key: 'customer_email',
+                get label() {
+                    return translate('fleetops-js.customer-email', 'Customer Email');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.used-to-look-up-or-create-a', 'Used to look up or create a contact');
+                },
+            },
+            {
+                key: 'customer_phone',
+                get label() {
+                    return translate('fleetops-js.customer-phone', 'Customer Phone');
+                },
+                required: false,
+            },
+            {
+                key: 'customer_type',
+                get label() {
+                    return translate('fleetops-js.customer-type', 'Customer Type');
+                },
+                required: false,
+                hint: 'contact (default) or vendor',
+            },
         ],
     },
     {
         key: 'facilitator',
-        label: 'Facilitator',
+        get label() {
+            return translate('fleetops-js.facilitator', 'Facilitator');
+        },
         fields: [
-            { key: 'facilitator_name', label: 'Facilitator Name', required: false },
-            { key: 'facilitator_email', label: 'Facilitator Email', required: false, hint: 'Used to look up or create a vendor' },
-            { key: 'facilitator_phone', label: 'Facilitator Phone', required: false },
-            { key: 'facilitator_type', label: 'Facilitator Type', required: false, hint: 'contact or vendor (default)' },
+            {
+                key: 'facilitator_name',
+                get label() {
+                    return translate('fleetops-js.facilitator-name', 'Facilitator Name');
+                },
+                required: false,
+            },
+            {
+                key: 'facilitator_email',
+                get label() {
+                    return translate('fleetops-js.facilitator-email', 'Facilitator Email');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.used-to-look-up-or-create-a-2', 'Used to look up or create a vendor');
+                },
+            },
+            {
+                key: 'facilitator_phone',
+                get label() {
+                    return translate('fleetops-js.facilitator-phone', 'Facilitator Phone');
+                },
+                required: false,
+            },
+            {
+                key: 'facilitator_type',
+                get label() {
+                    return translate('fleetops-js.facilitator-type', 'Facilitator Type');
+                },
+                required: false,
+                hint: 'contact or vendor (default)',
+            },
         ],
     },
     {
         key: 'vehicle',
-        label: 'Vehicle',
-        fields: [{ key: 'vehicle_plate', label: 'Vehicle Plate', required: false, hint: 'Looks up vehicle by plate number' }],
+        get label() {
+            return translate('fleetops-js.vehicle', 'Vehicle');
+        },
+        fields: [
+            {
+                key: 'vehicle_plate',
+                get label() {
+                    return translate('fleetops-js.vehicle-plate', 'Vehicle Plate');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.looks-up-vehicle-by-plate-number', 'Looks up vehicle by plate number');
+                },
+            },
+        ],
     },
     {
         key: 'driver',
-        label: 'Driver',
+        get label() {
+            return translate('fleetops-js.driver', 'Driver');
+        },
         fields: [
-            { key: 'driver_name', label: 'Driver Name', required: false },
-            { key: 'driver_phone', label: 'Driver Phone', required: false, hint: 'Used to look up driver' },
-            { key: 'driver_email', label: 'Driver Email', required: false },
+            {
+                key: 'driver_name',
+                get label() {
+                    return translate('fleetops-js.driver-name', 'Driver Name');
+                },
+                required: false,
+            },
+            {
+                key: 'driver_phone',
+                get label() {
+                    return translate('fleetops-js.driver-phone', 'Driver Phone');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.used-to-look-up-driver', 'Used to look up driver');
+                },
+            },
+            {
+                key: 'driver_email',
+                get label() {
+                    return translate('fleetops-js.driver-email', 'Driver Email');
+                },
+                required: false,
+            },
         ],
     },
     {
         key: 'entity',
-        label: 'Entity (Item / Parcel / Passenger)',
+        get label() {
+            return translate('fleetops-js.entity-item-parcel-passenger', 'Entity (Item / Parcel / Passenger)');
+        },
         fields: [
-            { key: 'entity_name', label: 'Entity Name', required: false, hint: 'Name of the item, parcel or passenger' },
-            { key: 'entity_type', label: 'Entity Type', required: false, hint: 'e.g. parcel, passenger, pallet' },
-            { key: 'entity_description', label: 'Entity Description', required: false },
-            { key: 'entity_sku', label: 'Entity SKU', required: false },
-            { key: 'entity_barcode', label: 'Entity Barcode', required: false },
-            { key: 'entity_internal_id', label: 'Entity Internal ID', required: false },
-            { key: 'entity_declared_value', label: 'Declared Value', required: false },
-            { key: 'entity_currency', label: 'Entity Currency', required: false, hint: 'ISO 4217, e.g. USD' },
-            { key: 'entity_price', label: 'Entity Price', required: false },
-            { key: 'entity_sale_price', label: 'Entity Sale Price', required: false },
-            { key: 'entity_weight', label: 'Entity Weight', required: false },
-            { key: 'entity_weight_unit', label: 'Weight Unit', required: false, hint: 'kg, lb, g, oz' },
-            { key: 'entity_length', label: 'Entity Length', required: false },
-            { key: 'entity_width', label: 'Entity Width', required: false },
-            { key: 'entity_height', label: 'Entity Height', required: false },
-            { key: 'entity_dimensions_unit', label: 'Dimensions Unit', required: false, hint: 'cm, m, in, ft' },
+            {
+                key: 'entity_name',
+                get label() {
+                    return translate('fleetops-js.entity-name', 'Entity Name');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.name-of-the-item-parcel-or-passenger', 'Name of the item, parcel or passenger');
+                },
+            },
+            {
+                key: 'entity_type',
+                get label() {
+                    return translate('fleetops-js.entity-type', 'Entity Type');
+                },
+                required: false,
+                hint: 'e.g. parcel, passenger, pallet',
+            },
+            {
+                key: 'entity_description',
+                get label() {
+                    return translate('fleetops-js.entity-description', 'Entity Description');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_sku',
+                get label() {
+                    return translate('fleetops-js.entity-sku', 'Entity SKU');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_barcode',
+                get label() {
+                    return translate('fleetops-js.entity-barcode', 'Entity Barcode');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_internal_id',
+                get label() {
+                    return translate('fleetops-js.entity-internal-id', 'Entity Internal ID');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_declared_value',
+                get label() {
+                    return translate('fleetops-js.declared-value', 'Declared Value');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_currency',
+                get label() {
+                    return translate('fleetops-js.entity-currency', 'Entity Currency');
+                },
+                required: false,
+                get hint() {
+                    return translate('fleetops-js.iso-4217-e-g-usd', 'ISO 4217, e.g. USD');
+                },
+            },
+            {
+                key: 'entity_price',
+                get label() {
+                    return translate('fleetops-js.entity-price', 'Entity Price');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_sale_price',
+                get label() {
+                    return translate('fleetops-js.entity-sale-price', 'Entity Sale Price');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_weight',
+                get label() {
+                    return translate('fleetops-js.entity-weight', 'Entity Weight');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_weight_unit',
+                get label() {
+                    return translate('fleetops-js.weight-unit', 'Weight Unit');
+                },
+                required: false,
+                hint: 'kg, lb, g, oz',
+            },
+            {
+                key: 'entity_length',
+                get label() {
+                    return translate('fleetops-js.entity-length', 'Entity Length');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_width',
+                get label() {
+                    return translate('fleetops-js.entity-width', 'Entity Width');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_height',
+                get label() {
+                    return translate('fleetops-js.entity-height', 'Entity Height');
+                },
+                required: false,
+            },
+            {
+                key: 'entity_dimensions_unit',
+                get label() {
+                    return translate('fleetops-js.dimensions-unit', 'Dimensions Unit');
+                },
+                required: false,
+                hint: 'cm, m, in, ft',
+            },
             {
                 key: 'entity_destination',
-                label: 'Entity Destination',
+                get label() {
+                    return translate('fleetops-js.entity-destination', 'Entity Destination');
+                },
                 required: false,
                 hint: 'pickup, dropoff, or waypoint index (0,1,2…). Add extra rows with the same order_ref to attach multiple entities to one order.',
             },

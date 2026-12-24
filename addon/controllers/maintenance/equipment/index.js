@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceEquipmentIndexController extends Controller {
     @service equipmentActions;
@@ -50,7 +51,7 @@ export default class MaintenanceEquipmentIndexController extends Controller {
                     },
                 ],
                 renderInPlace: true,
-                helpText: 'Change the layout',
+                helpText: translate('fleetops-js.change-the-layout', 'Change the layout'),
             },
             { id: 'refresh', icon: 'refresh', onClick: this.equipmentActions.refresh, helpText: this.intl.t('common.refresh') },
             { id: 'create', text: this.intl.t('common.new'), type: 'primary', icon: 'plus', onClick: this.equipmentActions.transition.create, permission: 'fleet-ops create equipment' },
@@ -68,7 +69,15 @@ export default class MaintenanceEquipmentIndexController extends Controller {
     }
 
     get bulkActions() {
-        return [{ id: 'bulk-delete', label: 'Delete selected...', class: 'text-red-500', fn: this.equipmentActions.bulkDelete, permission: 'fleet-ops delete equipment' }];
+        return [
+            {
+                id: 'bulk-delete',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
+                class: 'text-red-500',
+                fn: this.equipmentActions.bulkDelete,
+                permission: 'fleet-ops delete equipment',
+            },
+        ];
     }
 
     get columns() {

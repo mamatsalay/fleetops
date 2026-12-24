@@ -5,13 +5,39 @@ import relationValue from '../../../../../utils/relation-value';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const severityOptions = [
-    { label: 'Info', value: 'info' },
-    { label: 'Warning', value: 'warning' },
-    { label: 'Error', value: 'error' },
-    { label: 'Critical', value: 'critical' },
-    { label: 'High', value: 'high' },
+    {
+        get label() {
+            return translate('fleetops-js.info', 'Info');
+        },
+        value: 'info',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.warning', 'Warning');
+        },
+        value: 'warning',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.error', 'Error');
+        },
+        value: 'error',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.critical', 'Critical');
+        },
+        value: 'critical',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.high', 'High');
+        },
+        value: 'high',
+    },
 ];
 
 export default class ConnectivityTelematicsDetailsEventsController extends Controller {
@@ -93,8 +119,8 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 return {
                     tone: 'info',
                     icon: 'filter',
-                    title: 'No events match these filters',
-                    message: 'Clear the current search and filters to return to all events for this connection.',
+                    title: translate('fleetops-js.no-events-match-these-filters', 'No events match these filters'),
+                    message: translate('fleetops-js.clear-the-current-search-and-filters-to-2', 'Clear the current search and filters to return to all events for this connection.'),
                     primaryText: 'Clear filters',
                     primaryIcon: 'filter',
                     primaryAction: this.clearFilters,
@@ -103,12 +129,15 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 return {
                     tone: 'info',
                     icon: 'list',
-                    title: 'No telemetry events yet',
-                    message: 'Events arrive through provider webhooks or ingestion jobs after devices begin reporting telemetry.',
+                    title: translate('fleetops-js.no-telemetry-events-yet', 'No telemetry events yet'),
+                    message: translate(
+                        'fleetops-js.events-arrive-through-provider-webhooks-or-inges',
+                        'Events arrive through provider webhooks or ingestion jobs after devices begin reporting telemetry.'
+                    ),
                     primaryText: 'Refresh',
                     primaryIcon: 'refresh',
                     primaryAction: this.refresh,
-                    note: 'Provider payloads, headers, and raw diagnostics are intentionally not shown here.',
+                    note: translate('fleetops-js.provider-payloads-headers-and-raw-diagnostics-ar', 'Provider payloads, headers, and raw diagnostics are intentionally not shown here.'),
                 };
             default:
                 return null;
@@ -117,10 +146,15 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
 
     get metrics() {
         return [
-            { label: 'Recent events', value: this.model?.meta?.total ?? this.events.length, icon: 'list', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
-            { label: 'Warnings', value: this.warningEventsCount, icon: 'triangle-exclamation', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
-            { label: 'Unprocessed', value: this.unprocessedEventsCount, icon: 'clock', accentClass: 'fleetops-connectivity-kpi-accent-rose' },
-            { label: 'Devices reporting', value: this.deviceCount, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-green' },
+            {
+                label: translate('fleetops-js.recent-events', 'Recent events'),
+                value: this.model?.meta?.total ?? this.events.length,
+                icon: 'list',
+                accentClass: 'fleetops-connectivity-kpi-accent-blue',
+            },
+            { label: translate('fleetops-js.warnings', 'Warnings'), value: this.warningEventsCount, icon: 'triangle-exclamation', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
+            { label: translate('fleetops-js.unprocessed', 'Unprocessed'), value: this.unprocessedEventsCount, icon: 'clock', accentClass: 'fleetops-connectivity-kpi-accent-rose' },
+            { label: translate('fleetops-js.devices-reporting', 'Devices reporting'), value: this.deviceCount, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-green' },
         ];
     }
 
@@ -144,7 +178,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
         return [
             {
                 sticky: true,
-                label: 'Event',
+                label: translate('fleetops-js.event', 'Event'),
                 valuePath: 'event_type',
                 cellComponent: 'table/cell/anchor',
                 action: this.deviceEventActions.transition.view,
@@ -156,7 +190,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Device',
+                label: translate('fleetops-js.device', 'Device'),
                 valuePath: 'device_name',
                 cellComponent: 'cell/device-identity',
                 permission: 'fleet-ops view device',
@@ -174,7 +208,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 query: { telematic_uuid: this.telematic?.id },
             },
             {
-                label: 'Provider',
+                label: translate('fleetops-js.provider', 'Provider'),
                 valuePath: 'provider',
                 cellClassNames: 'uppercase',
                 resizable: true,
@@ -184,7 +218,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Severity',
+                label: translate('fleetops-js.severity', 'Severity'),
                 valuePath: 'severity',
                 cellComponent: 'table/cell/status',
                 resizable: true,
@@ -197,7 +231,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 filterOptionValue: 'value',
             },
             {
-                label: 'Processed',
+                label: translate('fleetops-js.processed', 'Processed'),
                 valuePath: 'processedAt',
                 sortParam: 'processed_at',
                 resizable: true,
@@ -206,14 +240,14 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                 filterParam: 'processed',
                 filterComponent: 'filter/multi-option',
                 filterOptions: [
-                    { label: 'Processed', value: 'processed' },
-                    { label: 'Unprocessed', value: 'unprocessed' },
+                    { label: translate('fleetops-js.processed', 'Processed'), value: 'processed' },
+                    { label: translate('fleetops-js.unprocessed', 'Unprocessed'), value: 'unprocessed' },
                 ],
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
             },
             {
-                label: 'Occurred',
+                label: translate('fleetops-js.occurred', 'Occurred'),
                 valuePath: 'occurredAt',
                 sortParam: 'occurred_at',
                 resizable: true,
@@ -249,7 +283,7 @@ export default class ConnectivityTelematicsDetailsEventsController extends Contr
                         permission: 'fleet-ops view device-event',
                     },
                     {
-                        label: 'Mark processed',
+                        label: translate('fleetops-js.mark-processed', 'Mark processed'),
                         fn: this.markProcessed,
                         permission: 'fleet-ops update device-event',
                     },

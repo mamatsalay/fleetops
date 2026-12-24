@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { startOfWeek, endOfWeek, addWeeks, subWeeks, formatISO, addDays, format, isSameDay, startOfDay } from 'date-fns';
 import { fromWallClock, toWallClock, userTimezone } from '@fleetbase/ember-ui/utils/zoned-time';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Driver::Schedule Component
@@ -154,16 +155,16 @@ export default class DriverScheduleComponent extends Component {
 
     get hosComplianceBadge() {
         if (!this.hosStatus) {
-            return { color: 'gray', tone: 'neutral', label: 'Unknown' };
+            return { color: 'gray', tone: 'neutral', label: translate('fleetops-js.unknown', 'Unknown') };
         }
         const { daily_hours, weekly_hours } = this.hosStatus;
         if (daily_hours >= 11 || weekly_hours >= 70) {
-            return { color: 'red', tone: 'critical', label: 'At Limit' };
+            return { color: 'red', tone: 'critical', label: translate('fleetops-js.at-limit', 'At Limit') };
         }
         if (daily_hours >= 9 || weekly_hours >= 60) {
-            return { color: 'yellow', tone: 'warn', label: 'Approaching Limit' };
+            return { color: 'yellow', tone: 'warn', label: translate('fleetops-js.approaching-limit', 'Approaching Limit') };
         }
-        return { color: 'green', tone: 'ok', label: 'Compliant' };
+        return { color: 'green', tone: 'ok', label: translate('fleetops-js.compliant', 'Compliant') };
     }
 
     get pendingExceptions() {

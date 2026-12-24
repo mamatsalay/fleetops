@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderDetailsNotesComponent extends Component {
     @service intl;
@@ -14,7 +15,7 @@ export default class OrderDetailsNotesComponent extends Component {
         return [
             {
                 type: 'default',
-                text: 'Edit',
+                text: translate('fleetops-js.edit', 'Edit'),
                 icon: 'pencil',
                 iconPrefix: 'fas',
                 permission: 'fleet-ops update order',

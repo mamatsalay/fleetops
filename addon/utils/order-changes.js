@@ -3,6 +3,7 @@ import { driverSkills, podOptions, vehicleTypes } from './fleet-ops-options';
 import { itemTotals } from './item-quantity';
 import { priorityOf, priorityStep } from './order-priority';
 import { routeChanges, routeInput } from './route-draft';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * What is different between an order and the draft of it that is being edited: each change with
@@ -34,9 +35,9 @@ const skillsOf = (skills) => [...(skills ?? [])].map((skill) => skill?.value ?? 
 
 const dayAndHour = (value) => {
     const date = dateOf(value);
-    return date ? format(date, isToday(date) ? "'Today' HH:mm" : 'd MMM HH:mm') : 'Not set';
+    return date ? format(date, isToday(date) ? "'Today' HH:mm" : 'd MMM HH:mm') : translate('fleetops-js.not-set', 'Not set');
 };
-const windowLine = (from, to) => (from || to ? `${from ? hour(from) : '…'}–${to ? hour(to) : '…'}` : 'Any time');
+const windowLine = (from, to) => (from || to ? `${from ? hour(from) : '…'}–${to ? hour(to) : '…'}` : translate('fleetops-js.any-time', 'Any time'));
 const proofLine = (method) => (method ? labelIn(podOptions, method) : null);
 
 const metaLine = (was, now) => {
@@ -67,7 +68,9 @@ const metaLine = (was, now) => {
 const FIELDS = [
     {
         key: 'order_config',
-        label: 'Order type',
+        get label() {
+            return translate('fleetops-js.order-type-2', 'Order type');
+        },
         keys: ['order_config', 'order_config_uuid', 'type'],
         is: ({ order_config: type }) => idOf(type),
         line: ({ order_config: type, type: key }) => read(type, 'name') ?? key ?? 'None',
@@ -75,7 +78,9 @@ const FIELDS = [
     },
     {
         key: 'customer',
-        label: 'Customer',
+        get label() {
+            return translate('fleetops-js.customer', 'Customer');
+        },
         keys: ['customer', 'customer_uuid', 'customer_type'],
         is: ({ customer }) => idOf(customer),
         line: ({ customer }) => read(customer, 'name') ?? 'None',
@@ -83,25 +88,40 @@ const FIELDS = [
     },
     {
         key: 'facilitator',
-        label: 'Facilitator',
+        get label() {
+            return translate('fleetops-js.facilitator', 'Facilitator');
+        },
         keys: ['facilitator'],
         is: ({ facilitator }) => idOf(facilitator),
-        line: ({ facilitator }) => read(facilitator, 'name') ?? 'Our own fleet',
+        line: ({ facilitator }) => read(facilitator, 'name') ?? translate('fleetops-js.our-own-fleet', 'Our own fleet'),
         input: ({ facilitator }) => ({ facilitator_uuid: idOf(facilitator) }),
     },
-    { key: 'internal_id', label: 'Internal ID', keys: ['internal_id'], is: (values) => text(values.internal_id), line: (values) => text(values.internal_id) || 'None' },
+    {
+        key: 'internal_id',
+        get label() {
+            return translate('fleetops-js.internal-id', 'Internal ID');
+        },
+        keys: ['internal_id'],
+        is: (values) => text(values.internal_id),
+        line: (values) => text(values.internal_id) || 'None',
+    },
     {
         key: 'adhoc',
-        label: 'Offer to drivers nearby',
+        get label() {
+            return translate('fleetops-js.offer-to-drivers-nearby', 'Offer to drivers nearby');
+        },
         keys: ['adhoc', 'adhoc_distance', 'adhoc_strategy'],
         with: ['driver_assigned', 'vehicle_assigned'],
         is: ({ adhoc, adhoc_distance: metres, adhoc_strategy: strategy }) => (adhoc ? [Number(metres), strategy || null] : false),
-        line: ({ adhoc, adhoc_distance: metres }) => (adhoc ? `Within ${Number(metres).toLocaleString()} m` : 'Off'),
+        line: ({ adhoc, adhoc_distance: metres }) =>
+            adhoc ? translate('fleetops-js.within-tolocalestring2-m', 'Within {toLocaleString2} m', { toLocaleString2: Number(metres).toLocaleString() }) : 'Off',
         input: ({ adhoc, adhoc_distance: metres, adhoc_strategy: strategy }) => ({ adhoc: Boolean(adhoc), adhoc_distance: metres, adhoc_strategy: strategy || null }),
     },
     {
         key: 'proof',
-        label: 'Proof',
+        get label() {
+            return translate('fleetops-js.proof', 'Proof');
+        },
         keys: ['pod_required', 'pod_method'],
         is: ({ pod_required: required, pod_method: method }) => (required ? [method] : false),
         line: ({ pod_required: required, pod_method: method }) => (required ? (proofLine(method) ?? 'Any') : 'None'),
@@ -109,16 +129,20 @@ const FIELDS = [
     },
     {
         key: 'driver',
-        label: 'Driver',
+        get label() {
+            return translate('fleetops-js.driver', 'Driver');
+        },
         keys: ['driver_assigned'],
         with: ['vehicle_assigned'],
         is: ({ driver_assigned: driver }) => idOf(driver),
-        line: ({ driver_assigned: driver }) => read(driver, 'name') ?? 'No driver yet',
+        line: ({ driver_assigned: driver }) => read(driver, 'name') ?? translate('fleetops-js.no-driver-yet', 'No driver yet'),
         input: ({ driver_assigned: driver }) => ({ driver_assigned_uuid: idOf(driver) }),
     },
     {
         key: 'vehicle',
-        label: 'Vehicle',
+        get label() {
+            return translate('fleetops-js.vehicle', 'Vehicle');
+        },
         keys: ['vehicle_assigned'],
         is: ({ vehicle_assigned: vehicle }) => idOf(vehicle),
         line: ({ vehicle_assigned: vehicle }) => vehicleName(vehicle) ?? 'None',
@@ -126,7 +150,9 @@ const FIELDS = [
     },
     {
         key: 'schedule',
-        label: 'Dispatch at',
+        get label() {
+            return translate('fleetops-js.dispatch-at', 'Dispatch at');
+        },
         keys: ['scheduled_at'],
         is: (values) => iso(values.scheduled_at),
         line: (values) => dayAndHour(values.scheduled_at),
@@ -134,7 +160,9 @@ const FIELDS = [
     },
     {
         key: 'window',
-        label: 'Delivery',
+        get label() {
+            return translate('fleetops-js.delivery', 'Delivery');
+        },
         keys: ['time_window_start', 'time_window_end'],
         is: (values) => [iso(values.time_window_start), iso(values.time_window_end)],
         line: (values) => windowLine(values.time_window_start, values.time_window_end),
@@ -142,18 +170,22 @@ const FIELDS = [
     },
     {
         key: 'skills',
-        label: 'Skills',
+        get label() {
+            return translate('fleetops-js.skills', 'Skills');
+        },
         keys: ['required_skills'],
         is: (values) => skillsOf(values.required_skills).sort(),
         line: (values) =>
             skillsOf(values.required_skills)
                 .map((skill) => labelIn(driverSkills, skill))
-                .join(', ') || 'Any driver',
+                .join(', ') || translate('fleetops-js.any-driver', 'Any driver'),
         input: (values) => ({ required_skills: copy([...(values.required_skills ?? [])]) }),
     },
     {
         key: 'vehicle_type',
-        label: 'Vehicle types',
+        get label() {
+            return translate('fleetops-js.vehicle-types', 'Vehicle types');
+        },
         keys: ['required_vehicle_type'],
         is: (values) => text(values.required_vehicle_type),
         line: (values) =>
@@ -165,15 +197,27 @@ const FIELDS = [
     },
     {
         key: 'priority',
-        label: 'Priority',
+        get label() {
+            return translate('fleetops-js.priority', 'Priority');
+        },
         keys: ['orchestrator_priority'],
         is: (values) => priorityOf(values.orchestrator_priority),
         line: (values) => `${priorityStep(values.orchestrator_priority).label}, ${priorityOf(values.orchestrator_priority)}`,
     },
-    { key: 'notes', label: 'Notes', keys: ['notes'], is: (values) => text(values.notes), line: (values) => text(values.notes) || 'None' },
+    {
+        key: 'notes',
+        get label() {
+            return translate('fleetops-js.notes', 'Notes');
+        },
+        keys: ['notes'],
+        is: (values) => text(values.notes),
+        line: (values) => text(values.notes) || 'None',
+    },
     {
         key: 'meta',
-        label: 'Metadata',
+        get label() {
+            return translate('fleetops-js.metadata', 'Metadata');
+        },
         keys: ['meta'],
         is: (values) => values.meta ?? {},
         line: (values) => count(Object.keys(values.meta ?? {}).length, 'key'),
@@ -200,9 +244,16 @@ const STOP_FIELDS = [
         label: 'time there',
         keys: ['service_time'],
         is: (values) => Number(values.service_time) || 0,
-        line: (values) => (Number(values.service_time) ? `${Math.round(values.service_time / 60)} min` : 'Not set'),
+        line: (values) =>
+            Number(values.service_time) ? translate('fleetops-js.round-min', '{round} min', { round: Math.round(values.service_time / 60) }) : translate('fleetops-js.not-set', 'Not set'),
     },
-    { key: 'proof', label: 'proof', keys: ['pod_method', 'pod_required'], is: (values) => values.pod_method || null, line: (values) => proofLine(values.pod_method) ?? 'As the order' },
+    {
+        key: 'proof',
+        label: 'proof',
+        keys: ['pod_method', 'pod_required'],
+        is: (values) => values.pod_method || null,
+        line: (values) => proofLine(values.pod_method) ?? translate('fleetops-js.as-the-order', 'As the order'),
+    },
     { key: 'note', label: 'note', keys: ['notes'], is: (values) => text(values.notes), line: (values) => text(values.notes) || 'None' },
 ];
 
@@ -319,7 +370,7 @@ function stopChanges(before, draft) {
         if (own[0] !== own[1]) {
             changes.push({
                 key: `stop:${index}:customer`,
-                label: `${name} customer`,
+                label: translate('fleetops-js.name-customer', '{name} customer', { name }),
                 was: read(known.values.customer, 'name') ?? read(before.order.customer, 'name') ?? 'None',
                 now: read(now.customer, 'name') ?? 'None',
                 isQuiet: follows,
@@ -343,7 +394,7 @@ function routeChange(before, draft) {
     return [
         {
             key: 'route',
-            label: 'Route',
+            label: translate('fleetops-js.route', 'Route'),
             was: null,
             now: line,
             isRoute: true,
@@ -391,7 +442,7 @@ function itemChanges(before, draft) {
     return [
         {
             key: 'items',
-            label: 'Items',
+            label: translate('fleetops-js.items', 'Items'),
             was: before.itemsLine,
             now: [added && `${added} added`, removed && `${removed} taken off`, edited && `${edited} edited`].filter(Boolean).join(', '),
             undo: () => {
@@ -441,7 +492,7 @@ function itemInput(record) {
 
 /** Who hears of it once it is saved, and what: said before it is. */
 export function toldLine(changes, before, draft) {
-    const nameOf = (driver) => read(driver, 'name') ?? 'The driver';
+    const nameOf = (driver) => read(driver, 'name') ?? translate('fleetops-js.the-driver', 'The driver');
     const was = before.order.driver_assigned;
     const now = read(draft, 'driver_assigned');
     if (idOf(was) !== idOf(now)) {
@@ -459,7 +510,7 @@ export function toldLine(changes, before, draft) {
         has(({ key }) => key === 'notes') ? 'the note' : null,
     ].filter(Boolean);
     if (!parts.length) {
-        return 'Nobody is told: none of it concerns the driver.';
+        return translate('fleetops-js.nobody-is-told-none-of-it-concerns', 'Nobody is told: none of it concerns the driver.');
     }
     return `${nameOf(now)} is told: ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]}.`;
 }

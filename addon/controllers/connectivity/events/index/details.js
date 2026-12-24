@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { action, set } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function firstPresent(...values) {
     return values.find((value) => value !== undefined && value !== null && value !== '');
@@ -43,7 +44,7 @@ export default class ConnectivityEventsIndexDetailsController extends Controller
         return [
             {
                 icon: 'refresh',
-                helpText: 'Refresh',
+                helpText: translate('fleetops-js.refresh', 'Refresh'),
                 fn: this.refresh,
             },
         ];

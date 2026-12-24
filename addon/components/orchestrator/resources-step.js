@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { colorForId } from '../../utils/route-colors';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const VEHICLE_FILTERS = ['all', 'available', 'no-driver'];
 const DRIVER_FILTERS = ['all', 'online', 'offline', 'on-job'];
@@ -264,7 +265,7 @@ export default class OrchestratorResourcesStepComponent extends Component {
 
     get capacityLabel() {
         const kg = this.args.capacityKg ?? 0;
-        return kg ? `${Math.round(kg).toLocaleString()} kg` : null;
+        return kg ? translate('fleetops-js.tolocalestring2-kg', '{toLocaleString2} kg', { toLocaleString2: Math.round(kg).toLocaleString() }) : null;
     }
 
     @action setTab(tab) {

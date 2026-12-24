@@ -15,6 +15,7 @@ import DisplayPlaceComponent from '../display-place';
 import CustomerCreateOrderFormComponent from './create-order-form';
 import MapPlainCardsComponent from '../map/plain-cards';
 import consoleRouter from '../../utils/console-router';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MAP_TARGET_FOCUS_PADDING_BOTTOM_RIGHT = [200, 0];
 const MAP_TARGET_FOCUS_REFOCUS_PANBY = [150, 0];
@@ -170,9 +171,9 @@ export default class CustomerOrdersComponent extends Component {
 
         // render dialog to display label within
         this.modalsManager.show(`modals/order-label`, {
-            title: 'Order Label',
+            title: translate('fleetops-js.order-label', 'Order Label'),
             modalClass: 'modal-xl',
-            acceptButtonText: 'Done',
+            acceptButtonText: translate('fleetops-js.done', 'Done'),
             hideDeclineButton: true,
             order,
         });
@@ -199,9 +200,9 @@ export default class CustomerOrdersComponent extends Component {
     @action async viewWaypointLabel(waypoint) {
         // render dialog to display label within
         this.modalsManager.show(`modals/order-label`, {
-            title: 'Waypoint Label',
+            title: translate('fleetops-js.waypoint-label', 'Waypoint Label'),
             modalClass: 'modal-xl',
-            acceptButtonText: 'Done',
+            acceptButtonText: translate('fleetops-js.done', 'Done'),
             hideDeclineButton: true,
         });
 
@@ -381,7 +382,7 @@ export default class CustomerOrdersComponent extends Component {
         try {
             const response = await this.fetch.post(`customer-portal/orders/${this.selectedOrder.public_id}/cancel`, {}, { namespace: 'fleet-ops/int/v1' });
             this.selectedOrder.set('status', response.order?.status ?? 'canceled');
-            this.notifications.success('Order canceled.');
+            this.notifications.success(translate('fleetops-js.order-canceled', 'Order canceled.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -399,7 +400,7 @@ export default class CustomerOrdersComponent extends Component {
                 { namespace: 'fleet-ops/int/v1' }
             );
             this.selectedOrder.set('scheduled_at', response.order?.scheduled_at ?? this.scheduledAt);
-            this.notifications.success('Order rescheduled.');
+            this.notifications.success(translate('fleetops-js.order-rescheduled', 'Order rescheduled.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -416,7 +417,7 @@ export default class CustomerOrdersComponent extends Component {
 
         try {
             await this.fetch.post(`customer-portal/orders/${this.selectedOrder.public_id}/delivery-instructions`, this.deliveryInstructions, { namespace: 'fleet-ops/int/v1' });
-            this.notifications.success('Delivery instructions saved.');
+            this.notifications.success(translate('fleetops-js.delivery-instructions-saved', 'Delivery instructions saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

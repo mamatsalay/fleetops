@@ -5,6 +5,7 @@ import { action, get } from '@ember/object';
 import { task } from 'ember-concurrency';
 import config from 'ember-get-config';
 import { buildServiceStopsFromPayload } from '../../utils/route-visualization';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsUpdateOrderActivityComponent extends Component {
     @service fetch;
@@ -149,17 +150,19 @@ export default class ModalsUpdateOrderActivityComponent extends Component {
 
         if (this.selectedActivityRequiresPod && this.uploadProofFile.isRunning) {
             modal.stopLoading();
-            return this.notifications.warning('Photo proof of delivery is still uploading.');
+            return this.notifications.warning(translate('fleetops-js.photo-proof-of-delivery-is-still-uploading', 'Photo proof of delivery is still uploading.'));
         }
 
         if (this.selectedActivityRequiresPod && !this.hasUploadedProof && !this.bypassProof) {
             modal.stopLoading();
-            return this.notifications.warning('Upload photo proof of delivery or choose to bypass proof of delivery.');
+            return this.notifications.warning(translate('fleetops-js.upload-photo-proof-of-delivery-or-choose', 'Upload photo proof of delivery or choose to bypass proof of delivery.'));
         }
 
         if (this.selectedActivityRequiresInspection && !this.bypassInspection) {
             modal.stopLoading();
-            return this.notifications.warning('This step needs an inspection filed from the driver app, or choose to bypass the inspection.');
+            return this.notifications.warning(
+                translate('fleetops-js.this-step-needs-an-inspection-filed-from', 'This step needs an inspection filed from the driver app, or choose to bypass the inspection.')
+            );
         }
 
         try {
@@ -184,7 +187,7 @@ export default class ModalsUpdateOrderActivityComponent extends Component {
 
             this.modalsManager.setOption('activityCreated', activity);
             this.modalsManager.setOption('proofCreated', this.hasUploadedProof ? this.proof : null);
-            this.notifications.success(`Order activity has been updated to ${activity.status}`);
+            this.notifications.success(translate('fleetops-js.order-activity-has-been-updated-to-status', 'Order activity has been updated to {status}', { status: activity.status }));
             modal.done();
         } catch (error) {
             this.notifications.serverError(error);
@@ -228,7 +231,7 @@ export default class ModalsUpdateOrderActivityComponent extends Component {
 
         try {
             this.proof = this.normalizeProofResponse(yield this.capturePhotoProof.perform());
-            this.notifications.success('Photo proof of delivery uploaded.');
+            this.notifications.success(translate('fleetops-js.photo-proof-of-delivery-uploaded', 'Photo proof of delivery uploaded.'));
         } catch (error) {
             this.proof = null;
             this.proofFiles = [];

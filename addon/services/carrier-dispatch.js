@@ -1,6 +1,7 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { carrierMoney, orderDraft } from '../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Carriers in Fleet-Ops: the organization's accounts with them, what they would charge for an order, and the
@@ -185,7 +186,10 @@ export default class CarrierDispatchService extends Service {
                 const rate = error.offer?.rates?.[0];
                 this.setFailure(created.id, {
                     carrierName: choice.carrierName,
-                    reason: `It now asks ${carrierMoney(rate?.amount, rate?.currency)} instead of ${carrierMoney(error.seen, rate?.currency)}, so nothing was booked.`,
+                    reason: translate('fleetops-js.it-now-asks-carriermoney-instead-of-carriermoney', 'It now asks {carrierMoney} instead of {carrierMoney2}, so nothing was booked.', {
+                        carrierMoney: carrierMoney(rate?.amount, rate?.currency),
+                        carrierMoney2: carrierMoney(error.seen, rate?.currency),
+                    }),
                 });
                 return { changed: { offer: error.offer, seen: error.seen }, choice };
             }

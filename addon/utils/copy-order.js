@@ -1,10 +1,48 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /** What a new order can take from another. Dates, the driver, proof and tracking stay with the old one. */
 export const COPY_PARTS = [
-    { key: 'type', label: 'Type and options', hint: 'Order type, facilitator, ad hoc, proof, priority, skills and vehicle type' },
-    { key: 'customer', label: 'Customer', hint: 'Who the order is for, and whose each stop is' },
-    { key: 'stops', label: 'Stops', hint: 'Addresses, times and what the driver should know' },
-    { key: 'items', label: 'Items', hint: 'What is moved, with its size and weight' },
-    { key: 'notes', label: 'Notes and metadata' },
+    {
+        key: 'type',
+        get label() {
+            return translate('fleetops-js.type-and-options', 'Type and options');
+        },
+        get hint() {
+            return translate('fleetops-js.order-type-facilitator-ad-hoc-proof-priority', 'Order type, facilitator, ad hoc, proof, priority, skills and vehicle type');
+        },
+    },
+    {
+        key: 'customer',
+        get label() {
+            return translate('fleetops-js.customer', 'Customer');
+        },
+        get hint() {
+            return translate('fleetops-js.who-the-order-is-for-and-whose', 'Who the order is for, and whose each stop is');
+        },
+    },
+    {
+        key: 'stops',
+        get label() {
+            return translate('fleetops-js.stops', 'Stops');
+        },
+        get hint() {
+            return translate('fleetops-js.addresses-times-and-what-the-driver-should', 'Addresses, times and what the driver should know');
+        },
+    },
+    {
+        key: 'items',
+        get label() {
+            return translate('fleetops-js.items', 'Items');
+        },
+        get hint() {
+            return translate('fleetops-js.what-is-moved-with-its-size-and', 'What is moved, with its size and weight');
+        },
+    },
+    {
+        key: 'notes',
+        get label() {
+            return translate('fleetops-js.notes-and-metadata', 'Notes and metadata');
+        },
+    },
 ];
 
 export const ALL_PARTS = COPY_PARTS.map(({ key }) => key);

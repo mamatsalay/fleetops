@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, rawTimeout } from 'ember-concurrency';
 import { bookingStatus, carrierMoney, carrierTime } from '../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const CAPABILITY_WORDS = {
     rates: 'prices',
@@ -18,11 +19,36 @@ const CAPABILITY_WORDS = {
     pickup: 'pickups',
 };
 const ACCOUNT_STATES = {
-    connected: { label: 'Connected', tone: 'success' },
-    failed: { label: 'Not working', tone: 'danger' },
-    untested: { label: 'Not tested', tone: 'neutral' },
-    off: { label: 'Turned off', tone: 'neutral' },
-    missing: { label: 'Extension not installed', tone: 'warning' },
+    connected: {
+        get label() {
+            return translate('fleetops-js.connected', 'Connected');
+        },
+        tone: 'success',
+    },
+    failed: {
+        get label() {
+            return translate('fleetops-js.not-working', 'Not working');
+        },
+        tone: 'danger',
+    },
+    untested: {
+        get label() {
+            return translate('fleetops-js.not-tested', 'Not tested');
+        },
+        tone: 'neutral',
+    },
+    off: {
+        get label() {
+            return translate('fleetops-js.turned-off', 'Turned off');
+        },
+        tone: 'neutral',
+    },
+    missing: {
+        get label() {
+            return translate('fleetops-js.extension-not-installed', 'Extension not installed');
+        },
+        tone: 'warning',
+    },
 };
 const PICKS = { cheapest: 'The cheapest', fastest: 'The fastest', first: 'The first that can' };
 const REFRESH_MS = 30000;
@@ -102,10 +128,10 @@ export default class CarrierHubComponent extends Component {
 
     get tabs() {
         return [
-            { id: 'bookings', label: 'Bookings' },
-            { id: 'approvals', label: 'Waiting for a yes', count: this.approvals.length },
-            { id: 'accounts', label: 'Accounts', count: this.accounts.length },
-            { id: 'rules', label: 'Overflow rules', count: this.rules.length },
+            { id: 'bookings', label: translate('fleetops-js.bookings', 'Bookings') },
+            { id: 'approvals', label: translate('fleetops-js.waiting-for-a-yes', 'Waiting for a yes'), count: this.approvals.length },
+            { id: 'accounts', label: translate('fleetops-js.accounts', 'Accounts'), count: this.accounts.length },
+            { id: 'rules', label: translate('fleetops-js.overflow-rules', 'Overflow rules'), count: this.rules.length },
         ].map((tab) => ({ ...tab, isOn: tab.id === this.tab }));
     }
 
@@ -113,23 +139,36 @@ export default class CarrierHubComponent extends Component {
         const summary = this.summary ?? {};
         const { currency } = summary;
         return [
-            { label: 'With carriers now', value: summary.out_now ?? 0, help: summary.finding ? `${summary.finding} still finding a driver` : 'All have a driver or are on the way' },
             {
-                label: 'Waiting for a yes',
+                label: translate('fleetops-js.with-carriers-now', 'With carriers now'),
+                value: summary.out_now ?? 0,
+                help: summary.finding
+                    ? translate('fleetops-js.finding-still-finding-a-driver', '{finding} still finding a driver', { finding: summary.finding })
+                    : translate('fleetops-js.all-have-a-driver-or-are-on', 'All have a driver or are on the way'),
+            },
+            {
+                label: translate('fleetops-js.waiting-for-a-yes', 'Waiting for a yes'),
                 value: this.approvals.length,
-                help: this.approvals.length ? 'A rule may not book these alone' : 'Nothing to decide',
+                help: this.approvals.length
+                    ? translate('fleetops-js.a-rule-may-not-book-these-alone', 'A rule may not book these alone')
+                    : translate('fleetops-js.nothing-to-decide', 'Nothing to decide'),
                 isWarning: this.approvals.length > 0,
                 tab: 'approvals',
             },
             {
-                label: this.days === 1 ? 'Paid to carriers today' : `Paid to carriers, ${this.days} days`,
+                label:
+                    this.days === 1
+                        ? translate('fleetops-js.paid-to-carriers-today', 'Paid to carriers today')
+                        : translate('fleetops-js.paid-to-carriers-days-days', 'Paid to carriers, {days} days', { days: this.days }),
                 value: carrierMoney(summary.spent ?? 0, currency),
-                help: `${carrierMoney(summary.margin ?? 0, currency)} margin`,
+                help: translate('fleetops-js.carriermoney-margin', '{carrierMoney} margin', { carrierMoney: carrierMoney(summary.margin ?? 0, currency) }),
             },
             {
-                label: 'On time, 30 days',
+                label: translate('fleetops-js.on-time-30-days', 'On time, 30 days'),
                 value: summary.on_time === null || summary.on_time === undefined ? '—' : `${summary.on_time}%`,
-                help: summary.cancelled ? `${summary.cancelled} cancelled by a carrier` : 'None cancelled by a carrier',
+                help: summary.cancelled
+                    ? translate('fleetops-js.cancelled-cancelled-by-a-carrier', '{cancelled} cancelled by a carrier', { cancelled: summary.cancelled })
+                    : translate('fleetops-js.none-cancelled-by-a-carrier', 'None cancelled by a carrier'),
                 isWarning: Boolean(summary.cancelled),
             },
         ];
@@ -204,7 +243,11 @@ export default class CarrierHubComponent extends Component {
     }
 
     get dayOptions() {
-        return [1, 7, 30].map((days) => ({ days, label: days === 1 ? 'Today' : `${days} days`, isOn: days === this.days }));
+        return [1, 7, 30].map((days) => ({
+            days,
+            label: days === 1 ? translate('fleetops-js.today', 'Today') : translate('fleetops-js.days-days', '{days} days', { days }),
+            isOn: days === this.days,
+        }));
     }
 
     @action show(tab) {
@@ -264,7 +307,7 @@ export default class CarrierHubComponent extends Component {
         try {
             const { account: tested } = await this.carrierDispatch.testAccount(account.id);
             if (tested?.status === 'connected') {
-                this.notifications.success(`${account.name} is connected.`);
+                this.notifications.success(translate('fleetops-js.account-is-connected', '{account} is connected.', { account: account.name }));
             } else {
                 this.notifications.warning(`${account.name}: ${tested?.status_message ?? 'the connection could not be tested.'}`);
             }
@@ -289,17 +332,19 @@ export default class CarrierHubComponent extends Component {
 
     @action removeAccount(account) {
         this.modalsManager.confirm({
-            title: `Remove ${account.name}?`,
+            title: translate('fleetops-js.remove-account', 'Remove {account}?', { account: account.name }),
             body: account.open
-                ? `${account.open} of its bookings are still open. They stay with the carrier, and Fleet-Ops stops following them.`
-                : 'Its keys are deleted. Bookings it made stay in the list.',
-            acceptButtonText: 'Remove account',
+                ? translate('fleetops-js.open-of-its-bookings-are-still-open', '{open} of its bookings are still open. They stay with the carrier, and Fleet-Ops stops following them.', {
+                      open: account.open,
+                  })
+                : translate('fleetops-js.its-keys-are-deleted-bookings-it-made', 'Its keys are deleted. Bookings it made stay in the list.'),
+            acceptButtonText: translate('fleetops-js.remove-account-2', 'Remove account'),
             acceptButtonScheme: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();
                 try {
                     await this.carrierDispatch.removeAccount(account.id);
-                    this.notifications.success(`${account.name} removed.`);
+                    this.notifications.success(translate('fleetops-js.account-removed', '{account} removed.', { account: account.name }));
                     await this.load.perform();
                 } catch (error) {
                     this.notifications.error(this.carrierDispatch.reason(error));
@@ -325,16 +370,21 @@ export default class CarrierHubComponent extends Component {
 
     @action cancelBooking(booking) {
         this.modalsManager.confirm({
-            title: `Cancel the booking with ${booking.carrier_name}?`,
-            body: 'The carrier is told to call it off. It may charge a fee when a driver is on the way already. The order goes back to waiting for a driver.',
-            acceptButtonText: 'Cancel booking',
+            title: translate('fleetops-js.cancel-the-booking-with-carriername', 'Cancel the booking with {carriername}?', { carriername: booking.carrier_name }),
+            body: translate(
+                'fleetops-js.the-carrier-is-told-to-call-it',
+                'The carrier is told to call it off. It may charge a fee when a driver is on the way already. The order goes back to waiting for a driver.'
+            ),
+            acceptButtonText: translate('fleetops-js.cancel-booking', 'Cancel booking'),
             acceptButtonScheme: 'danger',
-            declineButtonText: 'Keep it',
+            declineButtonText: translate('fleetops-js.keep-it', 'Keep it'),
             confirm: async (modal) => {
                 modal.startLoading();
                 try {
                     await this.carrierDispatch.cancel(booking.id);
-                    this.notifications.success(`The booking with ${booking.carrier_name} is cancelled.`);
+                    this.notifications.success(
+                        translate('fleetops-js.the-booking-with-carriername-is-cancelled', 'The booking with {carriername} is cancelled.', { carriername: booking.carrier_name })
+                    );
                     this.carrierDispatch.changed();
                     await this.load.perform();
                 } catch (error) {
@@ -351,12 +401,18 @@ export default class CarrierHubComponent extends Component {
         this.busy = proposal.id;
         try {
             await this.carrierDispatch.approve(proposal.id);
-            this.notifications.success(`Booked with ${proposal.carrier_name}.`);
+            this.notifications.success(translate('fleetops-js.booked-with-carriername', 'Booked with {carriername}.', { carriername: proposal.carrier_name }));
             this.carrierDispatch.changed();
         } catch (error) {
             if (error?.price_changed) {
                 const rate = error.offer?.rates?.[0];
-                this.notifications.warning(`${proposal.carrier_name} now asks ${carrierMoney(rate?.amount, rate?.currency)}. Nothing was booked: say yes again to book at that price.`);
+                this.notifications.warning(
+                    translate(
+                        'fleetops-js.carriername-now-asks-carriermoney-nothing-was-bo',
+                        '{carriername} now asks {carrierMoney}. Nothing was booked: say yes again to book at that price.',
+                        { carriername: proposal.carrier_name, carrierMoney: carrierMoney(rate?.amount, rate?.currency) }
+                    )
+                );
             } else {
                 this.notifications.error(this.carrierDispatch.reason(error));
             }
@@ -406,9 +462,9 @@ export default class CarrierHubComponent extends Component {
 
     @action removeRule(rule) {
         this.modalsManager.confirm({
-            title: `Remove the rule “${rule.name}”?`,
-            body: 'Orders it already sent to a carrier stay there. What it proposed and nobody answered is dropped.',
-            acceptButtonText: 'Remove rule',
+            title: translate('fleetops-js.remove-the-rule-rule', 'Remove the rule “{rule}”?', { rule: rule.name }),
+            body: translate('fleetops-js.orders-it-already-sent-to-a-carrier', 'Orders it already sent to a carrier stay there. What it proposed and nobody answered is dropped.'),
+            acceptButtonText: translate('fleetops-js.remove-rule', 'Remove rule'),
             acceptButtonScheme: 'danger',
             confirm: async (modal) => {
                 modal.startLoading();

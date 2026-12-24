@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementFleetsIndexDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -13,11 +14,11 @@ export default class ManagementFleetsIndexDetailsController extends Controller {
         return [
             {
                 route: 'management.fleets.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             {
                 route: 'management.fleets.index.details.vehicles',
-                label: 'Vehicles',
+                label: translate('fleetops-js.vehicles', 'Vehicles'),
             },
             {
                 route: 'management.fleets.index.details.drivers',

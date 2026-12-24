@@ -4,6 +4,7 @@ import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { tracked } from '@glimmer/tracking';
 import fleetOpsOptions from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceWorkOrdersIndexController extends Controller {
     @service workOrderActions;
@@ -36,7 +37,15 @@ export default class MaintenanceWorkOrdersIndexController extends Controller {
     }
 
     get bulkActions() {
-        return [{ id: 'bulk-delete', label: 'Delete selected...', class: 'text-red-500', fn: this.workOrderActions.bulkDelete, permission: 'fleet-ops delete work-order' }];
+        return [
+            {
+                id: 'bulk-delete',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
+                class: 'text-red-500',
+                fn: this.workOrderActions.bulkDelete,
+                permission: 'fleet-ops delete work-order',
+            },
+        ];
     }
 
     get columns() {
@@ -79,7 +88,7 @@ export default class MaintenanceWorkOrdersIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: fleetOpsOptions('workOrderCategories'),
-                placeholder: 'Select work order category',
+                placeholder: translate('fleetops-js.select-work-order-category', 'Select work order category'),
             },
             {
                 id: 'status',
@@ -171,7 +180,7 @@ export default class MaintenanceWorkOrdersIndexController extends Controller {
                     { separator: true },
                     {
                         id: 'send-email',
-                        label: 'Send Work Order to Vendor',
+                        label: translate('fleetops-js.send-work-order-to-vendor', 'Send Work Order to Vendor'),
                         fn: this.workOrderActions.sendEmail,
                         icon: 'paper-plane',
                         permission: 'fleet-ops update work-order',

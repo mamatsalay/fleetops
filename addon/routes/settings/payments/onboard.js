@@ -2,6 +2,7 @@ import Route from '@ember/routing/route';
 import { inject as service } from '@ember/service';
 import { isEmpty } from '@ember/utils';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsPaymentsOnboardRoute extends Route {
     @service fetch;
@@ -16,7 +17,12 @@ export default class SettingsPaymentsOnboardRoute extends Route {
 
     async beforeModel() {
         if (!this.isStripeEnabled) {
-            this.notifications.warning('This system is unable to acceot or process payments at this time, contact the system administrator to configure payments.');
+            this.notifications.warning(
+                translate(
+                    'fleetops-js.this-system-is-unable-to-acceot-or',
+                    'This system is unable to acceot or process payments at this time, contact the system administrator to configure payments.'
+                )
+            );
             return this.hostRouter.transitionTo('console.fleet-ops.settings.payments.index');
         }
 
@@ -28,7 +34,7 @@ export default class SettingsPaymentsOnboardRoute extends Route {
         try {
             const { hasStripeConnectAccount } = await this.fetch.get('fleet-ops/payments/has-stripe-connect-account');
             if (hasStripeConnectAccount) {
-                this.notifications.info('Your account is already enabled to accept payments.');
+                this.notifications.info(translate('fleetops-js.your-account-is-already-enabled-to-accept', 'Your account is already enabled to accept payments.'));
                 return this.hostRouter.transitionTo('console.fleet-ops.settings.payments.index');
             }
         } catch (error) {

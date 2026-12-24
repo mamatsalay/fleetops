@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsNewController extends Controller {
     @service telematicActions;
@@ -23,7 +24,7 @@ export default class ConnectivityTelematicsNewController extends Controller {
 
             yield this.hostRouter.refresh();
             yield this.hostRouter.transitionTo('console.fleet-ops.connectivity.telematics.index.details', telematic);
-            this.notifications.success('Telematic created successfully.');
+            this.notifications.success(translate('fleetops-js.telematic-created-successfully', 'Telematic created successfully.'));
             this.resetForm();
         } catch (err) {
             this.notifications.serverError(err);

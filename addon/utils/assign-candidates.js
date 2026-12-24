@@ -1,6 +1,7 @@
 import { clock, humanize, toDate } from './order-dispatch';
 import { minutesLine } from './order-details';
 import { driverSkills, vehicleTypes } from './fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * What the assign fly-outs say about who could take an order, from what the server knows of them
@@ -12,15 +13,18 @@ const kilos = (value) => Number(value).toLocaleString('en', { maximumFractionDig
 const named = (options) => (value) => options.find((option) => same(option.value, value))?.label ?? humanize(value);
 const typeName = named(vehicleTypes);
 export const skillName = named(driverSkills);
-const either = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} or ${words.at(-1)}` : (words[0] ?? ''));
+const either = (words) => (words.length > 1 ? translate('fleetops-js.join-or-at', '{join} or {at}', { join: words.slice(0, -1).join(', '), at: words.at(-1) }) : (words[0] ?? ''));
 const same = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
 /** `a Van`, `an Open truck`. */
 const one = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
-const listed = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : (words[0] ?? ''));
+const listed = (words) => (words.length > 1 ? translate('fleetops-js.join-and-at', '{join} and {at}', { join: words.slice(0, -1).join(', '), at: words.at(-1) }) : (words[0] ?? ''));
 
 /** Past this the hours say nothing: it is another city, and the distance says so. */
 const FAR_SECONDS = 6 * 3600;
-const kmLine = (metres) => (metres < 10000 ? `${(metres / 1000).toFixed(1)} km` : `${Math.round(metres / 1000).toLocaleString('en')} km`);
+const kmLine = (metres) =>
+    metres < 10000
+        ? translate('fleetops-js.tofixed-km', '{toFixed} km', { toFixed: (metres / 1000).toFixed(1) })
+        : translate('fleetops-js.tolocalestring2-km', '{toLocaleString2} km', { toLocaleString2: Math.round(metres / 1000).toLocaleString('en') });
 const minutesOf = (drive) => minutesLine(Math.max(60, drive.seconds) / 60);
 
 /** `5.6 km · 8 min`; `about` when it is a straight line rather than the road. */
@@ -67,7 +71,7 @@ function typeProblem(vehicle, needs) {
     return vehicle.type ? `${wanted}, and this is ${one(typeName(vehicle.type))}.` : `${wanted}, and this vehicle has no type set.`;
 }
 
-const overLine = (over) => `That is ${kilos(over)} kg more than it carries.`;
+const overLine = (over) => translate('fleetops-js.that-is-kilos-kg-more-than-it', 'That is {kilos} kg more than it carries.', { kilos: kilos(over) });
 
 export function driverRow(driver, needs = {}, now = new Date()) {
     const { vehicle, job, drive } = driver;
@@ -114,12 +118,12 @@ export function driverRow(driver, needs = {}, now = new Date()) {
         problems,
         fits: !problems.length && met.length ? `Has ${listed(met)}, as the order asks.` : null,
         facts: [
-            { label: 'To the first stop', value: driveLine(drive) ?? away },
-            { label: 'Free at', value: freeAt ? `about ${clock(freeAt)}` : null },
-            { label: 'Reaches it', value: arrival?.line ?? null },
-            { label: 'Orders in hand', value: driver.open_orders ? String(driver.open_orders) : null },
-            { label: 'Load after', value: load.line },
-            { label: 'Works until', value: ends ? clock(ends) : null },
+            { label: translate('fleetops-js.to-the-first-stop', 'To the first stop'), value: driveLine(drive) ?? away },
+            { label: translate('fleetops-js.free-at', 'Free at'), value: freeAt ? `about ${clock(freeAt)}` : null },
+            { label: translate('fleetops-js.reaches-it', 'Reaches it'), value: arrival?.line ?? null },
+            { label: translate('fleetops-js.orders-in-hand', 'Orders in hand'), value: driver.open_orders ? String(driver.open_orders) : null },
+            { label: translate('fleetops-js.load-after', 'Load after'), value: load.line },
+            { label: translate('fleetops-js.works-until', 'Works until'), value: ends ? clock(ends) : null },
         ].filter(({ value }) => value),
     };
 }
@@ -148,9 +152,9 @@ export function vehicleRow(vehicle, needs = {}) {
         remark: vehicle.driver ? `${vehicle.driver.name} has it. Assigning it here does not take it from them.` : null,
         fits: !problems.length && typesOf(needs).length ? `It is ${one(typeName(vehicle.type))}, as the order asks.` : null,
         facts: [
-            { label: 'Load after', value: load.line },
-            { label: 'To the first stop', value: driveLine(vehicle.drive) },
-            { label: 'Orders in hand', value: vehicle.open_orders ? String(vehicle.open_orders) : null },
+            { label: translate('fleetops-js.load-after', 'Load after'), value: load.line },
+            { label: translate('fleetops-js.to-the-first-stop', 'To the first stop'), value: driveLine(vehicle.drive) },
+            { label: translate('fleetops-js.orders-in-hand', 'Orders in hand'), value: vehicle.open_orders ? String(vehicle.open_orders) : null },
         ].filter(({ value }) => value),
     };
 }

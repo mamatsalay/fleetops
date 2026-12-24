@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, rawTimeout, didCancel } from 'ember-concurrency';
 import { bookingStatus, carrierMoney, carrierTime } from '../../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const REFRESH_MS = 30000;
 const DONE = ['completed', 'canceled', 'cancelled'];
@@ -109,16 +110,16 @@ export default class OrderDetailsCarrierComponent extends Component {
             statusLabel: status.label,
             tone: status.tone,
             money: [
-                { label: "Carrier's price", value: carrierMoney(booking.cost, booking.currency) },
-                { label: 'Added', value: carrierMoney(booking.margin, booking.currency) },
-                { label: 'Service Quote', value: carrierMoney(booking.customer_price, booking.currency), isTotal: true },
+                { label: translate('fleetops-js.carrier-s-price', "Carrier's price"), value: carrierMoney(booking.cost, booking.currency) },
+                { label: translate('fleetops-js.added', 'Added'), value: carrierMoney(booking.margin, booking.currency) },
+                { label: translate('fleetops-js.service-quote', 'Service Quote'), value: carrierMoney(booking.customer_price, booking.currency), isTotal: true },
             ],
             facts: [
-                { label: 'Service', value: booking.service_name ?? booking.service ?? null },
-                { label: 'Arrives', value: carrierTime(booking.arrives_at) || null },
-                driver?.name ? { label: 'Driver', value: [driver.name, driver.phone].filter(Boolean).join(' · ') } : null,
-                driver?.plate || driver?.vehicle ? { label: 'Vehicle', value: [driver.vehicle, driver.plate].filter(Boolean).join(' · ') } : null,
-                { label: 'Booked', value: `${carrierTime(booking.created_at)} · ${booking.booked_by === 'rule' ? 'by a rule' : 'by a dispatcher'}` },
+                { label: translate('fleetops-js.service', 'Service'), value: booking.service_name ?? booking.service ?? null },
+                { label: translate('fleetops-js.arrives', 'Arrives'), value: carrierTime(booking.arrives_at) || null },
+                driver?.name ? { label: translate('fleetops-js.driver', 'Driver'), value: [driver.name, driver.phone].filter(Boolean).join(' · ') } : null,
+                driver?.plate || driver?.vehicle ? { label: translate('fleetops-js.vehicle', 'Vehicle'), value: [driver.vehicle, driver.plate].filter(Boolean).join(' · ') } : null,
+                { label: translate('fleetops-js.booked', 'Booked'), value: `${carrierTime(booking.created_at)} · ${booking.booked_by === 'rule' ? 'by a rule' : 'by a dispatcher'}` },
             ].filter((fact) => fact?.value),
         };
     }
@@ -127,9 +128,11 @@ export default class OrderDetailsCarrierComponent extends Component {
         const { reference } = this.booking ?? {};
         try {
             await navigator.clipboard.writeText(String(reference));
-            this.notifications.success("The carrier's reference is copied.");
+            this.notifications.success(translate('fleetops-js.the-carrier-s-reference-is-copied', "The carrier's reference is copied."));
         } catch {
-            this.notifications.warning(`The browser did not allow copying. Select ${reference} and copy it.`);
+            this.notifications.warning(
+                translate('fleetops-js.the-browser-did-not-allow-copying-select', 'The browser did not allow copying. Select {reference} and copy it.', { reference })
+            );
         }
     }
 
@@ -217,7 +220,9 @@ export default class OrderDetailsCarrierComponent extends Component {
     get line() {
         const { booking } = this;
         if (!booking) {
-            return this.failure ? 'Carrier · the one chosen did not take it' : 'Carrier · one can take this order';
+            return this.failure
+                ? translate('fleetops-js.carrier-the-one-chosen-did-not-take', 'Carrier · the one chosen did not take it')
+                : translate('fleetops-js.carrier-one-can-take-this-order', 'Carrier · one can take this order');
         }
         return ['Carrier', booking.service_name ?? booking.service, booking.reference].filter(Boolean).join(' · ');
     }
@@ -263,11 +268,14 @@ export default class OrderDetailsCarrierComponent extends Component {
     @action cancel() {
         const { booking } = this;
         this.modalsManager.confirm({
-            title: `Cancel the booking with ${booking.carrier_name}?`,
-            body: 'The carrier is told to call it off. It may charge a fee when a driver is on the way already. The order goes back to waiting for a driver.',
-            acceptButtonText: 'Cancel booking',
+            title: translate('fleetops-js.cancel-the-booking-with-carriername', 'Cancel the booking with {carriername}?', { carriername: booking.carrier_name }),
+            body: translate(
+                'fleetops-js.the-carrier-is-told-to-call-it',
+                'The carrier is told to call it off. It may charge a fee when a driver is on the way already. The order goes back to waiting for a driver.'
+            ),
+            acceptButtonText: translate('fleetops-js.cancel-booking', 'Cancel booking'),
             acceptButtonScheme: 'danger',
-            declineButtonText: 'Keep it',
+            declineButtonText: translate('fleetops-js.keep-it', 'Keep it'),
             confirm: async (modal) => {
                 modal.startLoading();
                 try {
@@ -288,7 +296,9 @@ export default class OrderDetailsCarrierComponent extends Component {
             await this.after(`Sent to ${this.proposal.carrier_name}.`);
         } catch (error) {
             if (error?.price_changed) {
-                this.notifications.warning('The price went up since this was proposed. Nothing was booked: say yes again to book at the new price.');
+                this.notifications.warning(
+                    translate('fleetops-js.the-price-went-up-since-this-was', 'The price went up since this was proposed. Nothing was booked: say yes again to book at the new price.')
+                );
                 await this.reload();
             } else {
                 this.notifications.error(this.carrierDispatch.reason(error));

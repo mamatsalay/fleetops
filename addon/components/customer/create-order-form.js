@@ -14,6 +14,7 @@ import WaypointLabelHelper from '../../helpers/waypoint-label';
 import isModel from '@fleetbase/ember-core/utils/is-model';
 import isNotEmpty from '@fleetbase/ember-core/utils/is-not-empty';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MAP_TARGET_FOCUS_PADDING_BOTTOM_RIGHT = [200, 0];
 const MAP_TARGET_FOCUS_REFOCUS_PANBY = [150, 0];
@@ -444,14 +445,14 @@ export default class CustomerCreateOrderFormComponent extends Component {
             owner_type: 'fleet-ops:contact',
         });
         this.modalsManager.show('modals/place-form', {
-            title: 'New Place',
+            title: translate('fleetops-js.new-place', 'New Place'),
             place,
         });
     }
 
     @action editPlace(place) {
         this.modalsManager.show('modals/place-form', {
-            title: 'Edit Place',
+            title: translate('fleetops-js.edit-place', 'Edit Place'),
             place,
         });
     }
@@ -565,7 +566,7 @@ export default class CustomerCreateOrderFormComponent extends Component {
     @action editEntity(entity) {
         this.modalsManager.show('modals/entity-form', {
             title: this.intl.t('fleet-ops.operations.orders.index.new.edit-item'),
-            acceptButtonText: 'Save Changes',
+            acceptButtonText: translate('fleetops-js.save-changes', 'Save Changes'),
             entity,
             uploadNewPhoto: (file) => {
                 const fileUrl = URL.createObjectURL(file.file);
@@ -764,7 +765,7 @@ export default class CustomerCreateOrderFormComponent extends Component {
             this,
             () => {
                 this.modalsManager.show('modals/service-quote-purchase-form', {
-                    title: `Complete Payment for ${this.orderConfig.name} Service`,
+                    title: translate('fleetops-js.complete-payment-for-orderconfig-service', 'Complete Payment for {orderConfig} Service', { orderConfig: this.orderConfig.name }),
                     modalClass: 'service-quote-extension-purchase',
                     modalFooterClass: 'hidden-i',
                     serviceQuote,
@@ -788,9 +789,9 @@ export default class CustomerCreateOrderFormComponent extends Component {
                 await this.modalsManager.done();
                 if (this.urlSearchParams.has('checkout_session_id') && this.urlSearchParams.has('service_quote')) {
                     this.modalsManager.show('modals/confirm-service-quote-purchase', {
-                        title: 'Finalizing Purchase',
+                        title: translate('fleetops-js.finalizing-purchase', 'Finalizing Purchase'),
                         modalClass: 'finalize-service-quote-purchase',
-                        loadingMessage: 'Completing purchase do not refresh or exit window...',
+                        loadingMessage: translate('fleetops-js.completing-purchase-do-not-refresh-or-exit', 'Completing purchase do not refresh or exit window...'),
                         modalFooterClass: 'hidden-i',
                         backdropClose: false,
                     });
@@ -811,7 +812,7 @@ export default class CustomerCreateOrderFormComponent extends Component {
         // Restore from service quote id
         yield this.restoreFromServiceQuote(serviceQuoteId);
         if (this.selectedServiceQuote !== serviceQuoteId) {
-            this.notifications.error('Something went wrong trying to complete purchase.');
+            this.notifications.error(translate('fleetops-js.something-went-wrong-trying-to-complete-purchase', 'Something went wrong trying to complete purchase.'));
             return;
         }
 

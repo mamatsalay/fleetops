@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityFuelProvidersIndexNewController extends Controller {
     @service fuelIntegrationActions;
@@ -20,7 +21,7 @@ export default class ConnectivityFuelProvidersIndexNewController extends Control
             this.events.trackResourceCreated(connection);
             yield this.hostRouter.refresh();
             yield this.hostRouter.transitionTo('console.fleet-ops.connectivity.fuel-providers.details', connection);
-            this.notifications.success('Fuel integration connected.');
+            this.notifications.success(translate('fleetops-js.fuel-integration-connected', 'Fuel integration connected.'));
             this.resetForm();
         } catch (error) {
             this.notifications.serverError(error);

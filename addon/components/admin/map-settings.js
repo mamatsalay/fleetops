@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import { action } from '@ember/object';
 import MAP_PROVIDER_OPTIONS from '../../utils/map-provider-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AdminMapSettingsComponent extends Component {
     @service fetch;
@@ -39,7 +40,7 @@ export default class AdminMapSettingsComponent extends Component {
                 googleMapsMapId: this.googleMapsMapId,
             });
 
-            this.notifications.success('Map settings saved.');
+            this.notifications.success(translate('fleetops-js.map-settings-saved', 'Map settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

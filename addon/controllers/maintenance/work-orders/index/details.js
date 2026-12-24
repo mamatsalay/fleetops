@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceWorkOrdersIndexDetailsController extends Controller {
     @service workOrderActions;
@@ -19,7 +20,7 @@ export default class MaintenanceWorkOrdersIndexDetailsController extends Control
 
     get actionButtons() {
         return [
-            { id: 'send-email', icon: 'paper-plane', fn: this.sendEmail, text: 'Send to Vendor', permission: 'fleet-ops update work-order' },
+            { id: 'send-email', icon: 'paper-plane', fn: this.sendEmail, text: translate('fleetops-js.send-to-vendor', 'Send to Vendor'), permission: 'fleet-ops update work-order' },
             { id: 'edit', icon: 'edit', fn: this.edit, permission: 'fleet-ops update work-order' },
             { id: 'delete', icon: 'trash', fn: this.delete, type: 'danger', permission: 'fleet-ops delete work-order' },
         ];

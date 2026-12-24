@@ -10,6 +10,7 @@ import { itemTotals } from '../../../utils/item-quantity';
 import { driverSkills } from '../../../utils/fleet-ops-options';
 import { driverRow } from '../../../utils/assign-candidates';
 import { initials } from '../../../utils/order-dispatch';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const CANDIDATES = 3;
 /** Asked for, so those who fit can go first. */
@@ -70,7 +71,7 @@ export default class OrderFormCanvasScheduleComponent extends OrderFormDetailsCo
         if (this.carrier) {
             return `${this.carrier.carrierName} · ${this.carrier.serviceName}`;
         }
-        return [this.driver?.name, this.vehicleName(this.vehicle)].filter(Boolean).join(' · ') || 'No driver yet';
+        return [this.driver?.name, this.vehicleName(this.vehicle)].filter(Boolean).join(' · ') || translate('fleetops-js.no-driver-yet', 'No driver yet');
     }
 
     /** The nearest who are free and fit come first; the one chosen is always among them. */
@@ -223,7 +224,10 @@ export default class OrderFormCanvasScheduleComponent extends OrderFormDetailsCo
         const when = date && isValid(date) ? format(date, isToday(date) ? "'Today' HH:mm" : 'd MMM HH:mm') : this.args.isDispatched ? 'Now' : null;
         const window = this.earliest || this.latest ? `${this.earliest || '…'}–${this.latest || '…'}` : null;
         const skill = [...(skills ?? [])][0];
-        return [when, window, skill ? (driverSkills.find(({ value }) => value === (skill.value ?? skill))?.label ?? null) : null].filter(Boolean).join(' · ') || 'Not set';
+        return (
+            [when, window, skill ? (driverSkills.find(({ value }) => value === (skill.value ?? skill))?.label ?? null) : null].filter(Boolean).join(' · ') ||
+            translate('fleetops-js.not-set', 'Not set')
+        );
     }
 
     /** The typed times stay the times they were, on the new day. */

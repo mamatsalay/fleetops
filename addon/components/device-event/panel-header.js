@@ -2,6 +2,7 @@ import SheetPanelHeaderComponent from '../../utils/sheet-panel-header';
 import { metaLine, pills } from '../../utils/sheet-pills';
 import { humanizeStatus } from '../../utils/orders-canvas-context';
 import { get } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const SEVERITY_TONES = { info: 'info', notice: 'info', low: 'neutral', warning: 'warn', medium: 'warn', high: 'critical', error: 'critical', critical: 'critical' };
 
@@ -53,7 +54,9 @@ export default class DeviceEventPanelHeaderComponent extends SheetPanelHeaderCom
         const severity = String(this.severity).toLowerCase();
         return pills(
             { key: 'severity', label: humanizeStatus(severity), tone: SEVERITY_TONES[severity] ?? 'info' },
-            this.args.isProcessed ? { key: 'processed', label: 'Processed', tone: 'ok' } : { key: 'processed', label: 'Unprocessed', tone: 'warn' }
+            this.args.isProcessed
+                ? { key: 'processed', label: translate('fleetops-js.processed', 'Processed'), tone: 'ok' }
+                : { key: 'processed', label: translate('fleetops-js.unprocessed', 'Unprocessed'), tone: 'warn' }
         );
     }
 }

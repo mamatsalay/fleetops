@@ -7,6 +7,7 @@ import { itemsOf } from '../../../utils/stop-items';
 import { timeOnDay } from '../../../utils/route-plan';
 import { podOptions } from '../../../utils/fleet-ops-options';
 import { clock } from './canvas-schedule';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * F1 · A stop, beside the sheet: its place, customer, contact and time, items, proof and note.
@@ -63,8 +64,8 @@ export default class OrderFormCanvasStopComponent extends Component {
     get contacts() {
         const place = this.args.stop.place;
         return [
-            { label: 'Contact', value: place?.vendor_name || this.customer?.name },
-            { label: 'Phone', value: place?.phone || this.customer?.phone },
+            { label: translate('fleetops-js.contact', 'Contact'), value: place?.vendor_name || this.customer?.name },
+            { label: translate('fleetops-js.phone', 'Phone'), value: place?.phone || this.customer?.phone },
         ].filter(({ value }) => value);
     }
 
@@ -110,7 +111,7 @@ export default class OrderFormCanvasStopComponent extends Component {
     get proofNote() {
         const { pod_required: required, pod_method: method } = this.order;
         const asked = required ? podOptions.find(({ value }) => value === method)?.label?.toLowerCase() : null;
-        return asked ? `The order asks for ${asked === 'sms' ? 'an SMS' : `a ${asked}`}` : 'The order asks for none';
+        return asked ? `The order asks for ${asked === 'sms' ? 'an SMS' : `a ${asked}`}` : translate('fleetops-js.the-order-asks-for-none', 'The order asks for none');
     }
 
     @action setPlace(place) {

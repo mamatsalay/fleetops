@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * What the geocoder panels share: the system admin's (Admin::GeocoderSettings)
  * and an organization's (Organization::GeocoderSettings). Both are drawn from
@@ -20,7 +21,7 @@ export function geocoderFields(provider, values = {}, secrets = {}, idPrefix = '
             value: values[field.key] || '',
             isSelect: field.type === 'select',
             inputType: isSecret ? 'password' : field.type === 'url' ? 'url' : 'text',
-            placeholder: secretSet ? 'Saved · leave empty to keep it' : (field.default ?? ''),
+            placeholder: secretSet ? translate('fleetops-js.saved-leave-empty-to-keep-it', 'Saved · leave empty to keep it') : (field.default ?? ''),
             secretSet,
         };
     });
@@ -35,7 +36,7 @@ export function geocoderTestMessage(result) {
     }
 
     if (result.status !== 'ok') {
-        return result.error ?? 'The lookup failed.';
+        return result.error ?? translate('fleetops-js.the-lookup-failed', 'The lookup failed.');
     }
 
     const { address, latitude, longitude } = result.result ?? {};

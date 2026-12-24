@@ -1,6 +1,7 @@
 import OperationsMonitor from './operations-monitor';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Where the menu remembers that Live operations is folded. */
 export const FOLDED_STORAGE_KEY = 'fleetops-live-operations-folded';
@@ -60,7 +61,7 @@ export default class LayoutFleetOpsSidebarLiveOperationsComponent extends Operat
         if (type === 'fleet') {
             return { ...row, isFleet: true, detail: this.fleetSize(record), hasChildren: this.fleetHasChildren(record), isExpanded: this.hasQuery || this.isFleetExpanded(record) };
         }
-        return { ...row, isOnline: Boolean(record.online), detail: record.online ? 'Online' : 'Offline' };
+        return { ...row, isOnline: Boolean(record.online), detail: record.online ? translate('fleetops-js.online', 'Online') : translate('fleetops-js.offline', 'Offline') };
     }
 
     /** "2 drivers · 8 vehicles", naming only what the fleet has. */

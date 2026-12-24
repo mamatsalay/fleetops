@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Connects an account with a carrier, or changes one, in a sheet. The fields are the ones the carrier's
@@ -41,7 +42,9 @@ export default class CarrierAccountFormComponent extends Component {
     }
 
     get title() {
-        return this.account ? `Change ${this.account.name}` : `Connect ${this.args.carrier.name}`;
+        return this.account
+            ? translate('fleetops-js.change-account', 'Change {account}', { account: this.account.name })
+            : translate('fleetops-js.connect-carrier', 'Connect {carrier}', { carrier: this.args.carrier.name });
     }
 
     get isShared() {
@@ -59,7 +62,7 @@ export default class CarrierAccountFormComponent extends Component {
                 inputType: field.type === 'secret' ? 'password' : field.type === 'number' ? 'number' : 'text',
                 isToggle: field.type === 'toggle',
                 isSelect: field.type === 'select',
-                hint: isKept ? 'Saved. Type a new one to replace it.' : field.placeholder || field.label,
+                hint: isKept ? translate('fleetops-js.saved-type-a-new-one-to-replace', 'Saved. Type a new one to replace it.') : field.placeholder || field.label,
                 isNeeded: Boolean(field.required) && !isKept,
                 choices: (field.options ?? []).map((option) => {
                     const value = option?.value ?? option?.id ?? option;
@@ -71,7 +74,9 @@ export default class CarrierAccountFormComponent extends Component {
 
     /** What the carrier said when the keys were saved and it did not take them. */
     get failed() {
-        return this.saved && this.saved.status !== 'connected' ? (this.saved.status_message ?? 'The connection could not be tested.') : null;
+        return this.saved && this.saved.status !== 'connected'
+            ? (this.saved.status_message ?? translate('fleetops-js.the-connection-could-not-be-tested', 'The connection could not be tested.'))
+            : null;
     }
 
     get missing() {
@@ -79,7 +84,7 @@ export default class CarrierAccountFormComponent extends Component {
             return null;
         }
         const field = this.fields.find((one) => one.isNeeded && (one.value === '' || one.value === null || one.value === undefined));
-        return field ? `${field.label} is needed.` : null;
+        return field ? translate('fleetops-js.field-is-needed', '{field} is needed.', { field: field.label }) : null;
     }
 
     /** What a carrier's price of 20.00 becomes with this markup, as an example under the fields. */
@@ -87,10 +92,10 @@ export default class CarrierAccountFormComponent extends Component {
         const percent = Number(this.draft.markup_percent) || 0;
         const least = Number(this.draft.markup_min) || 0;
         if (!percent && !least) {
-            return 'The customer is quoted the carrier’s price.';
+            return translate('fleetops-js.the-customer-is-quoted-the-carrier-s', 'The customer is quoted the carrier’s price.');
         }
         const added = Math.max(Math.round((2000 * percent) / 100), least);
-        return `A carrier’s price of 20.00 is quoted as ${((2000 + added) / 100).toFixed(2)}.`;
+        return translate('fleetops-js.a-carrier-s-price-of-20-00', 'A carrier’s price of 20.00 is quoted as {toFixed}.', { toFixed: ((2000 + added) / 100).toFixed(2) });
     }
 
     set(key, value) {

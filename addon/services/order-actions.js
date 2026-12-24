@@ -6,6 +6,7 @@ import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 import { format } from 'date-fns';
 import { rescheduleOrders, dayFrom } from '../utils/reschedule-orders';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderActionsService extends ResourceActionService {
     @service store;
@@ -605,7 +606,10 @@ export default class OrderActionsService extends ResourceActionService {
 
     /** Every stop's label, or every item's, in one file: `what` is `stops` or `items`. */
     @action viewEveryLabel(order, what) {
-        return this.viewLabel(order, { title: what === 'stops' ? 'Labels of the stops' : 'Labels of the items', every: what });
+        return this.viewLabel(order, {
+            title: what === 'stops' ? translate('fleetops-js.labels-of-the-stops', 'Labels of the stops') : translate('fleetops-js.labels-of-the-items', 'Labels of the items'),
+            every: what,
+        });
     }
 
     /**

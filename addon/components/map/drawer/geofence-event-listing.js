@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MapDrawerGeofenceEventListingComponent extends Component {
     @service fetch;
@@ -81,7 +82,7 @@ export default class MapDrawerGeofenceEventListingComponent extends Component {
     @action
     geofenceTypeLabel(type) {
         if (type === 'service_area') {
-            return 'Service Area';
+            return translate('fleetops-js.service-area', 'Service Area');
         }
 
         if (type === 'zone') {

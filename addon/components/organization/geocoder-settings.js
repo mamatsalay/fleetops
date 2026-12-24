@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { geocoderFields, geocoderTestMessage } from '../../utils/geocoder-settings';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Fleet-Ops Settings › Routing: the organization's own geocoder, when the
@@ -55,7 +56,7 @@ export default class OrganizationGeocoderSettingsComponent extends Component {
         try {
             const settings = yield this.fetch.post('fleet-ops/settings/geocoder-settings', this.settingsPayload);
             this.applySettings(settings);
-            this.notifications.success('Geocoder settings saved.');
+            this.notifications.success(translate('fleetops-js.geocoder-settings-saved', 'Geocoder settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -69,7 +70,7 @@ export default class OrganizationGeocoderSettingsComponent extends Component {
             const settings = yield this.fetch.delete('fleet-ops/settings/geocoder-settings');
             this.applySettings(settings);
             this.testResult = null;
-            this.notifications.success('This organization uses the system geocoder.');
+            this.notifications.success(translate('fleetops-js.this-organization-uses-the-system-geocoder', 'This organization uses the system geocoder.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -121,7 +122,9 @@ export default class OrganizationGeocoderSettingsComponent extends Component {
     }
 
     get systemLabel() {
-        return this.systemProviderName ? `System geocoder · ${this.systemProviderName}` : 'System geocoder';
+        return this.systemProviderName
+            ? translate('fleetops-js.system-geocoder-systemprovidername', 'System geocoder · {systemProviderName}', { systemProviderName: this.systemProviderName })
+            : translate('fleetops-js.system-geocoder', 'System geocoder');
     }
 
     /**
@@ -146,23 +149,25 @@ export default class OrganizationGeocoderSettingsComponent extends Component {
     /** Which geocoder answers this organization's lookups now. */
     get inUse() {
         if (this.source === 'organization') {
-            return `Your own · ${this.activeProviderName}`;
+            return translate('fleetops-js.your-own-activeprovidername', 'Your own · {activeProviderName}', { activeProviderName: this.activeProviderName });
         }
 
         if (!this.activeProviderName) {
-            return 'None is set up · addresses are not looked up';
+            return translate('fleetops-js.none-is-set-up-addresses-are-not', 'None is set up · addresses are not looked up');
         }
 
-        return this.source === 'custom' ? this.activeProviderName : `System · ${this.activeProviderName}`;
+        return this.source === 'custom'
+            ? this.activeProviderName
+            : translate('fleetops-js.system-activeprovidername', 'System · {activeProviderName}', { activeProviderName: this.activeProviderName });
     }
 
     get inUseSub() {
         // Saved settings the organization may not use, or that cannot work, leave it on the system geocoder
-        return this.savedProvider && this.source !== 'organization' ? 'Your saved geocoder is not in use' : null;
+        return this.savedProvider && this.source !== 'organization' ? translate('fleetops-js.your-saved-geocoder-is-not-in-use', 'Your saved geocoder is not in use') : null;
     }
 
     get providerSub() {
-        return this.selectedProvider?.description ?? 'Addresses are looked up with the geocoder your administrator set';
+        return this.selectedProvider?.description ?? translate('fleetops-js.addresses-are-looked-up-with-the-geocoder', 'Addresses are looked up with the geocoder your administrator set');
     }
 
     get testOk() {

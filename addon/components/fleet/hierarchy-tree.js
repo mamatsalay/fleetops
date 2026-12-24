@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { debug } from '@ember/debug';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FILTER_ALL = 'all';
 const FILTER_DRIVERS = 'drivers';
@@ -27,10 +28,10 @@ export default class FleetHierarchyTreeComponent extends Component {
 
     get filters() {
         return [
-            { id: FILTER_ALL, label: 'All' },
-            { id: FILTER_DRIVERS, label: 'Drivers' },
-            { id: FILTER_VEHICLES, label: 'Vehicles' },
-            { id: FILTER_ONLINE, label: 'Online' },
+            { id: FILTER_ALL, label: translate('fleetops-js.all', 'All') },
+            { id: FILTER_DRIVERS, label: translate('fleetops-js.drivers', 'Drivers') },
+            { id: FILTER_VEHICLES, label: translate('fleetops-js.vehicles', 'Vehicles') },
+            { id: FILTER_ONLINE, label: translate('fleetops-js.online', 'Online') },
         ];
     }
 
@@ -75,7 +76,7 @@ export default class FleetHierarchyTreeComponent extends Component {
     }
 
     get expandCollapseHelpText() {
-        return this.allFleetNodesExpanded ? 'Collapse all' : 'Expand all';
+        return this.allFleetNodesExpanded ? translate('fleetops-js.collapse-all', 'Collapse all') : translate('fleetops-js.expand-all', 'Expand all');
     }
 
     get visibleRows() {
@@ -88,18 +89,18 @@ export default class FleetHierarchyTreeComponent extends Component {
 
     get emptyTitle() {
         if (this.hasControlsApplied) {
-            return 'No matching resources';
+            return translate('fleetops-js.no-matching-resources', 'No matching resources');
         }
 
-        return 'No fleet resources assigned';
+        return translate('fleetops-js.no-fleet-resources-assigned', 'No fleet resources assigned');
     }
 
     get emptyDescription() {
         if (this.hasControlsApplied) {
-            return 'Clear the current search or filter to show the full fleet hierarchy.';
+            return translate('fleetops-js.clear-the-current-search-or-filter-to', 'Clear the current search or filter to show the full fleet hierarchy.');
         }
 
-        return 'Assign drivers or vehicles to make this fleet operationally useful.';
+        return translate('fleetops-js.assign-drivers-or-vehicles-to-make-this', 'Assign drivers or vehicles to make this fleet operationally useful.');
     }
 
     get initialExpandedFleetIds() {
@@ -126,7 +127,7 @@ export default class FleetHierarchyTreeComponent extends Component {
     }
 
     @action displayName(resource) {
-        return resource?.displayName ?? resource?.display_name ?? resource?.name ?? resource?.public_id ?? 'Unnamed resource';
+        return resource?.displayName ?? resource?.display_name ?? resource?.name ?? resource?.public_id ?? translate('fleetops-js.unnamed-resource', 'Unnamed resource');
     }
 
     fleetKey(fleet) {

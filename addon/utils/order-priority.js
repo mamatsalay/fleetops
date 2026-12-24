@@ -1,10 +1,36 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /** An order's priority is 0 to 100, 50 unless it is set; the planner takes the highest first. */
 export const PRIORITY_STEPS = [
-    { value: 0, label: 'Lowest' },
-    { value: 25, label: 'Low' },
-    { value: 50, label: 'Normal' },
-    { value: 75, label: 'High' },
-    { value: 100, label: 'Urgent' },
+    {
+        value: 0,
+        get label() {
+            return translate('fleetops-js.lowest', 'Lowest');
+        },
+    },
+    {
+        value: 25,
+        get label() {
+            return translate('fleetops-js.low', 'Low');
+        },
+    },
+    {
+        value: 50,
+        get label() {
+            return translate('fleetops-js.normal', 'Normal');
+        },
+    },
+    {
+        value: 75,
+        get label() {
+            return translate('fleetops-js.high', 'High');
+        },
+    },
+    {
+        value: 100,
+        get label() {
+            return translate('fleetops-js.urgent', 'Urgent');
+        },
+    },
 ];
 
 export const NORMAL_PRIORITY = 50;

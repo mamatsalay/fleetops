@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 
 import { fuelDate, fuelNumber, fuelMoney } from '../../utils/fuel-integration-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const WARNING_STATUSES = ['error', 'disabled'];
 
@@ -69,31 +70,56 @@ export default class FuelIntegrationHubComponent extends Component {
             .filter(Boolean)
             .map((value) => new Date(value).getTime())
             .filter(Number.isFinite);
-        return dates.length ? fuelDate(Math.max(...dates)) : 'Not synced';
+        return dates.length ? fuelDate(Math.max(...dates)) : translate('fleetops-js.not-synced', 'Not synced');
     }
 
     /** The stat strip under the window bar: four figures, each with its next step. */
     get kpiWidgets() {
         return [
-            { label: 'Connected integrations', value: this.activeConnectionCount, help: `${this.providers.length} available`, action: 'Connect', actionType: 'create' },
-            { label: 'Last sync', value: this.lastSyncLabel, help: 'Latest completed import', action: 'Review', actionType: 'review' },
             {
-                label: 'Unmatched in latest runs',
+                label: translate('fleetops-js.connected-integrations', 'Connected integrations'),
+                value: this.activeConnectionCount,
+                help: translate('fleetops-js.count-available', '{count} available', { count: this.providers.length }),
+                action: 'Connect',
+                actionType: 'create',
+            },
+            {
+                label: translate('fleetops-js.last-sync', 'Last sync'),
+                value: this.lastSyncLabel,
+                help: translate('fleetops-js.latest-completed-import', 'Latest completed import'),
+                action: 'Review',
+                actionType: 'review',
+            },
+            {
+                label: translate('fleetops-js.unmatched-in-latest-runs', 'Unmatched in latest runs'),
                 value: this.unmatchedTransactionsCount,
-                help: this.unmatchedTransactionsCount > 0 ? 'Need a vehicle or order' : 'All matched',
+                help: this.unmatchedTransactionsCount > 0 ? translate('fleetops-js.need-a-vehicle-or-order', 'Need a vehicle or order') : translate('fleetops-js.all-matched', 'All matched'),
                 action: 'Match',
                 actionType: 'transactions',
                 isWarning: this.unmatchedTransactionsCount > 0,
             },
-            { label: 'Latest import spend', value: this.formatSpend, help: `${this.formatLiters} imported`, action: 'Transactions', actionType: 'transactions' },
+            {
+                label: translate('fleetops-js.latest-import-spend', 'Latest import spend'),
+                value: this.formatSpend,
+                help: translate('fleetops-js.formatliters-imported', '{formatLiters} imported', { formatLiters: this.formatLiters }),
+                action: 'Transactions',
+                actionType: 'transactions',
+            },
         ];
     }
 
     /** The table header's buttons: reload and connect an integration. */
     get actionButtons() {
         return [
-            ...(this.args.onRefresh ? [{ id: 'refresh', icon: 'refresh', helpText: 'Reload', onClick: this.args.onRefresh }] : []),
-            { id: 'create', text: 'Connect integration', type: 'primary', icon: 'plus', permission: 'fleet-ops create fuel-provider-connection', onClick: this.createIntegration },
+            ...(this.args.onRefresh ? [{ id: 'refresh', icon: 'refresh', helpText: translate('fleetops-js.reload', 'Reload'), onClick: this.args.onRefresh }] : []),
+            {
+                id: 'create',
+                text: translate('fleetops-js.connect-integration', 'Connect integration'),
+                type: 'primary',
+                icon: 'plus',
+                permission: 'fleet-ops create fuel-provider-connection',
+                onClick: this.createIntegration,
+            },
         ];
     }
 
@@ -103,7 +129,7 @@ export default class FuelIntegrationHubComponent extends Component {
             const currency = connection.last_sync_state?.summary?.currency || (['petroapp', 'sasco'].includes(connection.provider) ? 'SAR' : null);
             if (currency) currencies.set(currency, (currencies.get(currency) || 0) + Number(connection.last_sync_state?.summary?.amount || 0));
         }
-        return [...currencies].map(([currency, amount]) => fuelMoney(amount, currency)).join(' · ') || 'No spend recorded';
+        return [...currencies].map(([currency, amount]) => fuelMoney(amount, currency)).join(' · ') || translate('fleetops-js.no-spend-recorded', 'No spend recorded');
     }
 
     get formatLiters() {

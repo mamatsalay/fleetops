@@ -7,6 +7,7 @@ import { format, startOfWeek, endOfWeek, addWeeks, addDays, formatISO, startOfDa
 import { Tooltip } from '@fleetbase/ember-ui/utils/floating';
 import initialsOf from '../../../utils/initials-of';
 import { fromWallClock, toWallClock, userTimezone } from '@fleetbase/ember-ui/utils/zoned-time';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How many weeks one load covers, from its first week. */
 const LOADED_WEEKS = 5;
@@ -263,7 +264,7 @@ export default class OperationsSchedulerFleetScheduleController extends Controll
             return {
                 id: item.id,
                 resourceId: item.assignee_uuid,
-                title: item.title || (driver ? `${driver.name} — Shift` : 'Shift'),
+                title: item.title || (driver ? `${driver.name} — Shift` : translate('fleetops-js.shift', 'Shift')),
                 start: this.#onClock(item.start_at),
                 end: this.#onClock(item.end_at),
                 backgroundColor: this.getShiftColor(item),

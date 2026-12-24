@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { geocoderFields, geocoderTestMessage } from '../../utils/geocoder-settings';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * System admin › Platform › Maps and routing: which geocoder turns addresses
@@ -44,7 +45,7 @@ export default class AdminGeocoderSettingsComponent extends Component {
         try {
             const settings = yield this.fetch.post('fleet-ops/settings/admin-geocoder-settings', this.settingsPayload);
             this.applySettings(settings);
-            this.notifications.success('Geocoder settings saved.');
+            this.notifications.success(translate('fleetops-js.geocoder-settings-saved', 'Geocoder settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -111,7 +112,7 @@ export default class AdminGeocoderSettingsComponent extends Component {
     }
 
     get providerSub() {
-        return this.selectedProvider?.description ?? 'Turns addresses into map points and points into addresses';
+        return this.selectedProvider?.description ?? translate('fleetops-js.turns-addresses-into-map-points-and-points', 'Turns addresses into map points and points into addresses');
     }
 
     /**
@@ -137,11 +138,15 @@ export default class AdminGeocoderSettingsComponent extends Component {
     }
 
     get organizationsSub() {
-        return this.organizationsEnabled ? 'Only the providers switched on below, and only with a public server address' : 'Every organization uses the geocoder chosen above';
+        return this.organizationsEnabled
+            ? translate('fleetops-js.only-the-providers-switched-on-below-and', 'Only the providers switched on below, and only with a public server address')
+            : translate('fleetops-js.every-organization-uses-the-geocoder-chosen-abov', 'Every organization uses the geocoder chosen above');
     }
 
     get fallbackSub() {
-        return this.googleConfigured ? 'Google is asked when this provider fails or finds nothing' : 'Needs a Google Maps API key under Services · not used until one is set';
+        return this.googleConfigured
+            ? translate('fleetops-js.google-is-asked-when-this-provider-fails', 'Google is asked when this provider fails or finds nothing')
+            : translate('fleetops-js.needs-a-google-maps-api-key-under', 'Needs a Google Maps API key under Services · not used until one is set');
     }
 
     get testOk() {

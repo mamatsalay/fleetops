@@ -6,6 +6,7 @@ import { task } from 'ember-concurrency';
 import { clock } from '../../../utils/order-dispatch';
 import { dayTime } from '../../../utils/order-details';
 import { PHOTO_TYPES, codeFrom, correctionCards, fieldTime, missingFrom, saveLabel, shortLine, stepCards, stopKey } from '../../../utils/activity-steps';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Order::Details::UpdateFlyout`: what happened to the order, for which stop and when. It offers
@@ -88,9 +89,19 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
     get correctionEffects() {
         const driver = this.args.order.driver_assigned?.name;
         return [
-            { icon: 'wave-square', text: 'The correction is added to the activity with your name. Nothing is deleted.' },
-            driver ? { icon: 'user', text: this.correctTo === 'canceled' ? `${driver} is told the order was canceled.` : `${driver} is told, and sees the order as open again.` } : null,
-            this.args.order.purchase_rate_uuid || this.args.order.purchase_rate ? { icon: 'coins', text: 'An invoice already made is not changed. Check it yourself.' } : null,
+            { icon: 'wave-square', text: translate('fleetops-js.the-correction-is-added-to-the-activity', 'The correction is added to the activity with your name. Nothing is deleted.') },
+            driver
+                ? {
+                      icon: 'user',
+                      text:
+                          this.correctTo === 'canceled'
+                              ? translate('fleetops-js.driver-is-told-the-order-was-canceled', '{driver} is told the order was canceled.', { driver })
+                              : translate('fleetops-js.driver-is-told-and-sees-the-order', '{driver} is told, and sees the order as open again.', { driver }),
+                  }
+                : null,
+            this.args.order.purchase_rate_uuid || this.args.order.purchase_rate
+                ? { icon: 'coins', text: translate('fleetops-js.an-invoice-already-made-is-not-changed', 'An invoice already made is not changed. Check it yourself.') }
+                : null,
         ].filter(Boolean);
     }
 
@@ -108,11 +119,11 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
     }
 
     get suggestedCode() {
-        return codeFrom(this.status) || 'Made from the status';
+        return codeFrom(this.status) || translate('fleetops-js.made-from-the-status', 'Made from the status');
     }
 
     get nowLabel() {
-        return `Now, ${clock(this.now)}`;
+        return translate('fleetops-js.now-clock', 'Now, {clock}', { clock: clock(this.now) });
     }
 
     get latest() {
@@ -124,7 +135,9 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
     }
 
     get timeHint() {
-        return this.answer?.not_before ? `After ${dayTime(this.answer.not_before, this.now)}, the last update.` : null;
+        return this.answer?.not_before
+            ? translate('fleetops-js.after-daytime-the-last-update', 'After {dayTime}, the last update.', { dayTime: dayTime(this.answer.not_before, this.now) })
+            : null;
     }
 
     @action chooseStop(key) {
@@ -154,7 +167,7 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
 
     @action addPhoto(file) {
         if (!PHOTO_TYPES.includes(file.type)) {
-            this.notifications.warning('Add a photo: JPG, PNG, GIF or WebP.');
+            this.notifications.warning(translate('fleetops-js.add-a-photo-jpg-png-gif-or', 'Add a photo: JPG, PNG, GIF or WebP.'));
             return;
         }
         this.skipsProof = false;
@@ -221,7 +234,7 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
             }
             this.notifications.success(
                 card.kind === 'attempt'
-                    ? 'The attempt was recorded. Choose what happens to the parcel.'
+                    ? translate('fleetops-js.the-attempt-was-recorded-choose-what-happens', 'The attempt was recorded. Choose what happens to the parcel.')
                     : `${this.stop ? `${this.stop.name}: ` : ''}${card.kind === 'own' ? this.status : card.title}.`
             );
             this.args.onSaved?.({ proofCreated: proof });
@@ -234,7 +247,11 @@ export default class OrderDetailsUpdateFlyoutComponent extends Component {
     @task({ drop: true }) *correct() {
         try {
             yield this.fetch.post(`orders/${this.args.order.id}/correct-activity`, { code: this.correctTo, reason: this.note.trim() });
-            this.notifications.success(this.correctTo === 'canceled' ? 'The order is canceled.' : 'The order is open again.');
+            this.notifications.success(
+                this.correctTo === 'canceled'
+                    ? translate('fleetops-js.the-order-is-canceled', 'The order is canceled.')
+                    : translate('fleetops-js.the-order-is-open-again', 'The order is open again.')
+            );
             this.args.onSaved?.();
             this.args.onClose();
         } catch (error) {

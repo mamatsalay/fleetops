@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AnalyticsReportsIndexEditController extends Controller {
     @service hostRouter;
@@ -42,7 +43,9 @@ export default class AnalyticsReportsIndexEditController extends Controller {
             }
         } catch (err) {
             if (err.message) {
-                this.notifications.error(err?.validation_errors?.firstObject ?? err?.message ?? 'Error validating report configuration');
+                this.notifications.error(
+                    err?.validation_errors?.firstObject ?? err?.message ?? translate('fleetops-js.error-validating-report-configuration', 'Error validating report configuration')
+                );
             } else {
                 this.notifications.serverError(err);
             }

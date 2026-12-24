@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementVehiclesIndexDetailsController extends Controller {
     @service vehicleActions;
@@ -14,19 +15,19 @@ export default class ManagementVehiclesIndexDetailsController extends Controller
             {
                 id: 'index',
                 route: 'management.vehicles.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             {
                 id: 'positions',
                 group: 'Live',
                 route: 'management.vehicles.index.details.positions',
-                label: 'Positions',
+                label: translate('fleetops-js.positions', 'Positions'),
             },
             {
                 id: 'devices',
                 group: 'Assets',
                 route: 'management.vehicles.index.details.devices',
-                label: 'Devices',
+                label: translate('fleetops-js.devices', 'Devices'),
             },
             {
                 id: 'trailers',
@@ -44,19 +45,19 @@ export default class ManagementVehiclesIndexDetailsController extends Controller
                 id: 'schedules',
                 group: 'Upkeep',
                 route: 'management.vehicles.index.details.schedules',
-                label: 'Schedules',
+                label: translate('fleetops-js.schedules', 'Schedules'),
             },
             {
                 id: 'work-orders',
                 group: 'Upkeep',
                 route: 'management.vehicles.index.details.work-orders',
-                label: 'Work Orders',
+                label: translate('fleetops-js.work-orders', 'Work Orders'),
             },
             {
                 id: 'maintenance-history',
                 group: 'Upkeep',
                 route: 'management.vehicles.index.details.maintenance-history',
-                label: 'Maintenance',
+                label: translate('fleetops-js.maintenance', 'Maintenance'),
             },
             {
                 id: 'inspections',

@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action, get } from '@ember/object';
 import { task } from 'ember-concurrency';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PLATFORM_FIELDS = ['minimum_version', 'latest_version', 'required_from', 'store_url', 'install_url'];
 
@@ -84,9 +85,11 @@ export default class AdminNavigatorAppComponent extends Component {
     get tokenSub() {
         const rotated = this.token?.rotated_at ? ` · rotated ${this.shortDate(this.token.rotated_at)}` : '';
         if (this.link?.usesPlatformToken) {
-            return `The app presents it before sign-in${rotated}`;
+            return translate('fleetops-js.the-app-presents-it-before-sign-in', 'The app presents it before sign-in{rotated}', { rotated });
         }
-        return this.tokenConfigured ? `Set${rotated}, but this link still carries an organization’s API key` : 'The link carries an organization’s API key until the platform token is set';
+        return this.tokenConfigured
+            ? translate('fleetops-js.set-rotated-but-this-link-still-carries', 'Set{rotated}, but this link still carries an organization’s API key', { rotated })
+            : translate('fleetops-js.the-link-carries-an-organization-s-api', 'The link carries an organization’s API key until the platform token is set');
     }
 
     get tokenConfigured() {
@@ -196,7 +199,7 @@ export default class AdminNavigatorAppComponent extends Component {
             });
             this.fill(navigatorAppVersion);
             this.isEditingPolicy = false;
-            this.notifications.success('Navigator app update policy saved.');
+            this.notifications.success(translate('fleetops-js.navigator-app-update-policy-saved', 'Navigator app update policy saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

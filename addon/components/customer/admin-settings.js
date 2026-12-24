@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { isEmpty } from '@ember/utils';
 import { task } from 'ember-concurrency';
 import config from 'ember-get-config';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class CustomerAdminSettingsComponent extends Component {
     @service fetch;
@@ -58,7 +59,7 @@ export default class CustomerAdminSettingsComponent extends Component {
 
         try {
             yield this.fetch.post('fleet-ops/settings/customer-enabled-order-configs', { enabledOrderConfigs: this.enabledOrderConfigs });
-            this.notifications.success('Settings saved.');
+            this.notifications.success(translate('fleetops-js.settings-saved', 'Settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -67,14 +68,14 @@ export default class CustomerAdminSettingsComponent extends Component {
     @task *togglePayments(enabled) {
         if (!this.isStripeEnabled) {
             this.paymentsEnabled = false;
-            return this.notifications.warning('You must configure Stripe first to accept payments.');
+            return this.notifications.warning(translate('fleetops-js.you-must-configure-stripe-first-to-accept', 'You must configure Stripe first to accept payments.'));
         }
 
         this.paymentsEnabled = enabled;
 
         try {
             yield this.fetch.post('fleet-ops/settings/customer-payments-config', { paymentsConfig: { paymentsEnabled: this.paymentsEnabled, paymentGateway: 'stripe' } });
-            this.notifications.success('Settings saved.');
+            this.notifications.success(translate('fleetops-js.settings-saved', 'Settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

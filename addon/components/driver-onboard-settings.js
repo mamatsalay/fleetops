@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class DriverOnboardSettingsComponent extends Component {
     @service fetch;
@@ -67,7 +68,7 @@ export default class DriverOnboardSettingsComponent extends Component {
             return;
         }
         navigator.clipboard?.writeText(this.join.joinLink);
-        this.notifications.success('Join link copied.');
+        this.notifications.success(translate('fleetops-js.join-link-copied', 'Join link copied.'));
     }
 
     @action downloadJoinQrCode() {

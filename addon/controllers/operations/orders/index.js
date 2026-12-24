@@ -6,6 +6,7 @@ import { scheduleOnce } from '@ember/runloop';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { ORDERS_BACKDROP_OWNER, ORDERS_INDEX_ROUTE, ORDERS_MAP_LAYERS, ordersChips, ordersCrumbs } from '../../../utils/orders-canvas-context';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OperationsOrdersIndexController extends Controller {
     @service orderActions;
@@ -213,7 +214,7 @@ export default class OperationsOrdersIndexController extends Controller {
             },
             {
                 id: 'send-to-carrier',
-                label: 'Send to a carrier',
+                label: translate('fleetops-js.send-to-a-carrier', 'Send to a carrier'),
                 icon: 'truck-fast',
                 fn: this.sendOneToCarrier,
                 permission: 'fleet-ops book-with carrier',
@@ -288,7 +289,7 @@ export default class OperationsOrdersIndexController extends Controller {
             },
             {
                 id: 'bulk-send-to-carrier',
-                label: 'Send to a carrier',
+                label: translate('fleetops-js.send-to-a-carrier', 'Send to a carrier'),
                 icon: 'truck-fast',
                 fn: this.sendToCarrier,
                 permission: 'fleet-ops book-with carrier',
@@ -372,7 +373,7 @@ export default class OperationsOrdersIndexController extends Controller {
                 resizable: true,
                 hidden: true,
                 filterable: true,
-                filterLabel: 'Payload ID',
+                filterLabel: translate('fleetops-js.payload-id', 'Payload ID'),
                 filterParam: 'payload',
                 filterComponent: 'filter/string',
             },
@@ -396,7 +397,7 @@ export default class OperationsOrdersIndexController extends Controller {
             },
             {
                 id: 'carrier',
-                label: 'Carrier',
+                label: translate('fleetops-js.carrier', 'Carrier'),
                 valuePath: 'meta.carrier.name',
                 cellComponent: 'cell/order-carrier',
                 width: 140,
@@ -597,7 +598,7 @@ export default class OperationsOrdersIndexController extends Controller {
                 cellComponent: 'table/cell/base',
                 filterParam: 'without_driver',
                 filterComponent: 'filter/checkbox',
-                filterLabel: 'Without Driver Assigned',
+                filterLabel: translate('fleetops-js.without-driver-assigned', 'Without Driver Assigned'),
                 noFilterLabel: true,
                 filterable: true,
                 hidden: true,

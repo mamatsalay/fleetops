@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { quantityOf, setQuantity } from '../../../utils/item-quantity';
 import { itemsOf, itemsWithoutStop, parseItemLines, sendItemTo } from '../../../utils/stop-items';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * F1 · What is moved: the items of one stop (`@stop`), or the whole order's under the stop each
@@ -40,7 +41,7 @@ export default class OrderFormCanvasItemsComponent extends OrderFormPayloadCompo
             .map((stop) => ({ key: `stop-${stop.index}`, title: `${stop.label} · ${stop.name}`, rows: this.rowsOf(itemsOf(stop, this.entities)) }))
             .filter(({ rows }) => rows.length);
         const rest = this.rowsOf(itemsWithoutStop(this.args.stops, this.entities));
-        return rest.length ? [...groups, { key: 'rest', title: groups.length ? 'No stop yet' : null, rows: rest }] : groups;
+        return rest.length ? [...groups, { key: 'rest', title: groups.length ? translate('fleetops-js.no-stop-yet', 'No stop yet') : null, rows: rest }] : groups;
     }
 
     rowsOf(items) {

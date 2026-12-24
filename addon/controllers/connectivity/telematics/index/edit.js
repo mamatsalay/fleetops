@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsEditController extends Controller {
     @service hostRouter;
@@ -57,10 +58,10 @@ export default class ConnectivityTelematicsEditController extends Controller {
 
     @action openConnectionTestDialog() {
         this.modalsManager.show('modals/telematic-connection-diagnostics', {
-            title: 'Test Connection',
-            acceptButtonText: 'Run Test',
+            title: translate('fleetops-js.test-connection', 'Test Connection'),
+            acceptButtonText: translate('fleetops-js.run-test', 'Run Test'),
             acceptButtonIcon: 'plug',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             telematic: this.model,
             onTested: () => this.hostRouter.refresh(),
         });

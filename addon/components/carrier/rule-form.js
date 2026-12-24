@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * An overflow rule in a sheet: which orders, after how long without a driver of one's own, to which carrier
@@ -53,7 +54,7 @@ export default class CarrierRuleFormComponent extends Component {
     }
 
     get title() {
-        return this.args.rule ? `Change “${this.args.rule.name}”` : 'New overflow rule';
+        return this.args.rule ? translate('fleetops-js.change-rule', 'Change “{rule}”', { rule: this.args.rule.name }) : translate('fleetops-js.new-overflow-rule', 'New overflow rule');
     }
 
     get types() {
@@ -70,9 +71,21 @@ export default class CarrierRuleFormComponent extends Component {
 
     get picks() {
         return [
-            { id: 'cheapest', label: 'The cheapest', sub: 'Of every price the carriers give' },
-            { id: 'fastest', label: 'The fastest', sub: 'The soonest arrival; the cheaper of two equal ones' },
-            { id: 'first', label: 'The first that can', sub: 'The accounts in the order ticked; the first one’s best price' },
+            {
+                id: 'cheapest',
+                label: translate('fleetops-js.the-cheapest', 'The cheapest'),
+                sub: translate('fleetops-js.of-every-price-the-carriers-give', 'Of every price the carriers give'),
+            },
+            {
+                id: 'fastest',
+                label: translate('fleetops-js.the-fastest', 'The fastest'),
+                sub: translate('fleetops-js.the-soonest-arrival-the-cheaper-of-two', 'The soonest arrival; the cheaper of two equal ones'),
+            },
+            {
+                id: 'first',
+                label: translate('fleetops-js.the-first-that-can', 'The first that can'),
+                sub: translate('fleetops-js.the-accounts-in-the-order-ticked-the', 'The accounts in the order ticked; the first one’s best price'),
+            },
         ].map((pick) => ({ ...pick, isOn: pick.id === this.draft.pick }));
     }
 
@@ -124,11 +137,11 @@ export default class CarrierRuleFormComponent extends Component {
         const limit = Number(draft.approval_limit) || 0;
         const budget = Number(draft.daily_budget) || null;
         if (!draft.name.trim()) {
-            this.error = 'Give the rule a name.';
+            this.error = translate('fleetops-js.give-the-rule-a-name', 'Give the rule a name.');
             return;
         }
         if (!draft.asks && !limit) {
-            this.error = 'Say how much the rule may spend on an order without asking, or let it ask every time.';
+            this.error = translate('fleetops-js.say-how-much-the-rule-may-spend', 'Say how much the rule may spend on an order without asking, or let it ask every time.');
             return;
         }
         const data = {
@@ -144,7 +157,7 @@ export default class CarrierRuleFormComponent extends Component {
         this.isSaving = true;
         try {
             await this.carrierDispatch.saveRule(data, this.args.rule?.id ?? null);
-            this.notifications.success(`The rule “${data.name}” is saved.`);
+            this.notifications.success(translate('fleetops-js.the-rule-data-is-saved', 'The rule “{data}” is saved.', { data: data.name }));
             this.args.onClose?.(true);
         } catch (error) {
             this.error = this.carrierDispatch.reason(error);

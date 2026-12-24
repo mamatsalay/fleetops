@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OperationsServiceRatesIndexDetailsController extends Controller {
     @service hostRouter;
@@ -13,7 +14,7 @@ export default class OperationsServiceRatesIndexDetailsController extends Contro
         return [
             {
                 route: 'operations.service-rates.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             ...(isArray(registeredTabs) ? registeredTabs : []),
         ];

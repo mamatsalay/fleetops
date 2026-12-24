@@ -6,6 +6,7 @@ import { schedule } from '@ember/runloop';
 import { task } from 'ember-concurrency';
 import { setOrderCustomer } from '../../utils/order-customers';
 import { draftAttributes, kindsFor } from '../../utils/create-draft';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Order::ProfileForm` — the form of an order type with an extension presentation profile, on the
@@ -296,9 +297,9 @@ export default class OrderProfileFormComponent extends Component {
         }
 
         this.modalsManager.confirm({
-            title: 'Discard your changes?',
-            body: 'The order stays as it was.',
-            acceptButtonText: 'Discard',
+            title: translate('fleetops-js.discard-your-changes', 'Discard your changes?'),
+            body: translate('fleetops-js.the-order-stays-as-it-was', 'The order stays as it was.'),
+            acceptButtonText: translate('fleetops-js.discard', 'Discard'),
             acceptButtonType: 'danger',
             confirm: (modal) => {
                 modal.done();

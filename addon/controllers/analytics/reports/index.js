@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AnalyticsReportsIndexController extends Controller {
     @service reportActions;
@@ -40,7 +41,7 @@ export default class AnalyticsReportsIndexController extends Controller {
         return [
             {
                 id: 'bulk-delete',
-                label: 'Delete selected...',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
                 class: 'text-red-500',
                 fn: this.reportActions.bulkDelete,
                 permission: 'iam delete report',
@@ -53,7 +54,7 @@ export default class AnalyticsReportsIndexController extends Controller {
             {
                 id: 'title',
                 sticky: true,
-                label: 'Title',
+                label: translate('fleetops-js.title', 'Title'),
                 valuePath: 'title',
                 cellComponent: 'table/cell/anchor',
                 action: this.reportActions.transition.view,
@@ -88,13 +89,13 @@ export default class AnalyticsReportsIndexController extends Controller {
                 actions: [
                     {
                         id: 'view',
-                        label: 'View report...',
+                        label: translate('fleetops-js.view-report', 'View report...'),
                         fn: this.reportActions.transition.view,
                         permission: 'iam view report',
                     },
                     {
                         id: 'edit',
-                        label: 'Edit report...',
+                        label: translate('fleetops-js.edit-report', 'Edit report...'),
                         fn: this.reportActions.transition.edit,
                         permission: 'iam update report',
                     },
@@ -103,7 +104,7 @@ export default class AnalyticsReportsIndexController extends Controller {
                     },
                     {
                         id: 'delete',
-                        label: 'Delete report...',
+                        label: translate('fleetops-js.delete-report', 'Delete report...'),
                         fn: this.reportActions.delete,
                         permission: 'iam delete report',
                     },

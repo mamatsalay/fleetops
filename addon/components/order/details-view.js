@@ -11,6 +11,7 @@ import { countComments } from '@fleetbase/ember-ui/utils/comment-list';
 import { ageLine, codeImage, customersOf, detailFacts, lateAlert, labelsOf, progressOf, proofSections, proofTiles, proofsToCome, stopRows, stopsLine } from '../../utils/order-details';
 import { itemTotals } from '../../utils/item-quantity';
 import { trackingPath } from '../tracking-page';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Times count down between these. */
 const TICK_MS = 30 * 1000;
@@ -157,11 +158,11 @@ export default class OrderDetailsViewComponent extends Component {
         const proofs = this.proofs.length + (this.order?.files?.length ?? 0);
         const { controller } = this.args;
         const own = [
-            { key: 'chat', label: 'Chat', icon: 'message', count: this.chat.unread > 99 ? '99+' : this.chat.unread || null, isLoud: true },
-            { key: 'activity', label: 'Activity', icon: 'wave-square' },
-            { key: 'items', label: 'Items', icon: 'box', count: items || null },
-            { key: 'proof', label: 'Proof', icon: 'camera', count: proofs || null },
-            { key: 'quote', label: 'Quote', icon: 'coins' },
+            { key: 'chat', label: translate('fleetops-js.chat', 'Chat'), icon: 'message', count: this.chat.unread > 99 ? '99+' : this.chat.unread || null, isLoud: true },
+            { key: 'activity', label: translate('fleetops-js.activity', 'Activity'), icon: 'wave-square' },
+            { key: 'items', label: translate('fleetops-js.items', 'Items'), icon: 'box', count: items || null },
+            { key: 'proof', label: translate('fleetops-js.proof', 'Proof'), icon: 'camera', count: proofs || null },
+            { key: 'quote', label: translate('fleetops-js.quote', 'Quote'), icon: 'coins' },
         ].map((button) => ({
             ...button,
             label: this.sheet?.labels?.[button.key] ?? button.label,
@@ -209,7 +210,7 @@ export default class OrderDetailsViewComponent extends Component {
             items.push({
                 key: 'now',
                 kind: 'now',
-                title: `On the way to ${next.name}`,
+                title: translate('fleetops-js.on-the-way-to-next', 'On the way to {next}', { next: next.name }),
                 time: 'Now',
                 detail: [next.time ? `Expected ${next.time}` : null, km !== null ? `${km} km to go` : null].filter(Boolean).join(' · ') || null,
             });
@@ -278,9 +279,13 @@ export default class OrderDetailsViewComponent extends Component {
 
     get vehicleLine() {
         if (this.order?.vehicle_assigned) {
-            return 'Vehicle · chosen for this order';
+            return translate('fleetops-js.vehicle-chosen-for-this-order', 'Vehicle · chosen for this order');
         }
-        return this.vehicle ? 'Vehicle · the driver’s own' : this.driver ? 'Vehicle · their driver has none' : 'Vehicle · comes with the driver, or choose one';
+        return this.vehicle
+            ? translate('fleetops-js.vehicle-the-driver-s-own', 'Vehicle · the driver’s own')
+            : this.driver
+              ? translate('fleetops-js.vehicle-their-driver-has-none', 'Vehicle · their driver has none')
+              : translate('fleetops-js.vehicle-comes-with-the-driver-or-choose', 'Vehicle · comes with the driver, or choose one');
     }
 
     /** Out with the drivers nearby, and nobody took it yet. */
@@ -340,9 +345,11 @@ export default class OrderDetailsViewComponent extends Component {
     @action async copyFact(fact) {
         try {
             await navigator.clipboard.writeText(String(fact.value));
-            this.notifications.success(`${fact.label} copied.`);
+            this.notifications.success(translate('fleetops-js.fact-copied', '{fact} copied.', { fact: fact.label }));
         } catch {
-            this.notifications.warning(`The browser did not allow copying. Select ${fact.value} and copy it.`);
+            this.notifications.warning(
+                translate('fleetops-js.the-browser-did-not-allow-copying-select-2', 'The browser did not allow copying. Select {value} and copy it.', { value: fact.value })
+            );
         }
     }
 
@@ -451,12 +458,17 @@ export default class OrderDetailsViewComponent extends Component {
         ].filter(Boolean);
         const generated = tracker.generated_at ? (this.now.getTime() - new Date(tracker.generated_at).getTime()) / 1000 : null;
         return {
-            confidence: confidenceWord ? { label: `${humanize(confidenceWord)} confidence`, tone: { high: 'ok', medium: 'warn', low: 'critical' }[confidenceWord] } : null,
+            confidence: confidenceWord
+                ? {
+                      label: translate('fleetops-js.humanize-confidence', '{humanize} confidence', { humanize: humanize(confidenceWord) }),
+                      tone: { high: 'ok', medium: 'warn', low: 'critical' }[confidenceWord],
+                  }
+                : null,
             age: ageLine(Math.max(0, generated ?? NaN)),
             facts: [
-                { key: 'next', label: 'Next stop', value: nextStop ? [nextStop.name, nextStop.time].filter(Boolean).join(', ') : null },
-                { key: 'ends', label: 'Finished by', value: ends },
-                { key: 'warnings', label: 'Warnings', value: warnings.length ? warnings.join('. ') : null, tone: 'critical', isWide: true },
+                { key: 'next', label: translate('fleetops-js.next-stop', 'Next stop'), value: nextStop ? [nextStop.name, nextStop.time].filter(Boolean).join(', ') : null },
+                { key: 'ends', label: translate('fleetops-js.finished-by', 'Finished by'), value: ends },
+                { key: 'warnings', label: translate('fleetops-js.warnings', 'Warnings'), value: warnings.length ? warnings.join('. ') : null, tone: 'critical', isWide: true },
             ].filter(({ value }) => value),
         };
     }

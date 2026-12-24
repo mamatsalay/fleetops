@@ -4,14 +4,30 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { rawTimeout, task } from 'ember-concurrency';
 import { initials } from '../../../utils/order-dispatch';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TYPING_MS = 250;
 const MOST = 40;
 const OWN = 'own';
 const FILTERS = [
-    { key: 'all', label: 'All' },
-    { key: 'vendor', label: 'Vendors' },
-    { key: 'contact', label: 'People' },
+    {
+        key: 'all',
+        get label() {
+            return translate('fleetops-js.all', 'All');
+        },
+    },
+    {
+        key: 'vendor',
+        get label() {
+            return translate('fleetops-js.vendors', 'Vendors');
+        },
+    },
+    {
+        key: 'contact',
+        get label() {
+            return translate('fleetops-js.people', 'People');
+        },
+    },
 ];
 const KIND_NAMES = { vendor: 'Vendor', contact: 'Person' };
 
@@ -82,7 +98,11 @@ export default class OrderDetailsAssignFacilitatorComponent extends Component {
 
     get assignLabel() {
         const { chosen } = this;
-        return !chosen || chosen.isCurrent ? 'Assign' : chosen.id === OWN ? 'Use our own fleet' : `Assign ${chosen.name}`;
+        return !chosen || chosen.isCurrent
+            ? 'Assign'
+            : chosen.id === OWN
+              ? translate('fleetops-js.use-our-own-fleet', 'Use our own fleet')
+              : translate('fleetops-js.assign-chosen', 'Assign {chosen}', { chosen: chosen.name });
     }
 
     @action choose(id) {
@@ -133,7 +153,9 @@ export default class OrderDetailsAssignFacilitatorComponent extends Component {
         const { order } = this.args;
         try {
             yield this.orderActions.assign(order, 'facilitator', chosen.record ?? null, `fleet-ops:${chosen.kind}`);
-            this.notifications.success(chosen.record ? `${chosen.name} carries ${order.tracking ?? 'the order'}.` : 'Your own fleet carries the order.');
+            this.notifications.success(
+                chosen.record ? `${chosen.name} carries ${order.tracking ?? 'the order'}.` : translate('fleetops-js.your-own-fleet-carries-the-order', 'Your own fleet carries the order.')
+            );
             this.args.onClose();
             this.args.controller?.refresh?.perform();
         } catch (error) {

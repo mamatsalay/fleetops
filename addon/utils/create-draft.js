@@ -1,14 +1,52 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /** What the new order can make without leaving it, and the records it is made as. */
 export const KINDS = {
     customer: [
-        { key: 'company', label: 'Company', model: 'vendor', permission: 'fleet-ops create vendor' },
-        { key: 'person', label: 'Person', model: 'contact', permission: 'fleet-ops create contact' },
+        {
+            key: 'company',
+            get label() {
+                return translate('fleetops-js.company', 'Company');
+            },
+            model: 'vendor',
+            permission: 'fleet-ops create vendor',
+        },
+        {
+            key: 'person',
+            get label() {
+                return translate('fleetops-js.person', 'Person');
+            },
+            model: 'contact',
+            permission: 'fleet-ops create contact',
+        },
     ],
     facilitator: [
-        { key: 'company', label: 'Company', model: 'vendor', permission: 'fleet-ops create vendor' },
-        { key: 'person', label: 'Person', model: 'contact', permission: 'fleet-ops create contact' },
+        {
+            key: 'company',
+            get label() {
+                return translate('fleetops-js.company', 'Company');
+            },
+            model: 'vendor',
+            permission: 'fleet-ops create vendor',
+        },
+        {
+            key: 'person',
+            get label() {
+                return translate('fleetops-js.person', 'Person');
+            },
+            model: 'contact',
+            permission: 'fleet-ops create contact',
+        },
     ],
-    place: [{ key: 'place', label: 'Place', model: 'place', permission: 'fleet-ops create place' }],
+    place: [
+        {
+            key: 'place',
+            get label() {
+                return translate('fleetops-js.place', 'Place');
+            },
+            model: 'place',
+            permission: 'fleet-ops create place',
+        },
+    ],
 };
 
 /** The kinds of `what` the user may make. */
@@ -30,9 +68,9 @@ export function draftAttributes(what, kind, term = '') {
 export function draftNeeds(kind, record) {
     if (kind === 'place') {
         if (!String(record?.street1 ?? '').trim()) {
-            return 'Needs an address';
+            return translate('fleetops-js.needs-an-address', 'Needs an address');
         }
-        return record.hasValidCoordinates ? null : 'Not on the map yet';
+        return record.hasValidCoordinates ? null : translate('fleetops-js.not-on-the-map-yet', 'Not on the map yet');
     }
-    return String(record?.name ?? '').trim() ? null : 'Needs a name';
+    return String(record?.name ?? '').trim() ? null : translate('fleetops-js.needs-a-name', 'Needs a name');
 }

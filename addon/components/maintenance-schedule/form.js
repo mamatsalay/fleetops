@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { isArray } from '@ember/array';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Maps a polymorphic type string to the Ember Data model name used by ModelSelect.
@@ -48,15 +49,45 @@ const ASSIGNEE_MODEL_TO_TYPE = {
 };
 
 const ASSIGNEE_TYPE_OPTIONS = [
-    { label: 'Vendor', value: 'fleet-ops:vendor' },
-    { label: 'Contact', value: 'fleet-ops:contact' },
-    { label: 'Driver', value: 'fleet-ops:driver' },
+    {
+        get label() {
+            return translate('fleetops-js.vendor', 'Vendor');
+        },
+        value: 'fleet-ops:vendor',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.contact', 'Contact');
+        },
+        value: 'fleet-ops:contact',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.driver', 'Driver');
+        },
+        value: 'fleet-ops:driver',
+    },
 ];
 
 const INTERVAL_METHOD_OPTIONS = [
-    { label: 'Time-Based (days / weeks / months)', value: 'time' },
-    { label: 'Distance-Based (km / miles)', value: 'distance' },
-    { label: 'Engine Hours-Based', value: 'engine_hours' },
+    {
+        get label() {
+            return translate('fleetops-js.time-based-days-weeks-months', 'Time-Based (days / weeks / months)');
+        },
+        value: 'time',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.distance-based-km-miles', 'Distance-Based (km / miles)');
+        },
+        value: 'distance',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.engine-hours-based', 'Engine Hours-Based');
+        },
+        value: 'engine_hours',
+    },
 ];
 
 export default class MaintenanceScheduleFormComponent extends Component {

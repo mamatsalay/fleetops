@@ -1,5 +1,6 @@
 import EmberObject from '@ember/object';
 import { A } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** What a stop keeps while its place or its turn changes. */
 const STOP_FIELDS = ['type', 'customer', 'customer_uuid', 'customer_type', 'time_window_start', 'time_window_end', 'service_time', 'notes', 'pod_method', 'pod_required'];
@@ -148,7 +149,7 @@ export function reorderLine(before, after) {
         return null;
     }
     const more = after.filter((stop, at) => stop !== before[at]).length;
-    const name = (stop) => stop.place?.name || stop.place?.street1 || 'A stop';
+    const name = (stop) => stop.place?.name || stop.place?.street1 || translate('fleetops-js.a-stop', 'A stop');
     const first = `${name(after[index])} moves before ${name(before[index])}.`;
     return more > 2 ? `${first} ${more} stops change places.` : first;
 }

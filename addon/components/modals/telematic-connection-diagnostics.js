@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const SENSITIVE_METADATA_KEYS = ['password', 'secret', 'session', 'token'];
 
@@ -49,27 +50,27 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
 
     get connectionStateTitle() {
         if (this.connectionState === 'testing') {
-            return 'Testing provider connection...';
+            return translate('fleetops-js.testing-provider-connection', 'Testing provider connection...');
         }
 
         if (this.connectionState === 'success') {
-            return 'Connection verified';
+            return translate('fleetops-js.connection-verified', 'Connection verified');
         }
 
         if (this.connectionState === 'failed') {
-            return 'Connection failed';
+            return translate('fleetops-js.connection-failed', 'Connection failed');
         }
 
-        return 'Ready to test';
+        return translate('fleetops-js.ready-to-test', 'Ready to test');
     }
 
     get connectionStateMessage() {
         if (this.connectionState === 'testing') {
-            return 'Waiting for the provider to accept the saved credentials.';
+            return translate('fleetops-js.waiting-for-the-provider-to-accept-the', 'Waiting for the provider to accept the saved credentials.');
         }
 
         if (this.connectionState === 'idle') {
-            return 'Run a connection test to verify the saved provider credentials.';
+            return translate('fleetops-js.run-a-connection-test-to-verify-the', 'Run a connection test to verify the saved provider credentials.');
         }
 
         if (this.isDuplicateConnectionMessage) {
@@ -124,14 +125,14 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
         entries.push({
             time: this.formatDiagnosticTime(startedAt),
             tone: 'info',
-            text: 'Sending saved provider connection test request',
+            text: translate('fleetops-js.sending-saved-provider-connection-test-request', 'Sending saved provider connection test request'),
         });
 
         if (this.connectionState === 'testing') {
             entries.push({
                 time: this.formatDiagnosticTime(),
                 tone: 'info',
-                text: 'Awaiting provider response',
+                text: translate('fleetops-js.awaiting-provider-response', 'Awaiting provider response'),
             });
             return entries;
         }
@@ -140,7 +141,7 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
             entries.push({
                 time: this.formatDiagnosticTime(),
                 tone: 'muted',
-                text: 'Connection test has not been run yet',
+                text: translate('fleetops-js.connection-test-has-not-been-run-yet', 'Connection test has not been run yet'),
             });
             return entries;
         }
@@ -148,14 +149,16 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
         entries.push({
             time: this.formatDiagnosticTime(completedAt),
             tone: 'info',
-            text: 'Provider response received',
+            text: translate('fleetops-js.provider-response-received', 'Provider response received'),
         });
 
         if (this.hasConnectionMetadata) {
             entries.push({
                 time: this.formatDiagnosticTime(completedAt),
                 tone: 'muted',
-                text: `Provider metadata: ${this.connectionMetadataEntries.map((entry) => `${entry.label}=${entry.value}`).join(', ')}`,
+                text: translate('fleetops-js.provider-metadata-join', 'Provider metadata: {join}', {
+                    join: this.connectionMetadataEntries.map((entry) => `${entry.label}=${entry.value}`).join(', '),
+                }),
             });
         }
 
@@ -163,7 +166,7 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
             entries.push({
                 time: this.formatDiagnosticTime(completedAt),
                 tone: 'success',
-                text: 'Connection verified',
+                text: translate('fleetops-js.connection-verified', 'Connection verified'),
             });
             return entries;
         }
@@ -182,8 +185,8 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
     }
 
     setupOptions() {
-        this.options.title = this.options.title ?? 'Test Connection';
-        this.options.acceptButtonText = 'Run Test';
+        this.options.title = this.options.title ?? translate('fleetops-js.test-connection', 'Test Connection');
+        this.options.acceptButtonText = translate('fleetops-js.run-test', 'Run Test');
         this.options.acceptButtonIcon = 'plug';
         this.options.declineButtonText = this.options.declineButtonText ?? 'Close';
         this.options.confirm = async (modal) => {
@@ -216,7 +219,7 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
             this.completedAt = new Date();
             this.result = {
                 success: false,
-                message: error.message || 'Connection test failed',
+                message: error.message || translate('fleetops-js.connection-test-failed-2', 'Connection test failed'),
             };
         } finally {
             this.modalsManager.setOption('acceptButtonDisabled', false);
@@ -228,10 +231,10 @@ export default class ModalsTelematicConnectionDiagnosticsComponent extends Compo
     copyConnectionDiagnostics() {
         copyToClipboard(this.connectionDiagnosticText)
             .then(() => {
-                this.notifications.success('Connection diagnostics copied.');
+                this.notifications.success(translate('fleetops-js.connection-diagnostics-copied', 'Connection diagnostics copied.'));
             })
             .catch(() => {
-                this.notifications.error('Unable to copy connection diagnostics.');
+                this.notifications.error(translate('fleetops-js.unable-to-copy-connection-diagnostics', 'Unable to copy connection diagnostics.'));
             });
     }
 

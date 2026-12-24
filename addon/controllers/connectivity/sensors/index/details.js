@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivitySensorsIndexDetailsController extends Controller {
     @service('universe/menu-service') menuService;
@@ -11,7 +12,7 @@ export default class ConnectivitySensorsIndexDetailsController extends Controlle
         return [
             {
                 route: 'connectivity.sensors.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             ...(isArray(registeredTabs) ? registeredTabs : []),
         ];

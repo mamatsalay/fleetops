@@ -3,13 +3,39 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TABS = [
-    { id: 'driver-experience', label: 'Driver experience' },
-    { id: 'onboarding', label: 'Onboarding and join' },
-    { id: 'item-editing', label: 'Item editing' },
-    { id: 'app-version', label: 'App version' },
-    { id: 'review-access', label: 'Review access' },
+    {
+        id: 'driver-experience',
+        get label() {
+            return translate('fleetops-js.driver-experience', 'Driver experience');
+        },
+    },
+    {
+        id: 'onboarding',
+        get label() {
+            return translate('fleetops-js.onboarding-and-join', 'Onboarding and join');
+        },
+    },
+    {
+        id: 'item-editing',
+        get label() {
+            return translate('fleetops-js.item-editing', 'Item editing');
+        },
+    },
+    {
+        id: 'app-version',
+        get label() {
+            return translate('fleetops-js.app-version', 'App version');
+        },
+    },
+    {
+        id: 'review-access',
+        get label() {
+            return translate('fleetops-js.review-access', 'Review access');
+        },
+    },
 ];
 
 /**

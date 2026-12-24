@@ -1,4 +1,5 @@
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Slower than this, in km/h, counts as standing still: GPS drifts while parked. */
 const MOVING_FROM = 1;
@@ -147,7 +148,7 @@ export function compassPoint(heading) {
 
 export function speedLabel(speed) {
     const value = numberOf(speed);
-    return value === null ? null : `${Math.round(value)} km/h`;
+    return value === null ? null : translate('fleetops-js.round-km-h', '{round} km/h', { round: Math.round(value) });
 }
 
 /**

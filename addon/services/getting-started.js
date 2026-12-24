@@ -2,6 +2,7 @@ import Service from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class GettingStartedService extends Service {
     @service fetch;
@@ -81,7 +82,7 @@ export default class GettingStartedService extends Service {
             this.data = yield this.fetch.get('fleet-ops/getting-started/status');
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Failed to load getting started status';
+            this.error = error?.message ?? translate('fleetops-js.failed-to-load-getting-started-status', 'Failed to load getting started status');
         }
     }
 }

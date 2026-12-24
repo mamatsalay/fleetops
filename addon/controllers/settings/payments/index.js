@@ -7,6 +7,7 @@ import config from 'ember-get-config';
 import { action } from '@ember/object';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsPaymentsIndexController extends Controller {
     @service store;
@@ -20,18 +21,18 @@ export default class SettingsPaymentsIndexController extends Controller {
     queryParams = ['page', 'limit', 'sort', 'query'];
     columns = [
         {
-            label: 'Purchase Rate ID',
+            label: translate('fleetops-js.purchase-rate-id', 'Purchase Rate ID'),
             valuePath: 'public_id',
             cellComponent: 'click-to-copy',
         },
         {
-            label: 'Service Quote',
+            label: translate('fleetops-js.service-quote', 'Service Quote'),
             valuePath: 'service_quote_id',
             cellComponent: 'cell/service-quote-identity',
             resourcePath: (payment) => relationValue(payment, 'service_quote') ?? buildIdentityStub(payment, { type: 'service-quote', nameKey: 'service_quote_id' }),
         },
         {
-            label: 'Order',
+            label: translate('fleetops-js.order', 'Order'),
             valuePath: 'order_id',
             cellComponent: 'cell/order-identity',
             resourcePath: (payment) =>
@@ -39,18 +40,18 @@ export default class SettingsPaymentsIndexController extends Controller {
                 buildIdentityStub(payment, { type: 'order', nameKey: 'order_id', load: () => (payment.order_uuid ? this.store.findRecord('order', payment.order_uuid) : null) }),
         },
         {
-            label: 'Customer',
+            label: translate('fleetops-js.customer', 'Customer'),
             valuePath: 'customer.name',
             cellComponent: 'cell/customer-identity',
             resourcePath: (payment) => relationValue(payment, 'customer') ?? buildIdentityStub(payment, { type: payment.customer_type ?? 'customer', nameKey: 'customer_name' }),
         },
         {
-            label: 'Amount',
+            label: translate('fleetops-js.amount', 'Amount'),
             valuePath: 'amount',
             cellComponent: 'table/cell/currency',
         },
         {
-            label: 'Date',
+            label: translate('fleetops-js.date', 'Date'),
             valuePath: 'created_at',
             isDate: true,
             tdClass: 'is-muted',

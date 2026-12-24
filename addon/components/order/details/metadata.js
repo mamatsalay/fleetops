@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import isEmptyObject from '@fleetbase/ember-core/utils/is-empty-object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderDetailsMetadataComponent extends Component {
     @service orderActions;
@@ -13,7 +14,7 @@ export default class OrderDetailsMetadataComponent extends Component {
         return [
             {
                 type: 'default',
-                text: 'Edit',
+                text: translate('fleetops-js.edit', 'Edit'),
                 icon: 'pencil',
                 iconPrefix: 'fas',
                 permission: 'fleet-ops update order',

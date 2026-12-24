@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { carrierTime } from '../../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * N3 · The carriers' prices for an order that is being written, in a window beside the form. One is picked
@@ -97,13 +98,15 @@ export default class OrderFormCarrierFlyoutComponent extends Component {
             return `${selected.offer.carrier_name} · ${selected.rate.service_name} · ${selected.cost}`;
         }
         if (!this.hasAccounts) {
-            return 'Connect a carrier to see prices.';
+            return translate('fleetops-js.connect-a-carrier-to-see-prices', 'Connect a carrier to see prices.');
         }
-        return this.hasPlaces ? 'Choose one of the prices.' : 'Prices show once the order has a pickup and a drop-off.';
+        return this.hasPlaces
+            ? translate('fleetops-js.choose-one-of-the-prices', 'Choose one of the prices.')
+            : translate('fleetops-js.prices-show-once-the-order-has-a', 'Prices show once the order has a pickup and a drop-off.');
     }
 
     get useLabel() {
-        return this.selected ? `Use ${this.selected.offer.carrier_name}` : 'Use';
+        return this.selected ? translate('fleetops-js.use-carriername', 'Use {carriername}', { carriername: this.selected.offer.carrier_name }) : 'Use';
     }
 
     /** The one already chosen stays chosen while it is still offered; else the cheapest. */

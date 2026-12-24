@@ -11,6 +11,7 @@ import Polygon from '@fleetbase/fleetops-data/utils/geojson/polygon';
 import FeatureCollection from '@fleetbase/fleetops-data/utils/geojson/feature-collection';
 import wrapCoordinates from '../utils/leaflet-wrap-coordinates';
 import ensureLeafletDrawEditNamespace from '../utils/leaflet-draw-namespace-guard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const L = window.L;
 export default class ServiceAreasService extends Service {
@@ -280,9 +281,12 @@ export default class ServiceAreasService extends Service {
         this.triggerLiveMapFn('showDrawControls', { text: true });
         this.setLayerCreationContext('service-area');
 
-        this.notifications.info('Use drawing controls to the right to draw a service area, complete point connections to save service area.', {
-            clearDuration: 1000 * 9,
-        });
+        this.notifications.info(
+            translate('fleetops-js.use-drawing-controls-to-the-right-to', 'Use drawing controls to the right to draw a service area, complete point connections to save service area.'),
+            {
+                clearDuration: 1000 * 9,
+            }
+        );
     }
 
     /**
@@ -315,9 +319,9 @@ export default class ServiceAreasService extends Service {
         }
 
         this.modalsManager.show('modals/map-layer-form', {
-            title: 'Create new Layer',
+            title: translate('fleetops-js.create-new-layer', 'Create new Layer'),
             modalClass: 'flb-resource-modal',
-            acceptButtonText: 'Create',
+            acceptButtonText: translate('fleetops-js.create', 'Create'),
             acceptButtonIcon: 'magic',
             declineButtonIcon: 'times',
             declineButtonIconPrefix: 'fas',
@@ -340,7 +344,7 @@ export default class ServiceAreasService extends Service {
 
                 // parse service area for zone
                 if (selectedLayerType === 'Zone' && !layerOptions?.service_area) {
-                    this.notifications.error('Service Area required to create Zone!');
+                    this.notifications.error(translate('fleetops-js.service-area-required-to-create-zone', 'Service Area required to create Zone!'));
                     return;
                 } else {
                     serviceArea = layerOptions.service_area;
@@ -350,7 +354,9 @@ export default class ServiceAreasService extends Service {
                 record.setProperties({ border });
 
                 return record.save().then((record) => {
-                    this.notifications.success(`New ${selectedLayerType} '${record.name}' saved.`);
+                    this.notifications.success(
+                        translate('fleetops-js.new-selectedlayertype-record-saved', "New {selectedLayerType} '{record}' saved.", { selectedLayerType, record: record.name })
+                    );
 
                     // remove drawn layer
                     map.removeLayer(drawFeatureGroupLayer);
@@ -410,8 +416,8 @@ export default class ServiceAreasService extends Service {
         });
 
         return this.editServiceAreaDetails(serviceArea, {
-            title: 'Save Service Area',
-            acceptButtonText: 'Confirm & Save',
+            title: translate('fleetops-js.save-service-area', 'Save Service Area'),
+            acceptButtonText: translate('fleetops-js.confirm-save', 'Confirm & Save'),
             onFinish: () => {
                 map.removeLayer(drawFeatureGroupLayer);
                 // Hide draw controls on finish
@@ -429,7 +435,7 @@ export default class ServiceAreasService extends Service {
      */
     @action editServiceAreaDetails(serviceArea, options = {}) {
         this.formSheet.show('modals/service-area-form', {
-            title: 'Edit Service Area',
+            title: translate('fleetops-js.edit-service-area', 'Edit Service Area'),
             acceptButtonText: this.intl.t('common.save-changes'),
             acceptButtonIcon: 'save',
             declineButtonIcon: 'times',
@@ -440,7 +446,7 @@ export default class ServiceAreasService extends Service {
                 modal.startLoading();
 
                 return serviceArea.save().then((serviceArea) => {
-                    this.notifications.success(`New service area '${serviceArea.name}' saved.`);
+                    this.notifications.success(translate('fleetops-js.new-service-area-servicearea-saved', "New service area '{serviceArea}' saved.", { serviceArea: serviceArea.name }));
 
                     this.clearLayerCreationContext();
                     this.addToCache(serviceArea);
@@ -492,9 +498,15 @@ export default class ServiceAreasService extends Service {
         this.setZoneServiceAreaContext(serviceArea);
         this.setLayerCreationContext('zone');
 
-        this.notifications.info('Use the drawing controls to the right to draw a zone within the service area, complete point connections to save the zone.', {
-            clearDuration: 1000 * 9,
-        });
+        this.notifications.info(
+            translate(
+                'fleetops-js.use-the-drawing-controls-to-the-right',
+                'Use the drawing controls to the right to draw a zone within the service area, complete point connections to save the zone.'
+            ),
+            {
+                clearDuration: 1000 * 9,
+            }
+        );
     }
 
     /**
@@ -522,8 +534,8 @@ export default class ServiceAreasService extends Service {
         });
 
         return this.editZone(zone, serviceArea, {
-            title: 'Save Zone',
-            acceptButtonText: 'Confirm & Save',
+            title: translate('fleetops-js.save-zone', 'Save Zone'),
+            acceptButtonText: translate('fleetops-js.confirm-save', 'Confirm & Save'),
             onFinish: () => {
                 map.removeLayer(drawFeatureGroupLayer);
                 // Hide draw controls on finish
@@ -543,7 +555,7 @@ export default class ServiceAreasService extends Service {
      */
     @action editZone(zone, serviceArea, options = {}) {
         this.formSheet.show('modals/zone-form', {
-            title: 'Edit Zone',
+            title: translate('fleetops-js.edit-zone', 'Edit Zone'),
             acceptButtonText: this.intl.t('common.save-changes'),
             acceptButtonIcon: 'save',
             declineButtonIcon: 'times',
@@ -553,7 +565,12 @@ export default class ServiceAreasService extends Service {
                 modal.startLoading();
 
                 return zone.save().then(() => {
-                    this.notifications.success(`New zone '${zone.name}' added to '${serviceArea.name}' service area.`);
+                    this.notifications.success(
+                        translate('fleetops-js.new-zone-zone-added-to-servicearea-service', "New zone '{zone}' added to '{serviceArea}' service area.", {
+                            zone: zone.name,
+                            serviceArea: serviceArea.name,
+                        })
+                    );
 
                     this.clearLayerCreationContext();
                     this.clearZoneServiceAreaContext();
@@ -606,7 +623,7 @@ export default class ServiceAreasService extends Service {
      */
     @action viewServiceAreaInDialog(serviceArea, options = {}) {
         this.modalsManager.show('modals/view-service-area', {
-            title: `Service Area (${serviceArea.get('name')})`,
+            title: translate('fleetops-js.service-area-get', 'Service Area ({get})', { get: serviceArea.get('name') }),
             modalClass: 'modal-lg',
             acceptButtonText: this.intl.t('common.done'),
             acceptButtonIcon: 'check',
@@ -626,7 +643,7 @@ export default class ServiceAreasService extends Service {
      */
     @action viewZoneInDialog(zone, options = {}) {
         this.modalsManager.show('modals/view-zone', {
-            title: `Zone (${zone.get('name')})`,
+            title: translate('fleetops-js.zone-get', 'Zone ({get})', { get: zone.get('name') }),
             modalClass: 'modal-lg',
             acceptButtonText: this.intl.t('common.done'),
             acceptButtonIcon: 'check',

@@ -1,4 +1,5 @@
 import Component from '@glimmer/component';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class TrackingStopProgressComponent extends Component {
     get stops() {
@@ -54,7 +55,7 @@ export default class TrackingStopProgressComponent extends Component {
             return 'Dropoff';
         }
 
-        return `Stop ${index + 1}`;
+        return translate('fleetops-js.stop-value', 'Stop {value}', { value: index + 1 });
     }
 
     locationLabelFor(stop, index) {

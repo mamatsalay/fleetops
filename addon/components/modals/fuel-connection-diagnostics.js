@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const METADATA_LABELS = { environment: 'Environment', host: 'Host', auth_type: 'Authentication', status: 'HTTP status', total_vehicles: 'Vehicles available' };
 
@@ -25,10 +26,17 @@ export default class FuelConnectionDiagnosticsComponent extends Component {
         return this.args.options.connection;
     }
     get environment() {
-        return this.connection.environment === 'sandbox' ? 'Sandbox / test account' : 'Production account';
+        return this.connection.environment === 'sandbox'
+            ? translate('fleetops-js.sandbox-test-account', 'Sandbox / test account')
+            : translate('fleetops-js.production-account', 'Production account');
     }
     get modalOptions() {
-        return { ...this.args.options, acceptButtonText: this.result ? 'Test Again' : 'Run Test', isLoading: this.runTest.isRunning, acceptButtonDisabled: this.runTest.isRunning };
+        return {
+            ...this.args.options,
+            acceptButtonText: this.result ? translate('fleetops-js.test-again', 'Test Again') : translate('fleetops-js.run-test', 'Run Test'),
+            isLoading: this.runTest.isRunning,
+            acceptButtonDisabled: this.runTest.isRunning,
+        };
     }
     get state() {
         return this.runTest.isRunning ? 'testing' : !this.result ? 'ready' : this.result.success ? 'success' : 'failed';
@@ -37,8 +45,12 @@ export default class FuelConnectionDiagnosticsComponent extends Component {
         return { ready: 'Ready to test', testing: 'Testing connection…', success: 'Connection verified', failed: 'Connection failed' }[this.state];
     }
     get message() {
-        if (this.state === 'ready') return 'Run a connection test using this integration’s saved credentials. This checks provider access without importing transactions.';
-        if (this.state === 'testing') return 'Waiting for the provider to respond…';
+        if (this.state === 'ready')
+            return translate(
+                'fleetops-js.run-a-connection-test-using-this-integration',
+                'Run a connection test using this integration’s saved credentials. This checks provider access without importing transactions.'
+            );
+        if (this.state === 'testing') return translate('fleetops-js.waiting-for-the-provider-to-respond', 'Waiting for the provider to respond…');
         return this.result.message;
     }
     get metadata() {
@@ -64,7 +76,11 @@ export default class FuelConnectionDiagnosticsComponent extends Component {
             const result = yield this.fetch.post(`fuel-provider-connections/${this.connection.id}/test-connection`, {}, { rawError: true });
             this.result = { ...result, success: result.success === true };
         } catch (error) {
-            this.result = { success: false, message: error.message || 'Unable to complete the connection test. Please retry.', metadata: error.metadata ?? {} };
+            this.result = {
+                success: false,
+                message: error.message || translate('fleetops-js.unable-to-complete-the-connection-test-please', 'Unable to complete the connection test. Please retry.'),
+                metadata: error.metadata ?? {},
+            };
         }
         this.log(this.result.success ? 'Connection verified.' : `Connection failed: ${this.result.message}`);
         for (const entry of this.metadata) this.log(`${entry.label}: ${entry.value}`);
@@ -72,16 +88,16 @@ export default class FuelConnectionDiagnosticsComponent extends Component {
         try {
             yield this.args.options.onTested?.(this.result);
         } catch {
-            this.refreshWarning = 'The test result is available, but the integration summary could not be refreshed.';
+            this.refreshWarning = translate('fleetops-js.the-test-result-is-available-but-the', 'The test result is available, but the integration summary could not be refreshed.');
         }
     }
 
     @action async copyDiagnostics() {
         try {
             await copyToClipboard(this.diagnosticsText);
-            this.notifications.success('Connection diagnostics copied.');
+            this.notifications.success(translate('fleetops-js.connection-diagnostics-copied', 'Connection diagnostics copied.'));
         } catch {
-            this.notifications.error('Unable to copy diagnostics.');
+            this.notifications.error(translate('fleetops-js.unable-to-copy-diagnostics', 'Unable to copy diagnostics.'));
         }
     }
 }

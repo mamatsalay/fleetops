@@ -13,6 +13,7 @@ import { registerThemedTileLayer } from '@fleetbase/ember-ui/instance-initialize
 import ensureLeafletDrawEditNamespace from '../../utils/leaflet-draw-namespace-guard';
 import { recordReading, seedReadings } from '../../utils/live-readings';
 import { FIT_VEHICLES_MAX_ZOOM, positionedBounds } from '../../utils/map-default-view';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const DEFAULT_CENTER = [1.31, 103.85];
 const DEFAULT_ZOOM = 11;
@@ -266,7 +267,7 @@ export default class WidgetLiveFleetComponent extends Component {
             yield this.mapSettings.load();
             this.fitToVehicles(map);
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load live fleet';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-live-fleet', 'Failed to load live fleet');
         }
     }
 

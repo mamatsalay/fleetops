@@ -6,6 +6,7 @@ import { rawTimeout, task } from 'ember-concurrency';
 import { driverRow } from '../../../utils/assign-candidates';
 import { initials } from '../../../utils/order-dispatch';
 import CandidateLayer from '../../../utils/candidate-layer';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const REACHES = [3000, 5000, 8000, 15000];
 const ORDINALS = ['1st', '2nd', '3rd'];
@@ -46,7 +47,9 @@ export default class OrderDetailsAssignOfferComponent extends Component {
     }
 
     get reaches() {
-        return [...new Set([...REACHES, Number(this.metres)])].sort((a, b) => a - b).map((metres) => ({ metres, label: `${metres / 1000} km`, isOn: metres === Number(this.metres) }));
+        return [...new Set([...REACHES, Number(this.metres)])]
+            .sort((a, b) => a - b)
+            .map((metres) => ({ metres, label: translate('fleetops-js.value-km', '{value} km', { value: metres / 1000 }), isOn: metres === Number(this.metres) }));
     }
 
     get ways() {

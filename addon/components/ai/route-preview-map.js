@@ -12,6 +12,7 @@ import { markerBoxAt } from '../../utils/marker-card-placement';
 import { placeLabel } from '../../utils/marker-card-content';
 import { buildGoogleMapStyles } from '../../services/map-adapter/google';
 import { onConsoleThemeChange } from '@fleetbase/ember-ui/utils/map-theme';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const GOOGLE_STOP_SIZE = 32;
 const PREVIEW_MAX_ZOOM_TWO_POINTS = 13;
@@ -95,7 +96,7 @@ export default class AiRoutePreviewMapComponent extends Component {
             return null;
         }
 
-        return 'Unable to calculate route';
+        return translate('fleetops-js.unable-to-calculate-route', 'Unable to calculate route');
     }
 
     get center() {
@@ -151,10 +152,10 @@ export default class AiRoutePreviewMapComponent extends Component {
 
     get emptyText() {
         if (this.error) {
-            return 'Unable to preview the route right now.';
+            return translate('fleetops-js.unable-to-preview-the-route-right-now', 'Unable to preview the route right now.');
         }
 
-        return 'Select pickup and dropoff with coordinates to preview the route.';
+        return translate('fleetops-js.select-pickup-and-dropoff-with-coordinates-to', 'Select pickup and dropoff with coordinates to preview the route.');
     }
 
     addressLabel(place) {

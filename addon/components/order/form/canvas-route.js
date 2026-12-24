@@ -18,6 +18,7 @@ import layoutMarkerCaptions from '../../../utils/marker-captions';
 import preparePlaceForSave from '../../../utils/prepare-place-for-save';
 import waypointPlace from '../../../utils/waypoint-place';
 import { clock } from './canvas-schedule';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ROUTE_COLOR = '#2563eb';
 const PICKUP_COLOR = '#15803d';
@@ -36,8 +37,9 @@ const SAVED_PLACE_KM = 0.1;
 const ITEM_FIELDS = ['name', 'type', 'description', 'weight', 'weight_unit', 'length', 'width', 'height', 'dimensions_unit', 'declared_value', 'currency', 'sku'];
 const CARRIED_FIELDS = ['type', 'service_time', 'notes', 'pod_method', 'pod_required'];
 
-export const kmLine = (km) => `${km.toFixed(1)} km`;
-export const minuteLine = (minutes) => (minutes >= 90 ? `${Math.floor(minutes / 60)} h ${Math.round(minutes % 60)} min` : `${Math.max(1, Math.round(minutes))} min`);
+export const kmLine = (km) => translate('fleetops-js.tofixed-km', '{toFixed} km', { toFixed: km.toFixed(1) });
+export const minuteLine = (minutes) =>
+    minutes >= 90 ? `${Math.floor(minutes / 60)} h ${Math.round(minutes % 60)} min` : translate('fleetops-js.round-min', '{round} min', { round: Math.max(1, Math.round(minutes)) });
 const initialsOf = (name) =>
     String(name ?? '')
         .split(/\s+/)
@@ -149,8 +151,8 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
             return Number(stop.record?.service_time) > 0 ? { text: `leaves ${clock(reached.leaves)}`, tone: 'muted' } : null;
         }
         return {
-            late: { text: `${minuteLine(-reached.spare)} late`, tone: 'critical' },
-            tight: { text: `${reached.spare} min to spare`, tone: 'warn' },
+            late: { text: translate('fleetops-js.minuteline-late', '{minuteLine} late', { minuteLine: minuteLine(-reached.spare) }), tone: 'critical' },
+            tight: { text: translate('fleetops-js.spare-min-to-spare', '{spare} min to spare', { spare: reached.spare }), tone: 'warn' },
             ok: { text: 'in window', tone: 'ok' },
             free: null,
         }[reached.state];
@@ -177,7 +179,7 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
 
             return {
                 ...stop,
-                title: place ? stop.name : slot ? `Choose the ${slot === 'pickup' ? 'pickup' : 'drop-off'}` : 'Choose a place',
+                title: place ? stop.name : slot ? `Choose the ${slot === 'pickup' ? 'pickup' : 'drop-off'}` : translate('fleetops-js.choose-a-place', 'Choose a place'),
                 role: slot ? (slot === 'pickup' ? 'Pickup' : 'Drop-off') : null,
                 line: isPerStop ? does : [slot && !items.count ? null : does, window].filter(Boolean).join(' · '),
                 customer: isPerStop && customer >= 0 ? { name: customers[customer].customer?.name, tone: customer % 5 } : null,
@@ -382,9 +384,9 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
         const dropped = this.stops.length - 2;
         if (dropped > 0) {
             this.modalsManager.confirm({
-                title: 'Keep the first two stops?',
+                title: translate('fleetops-js.keep-the-first-two-stops', 'Keep the first two stops?'),
                 body: `Pickup and drop-off has two addresses. The other ${dropped === 1 ? 'stop is' : `${dropped} stops are`} removed from this order.`,
-                acceptButtonText: 'Keep the first two',
+                acceptButtonText: translate('fleetops-js.keep-the-first-two', 'Keep the first two'),
                 confirm: (modal) => {
                     modal.done();
                     this.keepTwo();
@@ -488,7 +490,14 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
         const stop = this.drawnStops[index];
         if (!stop) {
             // Going back to the first stop: its marker is there already.
-            return this.returnsToStart ? null : { waypointLabel: 'R', waypointColor: '#c2410c', title: 'Return', caption: { title: 'Return', line: this.payload.return?.name } };
+            return this.returnsToStart
+                ? null
+                : {
+                      waypointLabel: 'R',
+                      waypointColor: '#c2410c',
+                      title: translate('fleetops-js.return', 'Return'),
+                      caption: { title: translate('fleetops-js.return', 'Return'), line: this.payload.return?.name },
+                  };
         }
         const reached = this.planFor(route)?.[stop.index];
         const note = this.noteFor(stop, reached);
@@ -716,7 +725,7 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
             });
             const sorted = result.sortedWaypoints ?? [];
             if (sorted.length !== waypoints.length || sorted.every((waypoint, index) => waypoint === waypoints[index])) {
-                this.notifications.info('Your stops are already in the best order.');
+                this.notifications.info(translate('fleetops-js.your-stops-are-already-in-the-best', 'Your stops are already in the best order.'));
                 return;
             }
             const points = sorted.map(({ place }) => [place.latitude, place.longitude]);
@@ -727,7 +736,7 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
             const totals = routeTotals(route);
             const saved = { km: current.km - totals.km, minutes: current.minutes - totals.minutes };
             if (saved.km < 0.1 && saved.minutes < 1) {
-                this.notifications.info('Your stops are already in the best order.');
+                this.notifications.info(translate('fleetops-js.your-stops-are-already-in-the-best', 'Your stops are already in the best order.'));
                 return;
             }
             this.args.onClose();
@@ -830,7 +839,12 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
         this.pick = { kind, stop, point, isLoading: true };
         this.mapManager.removeMarker(PICKED_MARKER);
         this.mapManager.addMarker(PICKED_MARKER, point.lat, point.lng, {
-            ...this.mapManager.pinOptions({ waypointLabel: stop?.label ?? '+', waypointColor: ROUTE_COLOR, isOn: true, title: 'The place you picked' }),
+            ...this.mapManager.pinOptions({
+                waypointLabel: stop?.label ?? '+',
+                waypointColor: ROUTE_COLOR,
+                isOn: true,
+                title: translate('fleetops-js.the-place-you-picked', 'The place you picked'),
+            }),
             zIndexOffset: 3000,
             draggable: true,
             onDragEnd: (to) => this.pickPoint(to),
@@ -905,7 +919,14 @@ export default class OrderFormCanvasRouteComponent extends OrderFormRouteCompone
             }
             return;
         }
-        this.pick = { kind: 'moved', stop, to, title: `Pin moved ${Math.round(kmBetween([from.lat, from.lng], [to.lat, to.lng]) * 1000).toLocaleString()} m` };
+        this.pick = {
+            kind: 'moved',
+            stop,
+            to,
+            title: translate('fleetops-js.pin-moved-tolocalestring2-m', 'Pin moved {toLocaleString2} m', {
+                toLocaleString2: Math.round(kmBetween([from.lat, from.lng], [to.lat, to.lng]) * 1000).toLocaleString(),
+            }),
+        };
         this.mapManager.addPolyline(
             MOVED_LINE,
             [

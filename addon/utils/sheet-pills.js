@@ -1,4 +1,5 @@
 import { humanizeStatus } from './orders-canvas-context';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Pills for the B2 detail sheet header (`SheetHead`). A pill is
@@ -80,7 +81,11 @@ export function priorityPill(priority) {
         return null;
     }
 
-    return { key: 'priority', label: `${humanizeStatus(value)} priority`, tone: PRIORITY_TONES[value] ?? 'info' };
+    return {
+        key: 'priority',
+        label: translate('fleetops-js.humanizestatus-priority', '{humanizeStatus} priority', { humanizeStatus: humanizeStatus(value) }),
+        tone: PRIORITY_TONES[value] ?? 'info',
+    };
 }
 
 /**
@@ -103,7 +108,7 @@ export function relationPill(key, label, name, { missing } = {}) {
         return null;
     }
 
-    return { key, label: missing ?? `No ${label.toLowerCase()}`, tone: 'warn' };
+    return { key, label: missing ?? translate('fleetops-js.no-tolowercase', 'No {toLowerCase}', { toLowerCase: label.toLowerCase() }), tone: 'warn' };
 }
 
 /**
@@ -115,7 +120,7 @@ export function relationPill(key, label, name, { missing } = {}) {
  */
 export function onlinePill(online, detail) {
     if (!online) {
-        return { key: 'online', label: 'Offline', tone: 'neutral' };
+        return { key: 'online', label: translate('fleetops-js.offline', 'Offline'), tone: 'neutral' };
     }
 
     return { key: 'online', label: detail ? `● Online · ${detail}` : '● Online', tone: 'ok' };

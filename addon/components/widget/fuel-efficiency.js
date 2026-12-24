@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetFuelEfficiencyComponent extends Component {
     static widgetId = 'fleet-ops-fuel-efficiency-widget';
@@ -37,7 +38,7 @@ export default class WidgetFuelEfficiencyComponent extends Component {
             this.data = yield this.fetch.get('fleet-ops/analytics/fuel-efficiency', { period: '90d' });
             this.error = null;
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load fuel data';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-fuel-data', 'Failed to load fuel data');
         }
     }
 }

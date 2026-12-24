@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const WARNING_STATUSES = ['error', 'degraded', 'disconnected'];
 
@@ -62,25 +63,32 @@ export default class TelematicHubComponent extends Component {
         const providers = this.connectedProviderKeys.size;
         return [
             {
-                label: 'Connections',
+                label: translate('fleetops-js.connections', 'Connections'),
                 value: this.activeProviderCount,
                 help: `${providers} provider${providers === 1 ? '' : 's'}`,
                 action: 'Connect',
                 routeAction: 'create',
             },
-            { label: 'Synced devices', value: this.syncedDeviceCount, help: 'Discovered from providers', action: 'Review', routeAction: 'devices' },
             {
-                label: 'Unattached devices',
+                label: translate('fleetops-js.synced-devices', 'Synced devices'),
+                value: this.syncedDeviceCount,
+                help: translate('fleetops-js.discovered-from-providers', 'Discovered from providers'),
+                action: 'Review',
+                routeAction: 'devices',
+            },
+            {
+                label: translate('fleetops-js.unattached-devices', 'Unattached devices'),
                 value: this.unattachedDeviceCount,
-                help: this.unattachedDeviceCount > 0 ? 'Need a vehicle' : 'All attached',
+                help: this.unattachedDeviceCount > 0 ? translate('fleetops-js.need-a-vehicle', 'Need a vehicle') : translate('fleetops-js.all-attached', 'All attached'),
                 action: 'Attach',
                 routeAction: 'attachments',
                 isWarning: this.unattachedDeviceCount > 0,
             },
             {
-                label: 'Health warnings',
+                label: translate('fleetops-js.health-warnings', 'Health warnings'),
                 value: this.healthWarningCount,
-                help: this.healthWarningCount > 0 ? 'Stale or failing feeds' : 'All feeds healthy',
+                help:
+                    this.healthWarningCount > 0 ? translate('fleetops-js.stale-or-failing-feeds', 'Stale or failing feeds') : translate('fleetops-js.all-feeds-healthy', 'All feeds healthy'),
                 action: 'Review',
                 routeAction: 'health',
                 isWarning: this.healthWarningCount > 0,
@@ -91,10 +99,10 @@ export default class TelematicHubComponent extends Component {
     /** The table header's buttons: reload and connect a provider. */
     get actionButtons() {
         return [
-            { id: 'refresh', icon: 'refresh', helpText: 'Reload', onClick: this.refresh },
+            { id: 'refresh', icon: 'refresh', helpText: translate('fleetops-js.reload', 'Reload'), onClick: this.refresh },
             {
                 id: 'create',
-                text: 'Connect provider',
+                text: translate('fleetops-js.connect-provider', 'Connect provider'),
                 type: 'primary',
                 icon: 'plus',
                 permission: 'fleet-ops create telematic',

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { loadTransactionOrder, transactionActions } from '../../utils/fuel-transaction';
 import { fuelDate, fuelMoney } from '../../utils/fuel-integration-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class FuelTransactionActionComponent extends Component {
     @service fetch;
@@ -35,7 +36,7 @@ export default class FuelTransactionActionComponent extends Component {
         return this.mode === 'vehicle';
     }
     get selectionLabel() {
-        return this.isVehicle ? 'Vehicle' : 'Order / Trip';
+        return this.isVehicle ? 'Vehicle' : translate('fleetops-js.order-trip', 'Order / Trip');
     }
     get selectedName() {
         if (this.mode === 'order') {
@@ -84,7 +85,12 @@ export default class FuelTransactionActionComponent extends Component {
                 yield transaction.reload();
                 yield loadTransactionOrder(this.store, transaction);
             } catch {
-                this.notifications.warning('The change was saved, but the displayed transaction could not be refreshed. Refresh the ledger to see its latest state.');
+                this.notifications.warning(
+                    translate(
+                        'fleetops-js.the-change-was-saved-but-the-displayed',
+                        'The change was saved, but the displayed transaction could not be refreshed. Refresh the ledger to see its latest state.'
+                    )
+                );
             }
         }
         this.notifications.success(`${this.transactions.length === 1 ? 'Fuel transaction' : `${this.transactions.length} fuel transactions`} updated.`);
@@ -92,7 +98,7 @@ export default class FuelTransactionActionComponent extends Component {
         try {
             yield this.args.options.onSaved?.();
         } catch {
-            this.notifications.warning('Refresh the ledger to see the latest transactions.');
+            this.notifications.warning(translate('fleetops-js.refresh-the-ledger-to-see-the-latest', 'Refresh the ledger to see the latest transactions.'));
         }
     }
 }

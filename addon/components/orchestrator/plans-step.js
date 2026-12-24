@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { format as formatDate } from 'date-fns';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const FILTERS = ['all', 'committed', 'draft'];
 
@@ -14,7 +15,7 @@ function clock(iso) {
 
 /** Metres as "12.3 km". */
 function km(metres) {
-    return metres ? `${(metres / 1000).toFixed(1)} km` : '';
+    return metres ? translate('fleetops-js.tofixed-km', '{toFixed} km', { toFixed: (metres / 1000).toFixed(1) }) : '';
 }
 
 /** Seconds as "2h 13m" or "45m". */

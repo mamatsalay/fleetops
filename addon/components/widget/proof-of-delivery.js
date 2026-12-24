@@ -6,6 +6,7 @@ import { getOwner } from '@ember/application';
 import { task } from 'ember-concurrency';
 import { formatDistanceToNowStrict, isValid } from 'date-fns';
 import config from '../../config/environment';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The latest proof of delivery photos across the fleet, each linking to its order.
@@ -56,7 +57,7 @@ export default class WidgetProofOfDeliveryComponent extends Component {
             const response = yield this.fetch.get('proofs/recent', { limit: WidgetProofOfDeliveryComponent.limit });
             this.proofs = response?.proofs ?? [];
         } catch (err) {
-            this.error = err?.message ?? 'Failed to load';
+            this.error = err?.message ?? translate('fleetops-js.failed-to-load', 'Failed to load');
         }
     }
 }

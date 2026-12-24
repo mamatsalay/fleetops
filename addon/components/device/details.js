@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import { capitalize } from '@ember/string';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const warningSeverities = ['warning', 'error', 'critical', 'high'];
 
@@ -126,27 +127,27 @@ export default class DeviceDetailsComponent extends Component {
     get metrics() {
         return [
             {
-                label: 'Connection',
+                label: translate('fleetops-js.connection', 'Connection'),
                 value: capitalize(this.connectionLabel),
                 icon: this.connectionStatus === 'online' ? 'signal' : 'power-off',
                 accentClass: this.connectionStatus === 'online' ? 'fleetops-connectivity-kpi-accent-green' : 'fleetops-connectivity-kpi-accent-rose',
             },
             {
-                label: 'Sensors',
+                label: translate('fleetops-js.sensors', 'Sensors'),
                 value: this.sensorTotal ?? this.sensors.length,
                 meta: `${this.activeSensorsCount} active`,
                 icon: 'gauge-high',
                 accentClass: 'fleetops-connectivity-kpi-accent-blue',
             },
             {
-                label: 'Events',
+                label: translate('fleetops-js.events', 'Events'),
                 value: this.eventTotal ?? this.events.length,
                 meta: `${this.warningEventsCount + this.unprocessedEventsCount} need review`,
                 icon: 'bolt',
                 accentClass: this.warningEventsCount || this.unprocessedEventsCount ? 'fleetops-connectivity-kpi-accent-amber' : 'fleetops-connectivity-kpi-accent-green',
             },
             {
-                label: 'Vehicle',
+                label: translate('fleetops-js.vehicle', 'Vehicle'),
                 value: this.attachmentLabel,
                 icon: this.attachedVehicleName ? 'truck' : 'link-slash',
                 accentClass: this.attachedVehicleName ? 'fleetops-connectivity-kpi-accent-green' : 'fleetops-connectivity-kpi-accent-amber',

@@ -1,4 +1,5 @@
 import Component from '@glimmer/component';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class CellTelematicStatusComponent extends Component {
     get status() {
@@ -29,9 +30,9 @@ export default class CellTelematicStatusComponent extends Component {
             case 'synchronizing':
                 return 'Syncing';
             case 'initialized':
-                return 'Not tested';
+                return translate('fleetops-js.not-tested', 'Not tested');
             case 'error':
-                return 'Needs attention';
+                return translate('fleetops-js.needs-attention', 'Needs attention');
             default:
                 return this.status ?? 'Unknown';
         }

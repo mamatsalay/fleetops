@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Maps a polymorphic type value to the Ember Data model name used by ModelSelect.
@@ -72,9 +73,9 @@ export default class MaintenanceFormComponent extends Component {
      * label instead of the raw model type string.
      */
     performedByTypeOptions = [
-        { value: 'fleet-ops:vendor', label: 'Vendor' },
-        { value: 'fleet-ops:driver', label: 'Driver' },
-        { value: 'Auth:User', label: 'User' },
+        { value: 'fleet-ops:vendor', label: translate('fleetops-js.vendor', 'Vendor') },
+        { value: 'fleet-ops:driver', label: translate('fleetops-js.driver', 'Driver') },
+        { value: 'Auth:User', label: translate('fleetops-js.user', 'User') },
     ];
 
     /** The currently selected maintainable type option object. */

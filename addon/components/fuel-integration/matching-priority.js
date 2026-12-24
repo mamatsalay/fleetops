@@ -1,62 +1,99 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const MATCHING_FIELDS = [
     {
         key: 'plate_number',
-        label: 'Plate number',
+        get label() {
+            return translate('fleetops-js.plate-number', 'Plate number');
+        },
         source: 'Provider plate number',
         target: 'Vehicle plate number',
-        description: 'Best default for fuel card imports. Matches license plates with normalized spacing and casing.',
+        get description() {
+            return translate('fleetops-js.best-default-for-fuel-card-imports-matches', 'Best default for fuel card imports. Matches license plates with normalized spacing and casing.');
+        },
     },
     {
         key: 'internal_id',
-        label: 'Internal ID',
+        get label() {
+            return translate('fleetops-js.internal-id', 'Internal ID');
+        },
         source: 'Provider internal fleet number',
         target: 'Vehicle internal ID',
-        description: 'Use when the provider fleet number is the same identifier operators maintain on the vehicle.',
+        get description() {
+            return translate('fleetops-js.use-when-the-provider-fleet-number-is', 'Use when the provider fleet number is the same identifier operators maintain on the vehicle.');
+        },
     },
     {
         key: 'vin',
         label: 'VIN',
         source: 'Provider VIN',
         target: 'Vehicle VIN',
-        description: 'Matches the vehicle identification number when the provider sends it with the transaction.',
+        get description() {
+            return translate('fleetops-js.matches-the-vehicle-identification-number-when-t', 'Matches the vehicle identification number when the provider sends it with the transaction.');
+        },
     },
     {
         key: 'serial_number',
-        label: 'Serial number',
+        get label() {
+            return translate('fleetops-js.serial-number', 'Serial number');
+        },
         source: 'Provider serial number',
         target: 'Vehicle serial number',
-        description: 'Matches manufacturer or fleet serial numbers recorded on the vehicle.',
+        get description() {
+            return translate('fleetops-js.matches-manufacturer-or-fleet-serial-numbers-rec', 'Matches manufacturer or fleet serial numbers recorded on the vehicle.');
+        },
     },
     {
         key: 'call_sign',
-        label: 'Call sign',
+        get label() {
+            return translate('fleetops-js.call-sign', 'Call sign');
+        },
         source: 'Provider call sign',
         target: 'Vehicle call sign',
-        description: 'Matches operational call signs when those are shared with the fuel provider.',
+        get description() {
+            return translate('fleetops-js.matches-operational-call-signs-when-those-are', 'Matches operational call signs when those are shared with the fuel provider.');
+        },
     },
     {
         key: 'fuel_card_number',
-        label: 'Fuel card number',
+        get label() {
+            return translate('fleetops-js.fuel-card-number', 'Fuel card number');
+        },
         source: 'Provider fuel card number',
         target: 'Vehicle fuel card number',
-        description: 'Use when each vehicle has a dedicated fuel card number saved on the vehicle record.',
+        get description() {
+            return translate('fleetops-js.use-when-each-vehicle-has-a-dedicated', 'Use when each vehicle has a dedicated fuel card number saved on the vehicle record.');
+        },
     },
     {
         key: 'trip_number',
-        label: 'Trip number / order reference',
+        get label() {
+            return translate('fleetops-js.trip-number-order-reference', 'Trip number / order reference');
+        },
         source: 'Provider trip/order reference',
         target: 'Order public ID, internal ID, or tracking number',
-        description: 'Links the transaction to an order when the provider sends a trip or order reference. It does not identify the vehicle by itself.',
+        get description() {
+            return translate(
+                'fleetops-js.links-the-transaction-to-an-order-when',
+                'Links the transaction to an order when the provider sends a trip or order reference. It does not identify the vehicle by itself.'
+            );
+        },
     },
     {
         key: 'provider_vehicle_id',
-        label: 'Provider vehicle ID',
+        get label() {
+            return translate('fleetops-js.provider-vehicle-id', 'Provider vehicle ID');
+        },
         source: 'Provider-specific vehicle ID',
         target: 'Vehicle provider metadata',
-        description: 'Advanced fallback only. Use it when provider vehicle IDs have been intentionally stored on vehicle metadata.',
+        get description() {
+            return translate(
+                'fleetops-js.advanced-fallback-only-use-it-when-provider',
+                'Advanced fallback only. Use it when provider vehicle IDs have been intentionally stored on vehicle metadata.'
+            );
+        },
     },
 ];
 

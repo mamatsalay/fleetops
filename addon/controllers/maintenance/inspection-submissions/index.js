@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceInspectionSubmissionsIndexController extends Controller {
     @service store;
@@ -49,7 +50,13 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
 
     get bulkActions() {
         return [
-            { id: 'bulk-delete', label: 'Delete selected...', class: 'text-red-500', fn: this.inspectionSubmissionActions.bulkDelete, permission: 'fleet-ops delete inspection-submission' },
+            {
+                id: 'bulk-delete',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
+                class: 'text-red-500',
+                fn: this.inspectionSubmissionActions.bulkDelete,
+                permission: 'fleet-ops delete inspection-submission',
+            },
         ];
     }
 
@@ -57,7 +64,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
         return [
             {
                 id: 'public-id',
-                label: 'Inspection',
+                label: translate('fleetops-js.inspection', 'Inspection'),
                 valuePath: 'public_id',
                 cellComponent: 'table/cell/anchor',
                 action: this.inspectionSubmissionActions.transition.view,
@@ -70,7 +77,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
             },
             {
                 id: 'form-name',
-                label: 'Form',
+                label: translate('fleetops-js.form', 'Form'),
                 valuePath: 'form_name',
                 cellComponent: 'cell/inspection-form-identity',
                 permission: 'fleet-ops view inspection-form',
@@ -80,7 +87,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
             },
             {
                 id: 'vehicle-name',
-                label: 'Vehicle',
+                label: translate('fleetops-js.vehicle', 'Vehicle'),
                 valuePath: 'vehicle_name',
                 cellComponent: 'cell/vehicle-identity',
                 permission: 'fleet-ops view vehicle',
@@ -92,7 +99,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
             },
             {
                 id: 'driver-name',
-                label: 'Driver',
+                label: translate('fleetops-js.driver', 'Driver'),
                 valuePath: 'driver_name',
                 cellComponent: 'cell/driver-identity',
                 permission: 'fleet-ops view driver',
@@ -104,7 +111,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
             },
             {
                 id: 'result',
-                label: 'Result',
+                label: translate('fleetops-js.result', 'Result'),
                 valuePath: 'result',
                 cellComponent: 'table/cell/status',
                 resizable: true,
@@ -113,10 +120,10 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
                 filterParam: 'result',
                 filterComponent: 'filter/string',
             },
-            { id: 'failed-items', label: 'Failed', valuePath: 'failed_items', resizable: true, sortable: true },
+            { id: 'failed-items', label: translate('fleetops-js.failed', 'Failed'), valuePath: 'failed_items', resizable: true, sortable: true },
             {
                 id: 'submitted-at',
-                label: 'Submitted',
+                label: translate('fleetops-js.submitted', 'Submitted'),
                 valuePath: 'submittedAt',
                 sortParam: 'submitted_at',
                 resizable: true,
@@ -134,8 +141,18 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
                 cellClassNames: 'overflow-visible',
                 wrapperClass: 'flex items-center justify-end mx-2',
                 actions: [
-                    { id: 'view', label: 'View inspection', fn: this.inspectionSubmissionActions.transition.view, permission: 'fleet-ops view inspection-submission' },
-                    { id: 'edit', label: 'Edit inspection', fn: this.inspectionSubmissionActions.transition.edit, permission: 'fleet-ops update inspection-submission' },
+                    {
+                        id: 'view',
+                        label: translate('fleetops-js.view-inspection', 'View inspection'),
+                        fn: this.inspectionSubmissionActions.transition.view,
+                        permission: 'fleet-ops view inspection-submission',
+                    },
+                    {
+                        id: 'edit',
+                        label: translate('fleetops-js.edit-inspection', 'Edit inspection'),
+                        fn: this.inspectionSubmissionActions.transition.edit,
+                        permission: 'fleet-ops update inspection-submission',
+                    },
                     {
                         separator: true,
                         // Everything below this rule is conditional. On a row
@@ -146,7 +163,7 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
                     },
                     {
                         id: 'submit',
-                        label: 'Submit',
+                        label: translate('fleetops-js.submit', 'Submit'),
                         fn: this.inspectionSubmissionActions.submit,
                         permission: 'fleet-ops submit inspection-submission',
                         // Submitting files a draft. On anything already filed it
@@ -156,27 +173,33 @@ export default class MaintenanceInspectionSubmissionsIndexController extends Con
                     },
                     {
                         id: 'create-issue',
-                        label: 'Create issue',
+                        label: translate('fleetops-js.create-issue', 'Create issue'),
                         fn: this.inspectionSubmissionActions.createIssue,
                         permission: 'fleet-ops create-issue inspection-submission',
                         isVisible: (row) => row?.has_failures && !row?.issue_uuid,
                     },
                     {
                         id: 'create-work-order',
-                        label: 'Create work order',
+                        label: translate('fleetops-js.create-work-order', 'Create work order'),
                         fn: this.inspectionSubmissionActions.createWorkOrder,
                         permission: 'fleet-ops create-work-order inspection-submission',
                         isVisible: (row) => row?.has_failures && !row?.work_order_uuid,
                     },
                     {
                         id: 'resolve',
-                        label: 'Resolve',
+                        label: translate('fleetops-js.resolve', 'Resolve'),
                         fn: this.inspectionSubmissionActions.resolve,
                         permission: 'fleet-ops resolve inspection-submission',
                         isVisible: (row) => row?.status !== 'resolved',
                     },
                     { separator: true },
-                    { id: 'delete', label: 'Delete inspection', fn: this.inspectionSubmissionActions.delete, class: 'text-red-500', permission: 'fleet-ops delete inspection-submission' },
+                    {
+                        id: 'delete',
+                        label: translate('fleetops-js.delete-inspection', 'Delete inspection'),
+                        fn: this.inspectionSubmissionActions.delete,
+                        class: 'text-red-500',
+                        permission: 'fleet-ops delete inspection-submission',
+                    },
                 ],
                 sortable: false,
                 filterable: false,

@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityFuelProvidersIndexController extends Controller {
     @service fetch;
@@ -37,7 +38,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
             },
             {
                 icon: 'plus',
-                text: 'Connect Integration',
+                text: translate('fleetops-js.connect-integration-2', 'Connect Integration'),
                 type: 'primary',
                 onClick: () => this.fuelIntegrationActions.transition.create(),
                 permission: 'fleet-ops create fuel-provider-connection',
@@ -50,7 +51,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
 
         return [
             {
-                label: `Sync ${selected.length} selected`,
+                label: translate('fleetops-js.sync-count-selected', 'Sync {count} selected', { count: selected.length }),
                 fn: () => selected.forEach((connection) => this.syncConnection(connection)),
                 permission: 'fleet-ops sync fuel-provider-connection',
             },
@@ -61,7 +62,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
         return [
             {
                 sticky: true,
-                label: 'Integration',
+                label: translate('fleetops-js.integration', 'Integration'),
                 valuePath: 'displayName',
                 sortParam: 'name',
                 cellComponent: 'table/cell/anchor',
@@ -73,7 +74,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Provider Key',
+                label: translate('fleetops-js.provider-key', 'Provider Key'),
                 valuePath: 'provider',
                 resizable: true,
                 sortable: true,
@@ -81,7 +82,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Status',
+                label: translate('fleetops-js.status', 'Status'),
                 valuePath: 'status',
                 cellComponent: 'table/cell/status',
                 resizable: true,
@@ -91,26 +92,26 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
                 filterOptions: ['configured', 'connected', 'active', 'error', 'disabled'],
             },
             {
-                label: 'Last Sync',
+                label: translate('fleetops-js.last-sync-2', 'Last Sync'),
                 valuePath: 'lastSyncedAt',
                 sortParam: 'last_synced_at',
                 resizable: true,
                 sortable: true,
             },
             {
-                label: 'New in last sync',
+                label: translate('fleetops-js.new-in-last-sync', 'New in last sync'),
                 valuePath: 'lastImported',
                 resizable: true,
                 sortable: false,
             },
             {
-                label: 'Unmatched in last sync',
+                label: translate('fleetops-js.unmatched-in-last-sync', 'Unmatched in last sync'),
                 valuePath: 'lastUnmatched',
                 resizable: true,
                 sortable: false,
             },
             {
-                label: 'Last Error',
+                label: translate('fleetops-js.last-error', 'Last Error'),
                 valuePath: 'last_error',
                 resizable: true,
                 hidden: true,
@@ -127,11 +128,11 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
                 sticky: 'right',
                 width: 60,
                 actions: [
-                    { label: 'Open Integration', fn: this.openConnection, permission: 'fleet-ops view fuel-provider-connection' },
-                    { label: 'Edit Settings', fn: this.editConnection, permission: 'fleet-ops update fuel-provider-connection' },
+                    { label: translate('fleetops-js.open-integration', 'Open Integration'), fn: this.openConnection, permission: 'fleet-ops view fuel-provider-connection' },
+                    { label: translate('fleetops-js.edit-settings', 'Edit Settings'), fn: this.editConnection, permission: 'fleet-ops update fuel-provider-connection' },
                     { separator: true },
-                    { label: 'Test Connection', fn: this.testConnection, permission: 'fleet-ops update fuel-provider-connection' },
-                    { label: 'Sync Transactions', fn: this.syncConnection, permission: 'fleet-ops sync fuel-provider-connection' },
+                    { label: translate('fleetops-js.test-connection', 'Test Connection'), fn: this.testConnection, permission: 'fleet-ops update fuel-provider-connection' },
+                    { label: translate('fleetops-js.sync-transactions', 'Sync Transactions'), fn: this.syncConnection, permission: 'fleet-ops sync fuel-provider-connection' },
                 ],
                 sortable: false,
                 filterable: false,
@@ -163,10 +164,10 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
 
     @action testConnection(connection) {
         return this.modalsManager.show('modals/fuel-connection-diagnostics', {
-            title: 'Test Fuel Connection',
-            acceptButtonText: 'Run Test',
+            title: translate('fleetops-js.test-fuel-connection', 'Test Fuel Connection'),
+            acceptButtonText: translate('fleetops-js.run-test', 'Run Test'),
             acceptButtonIcon: 'plug',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             connection,
             onTested: () => connection.reload(),
         });
@@ -175,7 +176,7 @@ export default class ConnectivityFuelProvidersIndexController extends Controller
     @action async syncConnection(connection) {
         try {
             await this.fetch.post(`fuel-provider-connections/${connection.id}/sync`, { async: true });
-            this.notifications.success('Fuel transaction sync queued.');
+            this.notifications.success(translate('fleetops-js.fuel-transaction-sync-queued', 'Fuel transaction sync queued.'));
             await connection.reload();
         } catch (error) {
             this.notifications.serverError(error);

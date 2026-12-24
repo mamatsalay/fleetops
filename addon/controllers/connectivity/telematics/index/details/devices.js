@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import buildDeviceTableColumns from '../../../../../utils/device-table-columns';
 import fleetOpsOptions from '../../../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsDetailsDevicesController extends Controller {
     @service deviceActions;
@@ -127,8 +128,8 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
                 return {
                     tone: 'info',
                     icon: 'filter',
-                    title: 'No devices match these filters',
-                    message: 'Clear the current search and filters to return to the synced device inventory.',
+                    title: translate('fleetops-js.no-devices-match-these-filters', 'No devices match these filters'),
+                    message: translate('fleetops-js.clear-the-current-search-and-filters-to', 'Clear the current search and filters to return to the synced device inventory.'),
                     primaryText: 'Clear filters',
                     primaryIcon: 'filter',
                     primaryAction: this.clearFilters,
@@ -137,8 +138,11 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
                 return {
                     tone: 'info',
                     icon: 'rotate',
-                    title: 'Device sync is running',
-                    message: 'Devices are being fetched from the provider. Refresh this tab when the sync job finishes.',
+                    title: translate('fleetops-js.device-sync-is-running', 'Device sync is running'),
+                    message: translate(
+                        'fleetops-js.devices-are-being-fetched-from-the-provider',
+                        'Devices are being fetched from the provider. Refresh this tab when the sync job finishes.'
+                    ),
                     primaryText: 'Refresh',
                     primaryIcon: 'refresh',
                     primaryAction: this.refresh,
@@ -147,8 +151,11 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
                 return {
                     tone: 'warning',
                     icon: 'satellite-dish',
-                    title: 'No device sync has run yet',
-                    message: 'Sync devices from this provider connection to build the inventory and start vehicle attachment.',
+                    title: translate('fleetops-js.no-device-sync-has-run-yet', 'No device sync has run yet'),
+                    message: translate(
+                        'fleetops-js.sync-devices-from-this-provider-connection-to',
+                        'Sync devices from this provider connection to build the inventory and start vehicle attachment.'
+                    ),
                     primaryText: 'Sync Devices',
                     primaryIcon: 'satellite-dish',
                     primaryAction: this.startDeviceSync,
@@ -160,15 +167,21 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
                 return {
                     tone: 'info',
                     icon: 'microchip',
-                    title: 'Provider returned no devices',
-                    message: 'The connection synced successfully, but the provider did not return device inventory for these credentials.',
+                    title: translate('fleetops-js.provider-returned-no-devices', 'Provider returned no devices'),
+                    message: translate(
+                        'fleetops-js.the-connection-synced-successfully-but-the-provi',
+                        'The connection synced successfully, but the provider did not return device inventory for these credentials.'
+                    ),
                     primaryText: 'Sync Again',
                     primaryIcon: 'refresh',
                     primaryAction: this.startDeviceSync,
                     secondaryText: 'Test Connection',
                     secondaryIcon: 'plug',
                     secondaryAction: this.openConnectionTestDialog,
-                    note: 'Check provider permissions and account scope if devices exist in the provider dashboard.',
+                    note: translate(
+                        'fleetops-js.check-provider-permissions-and-account-scope-if',
+                        'Check provider permissions and account scope if devices exist in the provider dashboard.'
+                    ),
                 };
             default:
                 return null;
@@ -177,10 +190,15 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
 
     get metrics() {
         return [
-            { label: 'Synced devices', value: this.totalDevices, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
-            { label: 'Online', value: this.onlineDevicesCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
-            { label: 'Unattached', value: this.unattachedDevicesCount, icon: 'link-slash', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
-            { label: 'Offline / unknown', value: this.offlineDevicesCount, icon: 'power-off', accentClass: 'fleetops-connectivity-kpi-accent-rose' },
+            { label: translate('fleetops-js.synced-devices', 'Synced devices'), value: this.totalDevices, icon: 'microchip', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
+            { label: translate('fleetops-js.online', 'Online'), value: this.onlineDevicesCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
+            { label: translate('fleetops-js.unattached', 'Unattached'), value: this.unattachedDevicesCount, icon: 'link-slash', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
+            {
+                label: translate('fleetops-js.offline-unknown', 'Offline / unknown'),
+                value: this.offlineDevicesCount,
+                icon: 'power-off',
+                accentClass: 'fleetops-connectivity-kpi-accent-rose',
+            },
         ];
     }
 
@@ -198,19 +216,19 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
             {
                 icon: 'ellipsis-h',
                 prefix: 'fas',
-                helpText: 'Actions',
+                helpText: translate('fleetops-js.actions', 'Actions'),
                 type: 'primary',
                 size: 'sm',
                 triggerClass: 'fleetops-telematics-action-button',
                 items: [
                     {
                         icon: 'satellite-dish',
-                        text: 'Sync Devices',
+                        text: translate('fleetops-js.sync-devices', 'Sync Devices'),
                         onClick: this.startDeviceSync,
                     },
                     {
                         icon: 'link',
-                        text: 'Attach Unassigned',
+                        text: translate('fleetops-js.attach-unassigned', 'Attach Unassigned'),
                         onClick: this.openAttachmentsForUnassigned,
                     },
                 ],
@@ -257,10 +275,10 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
 
     @action openConnectionTestDialog() {
         this.modalsManager.show('modals/telematic-connection-diagnostics', {
-            title: 'Test Connection',
-            acceptButtonText: 'Run Test',
+            title: translate('fleetops-js.test-connection', 'Test Connection'),
+            acceptButtonText: translate('fleetops-js.run-test', 'Run Test'),
             acceptButtonIcon: 'plug',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             telematic: this.telematic,
             onTested: () => this.hostRouter.refresh(),
         });
@@ -402,7 +420,7 @@ export default class ConnectivityTelematicsDetailsDevicesController extends Cont
     @task *syncDevices() {
         try {
             yield this.fetch.post(`telematics/${this.telematic.id}/discover`);
-            this.notifications.success('Device sync queued.');
+            this.notifications.success(translate('fleetops-js.device-sync-queued', 'Device sync queued.'));
             yield this.hostRouter.refresh();
         } catch (error) {
             this.notifications.serverError(error);

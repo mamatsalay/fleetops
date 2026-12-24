@@ -1,5 +1,6 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsCustomFieldsController extends Controller {
     @service intl;
@@ -8,13 +9,13 @@ export default class SettingsCustomFieldsController extends Controller {
             {
                 model: 'driver',
                 type: 'fleet-ops:driver',
-                label: 'Driver',
+                label: translate('fleetops-js.driver', 'Driver'),
                 groups: [],
             },
             {
                 model: 'vehicle',
                 type: 'fleet-ops:vehicle',
-                label: 'Vehicle',
+                label: translate('fleetops-js.vehicle', 'Vehicle'),
                 groups: [],
             },
             {
@@ -26,43 +27,43 @@ export default class SettingsCustomFieldsController extends Controller {
             {
                 model: 'contact',
                 type: 'fleet-ops:contact',
-                label: 'Contact',
+                label: translate('fleetops-js.contact', 'Contact'),
                 groups: [],
             },
             {
                 model: 'vendor',
                 type: 'fleet-ops:vendor',
-                label: 'Vendor',
+                label: translate('fleetops-js.vendor', 'Vendor'),
                 groups: [],
             },
             {
                 model: 'place',
                 type: 'fleet-ops:place',
-                label: 'Place',
+                label: translate('fleetops-js.place', 'Place'),
                 groups: [],
             },
             {
                 model: 'entity',
                 type: 'fleet-ops:entity',
-                label: 'Entity',
+                label: translate('fleetops-js.entity', 'Entity'),
                 groups: [],
             },
             {
                 model: 'fleet',
                 type: 'fleet-ops:fleet',
-                label: 'Fleet',
+                label: translate('fleetops-js.fleet', 'Fleet'),
                 groups: [],
             },
             {
                 model: 'issue',
                 type: 'fleet-ops:issue',
-                label: 'Issue',
+                label: translate('fleetops-js.issue', 'Issue'),
                 groups: [],
             },
             {
                 model: 'fuel-report',
                 type: 'fleet-ops:fuel-report',
-                label: 'Fuel Report',
+                label: translate('fleetops-js.fuel-report', 'Fuel Report'),
                 groups: [],
             },
         ];

@@ -2,18 +2,54 @@ import Controller from '@ember/controller';
 import { action, get } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const severityOptions = [
-    { label: 'Info', value: 'info' },
-    { label: 'Warning', value: 'warning' },
-    { label: 'Error', value: 'error' },
-    { label: 'Critical', value: 'critical' },
-    { label: 'High', value: 'high' },
+    {
+        get label() {
+            return translate('fleetops-js.info', 'Info');
+        },
+        value: 'info',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.warning', 'Warning');
+        },
+        value: 'warning',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.error', 'Error');
+        },
+        value: 'error',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.critical', 'Critical');
+        },
+        value: 'critical',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.high', 'High');
+        },
+        value: 'high',
+    },
 ];
 
 const processedOptions = [
-    { label: 'Processed', value: 'processed' },
-    { label: 'Unprocessed', value: 'unprocessed' },
+    {
+        get label() {
+            return translate('fleetops-js.processed', 'Processed');
+        },
+        value: 'processed',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.unprocessed', 'Unprocessed');
+        },
+        value: 'unprocessed',
+    },
 ];
 
 function eventDevice(event) {
@@ -123,7 +159,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         {
             id: 'event-type',
             sticky: true,
-            label: 'Event',
+            label: translate('fleetops-js.event', 'Event'),
             valuePath: 'event_type',
             cellComponent: 'table/cell/anchor',
             cellClassNames: 'uppercase',
@@ -137,7 +173,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'device-display-name',
-            label: 'Device',
+            label: translate('fleetops-js.device', 'Device'),
             valuePath: 'device.displayName',
             cellComponent: 'cell/device-identity',
             resourcePath: eventDevice,
@@ -154,7 +190,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'provider',
-            label: 'Provider',
+            label: translate('fleetops-js.provider', 'Provider'),
             valuePath: 'provider',
             cellComponent: 'cell/telematic-identity',
             resourcePath: eventTelematic,
@@ -170,7 +206,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'severity',
-            label: 'Severity',
+            label: translate('fleetops-js.severity', 'Severity'),
             valuePath: 'severity',
             cellComponent: 'table/cell/status',
             resizable: true,
@@ -184,14 +220,14 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'message',
-            label: 'Message',
+            label: translate('fleetops-js.message', 'Message'),
             valuePath: 'message',
             resizable: true,
             sortable: false,
         },
         {
             id: 'code',
-            label: 'Code',
+            label: translate('fleetops-js.code', 'Code'),
             valuePath: 'code',
             resizable: true,
             sortable: true,
@@ -209,7 +245,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'protocol',
-            label: 'Protocol',
+            label: translate('fleetops-js.protocol', 'Protocol'),
             valuePath: 'protocol',
             hidden: true,
             resizable: true,
@@ -217,7 +253,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'state',
-            label: 'State',
+            label: translate('fleetops-js.state', 'State'),
             valuePath: 'state',
             hidden: true,
             resizable: true,
@@ -225,7 +261,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'processed-at',
-            label: 'Processed',
+            label: translate('fleetops-js.processed', 'Processed'),
             valuePath: 'processedAt',
             sortParam: 'processed_at',
             resizable: true,
@@ -239,7 +275,7 @@ export default class ConnectivityEventsIndexController extends Controller {
         },
         {
             id: 'occurred-at',
-            label: 'Occurred',
+            label: translate('fleetops-js.occurred', 'Occurred'),
             valuePath: 'occurredAt',
             sortParam: 'occurred_at',
             resizable: true,
@@ -292,7 +328,7 @@ export default class ConnectivityEventsIndexController extends Controller {
                 },
                 {
                     id: 'mark-processed',
-                    label: 'Mark processed',
+                    label: translate('fleetops-js.mark-processed', 'Mark processed'),
                     fn: this.markProcessed,
                     permission: 'fleet-ops update device-event',
                 },

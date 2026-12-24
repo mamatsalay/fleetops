@@ -19,6 +19,7 @@ import bareRoute from '../../../../utils/bare-route';
 import layoutMarkerCaptions from '../../../../utils/marker-captions';
 import { MAP_OBSTACLES } from '../../../../services/map-manager';
 import { trackingPath } from '../../../../components/tracking-page';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** The order window's width on the canvas (V1), and that of a fly-out beside it with the gaps. */
 const ORDER_SHEET_WIDTH = 460;
@@ -116,7 +117,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
         }
         const current = this.hostRouter.currentRouteName;
         if (current === `${ORDER_DETAILS_ROUTE}.activity`) {
-            return { key: 'activity', label: 'Activity' };
+            return { key: 'activity', label: translate('fleetops-js.activity', 'Activity') };
         }
         if (current !== `${ORDER_DETAILS_ROUTE}.virtual`) {
             return null;
@@ -192,7 +193,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
     @action async orderSaved(told) {
         await this.refreshDetails();
         this.endOrderEdit();
-        this.say({ title: 'Changes saved.', text: told ?? null });
+        this.say({ title: translate('fleetops-js.changes-saved', 'Changes saved.'), text: told ?? null });
     }
 
     @action openNewOrder() {
@@ -216,7 +217,11 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
         await this.refreshDetails();
         this.endRouteEdit();
         const driver = model.driver_assigned?.name;
-        this.say({ title: 'Route saved.', text: driver ? `${driver} has the new route.` : null, undo: () => this.orderActions.putRoute(model, input) });
+        this.say({
+            title: translate('fleetops-js.route-saved', 'Route saved.'),
+            text: driver ? translate('fleetops-js.driver-has-the-new-route', '{driver} has the new route.', { driver }) : null,
+            undo: () => this.orderActions.putRoute(model, input),
+        });
     }
 
     /** Says what was just done above the stops, with the way back from it. */
@@ -489,7 +494,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                 // Pass the order explicitly: without it the link's href is generated from whatever
                 // transition is in flight, and leaving for a shallower route throws in the router.
                 model: this.model?.public_id,
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
                 icon: 'folder-open',
             },
             // K1: on the canvas, the order's changes and comments in one feed.
@@ -498,7 +503,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                       {
                           route: 'operations.orders.index.details.activity',
                           model: this.model?.public_id,
-                          label: 'Activity',
+                          label: translate('fleetops-js.activity', 'Activity'),
                           icon: 'comments',
                       },
                   ]
@@ -543,7 +548,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                       type: 'primary',
                       size: 'sm',
                       icon: 'user-plus',
-                      text: 'Assign driver',
+                      text: translate('fleetops-js.assign-driver', 'Assign driver'),
                       permission: 'fleet-ops assign-driver-for order',
                       onClick: () => this.showFlyout('assign:driver'),
                   }
@@ -566,7 +571,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                       type: hasFirst ? undefined : 'primary',
                       size: 'sm',
                       icon: 'wave-square',
-                      text: 'Update activity',
+                      text: translate('fleetops-js.update-activity', 'Update activity'),
                       disabled: this.model.status === 'canceled',
                       permission: 'fleet-ops update order',
                       onClick: () => this.updateActivity(),
@@ -577,7 +582,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                       id: 'edit-order-details',
                       size: 'sm',
                       icon: 'pencil',
-                      text: this.orderPresentation.sheetFor(this.model)?.labels?.edit ?? 'Edit',
+                      text: this.orderPresentation.sheetFor(this.model)?.labels?.edit ?? translate('fleetops-js.edit', 'Edit'),
                       disabled: this.isClosed && Boolean(this.orderPresentation.profileFor(this.model)),
                       permission: 'fleet-ops update order',
                       onClick: this.editOrder,
@@ -589,7 +594,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                       id: 'view-label',
                       size: 'sm',
                       icon: 'print',
-                      text: 'Label',
+                      text: translate('fleetops-js.label', 'Label'),
                       permission: 'fleet-ops view order',
                       onClick: () => this.orderActions.viewLabel(this.model),
                   }
@@ -600,7 +605,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                         ? null
                         : {
                               id: 'edit-order-details',
-                              text: 'Edit details',
+                              text: translate('fleetops-js.edit-details', 'Edit details'),
                               icon: 'pencil',
                               disabled: this.isClosed,
                               permission: 'fleet-ops update order',
@@ -610,7 +615,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                         ? null
                         : {
                               id: 'update-activity',
-                              text: 'Update activity',
+                              text: translate('fleetops-js.update-activity', 'Update activity'),
                               icon: 'signal',
                               disabled: this.isClosed,
                               permission: 'fleet-ops update order',
@@ -624,7 +629,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                     ...canvasItems.driver,
                     {
                         id: this.model.has_driver_assigned ? 'unassign-driver' : 'assign-driver',
-                        text: this.model.has_driver_assigned ? 'Unassign driver' : 'Assign driver',
+                        text: this.model.has_driver_assigned ? translate('fleetops-js.unassign-driver', 'Unassign driver') : translate('fleetops-js.assign-driver', 'Assign driver'),
                         icon: this.model.has_driver_assigned ? 'user-xmark' : 'edit',
                         permission: 'fleet-ops assign-driver-for order',
                         disabled: this.model.has_driver_assigned ? !this.model.hasActiveStatus || !this.model.driver_assigned : !this.model.hasActiveStatus,
@@ -640,7 +645,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                     this.orderActions.canOfferAgain(this.model)
                         ? {
                               id: 'offer-again',
-                              text: 'Offer again',
+                              text: translate('fleetops-js.offer-again', 'Offer again'),
                               icon: 'arrows-rotate',
                               permission: 'fleet-ops dispatch order',
                               fn: () => this.orderActions.offerAgain(this.model),
@@ -651,7 +656,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                         ? null
                         : {
                               id: 'view-label',
-                              text: 'View order label',
+                              text: translate('fleetops-js.view-order-label', 'View order label'),
                               icon: 'file-invoice',
                               permission: 'fleet-ops view order',
                               fn: () => this.orderActions.viewLabel(this.model),
@@ -662,13 +667,13 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                     },
                     {
                         id: 'listen-to-socket-channel',
-                        text: 'Listen to socket channel',
+                        text: translate('fleetops-js.listen-to-socket-channel', 'Listen to socket channel'),
                         icon: 'headphones',
                         fn: () => this.hostRouter.transitionTo('console.developers.sockets.view', `order.${this.model.public_id}`),
                     },
                     {
                         id: 'view-metadata',
-                        text: 'View metadata',
+                        text: translate('fleetops-js.view-metadata', 'View metadata'),
                         icon: 'table',
                         fn: () => this.orderActions.viewMetadata(this.model),
                     },
@@ -677,7 +682,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                     },
                     {
                         id: 'cancel',
-                        text: 'Cancel order',
+                        text: translate('fleetops-js.cancel-order', 'Cancel order'),
                         icon: 'ban',
                         class: 'text-danger',
                         disabled: this.isClosed,
@@ -686,7 +691,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
                     },
                     {
                         id: 'delete',
-                        text: 'Delete order',
+                        text: translate('fleetops-js.delete-order', 'Delete order'),
                         icon: 'trash',
                         class: 'text-danger',
                         permission: 'fleet-ops delete order',
@@ -728,14 +733,14 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
             route: [
                 ...when(open, {
                     id: 'edit-route',
-                    text: 'Edit route',
+                    text: translate('fleetops-js.edit-route', 'Edit route'),
                     icon: 'route',
                     permission: 'fleet-ops update order',
                     fn: () => this.editRoute(),
                 }),
                 ...when(open && new OrderDispatch(order).stops.length > 2, {
                     id: 'optimize-route',
-                    text: 'Optimize route',
+                    text: translate('fleetops-js.optimize-route', 'Optimize route'),
                     icon: 'wand-magic-sparkles',
                     permission: 'fleet-ops optimize order',
                     fn: () => this.optimizeRoute(),
@@ -744,21 +749,21 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
             ],
             driver: when(open && order.has_driver_assigned, {
                 id: 'reassign-driver',
-                text: 'Reassign driver',
+                text: translate('fleetops-js.reassign-driver', 'Reassign driver'),
                 icon: 'user-pen',
                 permission: 'fleet-ops assign-driver-for order',
                 fn: () => this.showFlyout('assign:driver'),
             }),
             manifest: when(open, {
                 id: 'manifest',
-                text: 'Add to a manifest',
+                text: translate('fleetops-js.add-to-a-manifest', 'Add to a manifest'),
                 icon: 'clipboard-list',
                 permission: 'fleet-ops assign-driver-for order',
                 fn: () => this.showFlyout('manifest'),
             }),
             ping: when(open && hasDriver, {
                 id: 'ping-driver',
-                text: 'Ping app',
+                text: translate('fleetops-js.ping-app', 'Ping app'),
                 icon: 'bell',
                 disabled: this.pingDriver.isRunning,
                 fn: () => this.pingDriver.perform(),
@@ -766,7 +771,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
             divider: [{ separator: true }],
             share: when(Boolean(order.tracking), {
                 id: 'tracking-link',
-                text: 'Copy tracking link',
+                text: translate('fleetops-js.copy-tracking-link', 'Copy tracking link'),
                 icon: 'link',
                 fn: () => this.copyTrackingLink(),
             }),
@@ -776,9 +781,9 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
     @task *pingDriver() {
         try {
             yield this.fetch.post(`orders/${this.model.id}/ping-driver`);
-            this.notifications.success('Driver app ping sent.');
+            this.notifications.success(translate('fleetops-js.driver-app-ping-sent', 'Driver app ping sent.'));
         } catch (error) {
-            this.notifications.error(error?.message ?? 'Unable to ping the driver app.');
+            this.notifications.error(error?.message ?? translate('fleetops-js.unable-to-ping-the-driver-app', 'Unable to ping the driver app.'));
         }
     }
 
@@ -786,7 +791,7 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
         const url = `${window.location.origin}${trackingPath(null, this.model.tracking)}`;
         try {
             await navigator.clipboard.writeText(url);
-            this.notifications.success('Tracking link copied.');
+            this.notifications.success(translate('fleetops-js.tracking-link-copied', 'Tracking link copied.'));
         } catch {
             this.notifications.info(url);
         }

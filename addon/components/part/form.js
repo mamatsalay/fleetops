@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Maps a user-facing polymorphic type string to the Ember Data model name
@@ -46,8 +47,8 @@ export default class PartFormComponent extends Component {
      * Each entry has a `value` (stored on the model) and a `label` (displayed in the UI).
      */
     assetTypeOptions = [
-        { value: 'fleet-ops:vehicle', label: 'Vehicle' },
-        { value: 'fleet-ops:equipment', label: 'Equipment' },
+        { value: 'fleet-ops:vehicle', label: translate('fleetops-js.vehicle', 'Vehicle') },
+        { value: 'fleet-ops:equipment', label: translate('fleetops-js.equipment', 'Equipment') },
     ];
 
     /** Derived Ember Data model name for the currently selected asset type. */

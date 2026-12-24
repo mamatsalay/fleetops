@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetOnTimeDeliveryComponent extends Component {
     static widgetId = 'fleet-ops-on-time-delivery-widget';
@@ -72,7 +73,7 @@ export default class WidgetOnTimeDeliveryComponent extends Component {
             this.data = yield this.fetch.get('fleet-ops/analytics/on-time-delivery', { period: this.args.metricPeriod ?? '30d' });
             this.error = null;
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load on-time delivery';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-on-time-delivery', 'Failed to load on-time delivery');
         }
     }
 }

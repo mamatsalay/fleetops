@@ -4,6 +4,7 @@ import relationValue from '../../../utils/relation-value';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import fleetOpsOptions from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementIssuesIndexController extends Controller {
     @service issueActions;
@@ -132,7 +133,7 @@ export default class ManagementIssuesIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: fleetOpsOptions('issueTypes'),
-                placeholder: 'Select issue type',
+                placeholder: translate('fleetops-js.select-issue-type', 'Select issue type'),
             },
             {
                 id: 'category',
@@ -146,7 +147,7 @@ export default class ManagementIssuesIndexController extends Controller {
                 filterOptionLabel: 'label',
                 filterOptionValue: 'value',
                 filterOptions: fleetOpsOptions('issueCategories'),
-                placeholder: 'Select issue category',
+                placeholder: translate('fleetops-js.select-issue-category', 'Select issue category'),
             },
             {
                 id: 'reporter-name',

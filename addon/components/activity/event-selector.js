@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import getWithDefault from '@fleetbase/ember-core/utils/get-with-default';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ActivityEventSelectorComponent extends Component {
     @service intl;
@@ -25,33 +26,45 @@ export default class ActivityEventSelectorComponent extends Component {
         return {
             'order.dispatched': {
                 name: 'order.dispatched',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.dispatched') ?? 'Triggers when an order is successfully dispatched.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.dispatched') ??
+                    translate('fleetops-js.triggers-when-an-order-is-successfully-dispatche', 'Triggers when an order is successfully dispatched.'),
             },
             'order.failed': {
                 name: 'order.failed',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.failed') ?? 'Triggers when an order fails due to an error or exception.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.failed') ??
+                    translate('fleetops-js.triggers-when-an-order-fails-due-to', 'Triggers when an order fails due to an error or exception.'),
             },
             'order.canceled': {
                 name: 'order.canceled',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.canceled') ?? 'Triggers when an order is canceled by a user, driver, or system process.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.canceled') ??
+                    translate('fleetops-js.triggers-when-an-order-is-canceled-by', 'Triggers when an order is canceled by a user, driver, or system process.'),
             },
             'order.completed': {
                 name: 'order.completed',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.completed') ?? 'Triggers when an order is completed by a driver, or system process.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.completed') ??
+                    translate('fleetops-js.triggers-when-an-order-is-completed-by', 'Triggers when an order is completed by a driver, or system process.'),
             },
             'order.delivery_attempt_failed': {
                 name: 'order.delivery_attempt_failed',
                 description:
                     this.intl?.t?.('activity.form.event-selector.events.order.delivery_attempt_failed') ??
-                    'Triggers when a driver could not deliver an order and recorded a failed delivery attempt.',
+                    translate('fleetops-js.triggers-when-a-driver-could-not-deliver', 'Triggers when a driver could not deliver an order and recorded a failed delivery attempt.'),
             },
             'order.returning': {
                 name: 'order.returning',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.returning') ?? 'Triggers when the parcel of a failed delivery is going back to the depot.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.returning') ??
+                    translate('fleetops-js.triggers-when-the-parcel-of-a-failed', 'Triggers when the parcel of a failed delivery is going back to the depot.'),
             },
             'order.returned': {
                 name: 'order.returned',
-                description: this.intl?.t?.('activity.form.event-selector.events.order.returned') ?? 'Triggers when the parcel of a failed delivery was handed in at the depot.',
+                description:
+                    this.intl?.t?.('activity.form.event-selector.events.order.returned') ??
+                    translate('fleetops-js.triggers-when-the-parcel-of-a-failed-2', 'Triggers when the parcel of a failed delivery was handed in at the depot.'),
             },
         };
     }

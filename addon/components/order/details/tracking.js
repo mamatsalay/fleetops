@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderDetailsTrackingComponent extends Component {
     @service orderActions;
@@ -110,19 +111,22 @@ export default class OrderDetailsTrackingComponent extends Component {
 
     get defaultLifecycleMessage() {
         if (this.statusCode === 'completed') {
-            return 'Order has been completed.';
+            return translate('fleetops-js.order-has-been-completed', 'Order has been completed.');
         }
 
         if (this.statusCode === 'canceled') {
-            return 'Order has been canceled.';
+            return translate('fleetops-js.order-has-been-canceled', 'Order has been canceled.');
         }
 
         if (this.isDispatchedLifecycle) {
-            return 'Order has been dispatched. Estimated start is based on the assigned driver route to the first stop.';
+            return translate(
+                'fleetops-js.order-has-been-dispatched-estimated-start-is',
+                'Order has been dispatched. Estimated start is based on the assigned driver route to the first stop.'
+            );
         }
 
         if (this.isPreStartLifecycle) {
-            return 'Live ETA will begin once the order is started.';
+            return translate('fleetops-js.live-eta-will-begin-once-the-order', 'Live ETA will begin once the order is started.');
         }
 
         return null;
@@ -131,14 +135,14 @@ export default class OrderDetailsTrackingComponent extends Component {
     get lifecycleMessageTitle() {
         switch (this.lifecycleMode) {
             case 'completed':
-                return 'Order completed';
+                return translate('fleetops-js.order-completed', 'Order completed');
             case 'canceled':
-                return 'Order canceled';
+                return translate('fleetops-js.order-canceled-2', 'Order canceled');
             case 'dispatched':
-                return 'Order dispatched';
+                return translate('fleetops-js.order-dispatched', 'Order dispatched');
             case 'pre_start':
             case 'created':
-                return 'Tracking pending start';
+                return translate('fleetops-js.tracking-pending-start', 'Tracking pending start');
             default:
                 return null;
         }
@@ -193,14 +197,14 @@ export default class OrderDetailsTrackingComponent extends Component {
 
     get smartAdjustedEtaUnavailableLabel() {
         if (this.driverSignal === 'Unassigned') {
-            return 'Pending driver assignment';
+            return translate('fleetops-js.pending-driver-assignment', 'Pending driver assignment');
         }
 
         if (this.driverSignal === 'Missing' || this.driverSignal === 'Stale') {
-            return 'Pending GPS fix';
+            return translate('fleetops-js.pending-gps-fix', 'Pending GPS fix');
         }
 
-        return 'Pending start';
+        return translate('fleetops-js.pending-start', 'Pending start');
     }
 
     get hasCompletionEta() {
@@ -238,15 +242,15 @@ export default class OrderDetailsTrackingComponent extends Component {
     get driverStatusLabel() {
         switch (this.driverSignal) {
             case 'Live':
-                return 'Driver live';
+                return translate('fleetops-js.driver-live', 'Driver live');
             case 'Stale':
-                return 'Driver stale';
+                return translate('fleetops-js.driver-stale', 'Driver stale');
             case 'Missing':
-                return 'Driver missing GPS';
+                return translate('fleetops-js.driver-missing-gps', 'Driver missing GPS');
             case 'Unassigned':
-                return 'No driver assigned';
+                return translate('fleetops-js.no-driver-assigned', 'No driver assigned');
             default:
-                return 'Driver offline';
+                return translate('fleetops-js.driver-offline', 'Driver offline');
         }
     }
 
@@ -359,7 +363,10 @@ export default class OrderDetailsTrackingComponent extends Component {
             return 'NOW HEADING TO';
         }
 
-        return `NOW HEADING TO - STOP ${this.activeStopIndex} OF ${this.totalStops}`;
+        return translate('fleetops-js.now-heading-to-stop-activestopindex-of-totalstop', 'NOW HEADING TO - STOP {activeStopIndex} OF {totalStops}', {
+            activeStopIndex: this.activeStopIndex,
+            totalStops: this.totalStops,
+        });
     }
 
     get activeStopMarkerLabel() {
@@ -417,19 +424,19 @@ export default class OrderDetailsTrackingComponent extends Component {
 
     get reportedEtaWarning() {
         if (!this.isReportedEtaUntrusted) {
-            return 'Reported from existing route data';
+            return translate('fleetops-js.reported-from-existing-route-data', 'Reported from existing route data');
         }
 
-        return this.operatorWarning ?? 'Reported ETA may not reflect the latest tracking signal.';
+        return this.operatorWarning ?? translate('fleetops-js.reported-eta-may-not-reflect-the-latest', 'Reported ETA may not reflect the latest tracking signal.');
     }
 
     get etaUnavailableLabel() {
         if (this.driverSignal === 'Unassigned') {
-            return 'Pending driver assignment';
+            return translate('fleetops-js.pending-driver-assignment', 'Pending driver assignment');
         }
 
         if (this.driverSignal === 'Missing' || this.driverSignal === 'Stale') {
-            return 'Pending GPS fix';
+            return translate('fleetops-js.pending-gps-fix', 'Pending GPS fix');
         }
 
         return '-';
@@ -438,13 +445,13 @@ export default class OrderDetailsTrackingComponent extends Component {
     get operatorWarningTitle() {
         switch (this.driverSignal) {
             case 'Unassigned':
-                return 'No driver assigned';
+                return translate('fleetops-js.no-driver-assigned', 'No driver assigned');
             case 'Missing':
-                return 'Pending GPS fix';
+                return translate('fleetops-js.pending-gps-fix', 'Pending GPS fix');
             case 'Stale':
-                return 'Stale driver location';
+                return translate('fleetops-js.stale-driver-location', 'Stale driver location');
             default:
-                return 'Tracking estimate warning';
+                return translate('fleetops-js.tracking-estimate-warning', 'Tracking estimate warning');
         }
     }
 
@@ -461,7 +468,7 @@ export default class OrderDetailsTrackingComponent extends Component {
     }
 
     get diagnosticsSummaryLabel() {
-        return this.warningsCount === 1 ? '1 warning' : `${this.warningsCount} warnings`;
+        return this.warningsCount === 1 ? '1 warning' : translate('fleetops-js.warningscount-warnings', '{warningsCount} warnings', { warningsCount: this.warningsCount });
     }
 
     get totalProgressPercentage() {
@@ -529,12 +536,12 @@ export default class OrderDetailsTrackingComponent extends Component {
         }
 
         return [
-            { label: 'Provider', value: this.humanize(trackerData.provider) },
-            { label: 'Fallback', value: trackerData.fallback_provider ? this.humanize(trackerData.fallback_provider) : 'No' },
-            { label: 'Traffic aware', value: trackerData.options?.traffic_enabled ? 'Yes' : 'No' },
-            { label: 'Confidence', value: this.confidenceLabel },
-            { label: 'Driver signal', value: this.driverSignal },
-            { label: 'Warnings', value: String((trackerData.warnings ?? []).length) },
+            { label: translate('fleetops-js.provider', 'Provider'), value: this.humanize(trackerData.provider) },
+            { label: translate('fleetops-js.fallback', 'Fallback'), value: trackerData.fallback_provider ? this.humanize(trackerData.fallback_provider) : 'No' },
+            { label: translate('fleetops-js.traffic-aware', 'Traffic aware'), value: trackerData.options?.traffic_enabled ? 'Yes' : 'No' },
+            { label: translate('fleetops-js.confidence', 'Confidence'), value: this.confidenceLabel },
+            { label: translate('fleetops-js.driver-signal', 'Driver signal'), value: this.driverSignal },
+            { label: translate('fleetops-js.warnings', 'Warnings'), value: String((trackerData.warnings ?? []).length) },
         ];
     }
 
@@ -550,27 +557,31 @@ export default class OrderDetailsTrackingComponent extends Component {
         }
 
         if (!this.hasAssignedDriver) {
-            return 'Assign a driver to start live tracking and improve ETA accuracy.';
+            return translate('fleetops-js.assign-a-driver-to-start-live-tracking', 'Assign a driver to start live tracking and improve ETA accuracy.');
         }
 
         if (!trackerData?.driver?.location) {
-            return 'Driver location is missing, so ETA accuracy may be limited.';
+            return translate('fleetops-js.driver-location-is-missing-so-eta-accuracy', 'Driver location is missing, so ETA accuracy may be limited.');
         }
 
         if (trackerData?.insights?.is_location_stale) {
-            return 'Driver location is stale. ETA may not reflect the latest movement.';
+            return translate('fleetops-js.driver-location-is-stale-eta-may-not', 'Driver location is stale. ETA may not reflect the latest movement.');
         }
 
         if (trackerData.fallback_provider) {
-            return `Using ${this.humanize(trackerData.fallback_provider)} fallback because the preferred tracking provider was unavailable.`;
+            return translate('fleetops-js.using-humanize-fallback-because-the-preferred-tr', 'Using {humanize} fallback because the preferred tracking provider was unavailable.', {
+                humanize: this.humanize(trackerData.fallback_provider),
+            });
         }
 
         if (trackerData.confidence && trackerData.confidence !== 'high') {
-            return `${this.humanize(trackerData.confidence)} confidence ETA. Treat the estimate as directional.`;
+            return translate('fleetops-js.humanize-confidence-eta-treat-the-estimate-as', '{humanize} confidence ETA. Treat the estimate as directional.', {
+                humanize: this.humanize(trackerData.confidence),
+            });
         }
 
         if ((trackerData.warnings ?? []).some((warning) => String(warning).startsWith('provider_failed'))) {
-            return 'Tracking provider returned an error. Showing the best available estimate.';
+            return translate('fleetops-js.tracking-provider-returned-an-error-showing-the', 'Tracking provider returned an error. Showing the best available estimate.');
         }
 
         return null;
@@ -617,9 +628,9 @@ export default class OrderDetailsTrackingComponent extends Component {
 
         try {
             yield this.fetch.post(`orders/${order.id}/ping-driver`);
-            this.notifications.success('Driver app ping sent.');
+            this.notifications.success(translate('fleetops-js.driver-app-ping-sent', 'Driver app ping sent.'));
         } catch (err) {
-            this.notifications.error(err.message ?? 'Unable to ping driver app.');
+            this.notifications.error(err.message ?? translate('fleetops-js.unable-to-ping-driver-app', 'Unable to ping driver app.'));
         }
     }
 }

@@ -7,6 +7,7 @@ import { task } from 'ember-concurrency';
 import { isArray } from '@ember/array';
 import { startOfWeek, endOfWeek, format } from 'date-fns';
 import calculateMapDrawerDropdownPosition from '../../../utils/map-drawer-dropdown-position';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MapDrawerDeviceEventListingComponent extends Component {
     @service store;
@@ -24,7 +25,7 @@ export default class MapDrawerDeviceEventListingComponent extends Component {
     get columns() {
         return [
             {
-                label: 'Event',
+                label: translate('fleetops-js.event', 'Event'),
                 valuePath: 'event_type',
                 cellComponent: 'table/cell/anchor',
                 cellClassNames: 'uppercase',
@@ -37,7 +38,7 @@ export default class MapDrawerDeviceEventListingComponent extends Component {
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Device',
+                label: translate('fleetops-js.device', 'Device'),
                 valuePath: 'device.displayName',
                 cellComponent: 'cell/device-identity',
                 resourcePath: (event) => relationValue(event, 'device'),
@@ -52,7 +53,7 @@ export default class MapDrawerDeviceEventListingComponent extends Component {
                 model: 'device',
             },
             {
-                label: 'Provider',
+                label: translate('fleetops-js.provider', 'Provider'),
                 valuePath: 'provider',
                 resizable: true,
                 sortable: true,
@@ -61,7 +62,7 @@ export default class MapDrawerDeviceEventListingComponent extends Component {
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Severity',
+                label: translate('fleetops-js.severity', 'Severity'),
                 valuePath: 'severity',
                 resizable: true,
                 sortable: true,
@@ -77,21 +78,21 @@ export default class MapDrawerDeviceEventListingComponent extends Component {
                 sortable: true,
             },
             {
-                label: 'Protocol',
+                label: translate('fleetops-js.protocol', 'Protocol'),
                 valuePath: 'protocol',
                 hidden: true,
                 resizable: true,
                 sortable: true,
             },
             {
-                label: 'State',
+                label: translate('fleetops-js.state', 'State'),
                 valuePath: 'state',
                 hidden: true,
                 resizable: true,
                 sortable: true,
             },
             {
-                label: 'Code',
+                label: translate('fleetops-js.code', 'Code'),
                 valuePath: 'code',
                 resizable: true,
                 sortable: true,

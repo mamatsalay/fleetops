@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Component class for managing the details of an order configuration.
@@ -128,7 +129,7 @@ export default class OrderConfigManagerDetailsComponent extends Component {
     @task *deleteConfig() {
         try {
             yield this.config.destroyRecord();
-            this.notifications.success(`Order config ${this.config.name} was deleted.`);
+            this.notifications.success(translate('fleetops-js.order-config-config-was-deleted', 'Order config {config} was deleted.', { config: this.config.name }));
 
             if (typeof this.args.onConfigDeleted === 'function') {
                 this.args.onConfigDeleted();

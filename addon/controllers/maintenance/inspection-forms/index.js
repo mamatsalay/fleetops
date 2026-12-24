@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceInspectionFormsIndexController extends Controller {
     @service inspectionFormActions;
@@ -29,14 +30,22 @@ export default class MaintenanceInspectionFormsIndexController extends Controlle
     }
 
     get bulkActions() {
-        return [{ id: 'bulk-delete', label: 'Delete selected...', class: 'text-red-500', fn: this.inspectionFormActions.bulkDelete, permission: 'fleet-ops delete inspection-form' }];
+        return [
+            {
+                id: 'bulk-delete',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
+                class: 'text-red-500',
+                fn: this.inspectionFormActions.bulkDelete,
+                permission: 'fleet-ops delete inspection-form',
+            },
+        ];
     }
 
     get columns() {
         return [
             {
                 id: 'name',
-                label: 'Name',
+                label: translate('fleetops-js.name', 'Name'),
                 valuePath: 'name',
                 cellComponent: 'table/cell/anchor',
                 action: this.inspectionFormActions.transition.view,
@@ -49,7 +58,7 @@ export default class MaintenanceInspectionFormsIndexController extends Controlle
             },
             {
                 id: 'type',
-                label: 'Type',
+                label: translate('fleetops-js.type', 'Type'),
                 valuePath: 'type',
                 cellComponent: 'table/cell/fleet-ops-option',
                 optionsKey: 'inspectionFormTypes',
@@ -61,7 +70,7 @@ export default class MaintenanceInspectionFormsIndexController extends Controlle
             },
             {
                 id: 'status',
-                label: 'Status',
+                label: translate('fleetops-js.status', 'Status'),
                 valuePath: 'status',
                 cellComponent: 'table/cell/status',
                 resizable: true,
@@ -70,7 +79,7 @@ export default class MaintenanceInspectionFormsIndexController extends Controlle
                 filterParam: 'status',
                 filterComponent: 'filter/string',
             },
-            { id: 'item-count', label: 'Items', valuePath: 'item_count', resizable: true, sortable: false },
+            { id: 'item-count', label: translate('fleetops-js.items', 'Items'), valuePath: 'item_count', resizable: true, sortable: false },
             {
                 id: 'created-at',
                 label: this.intl.t('column.created-at'),
@@ -91,14 +100,25 @@ export default class MaintenanceInspectionFormsIndexController extends Controlle
                 cellClassNames: 'overflow-visible',
                 wrapperClass: 'flex items-center justify-end mx-2',
                 actions: [
-                    { id: 'view', label: 'View form', fn: this.inspectionFormActions.transition.view, permission: 'fleet-ops view inspection-form' },
-                    { id: 'edit', label: 'Edit form', fn: this.inspectionFormActions.transition.edit, permission: 'fleet-ops update inspection-form' },
+                    { id: 'view', label: translate('fleetops-js.view-form', 'View form'), fn: this.inspectionFormActions.transition.view, permission: 'fleet-ops view inspection-form' },
+                    { id: 'edit', label: translate('fleetops-js.edit-form', 'Edit form'), fn: this.inspectionFormActions.transition.edit, permission: 'fleet-ops update inspection-form' },
                     { separator: true },
-                    { id: 'publish', label: 'Publish', fn: this.inspectionFormActions.publish, permission: 'fleet-ops publish inspection-form' },
-                    { id: 'archive', label: 'Archive', fn: this.inspectionFormActions.archive, permission: 'fleet-ops archive inspection-form' },
-                    { id: 'generate-link', label: 'Generate inspection link', fn: this.inspectionFormActions.generateLink, permission: 'fleet-ops view inspection-form' },
+                    { id: 'publish', label: translate('fleetops-js.publish', 'Publish'), fn: this.inspectionFormActions.publish, permission: 'fleet-ops publish inspection-form' },
+                    { id: 'archive', label: translate('fleetops-js.archive', 'Archive'), fn: this.inspectionFormActions.archive, permission: 'fleet-ops archive inspection-form' },
+                    {
+                        id: 'generate-link',
+                        label: translate('fleetops-js.generate-inspection-link', 'Generate inspection link'),
+                        fn: this.inspectionFormActions.generateLink,
+                        permission: 'fleet-ops view inspection-form',
+                    },
                     { separator: true },
-                    { id: 'delete', label: 'Delete form', fn: this.inspectionFormActions.delete, class: 'text-red-500', permission: 'fleet-ops delete inspection-form' },
+                    {
+                        id: 'delete',
+                        label: translate('fleetops-js.delete-form', 'Delete form'),
+                        fn: this.inspectionFormActions.delete,
+                        class: 'text-red-500',
+                        permission: 'fleet-ops delete inspection-form',
+                    },
                 ],
                 sortable: false,
                 filterable: false,

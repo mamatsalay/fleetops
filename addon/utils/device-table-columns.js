@@ -1,17 +1,53 @@
 import { buildIdentityStub } from './identity-cell-resource';
 import relationValue from './relation-value';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const connectionStatusOptions = [
-    { label: 'Online', value: 'online' },
-    { label: 'Recently Offline', value: 'recently_offline' },
-    { label: 'Offline', value: 'offline' },
-    { label: 'Long Offline', value: 'long_offline' },
-    { label: 'Never Connected', value: 'never_connected' },
+    {
+        get label() {
+            return translate('fleetops-js.online', 'Online');
+        },
+        value: 'online',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.recently-offline', 'Recently Offline');
+        },
+        value: 'recently_offline',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.offline', 'Offline');
+        },
+        value: 'offline',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.long-offline', 'Long Offline');
+        },
+        value: 'long_offline',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.never-connected', 'Never Connected');
+        },
+        value: 'never_connected',
+    },
 ];
 
 const attachmentStateOptions = [
-    { label: 'Attached', value: 'attached' },
-    { label: 'Unattached', value: 'unattached' },
+    {
+        get label() {
+            return translate('fleetops-js.attached', 'Attached');
+        },
+        value: 'attached',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.unattached', 'Unattached');
+        },
+        value: 'unattached',
+    },
 ];
 
 export { connectionStatusOptions, attachmentStateOptions };
@@ -30,7 +66,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
     const columns = [
         {
             sticky: true,
-            label: 'Telematic Device',
+            label: translate('fleetops-js.telematic-device', 'Telematic Device'),
             valuePath: 'displayName',
             cellComponent: 'cell/device-identity',
             action: viewDevice,
@@ -43,7 +79,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
             showStatusDot: showDeviceStatus,
         },
         {
-            label: 'Connection',
+            label: translate('fleetops-js.connection', 'Connection'),
             valuePath: 'connection_status',
             cellComponent: 'table/cell/status',
             resizable: true,
@@ -57,7 +93,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
         },
     ];
     const providerIdColumn = {
-        label: 'Provider ID / IMEI',
+        label: translate('fleetops-js.provider-id-imei', 'Provider ID / IMEI'),
         valuePath: 'device_id',
         resizable: true,
         sortable: true,
@@ -66,7 +102,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
         filterComponent: 'filter/string',
     };
     const vehicleColumn = {
-        label: controller.intl?.t('device.attachment.asset') ?? 'Attached asset',
+        label: controller.intl?.t('device.attachment.asset') ?? translate('fleetops-js.attached-asset', 'Attached asset'),
         valuePath: 'attached_to_name',
         cellComponent: 'cell/attachable-identity',
         permission: 'fleet-ops view vehicle',
@@ -100,7 +136,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
 
     if (showProvider) {
         columns.push({
-            label: 'Telematic Provider',
+            label: translate('fleetops-js.telematic-provider', 'Telematic Provider'),
             valuePath: 'telematic_name',
             cellComponent: 'cell/telematic-identity',
             resourcePath: (device) => relationValue(device, 'telematic') ?? buildIdentityStub(device, { type: 'telematic', load: () => device.get('telematic') }),
@@ -121,14 +157,14 @@ export default function buildDeviceTableColumns(controller, options = {}) {
 
     columns.push(
         {
-            label: 'Sensors',
+            label: translate('fleetops-js.sensors', 'Sensors'),
             valuePath: 'sensors_count',
             resizable: true,
             sortable: false,
             filterable: false,
         },
         {
-            label: 'Last Seen',
+            label: translate('fleetops-js.last-seen', 'Last Seen'),
             valuePath: 'lastOnlineAt',
             sortParam: 'last_online_at',
             resizable: true,
@@ -138,7 +174,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
             filterComponent: 'filter/date',
         },
         {
-            label: 'Provider',
+            label: translate('fleetops-js.provider', 'Provider'),
             valuePath: 'provider',
             hidden: true,
             resizable: true,
@@ -148,7 +184,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
             filterComponent: 'filter/string',
         },
         {
-            label: 'Type',
+            label: translate('fleetops-js.type', 'Type'),
             valuePath: 'type',
             hidden: true,
             resizable: true,
@@ -161,7 +197,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
             filterOptionValue: 'value',
         },
         {
-            label: 'Serial Number',
+            label: translate('fleetops-js.serial-number-2', 'Serial Number'),
             valuePath: 'serial_number',
             hidden: true,
             resizable: true,
@@ -185,7 +221,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
             filterOptionValue: 'value',
         },
         {
-            label: 'Attachment',
+            label: translate('fleetops-js.attachment', 'Attachment'),
             valuePath: 'attachable_uuid',
             hidden: true,
             resizable: true,
@@ -265,7 +301,7 @@ export default function buildDeviceTableColumns(controller, options = {}) {
                               separator: true,
                           },
                           {
-                              label: 'Review recent events',
+                              label: translate('fleetops-js.review-recent-events', 'Review recent events'),
                               fn: controller.openDeviceEvents,
                               permission: 'fleet-ops view device-event',
                           },

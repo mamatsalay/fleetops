@@ -3,6 +3,7 @@ import leafletIcon from '@fleetbase/ember-core/utils/leaflet-icon';
 import config from 'ember-get-config';
 import { action } from '@ember/object';
 import { PANEL_DEFAULTS, closePanelsThen, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class VehicleActionsService extends ResourceActionService {
     @service formSheet;
@@ -23,17 +24,17 @@ export default class VehicleActionsService extends ResourceActionService {
         return [
             {
                 key: 'overview',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
                 component: 'vehicle/details',
             },
             {
                 key: 'positions',
-                label: 'Positions',
+                label: translate('fleetops-js.positions', 'Positions'),
                 component: 'positions-replay',
             },
             {
                 key: 'devices',
-                label: 'Devices',
+                label: translate('fleetops-js.devices', 'Devices'),
                 component: 'device/manager',
             },
             {
@@ -48,17 +49,17 @@ export default class VehicleActionsService extends ResourceActionService {
             },
             {
                 key: 'schedules',
-                label: 'Schedules',
+                label: translate('fleetops-js.schedules', 'Schedules'),
                 component: 'vehicle/details/schedules',
             },
             {
                 key: 'work-orders',
-                label: 'Work Orders',
+                label: translate('fleetops-js.work-orders', 'Work Orders'),
                 component: 'vehicle/details/work-orders',
             },
             {
                 key: 'maintenance-history',
-                label: 'Maintenance',
+                label: translate('fleetops-js.maintenance', 'Maintenance'),
                 component: 'vehicle/details/maintenance-history',
             },
             {

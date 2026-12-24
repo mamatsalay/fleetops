@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsConvertCustomerToVendorComponent extends Component {
     @service fetch;
@@ -23,8 +24,8 @@ export default class ModalsConvertCustomerToVendorComponent extends Component {
     }
 
     setupOptions() {
-        this.options.title = 'Convert Contact to Vendor';
-        this.options.acceptButtonText = 'Create Vendor';
+        this.options.title = translate('fleetops-js.convert-contact-to-vendor', 'Convert Contact to Vendor');
+        this.options.acceptButtonText = translate('fleetops-js.create-vendor', 'Create Vendor');
         this.options.confirm = async (modal) => {
             modal.startLoading();
 
@@ -39,7 +40,7 @@ export default class ModalsConvertCustomerToVendorComponent extends Component {
                     { namespace: 'int/v1' }
                 );
 
-                this.notifications.success('Customer converted to vendor account.');
+                this.notifications.success(translate('fleetops-js.customer-converted-to-vendor-account', 'Customer converted to vendor account.'));
 
                 if (typeof this.options.onConverted === 'function') {
                     this.options.onConverted(response.vendor);

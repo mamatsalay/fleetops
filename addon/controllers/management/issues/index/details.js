@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementIssuesIndexDetailsController extends Controller {
     @service hostRouter;
@@ -13,7 +14,7 @@ export default class ManagementIssuesIndexDetailsController extends Controller {
         return [
             {
                 route: 'management.issues.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             ...(isArray(registeredTabs) ? registeredTabs : []),
         ];

@@ -2,6 +2,7 @@ import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Sample data: a small fleet that drives on the map so a new organization can
@@ -64,10 +65,10 @@ export default class SampleDataService extends Service {
     @action async fillFromEmptyList() {
         try {
             await this.add.perform();
-            this.notifications.success('Sample data added: 3 drivers, 3 vehicles and 6 orders, tagged Sample.');
+            this.notifications.success(translate('fleetops-js.sample-data-added-3-drivers-3-vehicles', 'Sample data added: 3 drivers, 3 vehicles and 6 orders, tagged Sample.'));
             this.hostRouter.refresh();
         } catch {
-            this.notifications.error('The sample data did not load. Nothing was added.');
+            this.notifications.error(translate('fleetops-js.the-sample-data-did-not-load-nothing', 'The sample data did not load. Nothing was added.'));
         }
     }
 

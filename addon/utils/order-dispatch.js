@@ -2,6 +2,7 @@ import { isArray } from '@ember/array';
 import { format, isValid } from 'date-fns';
 import { buildServiceStopsFromPayload, describeRoutePoint } from './route-visualization';
 import { colorForId } from './route-colors';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A stop's window may still be met when it closes this many minutes or more after its ETA. */
 const TIGHT_WINDOW_MINUTES = 15;
@@ -95,15 +96,15 @@ export class OrderDispatch {
             const tight = !completed && spare !== null && spare < TIGHT_WINDOW_MINUTES;
             const name = place?.name || waypoint?.customer?.name || place?.street1 || place?.address || '—';
 
-            let state = { label: 'Pending', tone: 'neutral' };
+            let state = { label: translate('fleetops-js.pending', 'Pending'), tone: 'neutral' };
             if (completed) {
-                state = { label: point.role === 'pickup' ? 'Picked up' : 'Delivered', tone: 'ok' };
+                state = { label: point.role === 'pickup' ? translate('fleetops-js.picked-up', 'Picked up') : translate('fleetops-js.delivered', 'Delivered'), tone: 'ok' };
             } else if (spare !== null && spare < 0) {
-                state = { label: 'Late', tone: 'critical' };
+                state = { label: translate('fleetops-js.late', 'Late'), tone: 'critical' };
             } else if (tight) {
-                state = { label: 'Tight', tone: 'warn' };
+                state = { label: translate('fleetops-js.tight', 'Tight'), tone: 'warn' };
             } else if (isNext) {
-                state = { label: 'Next', tone: 'info' };
+                state = { label: translate('fleetops-js.next', 'Next'), tone: 'info' };
             }
 
             return {

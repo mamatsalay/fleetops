@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsIssueAssignComponent extends Component {
     @service notifications;
@@ -18,22 +19,22 @@ export default class ModalsIssueAssignComponent extends Component {
     }
 
     setupOptions() {
-        this.options.title = 'Assign Issue';
-        this.options.acceptButtonText = 'Assign Issue';
+        this.options.title = translate('fleetops-js.assign-issue', 'Assign Issue');
+        this.options.acceptButtonText = translate('fleetops-js.assign-issue', 'Assign Issue');
         this.options.acceptButtonIcon = 'user-check';
         this.options.confirm = async (modal) => {
             modal.startLoading();
 
             try {
                 if (this.selectedAssignee?.type === 'customer') {
-                    this.notifications.warning('Customers cannot be assigned to issues.');
+                    this.notifications.warning(translate('fleetops-js.customers-cannot-be-assigned-to-issues', 'Customers cannot be assigned to issues.'));
                     modal.stopLoading();
                     return;
                 }
 
                 this.issue.assignee = this.selectedAssignee;
                 await this.issue.save();
-                this.notifications.success('Issue assignment updated.');
+                this.notifications.success(translate('fleetops-js.issue-assignment-updated', 'Issue assignment updated.'));
 
                 if (typeof this.options.onSaved === 'function') {
                     await this.options.onSaved(this.issue);

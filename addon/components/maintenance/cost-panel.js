@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { isArray } from '@ember/array';
 import numbersOnly from '@fleetbase/ember-core/utils/numbers-only';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * `Maintenance::CostPanel`
@@ -158,7 +159,7 @@ export default class MaintenanceCostPanelComponent extends Component {
     @action
     addLineItem() {
         if (!this.draftDescription?.trim()) {
-            this.notifications.warning('Please enter a description for the line item.');
+            this.notifications.warning(translate('fleetops-js.please-enter-a-description-for-the-line', 'Please enter a description for the line item.'));
             return;
         }
 
@@ -197,7 +198,7 @@ export default class MaintenanceCostPanelComponent extends Component {
     @action
     saveEdit() {
         if (!this.draftDescription?.trim()) {
-            this.notifications.warning('Please enter a description for the line item.');
+            this.notifications.warning(translate('fleetops-js.please-enter-a-description-for-the-line', 'Please enter a description for the line item.'));
             return;
         }
 

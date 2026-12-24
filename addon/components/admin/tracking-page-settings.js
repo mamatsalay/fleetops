@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Instance-wide defaults for the generic customer tracking page: whether it is on, and the
@@ -59,7 +60,7 @@ export default class AdminTrackingPageSettingsComponent extends Component {
                 },
             });
 
-            this.notifications.success('Tracking page defaults saved.');
+            this.notifications.success(translate('fleetops-js.tracking-page-defaults-saved', 'Tracking page defaults saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

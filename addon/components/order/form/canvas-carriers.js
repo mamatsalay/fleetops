@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { carrierMoney } from '../../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * N3 · "Send to a carrier" among the new order's options: a switch that opens the carriers' prices in a
@@ -70,9 +71,11 @@ export default class OrderFormCanvasCarriersComponent extends Component {
             return `${chosen.carrierName} · ${chosen.serviceName} · ${this.chosenCost}`;
         }
         if (!this.hasAccounts) {
-            return 'No carrier is connected yet. Connect one from here.';
+            return translate('fleetops-js.no-carrier-is-connected-yet-connect-one', 'No carrier is connected yet. Connect one from here.');
         }
-        return this.hasPlaces ? 'Compare what the carriers would charge.' : 'Set where it goes from and to first.';
+        return this.hasPlaces
+            ? translate('fleetops-js.compare-what-the-carriers-would-charge', 'Compare what the carriers would charge.')
+            : translate('fleetops-js.set-where-it-goes-from-and-to', 'Set where it goes from and to first.');
     }
 
     get chosenLine() {

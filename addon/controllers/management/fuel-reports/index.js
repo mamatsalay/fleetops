@@ -3,6 +3,7 @@ import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementFuelReportsIndexController extends Controller {
     @service fuelReportActions;
@@ -174,7 +175,7 @@ export default class ManagementFuelReportsIndexController extends Controller {
             },
             {
                 id: 'source',
-                label: 'Source',
+                label: translate('fleetops-js.source', 'Source'),
                 valuePath: 'source',
                 resizable: true,
                 sortable: false,
@@ -184,7 +185,7 @@ export default class ManagementFuelReportsIndexController extends Controller {
             },
             {
                 id: 'provider',
-                label: 'Provider',
+                label: translate('fleetops-js.provider', 'Provider'),
                 valuePath: 'provider',
                 resizable: true,
                 sortable: false,

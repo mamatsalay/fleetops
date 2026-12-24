@@ -1,24 +1,75 @@
 import { format, isToday, isValid } from 'date-fns';
 import getCurrency from '@fleetbase/ember-ui/utils/get-currency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** What a booking's status is called, and the tone of its pill. */
 export const BOOKING_STATUSES = {
-    proposed: { label: 'Waiting for a yes', tone: 'warn' },
-    skipped: { label: 'Skipped', tone: 'info' },
-    unanswered: { label: 'No answer yet', tone: 'warn' },
-    pending: { label: 'Finding a driver', tone: 'info' },
-    in_transit: { label: 'On the way', tone: 'ok' },
-    out_for_delivery: { label: 'Out for delivery', tone: 'ok' },
-    delivered: { label: 'Delivered', tone: 'ok' },
-    exception: { label: 'Problem', tone: 'critical' },
-    returned: { label: 'Returned', tone: 'warn' },
-    cancelled: { label: 'Cancelled', tone: 'critical' },
+    proposed: {
+        get label() {
+            return translate('fleetops-js.waiting-for-a-yes', 'Waiting for a yes');
+        },
+        tone: 'warn',
+    },
+    skipped: {
+        get label() {
+            return translate('fleetops-js.skipped', 'Skipped');
+        },
+        tone: 'info',
+    },
+    unanswered: {
+        get label() {
+            return translate('fleetops-js.no-answer-yet', 'No answer yet');
+        },
+        tone: 'warn',
+    },
+    pending: {
+        get label() {
+            return translate('fleetops-js.finding-a-driver', 'Finding a driver');
+        },
+        tone: 'info',
+    },
+    in_transit: {
+        get label() {
+            return translate('fleetops-js.on-the-way', 'On the way');
+        },
+        tone: 'ok',
+    },
+    out_for_delivery: {
+        get label() {
+            return translate('fleetops-js.out-for-delivery', 'Out for delivery');
+        },
+        tone: 'ok',
+    },
+    delivered: {
+        get label() {
+            return translate('fleetops-js.delivered', 'Delivered');
+        },
+        tone: 'ok',
+    },
+    exception: {
+        get label() {
+            return translate('fleetops-js.problem', 'Problem');
+        },
+        tone: 'critical',
+    },
+    returned: {
+        get label() {
+            return translate('fleetops-js.returned', 'Returned');
+        },
+        tone: 'warn',
+    },
+    cancelled: {
+        get label() {
+            return translate('fleetops-js.cancelled', 'Cancelled');
+        },
+        tone: 'critical',
+    },
 };
 
 /** `booking`, when given: a booking still `pending` whose carrier named a driver is no longer looking for one. */
 export function bookingStatus(status, booking = null) {
     if (status === 'pending' && booking?.driver?.name) {
-        return { label: 'Driver on the way to pickup', tone: 'ok' };
+        return { label: translate('fleetops-js.driver-on-the-way-to-pickup', 'Driver on the way to pickup'), tone: 'ok' };
     }
     return BOOKING_STATUSES[status] ?? { label: String(status ?? '—').replace(/_/g, ' '), tone: 'info' };
 }

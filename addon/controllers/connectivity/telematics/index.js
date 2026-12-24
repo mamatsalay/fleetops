@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import fleetOpsOptions from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsIndexController extends Controller {
     @service telematicActions;
@@ -60,7 +61,7 @@ export default class ConnectivityTelematicsIndexController extends Controller {
     /** bulk action buttons */
     @tracked bulkActions = [
         {
-            label: 'Delete selected...',
+            label: translate('fleetops-js.delete-selected', 'Delete selected...'),
             class: 'text-red-500',
             fn: this.telematicActions.bulkDelete,
             permission: 'fleet-ops delete telematic',
@@ -71,7 +72,7 @@ export default class ConnectivityTelematicsIndexController extends Controller {
     @tracked columns = [
         {
             sticky: true,
-            label: 'Provider',
+            label: translate('fleetops-js.provider', 'Provider'),
             valuePath: 'name',
             cellComponent: 'cell/telematic-identity',
             action: this.telematicActions.transition.view,

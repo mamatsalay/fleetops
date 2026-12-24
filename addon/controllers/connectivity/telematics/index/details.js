@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityTelematicsDetailsController extends Controller {
     @service hostRouter;
@@ -13,27 +14,27 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
         return [
             {
                 route: 'connectivity.telematics.index.details.index',
-                label: 'Overview',
+                label: translate('fleetops-js.overview', 'Overview'),
             },
             {
                 route: 'connectivity.telematics.index.details.devices',
-                label: 'Devices',
+                label: translate('fleetops-js.devices', 'Devices'),
             },
             {
                 route: 'connectivity.telematics.index.details.attachments',
-                label: 'Attachments',
+                label: translate('fleetops-js.attachments', 'Attachments'),
             },
             {
                 route: 'connectivity.telematics.index.details.sensors',
-                label: 'Sensors',
+                label: translate('fleetops-js.sensors', 'Sensors'),
             },
             {
                 route: 'connectivity.telematics.index.details.events',
-                label: 'Events',
+                label: translate('fleetops-js.events', 'Events'),
             },
             {
                 route: 'connectivity.telematics.index.details.logs',
-                label: 'Logs',
+                label: translate('fleetops-js.logs', 'Logs'),
             },
         ].map((tab) => ({
             ...tab,
@@ -46,18 +47,18 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
         return [
             {
                 icon: 'satellite-dish',
-                text: 'Sync devices',
+                text: translate('fleetops-js.sync-devices-2', 'Sync devices'),
                 onClick: () => this.discoverDevices.perform(),
                 isLoading: this.discoverDevices.isRunning,
             },
             {
                 icon: 'plug',
-                helpText: 'Test connection',
+                helpText: translate('fleetops-js.test-connection-2', 'Test connection'),
                 onClick: () => this.openConnectionTestDialog(),
             },
             {
                 icon: 'cog',
-                helpText: 'Settings',
+                helpText: translate('fleetops-js.settings', 'Settings'),
                 fn: () => this.hostRouter.transitionTo('console.fleet-ops.connectivity.telematics.index.edit', this.model),
             },
         ];
@@ -92,7 +93,7 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
     get statusLabel() {
         switch (this.model?.status) {
             case 'initialized':
-                return 'Not tested';
+                return translate('fleetops-js.not-tested', 'Not tested');
             case 'connected':
                 return 'Connected';
             case 'synchronizing':
@@ -100,7 +101,7 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
             case 'active':
                 return 'Connected';
             case 'error':
-                return 'Needs attention';
+                return translate('fleetops-js.needs-attention', 'Needs attention');
             case null:
             case undefined:
                 return 'Unknown';
@@ -116,7 +117,7 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
             case 'failed':
                 return 'Failed';
             default:
-                return 'Not tested';
+                return translate('fleetops-js.not-tested', 'Not tested');
         }
     }
 
@@ -130,10 +131,10 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
 
     @action openConnectionTestDialog() {
         this.modalsManager.show('modals/telematic-connection-diagnostics', {
-            title: 'Test Connection',
-            acceptButtonText: 'Run Test',
+            title: translate('fleetops-js.test-connection', 'Test Connection'),
+            acceptButtonText: translate('fleetops-js.run-test', 'Run Test'),
             acceptButtonIcon: 'plug',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             telematic: this.model,
             onTested: () => this.hostRouter.refresh(),
         });
@@ -142,7 +143,7 @@ export default class ConnectivityTelematicsDetailsController extends Controller 
     @task *discoverDevices() {
         try {
             const result = yield this.fetch.post(`telematics/${this.telematicId}/discover`);
-            this.notifications.success(result.message ?? 'Device discovery initiated.');
+            this.notifications.success(result.message ?? translate('fleetops-js.device-discovery-initiated', 'Device discovery initiated.'));
             yield this.hostRouter.refresh();
         } catch (error) {
             this.notifications.serverError(error);

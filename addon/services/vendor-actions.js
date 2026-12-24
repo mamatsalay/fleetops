@@ -2,6 +2,7 @@ import ResourceActionService from '@fleetbase/ember-core/services/resource-actio
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { PANEL_DEFAULTS, closePanelsThen, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class VendorActionsService extends ResourceActionService {
     @service('universe/menu-service') menuService;
@@ -50,7 +51,7 @@ export default class VendorActionsService extends ResourceActionService {
                 actionButtons: [{ icon: 'pencil', permission: 'fleet-ops update vendor', fn: () => closePanelsThen(this.resourceContextPanel, () => this.panel.edit(vendor)) }],
                 tabs: [
                     { key: 'overview', id: 'overview', label: this.intl.t('common.overview'), component: 'vendor/details' },
-                    { key: 'personnel', id: 'personnel', label: 'Personnel', component: 'vendor/personnel-tab' },
+                    { key: 'personnel', id: 'personnel', label: translate('fleetops-js.personnel', 'Personnel'), component: 'vendor/personnel-tab' },
                     ...registeredPanelTabs(this.menuService, 'fleet-ops:component:vendor:details'),
                 ],
                 ...PANEL_DEFAULTS,

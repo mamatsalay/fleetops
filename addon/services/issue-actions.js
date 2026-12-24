@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { format } from 'date-fns';
 import { issueStatuses } from '../utils/fleet-ops-options';
 import { PANEL_DEFAULTS, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class IssueActionsService extends ResourceActionService {
     @service('universe/menu-service') menuService;
@@ -14,7 +15,7 @@ export default class IssueActionsService extends ResourceActionService {
         super(...arguments);
         this.initialize('issue', {
             defaultAttributes: {
-                title: `Issue reported on ${format(new Date(), 'dd MMM yy, HH:mm')}`,
+                title: translate('fleetops-js.issue-reported-on-mm', 'Issue reported on {mm}', { mm: format(new Date(), 'dd MMM yy, HH:mm') }),
                 status: 'pending',
                 priority: 'low',
                 type: 'operational',
@@ -127,16 +128,31 @@ export default class IssueActionsService extends ResourceActionService {
 
     workflowItems(issue, onSaved) {
         const items = [
-            { label: 'Change Status', text: 'Change Status', icon: 'arrows-rotate', fn: () => this.openStatusModal(issue, { onSaved }) },
-            { label: 'Assign Issue', text: 'Assign Issue', icon: 'user-check', fn: () => this.openAssignModal(issue, { onSaved }) },
+            {
+                label: translate('fleetops-js.change-status', 'Change Status'),
+                text: translate('fleetops-js.change-status', 'Change Status'),
+                icon: 'arrows-rotate',
+                fn: () => this.openStatusModal(issue, { onSaved }),
+            },
+            {
+                label: translate('fleetops-js.assign-issue', 'Assign Issue'),
+                text: translate('fleetops-js.assign-issue', 'Assign Issue'),
+                icon: 'user-check',
+                fn: () => this.openAssignModal(issue, { onSaved }),
+            },
         ];
 
         if (this.closedStatuses.includes(issue?.status)) {
-            items.push({ label: 'Re-open Issue', text: 'Re-open Issue', icon: 'rotate-left', fn: () => this.confirmReopenIssue(issue, { onSaved }) });
+            items.push({
+                label: translate('fleetops-js.re-open-issue', 'Re-open Issue'),
+                text: translate('fleetops-js.re-open-issue', 'Re-open Issue'),
+                icon: 'rotate-left',
+                fn: () => this.confirmReopenIssue(issue, { onSaved }),
+            });
         } else {
             items.push({
-                label: 'Close Issue',
-                text: 'Close Issue',
+                label: translate('fleetops-js.close-issue', 'Close Issue'),
+                text: translate('fleetops-js.close-issue', 'Close Issue'),
                 icon: 'circle-check',
                 class: 'text-green-600 dark:text-green-400',
                 fn: () => this.openCloseIssueModal(issue, { onSaved }),
@@ -174,9 +190,9 @@ export default class IssueActionsService extends ResourceActionService {
 
     confirmReopenIssue(issue, options = {}) {
         this.modalsManager.confirm({
-            title: `Re-open ${issue.public_id || 'issue'}?`,
-            body: 'This will move the issue back into an active re-opened state and clear the active resolution date.',
-            acceptButtonText: 'Re-open Issue',
+            title: translate('fleetops-js.re-open-issue-2', 'Re-open {issue}?', { issue: issue.public_id || 'issue' }),
+            body: translate('fleetops-js.this-will-move-the-issue-back-into', 'This will move the issue back into an active re-opened state and clear the active resolution date.'),
+            acceptButtonText: translate('fleetops-js.re-open-issue', 'Re-open Issue'),
             acceptButtonIcon: 'rotate-left',
             confirm: async (modal) => {
                 modal.startLoading();
@@ -201,7 +217,7 @@ export default class IssueActionsService extends ResourceActionService {
                     };
 
                     await issue.save();
-                    this.notifications.success('Issue re-opened.');
+                    this.notifications.success(translate('fleetops-js.issue-re-opened-2', 'Issue re-opened.'));
 
                     if (typeof options.onSaved === 'function') {
                         await options.onSaved(issue);

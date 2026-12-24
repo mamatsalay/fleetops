@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { buildServiceStopsFromPayload, describeRoutePoint } from '../../utils/route-visualization';
 import { colorForId } from '../../utils/route-colors';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsOrderChangeDestinationComponent extends Component {
     @service fetch;
@@ -83,14 +84,18 @@ export default class ModalsOrderChangeDestinationComponent extends Component {
         const waypointId = this.waypointId(waypoint);
         if (!waypointId) {
             modal.stopLoading();
-            return this.notifications.warning('Select a destination first.');
+            return this.notifications.warning(translate('fleetops-js.select-a-destination-first', 'Select a destination first.'));
         }
 
         modal.startLoading();
 
         try {
             const order = yield this.fetch.patch(`orders/set-destination/${this.order.id}/${waypointId}`);
-            this.notifications.success(`Current destination changed to ${waypoint.name ?? waypoint.address ?? waypointId}.`);
+            this.notifications.success(
+                translate('fleetops-js.current-destination-changed-to-waypointid', 'Current destination changed to {waypointId}.', {
+                    waypointId: waypoint.name ?? waypoint.address ?? waypointId,
+                })
+            );
 
             if (typeof this.args.options?.onChange === 'function') {
                 yield this.args.options.onChange(order, waypoint);

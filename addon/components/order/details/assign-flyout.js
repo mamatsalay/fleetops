@@ -6,37 +6,76 @@ import { rawTimeout, task } from 'ember-concurrency';
 import { driverRow, filterRows, firstChoice, vehicleRow } from '../../../utils/assign-candidates';
 import { initials } from '../../../utils/order-dispatch';
 import CandidateLayer from '../../../utils/candidate-layer';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TYPING_MS = 250;
 
 /** What differs between giving the order to a driver and to a vehicle. */
 const KINDS = {
     driver: {
-        title: 'Assign a driver',
+        get title() {
+            return translate('fleetops-js.assign-a-driver', 'Assign a driver');
+        },
         relation: 'driver_assigned',
-        placeholder: 'Name, phone or plate',
+        get placeholder() {
+            return translate('fleetops-js.name-phone-or-plate', 'Name, phone or plate');
+        },
         permission: 'fleet-ops assign-driver-for order',
         none: 'No driver yet',
         noneFound: 'No drivers yet. Add them under Resources, Drivers.',
         row: driverRow,
         filters: [
-            { key: 'all', label: 'Closest first' },
-            { key: 'free', label: 'Free now' },
-            { key: 'fits', label: 'Can do it' },
+            {
+                key: 'all',
+                get label() {
+                    return translate('fleetops-js.closest-first', 'Closest first');
+                },
+            },
+            {
+                key: 'free',
+                get label() {
+                    return translate('fleetops-js.free-now', 'Free now');
+                },
+            },
+            {
+                key: 'fits',
+                get label() {
+                    return translate('fleetops-js.can-do-it', 'Can do it');
+                },
+            },
         ],
     },
     vehicle: {
-        title: 'Assign a vehicle',
+        get title() {
+            return translate('fleetops-js.assign-a-vehicle', 'Assign a vehicle');
+        },
         relation: 'vehicle_assigned',
-        placeholder: 'Plate, make or type',
+        get placeholder() {
+            return translate('fleetops-js.plate-make-or-type', 'Plate, make or type');
+        },
         permission: 'fleet-ops update order',
         none: 'Uses the driver’s vehicle',
         noneFound: 'No vehicles yet. Add them under Resources, Vehicles.',
         row: vehicleRow,
         filters: [
-            { key: 'all', label: 'Closest first' },
-            { key: 'fits', label: 'Fits this order' },
-            { key: 'free', label: 'Free now' },
+            {
+                key: 'all',
+                get label() {
+                    return translate('fleetops-js.closest-first', 'Closest first');
+                },
+            },
+            {
+                key: 'fits',
+                get label() {
+                    return translate('fleetops-js.fits-this-order', 'Fits this order');
+                },
+            },
+            {
+                key: 'free',
+                get label() {
+                    return translate('fleetops-js.free-now', 'Free now');
+                },
+            },
         ],
     },
 };
@@ -117,22 +156,32 @@ export default class OrderDetailsAssignFlyoutComponent extends Component {
 
     get emptyLine() {
         if (!this.rows) {
-            return this.load.isRunning ? null : 'The list could not be loaded.';
+            return this.load.isRunning ? null : translate('fleetops-js.the-list-could-not-be-loaded', 'The list could not be loaded.');
         }
         if (this.shown.length) {
             return null;
         }
-        return this.rows.length ? 'Nobody here fits that filter.' : this.query ? `Nothing found for “${this.query}”.` : this.kind.noneFound;
+        return this.rows.length
+            ? translate('fleetops-js.nobody-here-fits-that-filter', 'Nobody here fits that filter.')
+            : this.query
+              ? translate('fleetops-js.nothing-found-for-query', 'Nothing found for “{query}”.', { query: this.query })
+              : this.kind.noneFound;
     }
 
     get assignLabel() {
         const { chosen } = this;
-        return chosen ? (chosen.isCurrent ? `${chosen.firstName} has it` : `Assign ${chosen.firstName}${chosen.canDo ? '' : ' anyway'}`) : 'Assign';
+        return chosen
+            ? chosen.isCurrent
+                ? translate('fleetops-js.firstname-has-it', '{firstName} has it', { firstName: chosen.firstName })
+                : `Assign ${chosen.firstName}${chosen.canDo ? '' : ' anyway'}`
+            : 'Assign';
     }
 
     /** Taking a driver off an order that is already out is asked first; before that it is one click. */
     get removeLabel() {
-        return this.isDriver ? `Take ${this.currentFirstName} off` : 'Use the driver’s';
+        return this.isDriver
+            ? translate('fleetops-js.take-currentfirstname-off', 'Take {currentFirstName} off', { currentFirstName: this.currentFirstName })
+            : translate('fleetops-js.use-the-driver-s', 'Use the driver’s');
     }
 
     @action choose(id) {

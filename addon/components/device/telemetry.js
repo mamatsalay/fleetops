@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { registerDestructor } from '@ember/destroyable';
 import { task } from 'ember-concurrency';
 import { action, get } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class DeviceTelemetryComponent extends Component {
     @service socket;
@@ -53,7 +54,7 @@ export default class DeviceTelemetryComponent extends Component {
     }
 
     get ageLabel() {
-        return this.ageSeconds === null ? 'No valid position' : `${this.ageSeconds}s ago`;
+        return this.ageSeconds === null ? translate('fleetops-js.no-valid-position', 'No valid position') : `${this.ageSeconds}s ago`;
     }
 
     get positionTime() {

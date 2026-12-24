@@ -5,6 +5,7 @@ import { fuelMoney } from '../../../../utils/fuel-integration-format';
 import { loadTransactionOrder, openTransactionAction, purchaseGroups } from '../../../../utils/fuel-transaction';
 import { buildIdentityStub } from '../../../../utils/identity-cell-resource';
 import relationValue from '../../../../utils/relation-value';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementFuelTransactionsIndexDetailsController extends Controller {
     @service modalsManager;
@@ -22,15 +23,15 @@ export default class ManagementFuelTransactionsIndexDetailsController extends Co
         const unit = t.metric_unit || 'L';
         const perUnit = has(t.amount) && Number(t.volume) > 0 ? `${fuelMoney(Number(t.amount) / Number(t.volume), t.currency)}/${unit}` : null;
         return [
-            { label: 'Amount', value: has(t.amount) ? fuelMoney(t.amount, t.currency) : '—', help: t.station_name ?? '' },
-            { label: 'Quantity', value: has(t.volume) ? `${t.volume} ${unit}` : '—', help: perUnit ?? '' },
-            { label: 'Odometer', value: has(t.odometer) ? String(t.odometer) : '—', help: t.plate_number ?? '' },
+            { label: translate('fleetops-js.amount', 'Amount'), value: has(t.amount) ? fuelMoney(t.amount, t.currency) : '—', help: t.station_name ?? '' },
+            { label: translate('fleetops-js.quantity', 'Quantity'), value: has(t.volume) ? `${t.volume} ${unit}` : '—', help: perUnit ?? '' },
+            { label: translate('fleetops-js.odometer', 'Odometer'), value: has(t.odometer) ? String(t.odometer) : '—', help: t.plate_number ?? '' },
         ];
     }
 
     /** The sheet header's button: reprocess the purchase. */
     get actionButtons() {
-        return [{ icon: 'rotate', helpText: 'Reprocess', onClick: () => this.confirmAction('reprocess') }];
+        return [{ icon: 'rotate', helpText: translate('fleetops-js.reprocess', 'Reprocess'), onClick: () => this.confirmAction('reprocess') }];
     }
 
     /**

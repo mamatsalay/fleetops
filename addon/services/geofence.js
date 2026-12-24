@@ -12,6 +12,7 @@ import { debug } from '@ember/debug';
 import { dasherize } from '@ember/string';
 import { later, cancel } from '@ember/runloop';
 import toMultiPolygon from '../utils/to-multi-polygon';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** How long an edit started away from the map waits for the area's layer to be drawn. */
 const LAYER_WAIT_MS = 6000;
@@ -454,9 +455,9 @@ export default class GeofenceService extends Service {
 
     #openGenericLayerModal(geoJson) {
         this.modalsManager.show('modals/map-layer-form', {
-            title: 'Create new Layer',
+            title: translate('fleetops-js.create-new-layer', 'Create new Layer'),
             modalClass: 'flb-resource-modal',
-            acceptButtonText: 'Create',
+            acceptButtonText: translate('fleetops-js.create', 'Create'),
             acceptButtonIcon: 'magic',
             declineButtonIcon: 'times',
             declineButtonIconPrefix: 'fas',
@@ -478,7 +479,7 @@ export default class GeofenceService extends Service {
                 const selectedServiceArea = layerOptions.service_area;
 
                 if (selectedLayerType === 'Zone' && !selectedServiceArea) {
-                    this.notifications.error('Service Area required to create Zone!');
+                    this.notifications.error(translate('fleetops-js.service-area-required-to-create-zone', 'Service Area required to create Zone!'));
                     modal.stopLoading?.();
                     return;
                 }

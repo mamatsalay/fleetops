@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task, timeout } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * System-wide telematics policy, storage diagnostics and operational controls.
@@ -48,7 +49,7 @@ export default class AdminTelematicsSettingsComponent extends Component {
         try {
             const settings = yield this.fetch.post('fleet-ops/settings/admin-telematics-settings', this.settingsPayload);
             this.applySettings(settings);
-            this.notifications.success('System telematics settings saved.');
+            this.notifications.success(translate('fleetops-js.system-telematics-settings-saved', 'System telematics settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

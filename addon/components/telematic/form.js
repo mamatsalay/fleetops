@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const SENSITIVE_METADATA_KEYS = ['password', 'secret', 'session', 'token'];
 
@@ -21,11 +22,11 @@ export default class TelematicFormComponent extends Component {
 
     get setupSteps() {
         const steps = [
-            { icon: 'plug', label: 'Provider', valid: this.isProviderStepValid },
-            { icon: 'key', label: 'Credentials', valid: this.areCredentialsValid },
-            { icon: 'circle-check', label: 'Test', valid: this.isTestStepValid },
-            { icon: 'link', label: 'Webhook', valid: this.isIntegrationStepValid },
-            { icon: 'clipboard-check', label: 'Review', valid: false },
+            { icon: 'plug', label: translate('fleetops-js.provider', 'Provider'), valid: this.isProviderStepValid },
+            { icon: 'key', label: translate('fleetops-js.credentials', 'Credentials'), valid: this.areCredentialsValid },
+            { icon: 'circle-check', label: translate('fleetops-js.test', 'Test'), valid: this.isTestStepValid },
+            { icon: 'link', label: translate('fleetops-js.webhook', 'Webhook'), valid: this.isIntegrationStepValid },
+            { icon: 'clipboard-check', label: translate('fleetops-js.review', 'Review'), valid: false },
         ];
         // A step past the current one is reachable while every step before it can be left.
         let reachable = true;
@@ -45,7 +46,7 @@ export default class TelematicFormComponent extends Component {
     /** The sheet's title: the chosen provider once there is one ("Connect Samsara"). */
     get sheetTitle() {
         const label = this.selectedProvider?.label;
-        return label ? `Connect ${label}` : this.args.sheetTitle;
+        return label ? translate('fleetops-js.connect-label', 'Connect {label}', { label }) : this.args.sheetTitle;
     }
 
     get providerCards() {
@@ -164,27 +165,30 @@ export default class TelematicFormComponent extends Component {
 
     get connectionStateTitle() {
         if (this.connectionState === 'testing') {
-            return 'Testing provider credentials...';
+            return translate('fleetops-js.testing-provider-credentials', 'Testing provider credentials...');
         }
 
         if (this.connectionState === 'success') {
-            return 'Connection verified';
+            return translate('fleetops-js.connection-verified', 'Connection verified');
         }
 
         if (this.connectionState === 'failed') {
-            return 'Connection failed';
+            return translate('fleetops-js.connection-failed', 'Connection failed');
         }
 
-        return 'Ready to test';
+        return translate('fleetops-js.ready-to-test', 'Ready to test');
     }
 
     get connectionStateMessage() {
         if (this.connectionState === 'testing') {
-            return 'Sending the configured credentials to the provider and waiting for a response.';
+            return translate('fleetops-js.sending-the-configured-credentials-to-the-provid', 'Sending the configured credentials to the provider and waiting for a response.');
         }
 
         if (this.connectionState === 'idle') {
-            return 'Run a connection test to verify credentials before saving. You can still continue if the provider does not support live credential testing.';
+            return translate(
+                'fleetops-js.run-a-connection-test-to-verify-credentials',
+                'Run a connection test to verify credentials before saving. You can still continue if the provider does not support live credential testing.'
+            );
         }
 
         if (this.isDuplicateConnectionMessage) {
@@ -242,13 +246,17 @@ export default class TelematicFormComponent extends Component {
             entries.push({
                 time: this.formatDiagnosticTime(startedAt),
                 tone: 'muted',
-                text: `Credentials prepared: ${this.requiredCredentialFields.length} required fields present`,
+                text: translate('fleetops-js.credentials-prepared-count-required-fields-prese', 'Credentials prepared: {count} required fields present', {
+                    count: this.requiredCredentialFields.length,
+                }),
             });
         } else {
             entries.push({
                 time: this.formatDiagnosticTime(startedAt),
                 tone: 'warning',
-                text: `Credentials incomplete: ${this.missingCredentialFields.length} required fields missing`,
+                text: translate('fleetops-js.credentials-incomplete-count-required-fields-mis', 'Credentials incomplete: {count} required fields missing', {
+                    count: this.missingCredentialFields.length,
+                }),
             });
         }
 
@@ -256,7 +264,7 @@ export default class TelematicFormComponent extends Component {
             entries.push({
                 time: this.formatDiagnosticTime(),
                 tone: 'muted',
-                text: 'Credential test has not been run yet',
+                text: translate('fleetops-js.credential-test-has-not-been-run-yet', 'Credential test has not been run yet'),
             });
             return entries;
         }
@@ -264,14 +272,14 @@ export default class TelematicFormComponent extends Component {
         entries.push({
             time: this.formatDiagnosticTime(startedAt),
             tone: 'info',
-            text: 'Sending provider credential test request',
+            text: translate('fleetops-js.sending-provider-credential-test-request', 'Sending provider credential test request'),
         });
 
         if (this.connectionState === 'testing') {
             entries.push({
                 time: this.formatDiagnosticTime(),
                 tone: 'info',
-                text: 'Awaiting provider response',
+                text: translate('fleetops-js.awaiting-provider-response', 'Awaiting provider response'),
             });
             return entries;
         }
@@ -279,14 +287,16 @@ export default class TelematicFormComponent extends Component {
         entries.push({
             time: this.formatDiagnosticTime(completedAt),
             tone: 'info',
-            text: 'Provider response received',
+            text: translate('fleetops-js.provider-response-received', 'Provider response received'),
         });
 
         if (this.hasConnectionMetadata) {
             entries.push({
                 time: this.formatDiagnosticTime(completedAt),
                 tone: 'muted',
-                text: `Provider metadata: ${this.connectionMetadataEntries.map((entry) => `${entry.label}=${entry.value}`).join(', ')}`,
+                text: translate('fleetops-js.provider-metadata-join', 'Provider metadata: {join}', {
+                    join: this.connectionMetadataEntries.map((entry) => `${entry.label}=${entry.value}`).join(', '),
+                }),
             });
         }
 
@@ -294,7 +304,7 @@ export default class TelematicFormComponent extends Component {
             entries.push({
                 time: this.formatDiagnosticTime(completedAt),
                 tone: 'success',
-                text: 'Connection verified',
+                text: translate('fleetops-js.connection-verified', 'Connection verified'),
             });
             return entries;
         }
@@ -377,7 +387,7 @@ export default class TelematicFormComponent extends Component {
             {
                 size: 'xs',
                 icon: 'plug',
-                text: 'Test Connection',
+                text: translate('fleetops-js.test-connection', 'Test Connection'),
                 onClick: () => this.testConnection.perform(),
                 isLoading: this.testConnection.isRunning,
             },
@@ -460,10 +470,10 @@ export default class TelematicFormComponent extends Component {
     @action copyConnectionDiagnostics() {
         copyToClipboard(this.connectionDiagnosticText)
             .then(() => {
-                this.notifications.success('Connection diagnostics copied.');
+                this.notifications.success(translate('fleetops-js.connection-diagnostics-copied', 'Connection diagnostics copied.'));
             })
             .catch(() => {
-                this.notifications.error('Unable to copy connection diagnostics.');
+                this.notifications.error(translate('fleetops-js.unable-to-copy-connection-diagnostics', 'Unable to copy connection diagnostics.'));
             });
     }
 
@@ -499,22 +509,22 @@ export default class TelematicFormComponent extends Component {
 
     validateStep(index) {
         if (index === 0 && !this.isProviderStepValid) {
-            this.notifications.warning('Choose a provider to continue.');
+            this.notifications.warning(translate('fleetops-js.choose-a-provider-to-continue', 'Choose a provider to continue.'));
             return false;
         }
 
         if (index === 1 && !this.areCredentialsValid) {
-            this.notifications.warning('Enter the required provider credentials to continue.');
+            this.notifications.warning(translate('fleetops-js.enter-the-required-provider-credentials-to-conti', 'Enter the required provider credentials to continue.'));
             return false;
         }
 
         if (index === 3 && !this.isIntegrationStepValid) {
-            this.notifications.warning('Enter an integration name to continue.');
+            this.notifications.warning(translate('fleetops-js.enter-an-integration-name-to-continue', 'Enter an integration name to continue.'));
             return false;
         }
 
         if (index === 4 && !this.isReviewStepValid) {
-            this.notifications.warning('Complete the required setup steps before saving.');
+            this.notifications.warning(translate('fleetops-js.complete-the-required-setup-steps-before-saving', 'Complete the required setup steps before saving.'));
             return false;
         }
 
@@ -558,7 +568,7 @@ export default class TelematicFormComponent extends Component {
             this.updateResourceConnectionTestMeta(result);
 
             if (result.success) {
-                this.notifications.success('Connection successful!');
+                this.notifications.success(translate('fleetops-js.connection-successful', 'Connection successful!'));
             } else {
                 this.notifications.error(result.message);
             }
@@ -566,10 +576,10 @@ export default class TelematicFormComponent extends Component {
             this.lastConnectionTestCompletedAt = new Date();
             this.connectionTestResult = {
                 success: false,
-                message: error.message || 'Connection test failed',
+                message: error.message || translate('fleetops-js.connection-test-failed-2', 'Connection test failed'),
             };
             this.updateResourceConnectionTestMeta(this.connectionTestResult);
-            this.notifications.error('Connection test failed');
+            this.notifications.error(translate('fleetops-js.connection-test-failed-2', 'Connection test failed'));
         }
     }
 

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { openTransactionAction } from '../../../utils/fuel-transaction';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ManagementFuelTransactionsIndexController extends Controller {
     @service tableContext;
@@ -46,26 +47,29 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
 
     get emptyStateTitle() {
         if (this.sync_status === 'unmatched') {
-            return 'No unmatched fuel transactions';
+            return translate('fleetops-js.no-unmatched-fuel-transactions', 'No unmatched fuel transactions');
         }
 
         if (this.connection) {
-            return 'No transactions imported for this integration';
+            return translate('fleetops-js.no-transactions-imported-for-this-integration', 'No transactions imported for this integration');
         }
 
-        return 'No fuel transactions imported yet';
+        return translate('fleetops-js.no-fuel-transactions-imported-yet', 'No fuel transactions imported yet');
     }
 
     get emptyStateMessage() {
         if (this.sync_status === 'unmatched') {
-            return 'Fleet-Ops did not find imported provider bills that still need vehicle or trip matching.';
+            return translate('fleetops-js.fleet-ops-did-not-find-imported-provider', 'Fleet-Ops did not find imported provider bills that still need vehicle or trip matching.');
         }
 
         if (this.connection) {
-            return 'Run a sync from the fuel integration detail page to import provider bills into this ledger.';
+            return translate('fleetops-js.run-a-sync-from-the-fuel-integration', 'Run a sync from the fuel integration detail page to import provider bills into this ledger.');
         }
 
-        return 'Connect PetroApp or another fuel integration, then run a transaction sync. Imported provider bills appear here before linked Fuel Reports are created.';
+        return translate(
+            'fleetops-js.connect-petroapp-or-another-fuel-integration-the',
+            'Connect PetroApp or another fuel integration, then run a transaction sync. Imported provider bills appear here before linked Fuel Reports are created.'
+        );
     }
 
     get actionButtons() {
@@ -74,12 +78,12 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
                 id: 'refresh',
                 icon: 'refresh',
                 onClick: this.refresh,
-                helpText: 'Refresh',
+                helpText: translate('fleetops-js.refresh', 'Refresh'),
             },
             {
                 id: 'fuel-integrations',
                 icon: 'gas-pump',
-                text: 'Fuel Integrations',
+                text: translate('fleetops-js.fuel-integrations', 'Fuel Integrations'),
                 onClick: () => this.hostRouter.transitionTo('console.fleet-ops.connectivity.fuel-providers.index'),
                 permission: 'fleet-ops list fuel-provider-connection',
             },
@@ -96,7 +100,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
         return [
             {
                 id: 'bulk-reprocess',
-                label: `Reprocess ${selected.length} selected`,
+                label: translate('fleetops-js.reprocess-count-selected', 'Reprocess {count} selected', { count: selected.length }),
                 fn: () => this.confirmAction('reprocess', selected),
                 permission: 'fleet-ops update fuel-provider-transaction',
             },
@@ -108,7 +112,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             {
                 id: 'provider-transaction-id',
                 sticky: true,
-                label: 'Transaction',
+                label: translate('fleetops-js.transaction', 'Transaction'),
                 valuePath: 'provider_transaction_id',
                 cellComponent: 'cell/fuel-provider-transaction-identity',
                 action: this.openDetails,
@@ -120,7 +124,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'provider',
-                label: 'Provider',
+                label: translate('fleetops-js.provider', 'Provider'),
                 valuePath: 'provider',
                 resizable: true,
                 sortable: true,
@@ -129,7 +133,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'sync-status',
-                label: 'Status',
+                label: translate('fleetops-js.status', 'Status'),
                 valuePath: 'sync_status',
                 cellComponent: 'fuel-transaction-status',
                 resizable: true,
@@ -140,7 +144,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'vehicle-name',
-                label: 'Vehicle',
+                label: translate('fleetops-js.vehicle', 'Vehicle'),
                 valuePath: 'vehicle_name',
                 cellComponent: 'cell/vehicle-identity',
                 permission: 'fleet-ops view vehicle',
@@ -155,33 +159,33 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'vehicle-card-id',
-                label: 'Card / Internal',
+                label: translate('fleetops-js.card-internal', 'Card / Internal'),
                 valuePath: 'vehicle_card_id',
                 resizable: true,
             },
             {
                 id: 'trip-number',
-                label: 'Trip',
+                label: translate('fleetops-js.trip', 'Trip'),
                 valuePath: 'trip_number',
                 resizable: true,
                 hidden: true,
             },
             {
                 id: 'station-name',
-                label: 'Station',
+                label: translate('fleetops-js.station', 'Station'),
                 valuePath: 'station_name',
                 resizable: true,
             },
             {
                 id: 'volume',
-                label: 'Liters',
+                label: translate('fleetops-js.liters', 'Liters'),
                 valuePath: 'volume',
                 resizable: true,
                 sortable: true,
             },
             {
                 id: 'amount',
-                label: 'Amount',
+                label: translate('fleetops-js.amount', 'Amount'),
                 valuePath: 'amount',
                 cellComponent: 'table/cell/currency',
                 resizable: true,
@@ -189,7 +193,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'fuel-report-id',
-                label: 'Fuel Report',
+                label: translate('fleetops-js.fuel-report', 'Fuel Report'),
                 valuePath: 'fuel_report_id',
                 cellComponent: 'cell/fuel-report-identity',
                 resourcePath: (transaction) =>
@@ -199,7 +203,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
             },
             {
                 id: 'transaction-at',
-                label: 'Date',
+                label: translate('fleetops-js.date', 'Date'),
                 valuePath: 'transactionAt',
                 sortParam: 'transaction_at',
                 resizable: true,
@@ -221,32 +225,37 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
                 sticky: 'right',
                 width: 60,
                 actions: [
-                    { id: 'open-details', label: 'Review Details', fn: this.openDetails, permission: 'fleet-ops view fuel-provider-transaction' },
+                    { id: 'open-details', label: translate('fleetops-js.review-details', 'Review Details'), fn: this.openDetails, permission: 'fleet-ops view fuel-provider-transaction' },
                     {
                         id: 'open-fuel-report',
-                        label: 'Open Fuel Report',
+                        label: translate('fleetops-js.open-fuel-report', 'Open Fuel Report'),
                         fn: this.openFuelReport,
                         isVisible: (transaction) => Boolean(transaction.fuel_report_id),
                         permission: 'fleet-ops view fuel-report',
                     },
                     { separator: true },
-                    { id: 'match-vehicle', label: 'Match to Vehicle', fn: this.matchVehicle, permission: 'fleet-ops update fuel-provider-transaction' },
-                    { id: 'match-order', label: 'Match to Order', fn: this.matchOrder, permission: 'fleet-ops update fuel-provider-transaction' },
+                    {
+                        id: 'match-vehicle',
+                        label: translate('fleetops-js.match-to-vehicle', 'Match to Vehicle'),
+                        fn: this.matchVehicle,
+                        permission: 'fleet-ops update fuel-provider-transaction',
+                    },
+                    { id: 'match-order', label: translate('fleetops-js.match-to-order', 'Match to Order'), fn: this.matchOrder, permission: 'fleet-ops update fuel-provider-transaction' },
                     {
                         id: 'reprocess',
-                        label: 'Reprocess / Rematch',
+                        label: translate('fleetops-js.reprocess-rematch', 'Reprocess / Rematch'),
                         fn: (transaction) => this.confirmAction('reprocess', transaction),
                         permission: 'fleet-ops update fuel-provider-transaction',
                     },
                     {
                         id: 'ignore',
-                        label: 'Ignore Transaction',
+                        label: translate('fleetops-js.ignore-transaction', 'Ignore Transaction'),
                         fn: (transaction) => this.confirmAction('ignored', transaction),
                         permission: 'fleet-ops review fuel-provider-transaction',
                     },
                     {
                         id: 'mark-reviewed',
-                        label: 'Mark Reviewed',
+                        label: translate('fleetops-js.mark-reviewed', 'Mark Reviewed'),
                         fn: (transaction) => this.confirmAction('reviewed', transaction),
                         permission: 'fleet-ops review fuel-provider-transaction',
                     },
@@ -265,7 +274,7 @@ export default class ManagementFuelTransactionsIndexController extends Controlle
 
     @action openFuelReport(transaction) {
         if (!transaction?.fuel_report_id) {
-            this.notifications.info('This transaction does not have a linked Fuel Report yet.');
+            this.notifications.info(translate('fleetops-js.this-transaction-does-not-have-a-linked', 'This transaction does not have a linked Fuel Report yet.'));
             return;
         }
 

@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import copyToClipboard from '@fleetbase/ember-core/utils/copy-to-clipboard';
 import { normalizeFieldGroups, serializeFieldGroups } from '../utils/inspection-form-structure';
 import { PANEL_DEFAULTS, closePanelsThen, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A link's life when nobody chooses; the server applies the same when left blank. */
 const DEFAULT_LINK_TTL_HOURS = 72;
@@ -89,8 +90,12 @@ export default class InspectionFormActionsService extends ResourceActionService 
         const isPublished = form?.is_published === true || form?.status === 'published';
 
         return [
-            ...(isPublished ? [] : [{ icon: 'check', fn: () => this.publish(form), text: 'Publish', type: 'success', permission: 'fleet-ops publish inspection-form' }]),
-            ...(isPublished ? [{ icon: 'link', fn: () => this.generateLink(form), text: 'Generate Link', permission: 'fleet-ops view inspection-form' }] : []),
+            ...(isPublished
+                ? []
+                : [{ icon: 'check', fn: () => this.publish(form), text: translate('fleetops-js.publish', 'Publish'), type: 'success', permission: 'fleet-ops publish inspection-form' }]),
+            ...(isPublished
+                ? [{ icon: 'link', fn: () => this.generateLink(form), text: translate('fleetops-js.generate-link', 'Generate Link'), permission: 'fleet-ops view inspection-form' }]
+                : []),
             { icon: 'edit', fn: () => (onEdit ? onEdit(form) : this.transition.edit(form)), permission: 'fleet-ops update inspection-form' },
             { icon: 'trash', fn: () => this.delete(form, { onConfirm: onDeleted }), type: 'danger', permission: 'fleet-ops delete inspection-form' },
         ];
@@ -135,7 +140,7 @@ export default class InspectionFormActionsService extends ResourceActionService 
     @action async publish(form) {
         try {
             await this.fetch.post(`inspection-forms/${form.id}/publish`);
-            this.notifications.success('Inspection form published.');
+            this.notifications.success(translate('fleetops-js.inspection-form-published', 'Inspection form published.'));
             await this.refresh();
         } catch (error) {
             this.notifications.serverError(error);
@@ -145,7 +150,7 @@ export default class InspectionFormActionsService extends ResourceActionService 
     @action async archive(form) {
         try {
             await this.fetch.post(`inspection-forms/${form.id}/archive`);
-            this.notifications.success('Inspection form archived.');
+            this.notifications.success(translate('fleetops-js.inspection-form-archived', 'Inspection form archived.'));
             await this.refresh();
         } catch (error) {
             this.notifications.serverError(error);
@@ -189,10 +194,10 @@ export default class InspectionFormActionsService extends ResourceActionService 
         };
 
         return this.modalsManager.show('modals/inspection-link', {
-            title: 'Generate Inspection Link',
-            acceptButtonText: 'Generate Link',
+            title: translate('fleetops-js.generate-inspection-link-2', 'Generate Inspection Link'),
+            acceptButtonText: translate('fleetops-js.generate-link', 'Generate Link'),
             acceptButtonIcon: 'link',
-            declineButtonText: 'Close',
+            declineButtonText: translate('fleetops-js.close', 'Close'),
             form,
             formState,
             confirm: async (modal) => {

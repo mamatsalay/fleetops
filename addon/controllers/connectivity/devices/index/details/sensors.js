@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task, timeout } from 'ember-concurrency';
 import fleetOpsOptions from '../../../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityDevicesIndexDetailsSensorsController extends Controller {
     @service sensorActions;
@@ -48,11 +49,11 @@ export default class ConnectivityDevicesIndexDetailsSensorsController extends Co
 
     get metrics() {
         return [
-            { label: 'Sensors', value: this.totalSensors, icon: 'gauge-high', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
-            { label: 'Active', value: this.activeSensorsCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
-            { label: 'Reporting', value: this.reportingSensorsCount, icon: 'chart-line', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
+            { label: translate('fleetops-js.sensors', 'Sensors'), value: this.totalSensors, icon: 'gauge-high', accentClass: 'fleetops-connectivity-kpi-accent-blue' },
+            { label: translate('fleetops-js.active', 'Active'), value: this.activeSensorsCount, icon: 'signal', accentClass: 'fleetops-connectivity-kpi-accent-green' },
+            { label: translate('fleetops-js.reporting', 'Reporting'), value: this.reportingSensorsCount, icon: 'chart-line', accentClass: 'fleetops-connectivity-kpi-accent-amber' },
             {
-                label: 'Out of range',
+                label: translate('fleetops-js.out-of-range', 'Out of range'),
                 value: this.outOfRangeSensorsCount,
                 icon: 'triangle-exclamation',
                 accentClass: this.outOfRangeSensorsCount ? 'fleetops-connectivity-kpi-accent-rose' : 'fleetops-connectivity-kpi-accent-green',
@@ -90,7 +91,7 @@ export default class ConnectivityDevicesIndexDetailsSensorsController extends Co
                 filterComponent: 'filter/string',
             },
             {
-                label: 'Type',
+                label: translate('fleetops-js.type', 'Type'),
                 valuePath: 'type',
                 resizable: true,
                 sortable: true,
@@ -102,19 +103,19 @@ export default class ConnectivityDevicesIndexDetailsSensorsController extends Co
                 filterOptionValue: 'value',
             },
             {
-                label: 'Value',
+                label: translate('fleetops-js.value', 'Value'),
                 valuePath: 'last_value',
                 resizable: true,
                 sortable: true,
             },
             {
-                label: 'Unit',
+                label: translate('fleetops-js.unit', 'Unit'),
                 valuePath: 'unit',
                 resizable: true,
                 sortable: true,
             },
             {
-                label: 'Threshold',
+                label: translate('fleetops-js.threshold', 'Threshold'),
                 valuePath: 'threshold_status',
                 cellComponent: 'table/cell/status',
                 resizable: true,
@@ -134,7 +135,7 @@ export default class ConnectivityDevicesIndexDetailsSensorsController extends Co
                 filterOptionValue: 'value',
             },
             {
-                label: 'Last Reading',
+                label: translate('fleetops-js.last-reading', 'Last Reading'),
                 valuePath: 'lastReadingAt',
                 sortParam: 'last_reading_at',
                 resizable: true,

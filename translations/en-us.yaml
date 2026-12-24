@@ -8235,3 +8235,2274 @@ fleetops-ui:
     new-service-rate: New service rate
     service-rates-guide: Service rates guide
     'on': 'On'
+
+fleetops-js:
+    widget-fleet-ops-metrics-legacy: 'Fleet-Ops Metrics (Legacy)'
+    widget-fleet-ops-kpis: 'Fleet-Ops KPIs'
+    widget-earnings: 'Earnings'
+    widget-avg-order-value: 'Avg Order Value'
+    widget-distance-travelled: 'Distance Travelled'
+    widget-active-orders: 'Active Orders'
+    widget-drivers-online: 'Drivers Online'
+    widget-open-issues: 'Open Issues'
+    widget-operations-pulse: 'Operations Pulse'
+    widget-live-fleet-map: 'Live Fleet Map'
+    widget-orders-by-status: 'Orders by status'
+    widget-todays-schedule: 'Today''s schedule'
+    widget-revenue-trend: 'Revenue Trend'
+    widget-order-volume: 'Order volume'
+    widget-on-time-delivery: 'On-Time Delivery'
+    widget-top-drivers: 'Top Drivers'
+    widget-fuel-cost-efficiency: 'Fuel Cost & Efficiency'
+    widget-issues-insights: 'Issues Insights'
+    widget-maintenance-overview: 'Maintenance Overview'
+    widget-proof-of-delivery: 'Proof of Delivery'
+    widget-geofence-violations: 'Geofence Violations'
+    triggers-when-an-order-is-successfully-dispatche: Triggers when an order is successfully dispatched.
+    triggers-when-an-order-fails-due-to: Triggers when an order fails due to an error or exception.
+    triggers-when-an-order-is-canceled-by: 'Triggers when an order is canceled by a user, driver, or system process.'
+    triggers-when-an-order-is-completed-by: 'Triggers when an order is completed by a driver, or system process.'
+    triggers-when-a-driver-could-not-deliver: Triggers when a driver could not deliver an order and recorded a failed delivery attempt.
+    triggers-when-the-parcel-of-a-failed: Triggers when the parcel of a failed delivery is going back to the depot.
+    triggers-when-the-parcel-of-a-failed-2: Triggers when the parcel of a failed delivery was handed in at the depot.
+    logical-and-true-if-all-conditions-are: 'Logical AND: True if all conditions are true'
+    logical-or-true-if-at-least-one: 'Logical OR: True if at least one condition is true'
+    logical-not-inverts-the-truth-value-of: 'Logical NOT: Inverts the truth value of the condition'
+    conditional-logic-executes-the-following-action: 'Conditional logic: Executes the following action if the condition is true'
+    checks-if-two-values-are-equal: Checks if two values are equal
+    checks-if-two-values-are-not-equal: Checks if two values are not equal
+    checks-if-a-value-is-greater-than: Checks if a value is greater than another
+    checks-if-a-value-is-less-than: Checks if a value is less than another
+    checks-if-a-value-is-greater-than-2: Checks if a value is greater than or equal to another
+    checks-if-a-value-is-less-than-2: Checks if a value is less than or equal to another
+    checks-if-a-field-or-value-exists: Checks if a field or value exists
+    checks-if-an-object-has-a-specific: Checks if an object has a specific property or if a collection contains a specific element
+    checks-if-a-string-contains-another-string: 'Checks if a string contains another string, or if an array includes a specific element'
+    checks-if-a-string-begins-with-a: Checks if a string begins with a specified substring
+    checks-if-a-string-ends-with-a: Checks if a string ends with a specified substring
+    checks-if-a-value-is-within-a: Checks if a value is within a given set or range
+    checks-if-a-value-is-not-within: Checks if a value is not within a given set or range
+    logical-and-true-if-both-operands-are: 'Logical AND, true if both operands are true'
+    logical-or-true-if-at-least-one-2: 'Logical OR, true if at least one operand is true'
+    logical-not-inverts-the-truth-value: 'Logical NOT, inverts the truth value'
+    geocoder-settings-saved: Geocoder settings saved.
+    turns-addresses-into-map-points-and-points: Turns addresses into map points and points into addresses
+    only-the-providers-switched-on-below-and: 'Only the providers switched on below, and only with a public server address'
+    every-organization-uses-the-geocoder-chosen-abov: Every organization uses the geocoder chosen above
+    google-is-asked-when-this-provider-fails: Google is asked when this provider fails or finds nothing
+    needs-a-google-maps-api-key-under: Needs a Google Maps API key under Services · not used until one is set
+    map-settings-saved: Map settings saved.
+    the-app-presents-it-before-sign-in: 'The app presents it before sign-in{rotated}'
+    set-rotated-but-this-link-still-carries: 'Set{rotated}, but this link still carries an organization’s API key'
+    the-link-carries-an-organization-s-api: The link carries an organization’s API key until the platform token is set
+    navigator-app-update-policy-saved: Navigator app update policy saved.
+    road-distance-from-the-routing-engine: Road distance from the routing engine
+    straight-line-estimate-no-routing-calls: Straight-line estimate (no routing calls)
+    routing-settings-saved: Routing settings saved.
+    organizations-use-it-unless-they-set-their: 'Organizations use it unless they set their own · empty uses {osrmEnvironmentHost}'
+    organizations-use-it-unless-they-set-their-2: Organizations use it unless they set their own
+    the-osrm-server-organizations-use-unless-they: 'The OSRM server organizations use unless they set their own. The public demo server (router.project-osrm.org) only draws map routes; order distance and ETAs never use it.{environment}'
+    system-telematics-settings-saved: System telematics settings saved.
+    tracking-page-defaults-saved: Tracking page defaults saved.
+    this-order-creation-preview-was-cancelled: This order creation preview was cancelled.
+    fleet-ops-order-was-created: Fleet-Ops order was created.
+    created-order: Created order
+    select-order-type: Select order type
+    add-schedule: Add schedule
+    add-pickup: Add pickup
+    add-dropoff: Add dropoff
+    assign-driver: Assign driver
+    assign-vehicle: Assign vehicle
+    add-order-notes: Add order notes
+    unable-to-calculate-route: Unable to calculate route
+    unable-to-preview-the-route-right-now: Unable to preview the route right now.
+    select-pickup-and-dropoff-with-coordinates-to: Select pickup and dropoff with coordinates to preview the route.
+    change-account: 'Change {account}'
+    connect-carrier: 'Connect {carrier}'
+    saved-type-a-new-one-to-replace: Saved. Type a new one to replace it.
+    the-connection-could-not-be-tested: The connection could not be tested.
+    field-is-needed: '{field} is needed.'
+    the-customer-is-quoted-the-carrier-s: The customer is quoted the carrier’s price.
+    a-carrier-s-price-of-20-00: 'A carrier’s price of 20.00 is quoted as {toFixed}.'
+    connected: Connected
+    not-working: Not working
+    not-tested: Not tested
+    turned-off: Turned off
+    extension-not-installed: Extension not installed
+    bookings: Bookings
+    waiting-for-a-yes: Waiting for a yes
+    accounts: Accounts
+    overflow-rules: Overflow rules
+    with-carriers-now: With carriers now
+    finding-still-finding-a-driver: '{finding} still finding a driver'
+    all-have-a-driver-or-are-on: All have a driver or are on the way
+    a-rule-may-not-book-these-alone: A rule may not book these alone
+    nothing-to-decide: Nothing to decide
+    paid-to-carriers-today: Paid to carriers today
+    paid-to-carriers-days-days: 'Paid to carriers, {days} days'
+    carriermoney-margin: '{carrierMoney} margin'
+    on-time-30-days: 'On time, 30 days'
+    cancelled-cancelled-by-a-carrier: '{cancelled} cancelled by a carrier'
+    none-cancelled-by-a-carrier: None cancelled by a carrier
+    today: Today
+    days-days: '{days} days'
+    account-is-connected: '{account} is connected.'
+    remove-account: 'Remove {account}?'
+    open-of-its-bookings-are-still-open: '{open} of its bookings are still open. They stay with the carrier, and Fleet-Ops stops following them.'
+    its-keys-are-deleted-bookings-it-made: Its keys are deleted. Bookings it made stay in the list.
+    remove-account-2: Remove account
+    account-removed: '{account} removed.'
+    cancel-the-booking-with-carriername: 'Cancel the booking with {carriername}?'
+    the-carrier-is-told-to-call-it: The carrier is told to call it off. It may charge a fee when a driver is on the way already. The order goes back to waiting for a driver.
+    cancel-booking: Cancel booking
+    keep-it: Keep it
+    the-booking-with-carriername-is-cancelled: 'The booking with {carriername} is cancelled.'
+    booked-with-carriername: 'Booked with {carriername}.'
+    carriername-now-asks-carriermoney-nothing-was-bo: '{carriername} now asks {carrierMoney}. Nothing was booked: say yes again to book at that price.'
+    remove-the-rule-rule: 'Remove the rule “{rule}”?'
+    orders-it-already-sent-to-a-carrier: Orders it already sent to a carrier stay there. What it proposed and nobody answered is dropped.
+    remove-rule: Remove rule
+    change-rule: 'Change “{rule}”'
+    new-overflow-rule: New overflow rule
+    the-cheapest: The cheapest
+    of-every-price-the-carriers-give: Of every price the carriers give
+    the-fastest: The fastest
+    the-soonest-arrival-the-cheaper-of-two: The soonest arrival; the cheaper of two equal ones
+    the-first-that-can: The first that can
+    the-accounts-in-the-order-ticked-the: The accounts in the order ticked; the first one’s best price
+    give-the-rule-a-name: Give the rule a name.
+    say-how-much-the-rule-may-spend: 'Say how much the rule may spend on an order without asking, or let it ask every time.'
+    the-rule-data-is-saved: 'The rule “{data}” is saved.'
+    send-to-a-carrier: Send to a carrier
+    send-to-a-carrier-value-of-count: 'Send to a carrier · {value} of {count}'
+    count-of-the-selected-orders-have-a: '{count} of the selected orders have a driver or are over, and are left out.'
+    carriername-now-asks-cost-instead-of-carriermone: '{carriername} now asks {cost} instead of {carrierMoney}. Nothing was booked.'
+    booked-sent-to-a-carrier: '{booked} sent to a carrier.'
+    booked-sent-so-far-nothing-is-spent: '{booked} sent so far. Nothing is spent before you book.'
+    nothing-is-spent-before-you-book: Nothing is spent before you book.
+    skip-this-order: Skip this order
+    not-now: Not now
+    book-at-cost: 'Book at {cost}'
+    book-with-carriername: 'Book with {carriername}'
+    needs-attention: Needs attention
+    settings-saved: Settings saved.
+    you-must-configure-stripe-first-to-accept: You must configure Stripe first to accept payments.
+    new-place: New Place
+    edit-place: Edit Place
+    save-changes: Save Changes
+    complete-payment-for-orderconfig-service: 'Complete Payment for {orderConfig} Service'
+    finalizing-purchase: Finalizing Purchase
+    completing-purchase-do-not-refresh-or-exit: Completing purchase do not refresh or exit window...
+    something-went-wrong-trying-to-complete-purchase: Something went wrong trying to complete purchase.
+    order-label: Order Label
+    done: Done
+    waypoint-label: Waypoint Label
+    order-canceled: Order canceled.
+    order-rescheduled: Order rescheduled.
+    delivery-instructions-saved: Delivery instructions saved.
+    connection: Connection
+    sensors: Sensors
+    events: Events
+    vehicle: Vehicle
+    info: Info
+    warning: Warning
+    error: Error
+    critical: Critical
+    high: High
+    event: Event
+    severity: Severity
+    message: Message
+    code: Code
+    processed: Processed
+    occurred: Occurred
+    view-event: View event
+    mark-processed: Mark processed
+    sensor: Sensor
+    type: Type
+    value: Value
+    unit: Unit
+    status: Status
+    last-reading: Last Reading
+    no-valid-position: No valid position
+    processing: Processing
+    device: Device
+    provider: Provider
+    payload: Payload
+    data: Data
+    meta: Meta
+    unprocessed: Unprocessed
+    edit: Edit
+    android-phone: Android phone
+    unknown: Unknown
+    at-limit: At Limit
+    approaching-limit: Approaching Limit
+    compliant: Compliant
+    join-link-copied: Join link copied.
+    all: All
+    drivers: Drivers
+    vehicles: Vehicles
+    online: Online
+    collapse-all: Collapse all
+    expand-all: Expand all
+    no-matching-resources: No matching resources
+    no-fleet-resources-assigned: No fleet resources assigned
+    clear-the-current-search-or-filter-to: Clear the current search or filter to show the full fleet hierarchy.
+    assign-drivers-or-vehicles-to-make-this: Assign drivers or vehicles to make this fleet operationally useful.
+    unnamed-resource: Unnamed resource
+    credentials: Credentials
+    test: Test
+    sync: Sync
+    matching: Matching
+    testing-provider-credentials: Testing provider credentials...
+    connection-verified: Connection verified
+    connection-failed: Connection failed
+    ready-to-test: Ready to test
+    run-a-live-credential-test-before-saving: Run a live credential test before saving so operators know the integration can import fuel data.
+    the-configured-credentials-are-being-checked-wit: The configured credentials are being checked with the fuel integration provider.
+    provider-selected-selectedprovider: 'Provider selected: {selectedProvider}'
+    no-provider-selected: No provider selected
+    connection-test-returned-without-a-message: Connection test returned without a message
+    choose-a-fuel-integration-provider-first: Choose a fuel integration provider first.
+    enter-the-required-credentials-before-testing: Enter the required credentials before testing.
+    connection-test-failed: Connection test failed.
+    connection-diagnostics-copied: Connection diagnostics copied.
+    unable-to-copy-diagnostics: Unable to copy diagnostics.
+    not-synced: Not synced
+    connected-integrations: Connected integrations
+    count-available: '{count} available'
+    last-sync: Last sync
+    latest-completed-import: Latest completed import
+    unmatched-in-latest-runs: Unmatched in latest runs
+    need-a-vehicle-or-order: Need a vehicle or order
+    all-matched: All matched
+    latest-import-spend: Latest import spend
+    formatliters-imported: '{formatLiters} imported'
+    reload: Reload
+    connect-integration: Connect integration
+    no-spend-recorded: No spend recorded
+    plate-number: Plate number
+    best-default-for-fuel-card-imports-matches: Best default for fuel card imports. Matches license plates with normalized spacing and casing.
+    internal-id: Internal ID
+    use-when-the-provider-fleet-number-is: Use when the provider fleet number is the same identifier operators maintain on the vehicle.
+    matches-the-vehicle-identification-number-when-t: Matches the vehicle identification number when the provider sends it with the transaction.
+    serial-number: Serial number
+    matches-manufacturer-or-fleet-serial-numbers-rec: Matches manufacturer or fleet serial numbers recorded on the vehicle.
+    call-sign: Call sign
+    matches-operational-call-signs-when-those-are: Matches operational call signs when those are shared with the fuel provider.
+    fuel-card-number: Fuel card number
+    use-when-each-vehicle-has-a-dedicated: Use when each vehicle has a dedicated fuel card number saved on the vehicle record.
+    trip-number-order-reference: Trip number / order reference
+    links-the-transaction-to-an-order-when: Links the transaction to an order when the provider sends a trip or order reference. It does not identify the vehicle by itself.
+    provider-vehicle-id: Provider vehicle ID
+    advanced-fallback-only-use-it-when-provider: Advanced fallback only. Use it when provider vehicle IDs have been intentionally stored on vehicle metadata.
+    not-started: Not started
+    unknown-reporter: Unknown reporter
+    issue-closed: Issue closed
+    issue-re-opened: Issue re-opened
+    awaiting-resolution: Awaiting resolution
+    this-issue-has-been-closed-and-no: This issue has been closed and no further action is currently required.
+    this-issue-was-previously-closed-and-has: This issue was previously closed and has been re-opened for follow-up.
+    no-resolution-details-have-been-recorded-yet: No resolution details have been recorded yet.
+    offline: Offline
+    no-resources-match-this-search: No resources match this search.
+    no-activetab-available: 'No {activeTab} available.'
+    no-resources-match-this-search-2: No resources match this search
+    try-another-driver-vehicle-fleet-public-id: 'Try another driver, vehicle, fleet, public ID, status, or assignment.'
+    no-drivers-yet: No drivers yet
+    create-drivers-so-dispatchers-can-assign-orders: Create drivers so dispatchers can assign orders and track active work on the live map.
+    no-vehicles-yet: No vehicles yet
+    add-vehicles-to-power-live-map-visibility: 'Add vehicles to power live map visibility, driver assignments, and fleet tracking.'
+    no-fleets-yet: No fleets yet
+    create-fleets-to-organize-drivers-and-vehicles: Create fleets to organize drivers and vehicles into operational groups.
+    fleets: Fleets
+    fleetdrivercount-drivers-fleetvehiclecount-vehic: '{fleetDriverCount} drivers - {fleetVehicleCount} vehicles'
+    please-enter-a-description-for-the-line: Please enter a description for the line item.
+    vendor: Vendor
+    driver: Driver
+    user: User
+    contact: Contact
+    time-based-days-weeks-months: Time-Based (days / weeks / months)
+    distance-based-km-miles: Distance-Based (km / miles)
+    engine-hours-based: Engine Hours-Based
+    protocol: Protocol
+    state: State
+    service-area: Service Area
+    timestamp: Timestamp
+    latitude: Latitude
+    longitude: Longitude
+    speed-km-h: Speed (km/h)
+    heading: Heading
+    altitude-m: Altitude (m)
+    no-positions-to-replay: No positions to replay
+    replay-is-already-running: Replay is already running
+    no-resource-provided-for-replay: No resource provided for replay
+    replay-completed: Replay completed
+    weekly-on-days-times: 'Weekly on {days}{times}'
+    convert-contact-to-vendor: Convert Contact to Vendor
+    create-vendor: Create Vendor
+    customer-converted-to-vendor-account: Customer converted to vendor account.
+    sandbox-test-account: Sandbox / test account
+    production-account: Production account
+    test-again: Test Again
+    run-test: Run Test
+    run-a-connection-test-using-this-integration: Run a connection test using this integration’s saved credentials. This checks provider access without importing transactions.
+    waiting-for-the-provider-to-respond: Waiting for the provider to respond…
+    unable-to-complete-the-connection-test-please: Unable to complete the connection test. Please retry.
+    the-test-result-is-available-but-the: 'The test result is available, but the integration summary could not be refreshed.'
+    order-trip: Order / Trip
+    the-change-was-saved-but-the-displayed: 'The change was saved, but the displayed transaction could not be refreshed. Refresh the ledger to see its latest state.'
+    refresh-the-ledger-to-see-the-latest: Refresh the ledger to see the latest transactions.
+    assign-issue: Assign Issue
+    customers-cannot-be-assigned-to-issues: Customers cannot be assigned to issues.
+    issue-assignment-updated: Issue assignment updated.
+    close-issue: Close Issue
+    add-a-close-note-before-closing-the: Add a close note before closing the issue.
+    issue-closed-2: Issue closed.
+    change-issue-status: Change Issue Status
+    update-status: Update Status
+    issue-status-updated: Issue status updated.
+    order-details: Order Details
+    order-type: Order Type
+    order-reference: Order Reference
+    groups-rows-into-one-multi-waypoint-order: Groups rows into one multi-waypoint order
+    order-config-slug: Order Config Slug
+    scheduled-at: Scheduled At
+    notes: Notes
+    priority-0-100: Priority (0-100)
+    time-window-start: Time Window Start
+    time-window-end: Time Window End
+    service-time-min: Service Time (min)
+    required-skills: Required Skills
+    comma-separated: Comma-separated
+    pickup-origin: Pickup / Origin
+    pickup-name: Pickup Name
+    pickup-street-1: Pickup Street 1
+    pickup-street-2: Pickup Street 2
+    pickup-city: Pickup City
+    pickup-state: Pickup State
+    pickup-postal-code: Pickup Postal Code
+    pickup-country: Pickup Country
+    iso-3166-1-alpha-2: ISO 3166-1 alpha-2
+    pickup-phone: Pickup Phone
+    pickup-latitude: Pickup Latitude
+    pickup-longitude: Pickup Longitude
+    dropoff-destination: Dropoff / Destination
+    dropoff-name: Dropoff Name
+    dropoff-street-1: Dropoff Street 1
+    dropoff-street-2: Dropoff Street 2
+    dropoff-city: Dropoff City
+    dropoff-state: Dropoff State
+    dropoff-postal-code: Dropoff Postal Code
+    dropoff-country: Dropoff Country
+    dropoff-phone: Dropoff Phone
+    dropoff-latitude: Dropoff Latitude
+    dropoff-longitude: Dropoff Longitude
+    weight-kg: Weight (kg)
+    volume-m3: Volume (m3)
+    parcels: Parcels
+    cod-amount: COD Amount
+    cod-currency: COD Currency
+    iso-4217-e-g-usd: 'ISO 4217, e.g. USD'
+    customer: Customer
+    customer-name: Customer Name
+    customer-email: Customer Email
+    used-to-look-up-or-create-a: Used to look up or create a contact
+    customer-phone: Customer Phone
+    customer-type: Customer Type
+    facilitator: Facilitator
+    facilitator-name: Facilitator Name
+    facilitator-email: Facilitator Email
+    used-to-look-up-or-create-a-2: Used to look up or create a vendor
+    facilitator-phone: Facilitator Phone
+    facilitator-type: Facilitator Type
+    vehicle-plate: Vehicle Plate
+    looks-up-vehicle-by-plate-number: Looks up vehicle by plate number
+    driver-name: Driver Name
+    driver-phone: Driver Phone
+    used-to-look-up-driver: Used to look up driver
+    driver-email: Driver Email
+    entity-item-parcel-passenger: Entity (Item / Parcel / Passenger)
+    entity-name: Entity Name
+    name-of-the-item-parcel-or-passenger: 'Name of the item, parcel or passenger'
+    entity-type: Entity Type
+    entity-description: Entity Description
+    entity-sku: Entity SKU
+    entity-barcode: Entity Barcode
+    entity-internal-id: Entity Internal ID
+    declared-value: Declared Value
+    entity-currency: Entity Currency
+    entity-price: Entity Price
+    entity-sale-price: Entity Sale Price
+    entity-weight: Entity Weight
+    weight-unit: Weight Unit
+    entity-length: Entity Length
+    entity-width: Entity Width
+    entity-height: Entity Height
+    dimensions-unit: Dimensions Unit
+    entity-destination: Entity Destination
+    select-a-destination-first: Select a destination first.
+    current-destination-changed-to-waypointid: 'Current destination changed to {waypointId}.'
+    testing-provider-connection: Testing provider connection...
+    waiting-for-the-provider-to-accept-the: Waiting for the provider to accept the saved credentials.
+    run-a-connection-test-to-verify-the: Run a connection test to verify the saved provider credentials.
+    sending-saved-provider-connection-test-request: Sending saved provider connection test request
+    awaiting-provider-response: Awaiting provider response
+    connection-test-has-not-been-run-yet: Connection test has not been run yet
+    provider-response-received: Provider response received
+    provider-metadata-join: 'Provider metadata: {join}'
+    test-connection: Test Connection
+    connection-test-failed-2: Connection test failed
+    unable-to-copy-connection-diagnostics: Unable to copy connection diagnostics.
+    photo-proof-of-delivery-is-still-uploading: Photo proof of delivery is still uploading.
+    upload-photo-proof-of-delivery-or-choose: Upload photo proof of delivery or choose to bypass proof of delivery.
+    this-step-needs-an-inspection-filed-from: 'This step needs an inspection filed from the driver app, or choose to bypass the inspection.'
+    order-activity-has-been-updated-to-status: 'Order activity has been updated to {status}'
+    photo-proof-of-delivery-uploaded: Photo proof of delivery uploaded.
+    drivers-drivers-and-orders-orders-are-sample: '{drivers} drivers and {orders} orders are sample data'
+    set-up-list-hidden-bring-it-back: 'Set-up list hidden. Bring it back from Fleet-Ops Settings, Sample data.'
+    you-could-not-be-added-as-a: You could not be added as a driver.
+    remove-the-sample-data: Remove the sample data?
+    drivers-drivers-vehicles-vehicles-orders-orders: '{drivers} drivers, {vehicles} vehicles, {orders} orders, {customers} customers and their history go. Everything you made stays.'
+    remove-sample-data: Remove sample data
+    keep-it-for-now: Keep it for now
+    tofixed-km: '{toFixed} km'
+    tolocalestring2-kg: '{toLocaleString2} kg'
+    allocate: Allocate
+    vendors: Vendors
+    people: People
+    use-our-own-fleet: Use our own fleet
+    assign-chosen: 'Assign {chosen}'
+    your-own-fleet-carries-the-order: Your own fleet carries the order.
+    assign-a-driver: Assign a driver
+    name-phone-or-plate: 'Name, phone or plate'
+    closest-first: Closest first
+    free-now: Free now
+    can-do-it: Can do it
+    assign-a-vehicle: Assign a vehicle
+    plate-make-or-type: 'Plate, make or type'
+    fits-this-order: Fits this order
+    the-list-could-not-be-loaded: The list could not be loaded.
+    nobody-here-fits-that-filter: Nobody here fits that filter.
+    nothing-found-for-query: 'Nothing found for “{query}”.'
+    firstname-has-it: '{firstName} has it'
+    take-currentfirstname-off: 'Take {currentFirstName} off'
+    use-the-driver-s: Use the driver’s
+    value-km: '{value} km'
+    carrier-s-price: Carrier's price
+    added: Added
+    service-quote: Service Quote
+    service: Service
+    arrives: Arrives
+    booked: Booked
+    the-carrier-s-reference-is-copied: The carrier's reference is copied.
+    the-browser-did-not-allow-copying-select: 'The browser did not allow copying. Select {reference} and copy it.'
+    carrier-the-one-chosen-did-not-take: Carrier · the one chosen did not take it
+    carrier-one-can-take-this-order: Carrier · one can take this order
+    the-price-went-up-since-this-was: 'The price went up since this was proposed. Nothing was booked: say yes again to book at the new price.'
+    tomorrow: Tomorrow
+    pick-a-day: Pick a day
+    create-and-add: Create and add
+    a-draft-nobody-is-told: 'A draft, nobody is told'
+    value-is-told-right-away: '{value} is told right away'
+    add-a-photo-jpg-png-gif-or: 'Add a photo: JPG, PNG, GIF or WebP.'
+    the-photo-was-added-to-stop: 'The photo was added to {stop}.'
+    no-changes-yet: No changes yet
+    minuteline-late: '{minuteLine} late'
+    now: Now
+    optimized: Optimized
+    the-best-order-could-not-be-worked: The best order could not be worked out.
+    return: Return
+    edit-route: Edit route
+    change-destination: Change destination
+    no-route-optimization-engine-was-selected: No route optimization engine was selected.
+    close: Close
+    stop-activity: Stop activity
+    labels-are-only-available-for-waypoint-stops: Labels are only available for waypoint stops.
+    failed-to-load-waypoint-label: Failed to load waypoint label.
+    picked-up: Picked up
+    next: Next
+    arrived: Arrived
+    window: Window
+    time-at-stop: Time at stop
+    expected: Expected
+    none-was-added: None was added.
+    none-yet-the-driver-must-add-a: 'None yet. The driver must add a {wanted}.'
+    none-yet-this-stop-does-not-need: None yet. This stop does not need one.
+    order-has-been-completed: Order has been completed.
+    order-has-been-canceled: Order has been canceled.
+    order-has-been-dispatched-estimated-start-is: Order has been dispatched. Estimated start is based on the assigned driver route to the first stop.
+    live-eta-will-begin-once-the-order: Live ETA will begin once the order is started.
+    order-completed: Order completed
+    order-canceled-2: Order canceled
+    order-dispatched: Order dispatched
+    tracking-pending-start: Tracking pending start
+    pending-driver-assignment: Pending driver assignment
+    pending-gps-fix: Pending GPS fix
+    pending-start: Pending start
+    driver-live: Driver live
+    driver-stale: Driver stale
+    driver-missing-gps: Driver missing GPS
+    no-driver-assigned: No driver assigned
+    driver-offline: Driver offline
+    now-heading-to-stop-activestopindex-of-totalstop: 'NOW HEADING TO - STOP {activeStopIndex} OF {totalStops}'
+    reported-from-existing-route-data: Reported from existing route data
+    reported-eta-may-not-reflect-the-latest: Reported ETA may not reflect the latest tracking signal.
+    stale-driver-location: Stale driver location
+    tracking-estimate-warning: Tracking estimate warning
+    warningscount-warnings: '{warningsCount} warnings'
+    fallback: Fallback
+    traffic-aware: Traffic aware
+    confidence: Confidence
+    driver-signal: Driver signal
+    warnings: Warnings
+    assign-a-driver-to-start-live-tracking: Assign a driver to start live tracking and improve ETA accuracy.
+    driver-location-is-missing-so-eta-accuracy: 'Driver location is missing, so ETA accuracy may be limited.'
+    driver-location-is-stale-eta-may-not: Driver location is stale. ETA may not reflect the latest movement.
+    using-humanize-fallback-because-the-preferred-tr: 'Using {humanize} fallback because the preferred tracking provider was unavailable.'
+    humanize-confidence-eta-treat-the-estimate-as: '{humanize} confidence ETA. Treat the estimate as directional.'
+    tracking-provider-returned-an-error-showing-the: Tracking provider returned an error. Showing the best available estimate.
+    driver-app-ping-sent: Driver app ping sent.
+    unable-to-ping-driver-app: Unable to ping driver app.
+    the-correction-is-added-to-the-activity: The correction is added to the activity with your name. Nothing is deleted.
+    driver-is-told-the-order-was-canceled: '{driver} is told the order was canceled.'
+    driver-is-told-and-sees-the-order: '{driver} is told, and sees the order as open again.'
+    an-invoice-already-made-is-not-changed: An invoice already made is not changed. Check it yourself.
+    made-from-the-status: Made from the status
+    now-clock: 'Now, {clock}'
+    after-daytime-the-last-update: 'After {dayTime}, the last update.'
+    the-attempt-was-recorded-choose-what-happens: The attempt was recorded. Choose what happens to the parcel.
+    the-order-is-canceled: The order is canceled.
+    the-order-is-open-again: The order is open again.
+    chat: Chat
+    activity: Activity
+    items: Items
+    proof: Proof
+    quote: Quote
+    on-the-way-to-next: 'On the way to {next}'
+    vehicle-chosen-for-this-order: Vehicle · chosen for this order
+    vehicle-the-driver-s-own: Vehicle · the driver’s own
+    vehicle-their-driver-has-none: Vehicle · their driver has none
+    vehicle-comes-with-the-driver-or-choose: 'Vehicle · comes with the driver, or choose one'
+    fact-copied: '{fact} copied.'
+    the-browser-did-not-allow-copying-select-2: 'The browser did not allow copying. Select {value} and copy it.'
+    humanize-confidence: '{humanize} confidence'
+    next-stop: Next stop
+    finished-by: Finished by
+    a-file: A file
+    you-can-still-add-files-and-metadata: 'You can still add files and metadata, comment on it, or correct its activity.'
+    driver-has-this-order: '{driver} has this order.'
+    this-order-is-on-its-way: This order is on its way.
+    this-order-is-ready: This order is ready.
+    items-can-only-be-taken-off-and: 'Items can only be taken off, and its dispatch time only moved earlier.'
+    custom-field: Custom field
+    still-needed-left: 'Still needed: {left}'
+    discard-changesline: 'Discard {changesLine}?'
+    the-order-stays-as-it-was: The order stays as it was.
+    discard: Discard
+    no-carrier-is-connected-yet-connect-one: No carrier is connected yet. Connect one from here.
+    compare-what-the-carriers-would-charge: Compare what the carriers would charge.
+    set-where-it-goes-from-and-to: Set where it goes from and to first.
+    custom-fields: Custom fields
+    count-required: '{count} required'
+    remove-originalfilename: 'Remove {originalfilename}?'
+    it-is-taken-off-the-order-at: It is taken off the order at once and cannot be brought back.
+    remove-file: Remove file
+    no-stop-yet: No stop yet
+    copy-from-an-order: Copy from an order
+    copy-to-this-order: Copy to this order
+    as-set-for-this-order-type-or: 'As set for this order type, or in Settings, Dispatch.'
+    round-min: '{round} min'
+    spare-min-to-spare: '{spare} min to spare'
+    choose-a-place: Choose a place
+    keep-the-first-two-stops: Keep the first two stops?
+    keep-the-first-two: Keep the first two
+    your-stops-are-already-in-the-best: Your stops are already in the best order.
+    the-place-you-picked: The place you picked
+    pin-moved-tolocalestring2-m: 'Pin moved {toLocaleString2} m'
+    no-driver-yet: No driver yet
+    not-set: Not set
+    phone: Phone
+    the-order-asks-for-none: The order asks for none
+    connect-a-carrier-to-see-prices: Connect a carrier to see prices.
+    choose-one-of-the-prices: Choose one of the prices.
+    prices-show-once-the-order-has-a: Prices show once the order has a pickup and a drop-off.
+    use-carriername: 'Use {carriername}'
+    edit-what: 'Edit {what}'
+    new-what: 'New {what}'
+    record-is-saved-choose-it-from-the: '{record} is saved. Choose it from the list.'
+    looking-up-the-address: Looking up the address…
+    drag-the-pin-to-the-right-door: Drag the pin to the right door. The address follows.
+    search-the-address-or-click-the-map: 'Search the address, or click the map to put the pin.'
+    the-new-place: The new place
+    pin-moved-tolocalestring2-m-looked: 'Pin moved {toLocaleString2} m. {looked}'
+    set-the-pickup-first: Set the pickup first
+    not-known: Not known
+    eta-eta: 'ETA {eta}'
+    no-trip-was-recorded-for-this-order: No trip was recorded for this order.
+    replay: Replay
+    the-driver-s-location-is-not-known: The driver’s location is not known yet.
+    order-type-2: Order type
+    a-second-stop: A second stop
+    the-first-stop: The first stop
+    a-place-for-stop-stop: 'A place for stop {stop}'
+    proof-method: Proof method
+    stop-is-not-on-the-map-yet: '{stop} is not on the map yet'
+    count-customers: '{count} customers'
+    discard-your-changes: Discard your changes?
+    proof-captured: Proof captured
+    untitled-field: Untitled Field
+    order-config-config-was-deleted: 'Order config {config} was deleted.'
+    this-organization-uses-the-system-geocoder: This organization uses the system geocoder.
+    system-geocoder-systemprovidername: 'System geocoder · {systemProviderName}'
+    system-geocoder: System geocoder
+    your-own-activeprovidername: 'Your own · {activeProviderName}'
+    none-is-set-up-addresses-are-not: None is set up · addresses are not looked up
+    system-activeprovidername: 'System · {activeProviderName}'
+    your-saved-geocoder-is-not-in-use: Your saved geocoder is not in use
+    addresses-are-looked-up-with-the-geocoder: Addresses are looked up with the geocoder your administrator set
+    equipment: Equipment
+    no-resource-provided-for-position-query: No resource provided for position query
+    this-inspection-link-is-missing-its-form: This inspection link is missing its form or its token.
+    that-photo-is-larger-than-10-mb: That photo is larger than 10 MB. Try a smaller one.
+    too-many-attempts-from-this-device-wait: Too many attempts from this device. Wait a minute and try again.
+    zone: Zone
+    they-drive-on-the-map-with-no: 'They drive on the map, with no phones and no sign-in'
+    one-for-each-driver: One for each driver
+    orders: Orders
+    done-on-the-way-waiting-and-not: 'Done, on the way, waiting and not yet assigned'
+    customers: Customers
+    nobody-gets-texts-or-emails: Nobody gets texts or emails
+    the-set-up-list-is-back-under: 'The set-up list is back, under the top bar in Fleet-Ops.'
+    sample-data-added-open-the-map-to: Sample data added. Open the map to watch it move.
+    the-sample-data-did-not-load-nothing: The sample data did not load. Nothing was added.
+    sample-data-removed: Sample data removed
+    verified: Verified
+    failed: Failed
+    syncing: Syncing
+    synced: Synced
+    syncing-provider-devices: Syncing provider devices
+    connection-test: Connection test
+    provider-credentials: Provider credentials
+    device-sync: Device sync
+    provider-device-discovery: Provider device discovery
+    devices-synced: Devices synced
+    devices-from-provider: Devices from provider
+    connection-issue: Connection issue
+    sync-issue: Sync issue
+    devices-need-vehicles: Devices need vehicles
+    unattacheddevicescount-synced-devices-are-waitin: '{unattacheddevicescount} synced devices are waiting to be attached.'
+    model: Model
+    serial-number-2: Serial Number
+    firmware-version: Firmware Version
+    signal-strength: Signal Strength
+    webhook: Webhook
+    review: Review
+    connect-label: 'Connect {label}'
+    sending-the-configured-credentials-to-the-provid: Sending the configured credentials to the provider and waiting for a response.
+    run-a-connection-test-to-verify-credentials: Run a connection test to verify credentials before saving. You can still continue if the provider does not support live credential testing.
+    credentials-prepared-count-required-fields-prese: 'Credentials prepared: {count} required fields present'
+    credentials-incomplete-count-required-fields-mis: 'Credentials incomplete: {count} required fields missing'
+    credential-test-has-not-been-run-yet: Credential test has not been run yet
+    sending-provider-credential-test-request: Sending provider credential test request
+    choose-a-provider-to-continue: Choose a provider to continue.
+    enter-the-required-provider-credentials-to-conti: Enter the required provider credentials to continue.
+    enter-an-integration-name-to-continue: Enter an integration name to continue.
+    complete-the-required-setup-steps-before-saving: Complete the required setup steps before saving.
+    connection-successful: Connection successful!
+    connections: Connections
+    synced-devices: Synced devices
+    discovered-from-providers: Discovered from providers
+    unattached-devices: Unattached devices
+    need-a-vehicle: Need a vehicle
+    all-attached: All attached
+    health-warnings: Health warnings
+    stale-or-failing-feeds: Stale or failing feeds
+    all-feeds-healthy: All feeds healthy
+    connect-provider: Connect provider
+    unable-to-load-telemetry-diagnostics-check-that: Unable to load telemetry diagnostics. Check that the telemetry migration is installed.
+    unable-to-prepare-the-webhook-url-verify: Unable to prepare the webhook URL. Verify the public HTTPS API URL and telemetry migration.
+    unable-to-queue-this-delivery-for-replay: Unable to queue this delivery for replay.
+    stop-value: 'Stop {value}'
+    attached: Attached
+    admin: Admin
+    can-manage-vendor-account-settings-and-personnel: Can manage vendor account settings and personnel.
+    member: Member
+    can-access-the-vendor-customer-workspace: Can access the vendor customer workspace.
+    select-a-contact-to-add: Select a contact to add.
+    name-and-email-are-required: Name and email are required.
+    personnel-added: Personnel added.
+    personnel-removed: Personnel removed.
+    failed-to-load-fuel-data: Failed to load fuel data
+    failed-to-load-fuel-integration-data: Failed to load fuel integration data
+    failed-to-load-geofence-data: Failed to load geofence data
+    failed-to-load-issues: Failed to load issues
+    failed-to-load-metric: Failed to load metric
+    failed-to-load-live-fleet: Failed to load live fleet
+    failed-to-load-maintenance-overview: Failed to load maintenance overview
+    failed-to-load-on-time-delivery: Failed to load on-time delivery
+    failed-to-load-operations-pulse: Failed to load operations pulse
+    failed-to-load: Failed to load
+    revenue-formatchartcurrency: 'Revenue: {formatChartCurrency}'
+    failed-to-load-revenue-trend: Failed to load revenue trend
+    overview: Overview
+    result: Result
+    error-validating-report-configuration: Error validating report configuration
+    delete-selected: Delete selected...
+    title: Title
+    view-report: View report...
+    edit-report: Edit report...
+    delete-report: Delete report...
+    recent-events: Recent events
+    active: Active
+    reporting: Reporting
+    out-of-range: Out of range
+    threshold: Threshold
+    device-created-successfully: Device created successfully.
+    refresh: Refresh
+    start-date-must-be-on-or-before: Start date must be on or before end date.
+    imported-transactions: Imported transactions
+    needs-matching: Needs matching
+    fuel-reports: Fuel reports
+    fuel-volume: Fuel volume
+    last-test: Last test
+    no-syncs-yet: No syncs yet
+    transactions: Transactions
+    fuelnumber-fuel-reports-fuelnumber2-l: '{fuelNumber} fuel reports · {fuelNumber2} L'
+    imported-so-far: Imported so far
+    no-vehicle-or-order-yet: No vehicle or order yet
+    unable-to-refresh-integration-activity-your-curr: Unable to refresh integration activity. Your current view is preserved; try Refresh.
+    sync-runs: Sync runs
+    test-fuel-connection: Test Fuel Connection
+    fuel-integration-settings-saved: Fuel integration settings saved.
+    fuel-transaction-sync-queued: Fuel transaction sync queued.
+    fuel-integration-connected: Fuel integration connected.
+    connect-integration-2: Connect Integration
+    sync-count-selected: 'Sync {count} selected'
+    integration: Integration
+    provider-key: Provider Key
+    last-sync-2: Last Sync
+    new-in-last-sync: New in last sync
+    unmatched-in-last-sync: Unmatched in last sync
+    last-error: Last Error
+    open-integration: Open Integration
+    edit-settings: Edit Settings
+    sync-transactions: Sync Transactions
+    sensor-created-successfully: Sensor created successfully.
+    telematic: Telematic
+    last-value: Last Value
+    unable-to-load-device-attachments: Unable to load device attachments
+    fleetbase-could-not-load-the-full-provider: Fleetbase could not load the full provider device list. Refresh the tab or review the connection logs.
+    sync-devices-before-mapping-vehicles: Sync devices before mapping vehicles
+    vehicle-attachment-starts-after-provider-devices: Vehicle attachment starts after provider devices are synced into this connection.
+    no-mappings-match-these-filters: No mappings match these filters
+    clear-the-search-and-filters-to-return: Clear the search and filters to return to all synced devices and vehicle mappings.
+    all-synced-devices-are-mapped: All synced devices are mapped
+    every-synced-provider-device-in-this-connection: Every synced provider device in this connection is currently attached to a vehicle.
+    attach-synced-devices-to-vehicles: Attach synced devices to vehicles
+    use-the-unattached-devices-section-below-to: Use the unattached devices section below to map each device deliberately. Bulk auto-attachment is intentionally not available here.
+    assets-mapped: Assets mapped
+    attached-devices: Attached devices
+    online-devices: Online devices
+    no-devices-match-these-filters: No devices match these filters
+    clear-the-current-search-and-filters-to: Clear the current search and filters to return to the synced device inventory.
+    device-sync-is-running: Device sync is running
+    devices-are-being-fetched-from-the-provider: Devices are being fetched from the provider. Refresh this tab when the sync job finishes.
+    no-device-sync-has-run-yet: No device sync has run yet
+    sync-devices-from-this-provider-connection-to: Sync devices from this provider connection to build the inventory and start vehicle attachment.
+    provider-returned-no-devices: Provider returned no devices
+    the-connection-synced-successfully-but-the-provi: 'The connection synced successfully, but the provider did not return device inventory for these credentials.'
+    check-provider-permissions-and-account-scope-if: Check provider permissions and account scope if devices exist in the provider dashboard.
+    unattached: Unattached
+    offline-unknown: Offline / unknown
+    actions: Actions
+    sync-devices: Sync Devices
+    attach-unassigned: Attach Unassigned
+    device-sync-queued: Device sync queued.
+    no-events-match-these-filters: No events match these filters
+    clear-the-current-search-and-filters-to-2: Clear the current search and filters to return to all events for this connection.
+    no-telemetry-events-yet: No telemetry events yet
+    events-arrive-through-provider-webhooks-or-inges: Events arrive through provider webhooks or ingestion jobs after devices begin reporting telemetry.
+    provider-payloads-headers-and-raw-diagnostics-ar: 'Provider payloads, headers, and raw diagnostics are intentionally not shown here.'
+    devices-reporting: Devices reporting
+    log-entries: Log entries
+    sync-records: Sync records
+    connection-tests: Connection tests
+    no-sensors-match-these-filters: No sensors match these filters
+    clear-the-current-search-and-filters-to-3: Clear the current search and filters to return to the full sensor inventory.
+    sync-devices-before-reviewing-sensors: Sync devices before reviewing sensors
+    sensor-inventory-depends-on-synced-devices-and: Sensor inventory depends on synced devices and provider telemetry ingestion.
+    no-sensors-reported-yet: No sensors reported yet
+    devices-are-synced-but-this-provider-has: 'Devices are synced, but this provider has not reported sensor inventory or webhook sensor data yet.'
+    some-providers-expose-sensors-only-after-live: 'Some providers expose sensors only after live telemetry, fuel, or diagnostic events are ingested.'
+    reporting-values: Reporting values
+    parent-devices: Parent devices
+    view-devices: View Devices
+    open-parent-device: Open parent device
+    devices: Devices
+    attachments: Attachments
+    logs: Logs
+    sync-devices-2: Sync devices
+    test-connection-2: Test connection
+    settings: Settings
+    device-discovery-initiated: Device discovery initiated.
+    telematic-created-successfully: Telematic created successfully.
+    change-the-layout: Change the layout
+    name: Name
+    view-form: View form
+    edit-form: Edit form
+    publish: Publish
+    archive: Archive
+    generate-inspection-link: Generate inspection link
+    delete-form: Delete form
+    inspection: Inspection
+    form: Form
+    submitted: Submitted
+    view-inspection: View inspection
+    edit-inspection: Edit inspection
+    submit: Submit
+    create-issue: Create issue
+    create-work-order: Create work order
+    resolve: Resolve
+    delete-inspection: Delete inspection
+    send-to-vendor: Send to Vendor
+    select-work-order-category: Select work order category
+    send-work-order-to-vendor: Send Work Order to Vendor
+    issue-reported-for-driver: 'Issue reported for {driver}'
+    source: Source
+    amount: Amount
+    quantity: Quantity
+    odometer: Odometer
+    reprocess: Reprocess
+    no-unmatched-fuel-transactions: No unmatched fuel transactions
+    no-transactions-imported-for-this-integration: No transactions imported for this integration
+    no-fuel-transactions-imported-yet: No fuel transactions imported yet
+    fleet-ops-did-not-find-imported-provider: Fleet-Ops did not find imported provider bills that still need vehicle or trip matching.
+    run-a-sync-from-the-fuel-integration: Run a sync from the fuel integration detail page to import provider bills into this ledger.
+    connect-petroapp-or-another-fuel-integration-the: 'Connect PetroApp or another fuel integration, then run a transaction sync. Imported provider bills appear here before linked Fuel Reports are created.'
+    fuel-integrations: Fuel Integrations
+    reprocess-count-selected: 'Reprocess {count} selected'
+    transaction: Transaction
+    card-internal: Card / Internal
+    trip: Trip
+    station: Station
+    liters: Liters
+    fuel-report: Fuel Report
+    date: Date
+    review-details: Review Details
+    open-fuel-report: Open Fuel Report
+    match-to-vehicle: Match to Vehicle
+    match-to-order: Match to Order
+    reprocess-rematch: Reprocess / Rematch
+    ignore-transaction: Ignore Transaction
+    mark-reviewed: Mark Reviewed
+    this-transaction-does-not-have-a-linked: This transaction does not have a linked Fuel Report yet.
+    select-issue-type: Select issue type
+    select-issue-category: Select issue category
+    positions: Positions
+    schedules: Schedules
+    work-orders: Work Orders
+    maintenance: Maintenance
+    created-between: Created Between
+    last-updated-between: Last Updated Between
+    personnel: Personnel
+    changes-saved: Changes saved.
+    route-saved: Route saved.
+    driver-has-the-new-route: '{driver} has the new route.'
+    update-activity: Update activity
+    label: Label
+    edit-details: Edit details
+    unassign-driver: Unassign driver
+    offer-again: Offer again
+    view-order-label: View order label
+    listen-to-socket-channel: Listen to socket channel
+    view-metadata: View metadata
+    cancel-order: Cancel order
+    delete-order: Delete order
+    optimize-route: Optimize route
+    reassign-driver: Reassign driver
+    add-to-a-manifest: Add to a manifest
+    ping-app: Ping app
+    copy-tracking-link: Copy tracking link
+    unable-to-ping-the-driver-app: Unable to ping the driver app.
+    tracking-link-copied: Tracking link copied.
+    new-order: New order
+    sent-to-carriername: 'Sent to {carriername}.'
+    carriername-now-asks-carriermoney-instead-of-car: '{carrierName} now asks {carrierMoney} instead of {carrierMoney2}. Nothing was booked: choose a carrier again under Carrier on the order.'
+    the-order-is-created-and-carriername-could: 'The order is created, and {carrierName} could not take it. See Carrier on the order to try again.'
+    payload-id: Payload ID
+    carrier: Carrier
+    without-driver-assigned: Without Driver Assigned
+    shift: Shift
+    place: Place
+    entity: Entity
+    fleet: Fleet
+    issue: Issue
+    roadmap: Roadmap
+    satellite: Satellite
+    hybrid: Hybrid
+    terrain: Terrain
+    driver-experience: Driver experience
+    onboarding-and-join: Onboarding and join
+    item-editing: Item editing
+    app-version: App version
+    review-access: Review access
+    notification-settings-successfully-saved: Notification settings successfully saved.
+    purchase-rate-id: Purchase Rate ID
+    order: Order
+    kilometers: Kilometers
+    miles: Miles
+    otherwise-this-organization-uses-osrmsystemhost: 'Otherwise this organization uses {osrmSystemHost}.'
+    otherwise-this-organization-uses-the-platform-os: Otherwise this organization uses the platform OSRM server.
+    routing-and-tracking-settings-saved: Routing and tracking settings saved.
+    orders-map: Orders · Map
+    dispatch-fleet-management-driver-tracking-and-lo: 'Dispatch, fleet management, driver tracking, and logistics operations.'
+    create-dispatch-and-track-delivery-orders-in: 'Create, dispatch, and track delivery orders in real time.'
+    places: Places
+    manage-saved-locations-addresses-and-points-of: 'Manage saved locations, addresses, and points of interest.'
+    manage-driver-profiles-assignments-and-live-loca: 'Manage driver profiles, assignments, and live locations.'
+    view-and-manage-your-vehicle-fleet-and: View and manage your vehicle fleet and telematics.
+    organise-drivers-and-vehicles-into-operational-f: Organise drivers and vehicles into operational fleets.
+    service-rates: Service Rates
+    configure-pricing-rules-and-service-rate-cards: Configure pricing rules and service rate cards.
+    manage-connected-telematics-devices-and-their-se: Manage connected telematics devices and their sensor data.
+    reports: Reports
+    generate-and-review-operational-analytics-report: Generate and review operational analytics reports.
+    orchestrator: Orchestrator
+    intelligently-allocate-and-dispatch-orders-to-av: Intelligently allocate and dispatch orders to available drivers.
+    navigator-app: Navigator app
+    one-app-for-this-instance-the-link: 'One app for this instance: the link drivers scan, and the update policy'
+    navigator-app-link: Navigator app link
+    app-update-policy: App update policy
+    track-order: Track Order
+    track: Track
+    company-tracking: Company tracking
+    deprecated-replaced-by-individual-kpi-tile-widge: DEPRECATED — replaced by individual KPI tile widgets. Will be removed in the next major release.
+    orders-in-the-period-active-orders-drivers: 'Orders in the period, active orders, drivers online, unscheduled orders and stale GPS.'
+    total-earnings-in-the-period-with-trend: Total earnings in the period with trend.
+    average-revenue-per-completed-order-with-trend: Average revenue per completed order with trend.
+    total-distance-delivered-in-the-period: Total distance delivered in the period.
+    live-count-of-orders-currently-in-flight: Live count of orders currently in flight.
+    live-count-of-drivers-currently-active-on: Live count of drivers currently active on a job.
+    pending-issues-across-the-fleet-lower-is: Pending issues across the fleet (lower is better).
+    live-operational-snapshot-with-day-over-day: Live operational snapshot with day-over-day deltas.
+    real-time-driver-positions-and-active-routes: Real-time driver positions and active routes.
+    drivers-with-stale-gps-orders-without-a: 'Drivers with stale GPS, orders without a driver and orders without a slot.'
+    the-period-s-orders-created-dispatched-en: 'The period''s orders: created, dispatched, en route and completed.'
+    the-next-scheduled-orders-through-tonight-with: 'The next scheduled orders through tonight, with their drivers.'
+    the-latest-order-status-changes: The latest order status changes.
+    revenue-over-time-with-period-comparison: Revenue over time with period comparison.
+    orders-created-each-day-stacked-by-status: 'Orders created each day, stacked by status.'
+    percentage-of-deliveries-completed-within-the-sl: Percentage of deliveries completed within the SLA window.
+    driver-leaderboard-sortable-by-orders-on-time: 'Driver leaderboard sortable by orders, on-time %, or distance.'
+    weekly-fuel-cost-and-cost-per-km: Weekly fuel cost and cost-per-km trend.
+    provider-spend-unmatched-transactions-and-sync-h: 'Provider spend, unmatched transactions, and sync health.'
+    open-resolved-issues-category-breakdown-and-aver: 'Open/resolved issues, category breakdown, and average resolution time.'
+    overdue-scheduled-and-ytd-maintenance-spend: 'Overdue, scheduled, and YTD maintenance spend.'
+    the-latest-proof-of-delivery-photos-each: 'The latest proof of delivery photos, each linking to its order.'
+    dwell-time-outliers-and-geofence-event-hotspots: Dwell-time outliers and geofence event hotspots.
+    loading-fleet-ops: Loading Fleet-Ops...
+    this-system-is-unable-to-acceot-or: 'This system is unable to acceot or process payments at this time, contact the system administrator to configure payments.'
+    your-account-is-already-enabled-to-accept: Your account is already enabled to accept payments.
+    it-now-asks-carriermoney-instead-of-carriermoney: 'It now asks {carrierMoney} instead of {carrierMoney2}, so nothing was booked.'
+    event-marked-processed: Event marked processed.
+    schedule-created-successfully: Schedule created successfully
+    schedule-item-created-successfully: Schedule item created successfully
+    schedule-item-updated-successfully: Schedule item updated successfully
+    schedule-item-deleted-successfully: Schedule item deleted successfully
+    availability-set-successfully: Availability set successfully
+    create-new-entity: Create new entity
+    edit-publicid: 'Edit: {publicid}'
+    create-new-layer: Create new Layer
+    create: Create
+    service-area-required-to-create-zone: Service Area required to create Zone!
+    failed-to-load-getting-started-status: Failed to load getting started status
+    generate-link: Generate Link
+    inspection-form-published: Inspection form published.
+    inspection-form-archived: Inspection form archived.
+    generate-inspection-link-2: Generate Inspection Link
+    issue-created-from-failed-inspection-items: Issue created from failed inspection items.
+    work-order-created-from-failed-inspection-items: Work order created from failed inspection items.
+    inspection-resolved: Inspection resolved.
+    issue-reported-on-mm: 'Issue reported on {mm}'
+    change-status: Change Status
+    re-open-issue: Re-open Issue
+    re-open-issue-2: 'Re-open {issue}?'
+    this-will-move-the-issue-back-into: This will move the issue back into an active re-opened state and clear the active resolution date.
+    issue-re-opened-2: Issue re-opened.
+    schedule-paused-successfully: Schedule paused successfully.
+    schedule-resumed-successfully: Schedule resumed successfully.
+    trigger-work-order-now: Trigger Work Order Now
+    download-ics: Download .ics
+    add-to-google-calendar: Add to Google Calendar
+    unknown-engine: Unknown Engine
+    labels-of-the-stops: Labels of the stops
+    labels-of-the-items: Labels of the items
+    import-order-s-with-spreadsheets: Import order(s) with spreadsheets
+    start-upload: Start Upload
+    sample-data-added-3-drivers-3-vehicles: 'Sample data added: 3 drivers, 3 vehicles and 6 orders, tagged Sample.'
+    use-drawing-controls-to-the-right-to: 'Use drawing controls to the right to draw a service area, complete point connections to save service area.'
+    new-selectedlayertype-record-saved: 'New {selectedLayerType} ''{record}'' saved.'
+    save-service-area: Save Service Area
+    confirm-save: Confirm & Save
+    edit-service-area: Edit Service Area
+    new-service-area-servicearea-saved: 'New service area ''{serviceArea}'' saved.'
+    use-the-drawing-controls-to-the-right: 'Use the drawing controls to the right to draw a zone within the service area, complete point connections to save the zone.'
+    save-zone: Save Zone
+    edit-zone: Edit Zone
+    new-zone-zone-added-to-servicearea-service: 'New zone ''{zone}'' added to ''{serviceArea}'' service area.'
+    service-area-get: 'Service Area ({get})'
+    zone-get: 'Zone ({get})'
+    send-work-order: Send Work Order
+    cancel: Cancel
+    could-not-deliver: Could not deliver
+    something-else: Something else
+    choose-what-happened: Choose what happened
+    a-photo-is-needed-first: A photo is needed first
+    an-inspection-is-needed-first: An inspection is needed first
+    say-what-went-wrong: Say what went wrong
+    give-it-a-status: Give it a status
+    give-the-time: Give the time
+    record-the-attempt: Record the attempt
+    add-activity: Add activity
+    join-or-at: '{join} or {at}'
+    join-and-at: '{join} and {at}'
+    tolocalestring2-km: '{toLocaleString2} km'
+    that-is-kilos-kg-more-than-it: 'That is {kilos} kg more than it carries.'
+    to-the-first-stop: To the first stop
+    free-at: Free at
+    reaches-it: Reaches it
+    orders-in-hand: Orders in hand
+    load-after: Load after
+    works-until: Works until
+    skipped: Skipped
+    no-answer-yet: No answer yet
+    finding-a-driver: Finding a driver
+    on-the-way: On the way
+    out-for-delivery: Out for delivery
+    delivered: Delivered
+    problem: Problem
+    returned: Returned
+    cancelled: Cancelled
+    driver-on-the-way-to-pickup: Driver on the way to pickup
+    type-and-options: Type and options
+    order-type-facilitator-ad-hoc-proof-priority: 'Order type, facilitator, ad hoc, proof, priority, skills and vehicle type'
+    who-the-order-is-for-and-whose: 'Who the order is for, and whose each stop is'
+    stops: Stops
+    addresses-times-and-what-the-driver-should: 'Addresses, times and what the driver should know'
+    what-is-moved-with-its-size-and: 'What is moved, with its size and weight'
+    notes-and-metadata: Notes and metadata
+    company: Company
+    person: Person
+    needs-an-address: Needs an address
+    not-on-the-map-yet: Not on the map yet
+    needs-a-name: Needs a name
+    recently-offline: Recently Offline
+    long-offline: Long Offline
+    never-connected: Never Connected
+    telematic-device: Telematic Device
+    provider-id-imei: Provider ID / IMEI
+    attached-asset: Attached asset
+    telematic-provider: Telematic Provider
+    last-seen: Last Seen
+    attachment: Attachment
+    review-recent-events: Review recent events
+    full-time: Full-time
+    permanent-employee-driver: Permanent employee driver
+    part-time: Part-time
+    part-time-or-contract-driver: Part-time or contract driver
+    contractor: Contractor
+    independent-contractor-driver: Independent contractor driver
+    owner-operator: Owner-Operator
+    driver-owns-and-operates-own-vehicle: Driver owns and operates own vehicle
+    temporary: Temporary
+    short-term-or-seasonal-driver: Short-term or seasonal driver
+    apprentice: Apprentice
+    trainee-or-under-supervision-driver: Trainee or under-supervision driver
+    relief-on-call: Relief / On-call
+    covers-shifts-and-peak-demand-as-needed: Covers shifts and peak demand as needed
+    hazmat-certified: Hazmat Certified
+    qualified-to-carry-hazardous-materials: Qualified to carry hazardous materials
+    refrigerated-cargo-specialist: Refrigerated Cargo Specialist
+    experienced-with-temperature-controlled-cargo: Experienced with temperature-controlled cargo
+    oversize-heavy-haul: Oversize / Heavy Haul
+    certified-for-oversize-overweight-loads: Certified for oversize/overweight loads
+    courier-last-mile: Courier / Last-mile
+    small-parcel-urban-delivery-specialist: Small parcel/urban delivery specialist
+    available: Available
+    driver-is-available-for-assignments: Driver is available for assignments
+    inactive: Inactive
+    driver-is-not-currently-active: Driver is not currently active
+    on-duty: On Duty
+    driver-is-working-and-available: Driver is working and available
+    off-duty: Off Duty
+    driver-is-not-working: Driver is not working
+    on-break: On Break
+    driver-is-on-a-scheduled-break: Driver is on a scheduled break
+    suspended: Suspended
+    driver-is-temporarily-suspended: Driver is temporarily suspended
+    terminated: Terminated
+    driver-no-longer-works-with-company: Driver no longer works with company
+    pre-shift: Pre-shift
+    clocked-in-prepping-for-shift: 'Clocked in, prepping for shift'
+    training: Training
+    in-training-not-available-for-jobs: 'In training, not available for jobs'
+    onboarding: Onboarding
+    documents-induction-in-progress: Documents/induction in progress
+    on-route: On Route
+    actively-driving-a-planned-route: Actively driving a planned route
+    delayed: Delayed
+    experiencing-delay-traffic-weather-etc: 'Experiencing delay (traffic, weather, etc.)'
+    accident-hold: Accident Hold
+    temporarily-paused-due-to-incident: Temporarily paused due to incident
+    on-leave: On Leave
+    approved-leave-period: Approved leave period
+    no-show: No-show
+    missed-scheduled-shift: Missed scheduled shift
+    pending-verification: Pending Verification
+    waiting-on-document-compliance-checks: Waiting on document/compliance checks
+    truck: Truck
+    standard-freight-truck: Standard freight truck
+    van: Van
+    cargo-or-delivery-van: Cargo or delivery van
+    trailer: Trailer
+    detachable-cargo-trailer: Detachable cargo trailer
+    motorbike: Motorbike
+    two-wheeled-delivery-bike: Two-wheeled delivery bike
+    car: Car
+    passenger-car-or-small-vehicle: Passenger car or small vehicle
+    refrigerated-truck: Refrigerated Truck
+    temperature-controlled-transport: Temperature-controlled transport
+    container-truck: Container Truck
+    truck-for-containerized-cargo: Truck for containerized cargo
+    tanker: Tanker
+    truck-for-liquid-gas-transport: Truck for liquid/gas transport
+    box-truck: Box Truck
+    enclosed-box-body-truck: Enclosed box body truck
+    flatbed: Flatbed
+    open-platform-for-oversized-cargo: Open platform for oversized cargo
+    pickup: Pickup
+    light-duty-utility-pickup: Light-duty utility pickup
+    bus-minibus: Bus / Minibus
+    passenger-transport: Passenger transport
+    forklift: Forklift
+    material-handling-equipment: Material handling equipment
+    ev-electric-vehicle: EV (Electric Vehicle)
+    battery-electric-vehicle: Battery electric vehicle
+    hybrid-electric-vehicle: Hybrid electric vehicle
+    charging-trailer: Charging Trailer
+    mobile-charging-or-auxiliary-power-unit: Mobile charging or auxiliary power unit
+    vehicle-is-ready-for-use: Vehicle is ready for use
+    in-use: In Use
+    vehicle-is-assigned-to-a-driver-order: Vehicle is assigned to a driver/order
+    vehicle-is-under-maintenance-or-repair: Vehicle is under maintenance or repair
+    out-of-service: Out of Service
+    vehicle-is-not-operational: Vehicle is not operational
+    reserved: Reserved
+    vehicle-is-reserved-for-a-future-assignment: Vehicle is reserved for a future assignment
+    retired: Retired
+    vehicle-is-decommissioned: Vehicle is decommissioned
+    staging: Staging
+    prepped-and-queued-for-dispatch: Prepped and queued for dispatch
+    actively-executing-a-route: Actively executing a route
+    idle: Idle
+    powered-on-but-not-moving: Powered on but not moving
+    cleaning: Cleaning
+    under-wash-detailing: Under wash/detailing
+    awaiting-parts: Awaiting Parts
+    maintenance-waiting-for-spares: Maintenance waiting for spares
+    inspection-due: Inspection Due
+    compliance-inspection-required: Compliance inspection required
+    inspection-failed: Inspection Failed
+    failed-inspection-cannot-dispatch: Failed inspection—cannot dispatch
+    accident-damage: Accident / Damage
+    unavailable-due-to-incident: Unavailable due to incident
+    compliance-hold: Compliance Hold
+    blocked-due-to-expired-docs-permits: Blocked due to expired docs/permits
+    stolen: Stolen
+    reported-stolen-do-not-dispatch: Reported stolen—do not dispatch
+    general-vendor-type-for-uncategorized-services: General vendor type for uncategorized services
+    fuel-supplier: Fuel Supplier
+    provides-fuel-for-vehicles: Provides fuel for vehicles
+    maintenance-provider: Maintenance Provider
+    performs-vehicle-repairs-maintenance: Performs vehicle repairs/maintenance
+    parts-supplier: Parts Supplier
+    supplies-vehicle-parts: Supplies vehicle parts
+    technology-provider: Technology Provider
+    provides-software-or-hardware-services: Provides software or hardware services
+    logistics-partner: Logistics Partner
+    insurance-provider: Insurance Provider
+    provides-insurance-services: Provides insurance services
+    towing-service: Towing Service
+    roadside-assistance-towing-and-recovery: 'Roadside assistance, towing, and recovery'
+    leasing-company: Leasing Company
+    provides-rental-or-leased-vehicles-and-equipment: Provides rental or leased vehicles and equipment
+    driver-staffing-agency: Driver Staffing Agency
+    provides-contract-or-temporary-drivers: Provides contract or temporary drivers
+    customs-broker: Customs Broker
+    handles-border-clearance-and-regulatory-complian: Handles border clearance and regulatory compliance
+    telematics-provider: Telematics Provider
+    supplies-gps-eld-and-iot-telematics-services: 'Supplies GPS, ELD, and IoT telematics services'
+    freight-forwarder: Freight Forwarder
+    manages-international-and-multi-modal-shipments: Manages international and multi-modal shipments
+    compliance-audit: Compliance / Audit
+    regulatory-audits-safety-training: 'Regulatory audits, safety, training'
+    wash-detailing: Wash & Detailing
+    cleaning-and-sanitization-services: Cleaning and sanitization services
+    tyre-tire-service: Tyre / Tire Service
+    tyre-sales-repair-and-fitting: 'Tyre sales, repair, and fitting'
+    body-paint-shop: Body & Paint Shop
+    accident-repair-and-refinishing: Accident repair and refinishing
+    storage-yard: Storage / Yard
+    short-long-term-vehicle-storage: Short/long-term vehicle storage
+    charging-network: Charging Network
+    ev-charging-infrastructure-provider: EV charging infrastructure provider
+    vendor-is-active-and-available: Vendor is active and available
+    vendor-is-inactive-or-on-hold: Vendor is inactive or on hold
+    vendor-is-temporarily-suspended: Vendor is temporarily suspended
+    blacklisted: Blacklisted
+    vendor-is-banned-from-operations: Vendor is banned from operations
+    api-connection-healthy: API connection healthy
+    data-synchronization-in-progress: Data synchronization in progress
+    integration-error: Integration Error
+    api-connection-failing-needs-attention: API connection failing—needs attention
+    under-review: Under Review
+    being-evaluated-for-approval: Being evaluated for approval
+    preferred: Preferred
+    preferred-supplier-with-negotiated-terms: Preferred supplier with negotiated terms
+    prequalified: Prequalified
+    meets-minimum-standards-conditional: Meets minimum standards—conditional
+    relationship-formally-ended: Relationship formally ended
+    end-customer-contact: End customer contact
+    vendor-contact: Vendor Contact
+    point-of-contact-at-vendor: Point of contact at vendor
+    driver-contact: Driver Contact
+    driver-or-field-contact: Driver or field contact
+    fleet-manager: Fleet Manager
+    contact-for-managing-fleets: Contact for managing fleets
+    support: Support
+    general-support-or-helpdesk-contact: General support or helpdesk contact
+    consignor: Consignor
+    sender-of-goods: Sender of goods
+    consignee: Consignee
+    receiver-of-goods: Receiver of goods
+    accounts-payable: Accounts Payable
+    billing-and-payments-contact: Billing and payments contact
+    procurement: Procurement
+    purchasing-contact: Purchasing contact
+    site-security: Site Security
+    gatehouse-security-desk: Gatehouse/security desk
+    dock-manager: Dock Manager
+    loading-dock-operations-contact: Loading dock operations contact
+    dispatcher: Dispatcher
+    scheduling-and-operations-contact: Scheduling and operations contact
+    standard-generic-entity-representing-an-item: Standard generic entity representing an item.
+    parcel: Parcel
+    standard-parcel-or-package-used-by-parcel: Standard parcel or package used by parcel-based pricing.
+    package: Package
+    generic-package-or-boxed-item: Generic package or boxed item.
+    product: Product
+    sellable-product-or-catalog-item: Sellable product or catalog item.
+    item: Item
+    generic-inventory-item-when-no-stronger-type: Generic inventory item when no stronger type applies.
+    sku-inventory-unit: SKU / Inventory Unit
+    stock-keeping-unit-or-tracked-inventory-piece: Stock keeping unit or tracked inventory piece.
+    document: Document
+    envelopes-paperwork-and-lightweight-documents: 'Envelopes, paperwork, and lightweight documents.'
+    envelope: Envelope
+    flat-document-mailer-or-envelope: Flat document mailer or envelope.
+    box: Box
+    single-boxed-shipment-unit: Single boxed shipment unit.
+    carton: Carton
+    single-carton-box-or-case: 'Single carton, box, or case.'
+    case: Case
+    case-packed-goods-or-packaged-case: Case-packed goods or packaged case.
+    bundle: Bundle
+    bundled-or-strapped-items-shipped-together: Bundled or strapped items shipped together.
+    bag: Bag
+    bagged-goods-sacks-or-pouches: 'Bagged goods, sacks, or pouches.'
+    tote: Tote
+    reusable-tote-bin-or-container: 'Reusable tote, bin, or container.'
+    crate: Crate
+    rigid-crate-or-caged-shipment-unit: Rigid crate or caged shipment unit.
+    pallet: Pallet
+    palletized-freight-or-grouped-cargo: Palletized freight or grouped cargo.
+    container: Container
+    containerized-shipment-or-storage-container: Containerized shipment or storage container.
+    freight: Freight
+    loose-freight-or-larger-shipment-unit: Loose freight or larger shipment unit.
+    cargo: Cargo
+    general-cargo-not-classified-more-specifically: General cargo not classified more specifically.
+    tools-machines-or-operational-equipment: 'Tools, machines, or operational equipment.'
+    machinery: Machinery
+    industrial-machinery-or-large-mechanical-unit: Industrial machinery or large mechanical unit.
+    asset: Asset
+    tracked-business-asset-or-returnable-item: Tracked business asset or returnable item.
+    returned-goods-or-reverse-logistics-item: Returned goods or reverse-logistics item.
+    sample: Sample
+    sample-item-for-trial-demo-or-inspection: 'Sample item for trial, demo, or inspection.'
+    spare-part: Spare Part
+    replacement-component-or-service-part: Replacement component or service part.
+    medical-supply: Medical Supply
+    healthcare-lab-or-medical-delivery-item: 'Healthcare, lab, or medical delivery item.'
+    food: Food
+    prepared-food-meal-or-grocery-item: 'Prepared food, meal, or grocery item.'
+    beverage: Beverage
+    drink-liquid-refreshment-or-bottled-shipment: 'Drink, liquid refreshment, or bottled shipment.'
+    retail-goods: Retail Goods
+    general-consumer-or-retail-merchandise: General consumer or retail merchandise.
+    passenger: Passenger
+    person-transported-as-part-of-the-order: Person transported as part of the order payload.
+    contact-is-valid-and-in-use: Contact is valid and in use
+    contact-is-no-longer-valid: Contact is no longer valid
+    blocked: Blocked
+    contact-is-blocked-from-use: Contact is blocked from use
+    primary: Primary
+    primary-contact-for-an-account-place: Primary contact for an account/place
+    email-phone-verified: Email/phone verified
+    unverified: Unverified
+    contact-details-not-verified: Contact details not verified
+    do-not-contact: Do Not Contact
+    respect-dnc-for-this-contact: Respect DNC for this contact
+    archived: Archived
+    kept-for-record-not-actively-used: Kept for record; not actively used
+    regional-fleet: Regional Fleet
+    fleet-covering-a-specific-region: Fleet covering a specific region
+    long-haul-fleet: Long Haul Fleet
+    fleet-for-cross-country-or-international-routes: Fleet for cross-country or international routes
+    urban-fleet: Urban Fleet
+    fleet-for-city-local-deliveries: Fleet for city/local deliveries
+    specialized-fleet: Specialized Fleet
+    fleet-for-special-cargo-like-hazmat-or: Fleet for special cargo like hazmat or reefer
+    last-mile-fleet: Last-mile Fleet
+    dense-urban-short-drop-operations: 'Dense urban, short-drop operations'
+    linehaul-middle-mile: Linehaul / Middle-mile
+    terminal-to-terminal-trunk-routes: Terminal-to-terminal trunk routes
+    service-fleet: Service Fleet
+    field-service-technician-vehicles: Field service/technician vehicles
+    rental-pool: Rental Pool
+    pool-of-shared-rental-vehicles: Pool of shared/rental vehicles
+    electric-fleet: Electric Fleet
+    ev-focused-operations: EV-focused operations
+    motorcycle-courier: Motorcycle Courier
+    two-wheeler-delivery-fleet: Two-wheeler delivery fleet
+    fleet-is-active-and-operational: Fleet is active and operational
+    fleet-is-inactive-or-dissolved: Fleet is inactive or dissolved
+    on-hold: On Hold
+    fleet-operations-are-paused: Fleet operations are paused
+    scaling: Scaling
+    actively-adding-vehicles-drivers: Actively adding vehicles/drivers
+    downsizing: Downsizing
+    reducing-footprint: Reducing footprint
+    seasonal: Seasonal
+    operational-during-specific-seasons: Operational during specific seasons
+    pilot: Pilot
+    trial-limited-scope-operations: Trial/limited-scope operations
+    decommissioning: Decommissioning
+    winding-down-reassigning-assets: Winding down; reassigning assets
+    refueling: Refueling
+    standard-refueling-log: Standard refueling log
+    top-up: Top-up
+    partial-refuel: Partial refuel
+    full-tank: Full Tank
+    complete-refuel-to-full-capacity: Complete refuel to full capacity
+    adjustment: Adjustment
+    correction-or-manual-adjustment: Correction or manual adjustment
+    card-transaction: Card Transaction
+    imported-from-fuel-card-processor: Imported from fuel card/processor
+    manual-entry: Manual Entry
+    entered-by-user-driver: Entered by user/driver
+    bulk-refuel: Bulk Refuel
+    yard-or-tank-bulk-fueling-event: Yard or tank bulk fueling event
+    diesel-exhaust-fluid-purchase: Diesel Exhaust Fluid purchase
+    transfer: Transfer
+    fuel-moved-between-assets-tanks: Fuel moved between assets/tanks
+    refund-reversal: Refund / Reversal
+    refunded-or-reversed-transaction: Refunded or reversed transaction
+    recorded: Recorded
+    fuel-report-has-been-logged: Fuel report has been logged
+    fuel-report-verified-by-manager: Fuel report verified by manager
+    disputed: Disputed
+    fuel-report-is-under-review: Fuel report is under review
+    rejected: Rejected
+    fuel-report-was-rejected: Fuel report was rejected
+    pending-review: Pending Review
+    awaiting-manager-verification: Awaiting manager verification
+    matched: Matched
+    matched-to-trip-vehicle-automatically: Matched to trip/vehicle automatically
+    unmatched: Unmatched
+    no-matching-trip-vehicle-found: No matching trip/vehicle found
+    flagged-anomaly: Flagged Anomaly
+    outlier-volume-price-location-time: 'Outlier (volume, price, location, time)'
+    reimbursed: Reimbursed
+    driver-expense-reimbursed: Driver expense reimbursed
+    driver-vehicle-inspection-report-the-daily-walk: Driver vehicle inspection report — the daily walk-round a driver signs.
+    pre-trip: Pre-Trip
+    completed-before-the-vehicle-leaves: Completed before the vehicle leaves.
+    post-trip: Post-Trip
+    completed-when-the-vehicle-returns: Completed when the vehicle returns.
+    pre-operational: Pre-Operational
+    checks-performed-before-operation-begins: Checks performed before operation begins.
+    post-operational: Post-Operational
+    checks-performed-after-operation-ends: Checks performed after operation ends.
+    safety-inspection: Safety Inspection
+    comprehensive-safety-and-compliance-inspection: Comprehensive safety and compliance inspection.
+    maintenance-inspection: Maintenance Inspection
+    scheduled-maintenance-check-and-service-inspecti: Scheduled maintenance check and service inspection.
+    damage-assessment: Damage Assessment
+    inspection-to-assess-damage-or-condition-issues: Inspection to assess damage or condition issues.
+    annual-inspection: Annual Inspection
+    yearly-comprehensive-vehicle-inspection: Yearly comprehensive vehicle inspection.
+    safety: Safety
+    general-safety-checklist: General safety checklist.
+    compliance: Compliance
+    regulatory-or-audit-checklist: Regulatory or audit checklist.
+    workshop-or-technician-checklist: Workshop or technician checklist.
+    draft: Draft
+    still-being-written-drivers-cannot-see-it: Still being written. Drivers cannot see it.
+    published: Published
+    available-to-drivers-and-to-the-public: Available to drivers and to the public link.
+    retired-kept-for-the-records-already-filed: Retired. Kept for the records already filed against it.
+    minor: Minor
+    monitor-it-nothing-stops: Monitor it. Nothing stops.
+    medium: Medium
+    book-it-in: Book it in.
+    unsafe-needs-attention-before-the-next-trip: Unsafe. Needs attention before the next trip.
+    immobilise-the-vehicle: Immobilise the vehicle.
+    started-but-not-filed: Started but not filed.
+    filed-by-the-driver-or-the-console: Filed by the driver or the console.
+    needs-review: Needs Review
+    flagged-for-a-supervisor-to-look-at: Flagged for a supervisor to look at.
+    resolved: Resolved
+    follow-up-is-complete: Follow-up is complete.
+    open: Open
+    work-order-has-been-created-and-is: Work order has been created and is awaiting planning or assignment
+    scheduled: Scheduled
+    work-has-been-planned-for-a-specific: Work has been planned for a specific service window
+    assigned: Assigned
+    a-technician-vendor-or-team-has-been: 'A technician, vendor, or team has been assigned'
+    in-progress: In Progress
+    work-is-actively-being-performed: Work is actively being performed
+    work-is-blocked-until-required-parts-are: Work is blocked until required parts are available
+    awaiting-vendor: Awaiting Vendor
+    work-is-waiting-on-a-third-party: Work is waiting on a third-party vendor or repair shop
+    work-is-temporarily-paused: Work is temporarily paused
+    quality-check: Quality Check
+    work-is-complete-and-awaiting-verification-or: Work is complete and awaiting verification or road-readiness check
+    closed: Closed
+    work-is-complete-and-recorded-in-maintenance: Work is complete and recorded in maintenance history
+    canceled: Canceled
+    work-order-was-canceled-before-completion: Work order was canceled before completion
+    preventive-maintenance-pm: Preventive Maintenance (PM)
+    scheduled-service-intended-to-prevent-failures-a: Scheduled service intended to prevent failures and downtime
+    predictive-maintenance: Predictive Maintenance
+    maintenance-triggered-by-forecasts-telematics-di: 'Maintenance triggered by forecasts, telematics, diagnostics, or condition trends'
+    condition-based-maintenance: Condition-Based Maintenance
+    service-based-on-measured-asset-condition-or: Service based on measured asset condition or threshold readings
+    inspection-request: Inspection Request
+    technician-or-compliance-inspection-requested-fo: Technician or compliance inspection requested for the asset
+    failed-inspection: Failed Inspection
+    follow-up-work-created-from-a-failed: Follow-up work created from a failed inspection or DVIR item
+    recall: Recall
+    manufacturer-regulatory-or-safety-recall-work: 'Manufacturer, regulatory, or safety recall work'
+    compliance-safety: Compliance / Safety
+    required-safety-regulatory-or-roadworthiness-wor: 'Required safety, regulatory, or roadworthiness work'
+    general-repair: General Repair
+    general-corrective-repair-that-does-not-fit: General corrective repair that does not fit a more specific category
+    mechanical-complaint: Mechanical Complaint
+    engine-drivetrain-suspension-steering-or-other-m: 'Engine, drivetrain, suspension, steering, or other mechanical concern'
+    electrical-complaint: Electrical Complaint
+    battery-charging-lighting-wiring-sensor-or-elect: 'Battery, charging, lighting, wiring, sensor, or electrical system concern'
+    brake-issue: Brake Issue
+    brake-wear-performance-air-brake-abs-or: 'Brake wear, performance, air brake, ABS, or related safety concern'
+    tire-issue: Tire Issue
+    tire-wear-puncture-blowout-alignment-rotation-or: 'Tire wear, puncture, blowout, alignment, rotation, or replacement'
+    hvac-air-conditioning-issue: HVAC / Air Conditioning Issue
+    heating-ventilation-defrost-or-air-conditioning: 'Heating, ventilation, defrost, or air conditioning concern'
+    diesel-exhaust-fluid-scr-emissions-fluid-or: 'Diesel exhaust fluid, SCR, emissions fluid, or dosing system issue'
+    fluid-leak: Fluid Leak
+    oil-coolant-fuel-hydraulic-brake-fluid-or: 'Oil, coolant, fuel, hydraulic, brake fluid, or other leak'
+    body-damage: Body Damage
+    non-accident-body-panel-paint-glass-door: 'Non-accident body, panel, paint, glass, door, or cosmetic damage'
+    accident-damage-2: Accident Damage
+    collision-or-incident-related-inspection-and-rep: Collision or incident-related inspection and repair
+    roadside-assistance: Roadside Assistance
+    tow-recovery-jump-start-lockout-or-field: 'Tow, recovery, jump start, lockout, or field service request'
+    breakdown: Breakdown
+    unplanned-asset-failure-requiring-urgent-repair: Unplanned asset failure requiring urgent repair
+    other: Other
+    work-that-does-not-fit-another-operational: Work that does not fit another operational category
+    issue-is-open-and-unresolved: Issue is open and unresolved
+    pending: Pending
+    issue-is-logged-but-work-has-not: Issue is logged but work has not yet started
+    triage: Triage
+    initial-assessment-and-classification: Initial assessment and classification
+    backlogged: Backlogged
+    issue-is-prioritized-but-not-currently-scheduled: Issue is prioritized but not currently scheduled
+    issue-is-being-worked-on: Issue is being worked on
+    requires-update: Requires Update
+    additional-information-is-needed-to-proceed: Additional information is needed to proceed
+    in-review: In Review
+    issue-is-under-review-or-qa: Issue is under review or QA
+    re-opened: Re-opened
+    issue-was-closed-resolved-but-has-been: Issue was closed/resolved but has been reopened
+    blocked-pending-required-parts: Blocked pending required parts
+    waiting-on-third-party-action: Waiting on third-party action
+    monitoring: Monitoring
+    issue-resolved-but-under-observation: Issue resolved but under observation
+    escalated: Escalated
+    issue-escalated-for-higher-review: Issue escalated for higher review
+    duplicate: Duplicate
+    merged-into-an-existing-issue: Merged into an existing issue
+    awaiting-manager-or-stakeholder-review: Awaiting manager or stakeholder review
+    issue-has-been-resolved: Issue has been resolved
+    completed: Completed
+    work-is-fully-completed-and-verified: Work is fully completed and verified
+    issue-is-closed-and-no-further-action: Issue is closed and no further action is needed
+    won-t-fix: Won't Fix
+    accepted-risk-no-action-planned: Accepted risk—no action planned
+    issue-was-canceled-before-completion: Issue was canceled before completion
+    vehicle-related-issues-mechanical-electrical-dam: 'Vehicle-related issues (mechanical, electrical, damage, accidents, etc.)'
+    driver-related-issues-behavior-training-time-man: 'Driver-related issues (behavior, training, time management, documentation, safety)'
+    route: Route
+    routing-and-navigation-issues-deviation-blockage: 'Routing and navigation issues (deviation, blockages, weather, efficiency)'
+    payload-cargo: Payload / Cargo
+    cargo-issues-damage-loss-documentation-temperatu: 'Cargo issues (damage, loss, documentation, temperature control)'
+    software-technical: Software / Technical
+    system-app-device-issues-bugs-outages-integratio: 'System/app/device issues (bugs, outages, integrations, security)'
+    operational: Operational
+    process-resource-vendor-or-cost-issues-complianc: 'Process, resource, vendor, or cost issues; compliance & paperwork'
+    customer-service-billing-communications-and-orde: 'Customer service, billing, communications, and order accuracy'
+    security: Security
+    unauthorized-access-theft-vandalism-and-data-sec: 'Unauthorized access, theft, vandalism, and data/security incidents'
+    environmental-sustainability: Environmental / Sustainability
+    environmental-hazards-emissions-waste-and-green: 'Environmental hazards, emissions, waste, and green initiatives'
+    mechanical-problems: Mechanical Problems
+    issues-related-to-vehicle-mechanical-performance: Issues related to vehicle mechanical performance or breakdowns.
+    electrical-faults: Electrical Faults
+    electrical-battery-faults-impacting-operation: Electrical/battery faults impacting operation.
+    accidents-collisions: Accidents & Collisions
+    any-accident-incident-involving-the-vehicle: Any accident/incident involving the vehicle.
+    cosmetic-damages: Cosmetic Damages
+    non-critical-bodywork-or-appearance-issues: Non-critical bodywork or appearance issues.
+    tire-issues: Tire Issues
+    wear-punctures-blowouts-alignment-issues: 'Wear, punctures, blowouts, alignment issues.'
+    electronics-instruments: Electronics & Instruments
+    dash-sensors-telematics-hardware-or-instrument-f: 'Dash, sensors, telematics hardware, or instrument faults.'
+    maintenance-alerts: Maintenance Alerts
+    scheduled-overdue-maintenance-notifications: Scheduled/overdue maintenance notifications.
+    fuel-efficiency-issues: Fuel Efficiency Issues
+    abnormal-consumption-vs-baseline: Abnormal consumption vs. baseline.
+    fuel-shortage: Fuel Shortage
+    unexpected-low-fuel-resulting-in-disruption: Unexpected low fuel resulting in disruption.
+    behavior-concerns: Behavior Concerns
+    conduct-professionalism-or-policy-adherence: 'Conduct, professionalism, or policy adherence.'
+    documentation: Documentation
+    licenses-permits-or-expired-credentials: 'Licenses, permits, or expired credentials.'
+    time-management: Time Management
+    delays-missed-windows-or-poor-scheduling-adheren: 'Delays, missed windows, or poor scheduling adherence.'
+    communication: Communication
+    driver-dispatch-customer-communication-gaps: Driver↔dispatch/customer communication gaps.
+    training-needs: Training Needs
+    upskilling-or-re-training-required: Upskilling or re-training required.
+    health-safety-violations: Health & Safety Violations
+    h-s-non-compliance-or-incidents: H&S non-compliance or incidents.
+    route-deviation: Route Deviation
+    departed-from-planned-route: Departed from planned route.
+    inefficient-routes: Inefficient Routes
+    unnecessary-time-cost-mileage: Unnecessary time/cost/mileage.
+    safety-concerns: Safety Concerns
+    hazards-along-the-route: Hazards along the route.
+    blocked-routes: Blocked Routes
+    road-closures-restrictions-or-access-denied: 'Road closures, restrictions, or access denied.'
+    unfavorable-weather-conditions: Unfavorable Weather Conditions
+    weather-delays-or-hazards: Weather delays or hazards.
+    environmental-considerations: Environmental Considerations
+    environmental-restrictions-along-route: Environmental restrictions along route.
+    cargo-damage-loss: Cargo Damage / Loss
+    goods-damaged-spoiled-or-missing: 'Goods damaged, spoiled, or missing.'
+    damaged-goods: Damaged Goods
+    goods-received-delivered-damaged: Goods received/delivered damaged.
+    misplaced-goods: Misplaced Goods
+    misrouted-or-lost-items: Misrouted or lost items.
+    documentation-issues: Documentation Issues
+    incorrect-missing-cargo-docs: Incorrect/missing cargo docs.
+    temperature-sensitive-goods: Temperature-Sensitive Goods
+    cold-chain-or-thermal-control-failures: Cold-chain or thermal control failures.
+    incorrect-cargo-loading: Incorrect Cargo Loading
+    poor-load-plan-or-unsafe-stacking: Poor load plan or unsafe stacking.
+    bugs: Bugs
+    defects-impacting-workflow: Defects impacting workflow.
+    system-outage: System Outage
+    app-platform-downtime-or-connectivity-loss: App/platform downtime or connectivity loss.
+    integration-failures: Integration Failures
+    performance: Performance
+    slow-or-degraded-system-behavior: Slow or degraded system behavior.
+    feature-requests: Feature Requests
+    requested-improvements-or-capabilities: Requested improvements or capabilities.
+    security-vulnerabilities: Security Vulnerabilities
+    potential-exploit-or-insecure-config: Potential exploit or insecure config.
+    regulatory-or-policy-non-compliance: Regulatory or policy non-compliance.
+    paperwork-permits: Paperwork & Permits
+    incorrect-expired-documents-or-filings: Incorrect/expired documents or filings.
+    resource-allocation: Resource Allocation
+    insufficient-incorrect-staffing-or-assets: Insufficient/incorrect staffing or assets.
+    cost-overruns: Cost Overruns
+    budget-expense-anomalies: Budget/expense anomalies.
+    internal-comms-failures: Internal comms failures.
+    vendor-management-issues: Vendor Management Issues
+    customer-complaint: Customer Complaint
+    reported-dissatisfaction-or-incident: Reported dissatisfaction or incident.
+    service-quality: Service Quality
+    service-below-expectation: Service below expectation.
+    billing-discrepancies: Billing Discrepancies
+    invoice-errors-or-disputes: Invoice errors or disputes.
+    communication-breakdown: Communication Breakdown
+    customer-comms-issues: Customer comms issues.
+    order-errors: Order Errors
+    wrong-item-quantity-address-etc: Wrong item/quantity/address/etc.
+    unauthorized-access: Unauthorized Access
+    intrusion-or-improper-access: Intrusion or improper access.
+    theft-vandalism: Theft / Vandalism
+    stolen-assets-or-malicious-damage: Stolen assets or malicious damage.
+    data-concerns: Data Concerns
+    potential-or-actual-data-breach: Potential or actual data breach.
+    physical-security: Physical Security
+    facility-or-cargo-security-weaknesses: Facility or cargo security weaknesses.
+    data-integrity-issues: Data Integrity Issues
+    corruption-or-inconsistency-of-data: Corruption or inconsistency of data.
+    fuel-consumption: Fuel Consumption
+    excessive-or-abnormal-usage-patterns: Excessive or abnormal usage patterns.
+    carbon-footprint: Carbon Footprint
+    emissions-or-footprint-tracking-issues: Emissions or footprint tracking issues.
+    waste-management: Waste Management
+    handling-and-disposal-of-waste: Handling and disposal of waste.
+    green-initiatives-opportunities: Green Initiatives Opportunities
+    improvements-to-sustainability-programs: Improvements to sustainability programs.
+    low: Low
+    minor-issue-with-little-to-no-operational: Minor issue with little to no operational impact.
+    moderate-issue-requiring-attention-but-not-urgen: Moderate issue requiring attention but not urgent.
+    serious-issue-affecting-operations-that-needs-pr: Serious issue affecting operations that needs prompt resolution.
+    severe-issue-causing-major-disruption-requires-i: Severe issue causing major disruption; requires immediate resolution.
+    scheduled-maintenance: Scheduled Maintenance
+    planned-maintenance-tasks-or-service-checks: Planned maintenance tasks or service checks.
+    operational-suggestion: Operational Suggestion
+    improvement-idea-or-recommendation-not-an-urgent: 'Improvement idea or recommendation, not an urgent issue.'
+    warehouse: Warehouse
+    storage-or-distribution-warehouse: Storage or distribution warehouse
+    depot: Depot
+    operational-depot-or-hub: Operational depot or hub
+    fuel-station: Fuel Station
+    refueling-station: Refueling station
+    checkpoint: Checkpoint
+    border-or-security-checkpoint: Border or security checkpoint
+    customer-location: Customer Location
+    customer-delivery-address: Customer delivery address
+    vendor-facility: Vendor Facility
+    vendor-owned-site: Vendor-owned site
+    port: Port
+    shipping-or-receiving-port: Shipping or receiving port
+    airport: Airport
+    air-freight-hub: Air freight hub
+    distribution-center: Distribution Center
+    regional-dc-fulfillment: Regional DC / fulfillment
+    cross-dock: Cross-dock
+    immediate-transfer-minimal-storage: Immediate transfer; minimal storage
+    micro-hub: Micro-hub
+    urban-mini-warehouse-for-last-mile: Urban mini-warehouse for last-mile
+    rest-area-layover: Rest Area / Layover
+    driver-rest-layover-location: Driver rest/layover location
+    weigh-station: Weigh Station
+    regulatory-weigh-site: Regulatory weigh site
+    toll-plaza: Toll Plaza
+    toll-payment-checkpoint: Toll payment checkpoint
+    service-center: Service Center
+    repair-maintenance-facility: Repair/maintenance facility
+    charging-station: Charging Station
+    ev-charging-location: EV charging location
+    place-is-active-and-valid: Place is active and valid
+    place-is-no-longer-used: Place is no longer used
+    restricted: Restricted
+    place-has-restricted-access: Place has restricted access
+    place-is-permanently-closed: Place is permanently closed
+    new: New
+    recently-created-details-may-be-incomplete: Recently created—details may be incomplete
+    temporarily-closed: Temporarily Closed
+    closed-for-a-limited-period: Closed for a limited period
+    under-construction: Under Construction
+    site-works-ongoing: Site works ongoing
+    permit-required: Permit Required
+    entry-requires-permit-clearance: Entry requires permit/clearance
+    approach-with-caution: Approach with Caution
+    known-access-difficulties-or-hazards: Known access difficulties or hazards
+    driving: Driving
+    optimized-routes-for-motor-vehicles: Optimized routes for motor vehicles.
+    bicycle: Bicycle
+    optimized-routes-for-bicycles-with-bike-paths: Optimized routes for bicycles with bike paths where available.
+    walking: Walking
+    pedestrian-friendly-routes-suitable-for-walking: Pedestrian-friendly routes suitable for walking.
+    scan: Scan
+    proof-of-delivery-captured-by-scanning-a: Proof of delivery captured by scanning a QR code or barcode.
+    signature: Signature
+    proof-of-delivery-confirmed-with-recipient-signa: Proof of delivery confirmed with recipient signature.
+    photo: Photo
+    proof-of-delivery-recorded-with-a-photo: Proof of delivery recorded with a photo of the delivered goods.
+    proof-of-delivery-sent-and-confirmed-via: Proof of delivery sent and confirmed via SMS verification.
+    per-meter: Per Meter
+    calculate-cost-based-on-the-number-of: Calculate cost based on the number of meters traveled.
+    fixed-rate: Fixed Rate
+    charge-a-fixed-rate-per-meter-regardless: Charge a fixed rate per meter regardless of distance.
+    multi-zone-distance: Multi-zone Distance
+    calculate-cost-by-splitting-route-distance-acros: Calculate cost by splitting route distance across priced service areas and zones.
+    parcel-rate: Parcel Rate
+    charge-a-dynamic-rate-based-on-parcel: Charge a dynamic rate based on parcel/payload weight and dimensions.
+    per-drop-off: Per Drop-off
+    cost-applied-per-drop-off-point: Cost applied per drop-off point.
+    algorithm: Algorithm
+    cost-calculated-dynamically-using-algorithmic-lo: Cost calculated dynamically using algorithmic logic.
+    flat-fee: Flat Fee
+    a-fixed-fee-applied-to-all-cod: A fixed fee applied to all COD transactions.
+    percentage: Percentage
+    fee-calculated-as-a-percentage-of-the: Fee calculated as a percentage of the COD amount.
+    a-fixed-surcharge-applied-during-peak-hours: A fixed surcharge applied during peak hours.
+    a-surcharge-calculated-as-a-percentage-of: A surcharge calculated as a percentage of the base fare during peak hours.
+    meter: Meter
+    distances-measured-in-meters: Distances measured in meters.
+    kilometer: Kilometer
+    distances-measured-in-kilometers: Distances measured in kilometers.
+    feet: Feet
+    distances-measured-in-feet: Distances measured in feet.
+    yard: Yard
+    distances-measured-in-yards: Distances measured in yards.
+    mile: Mile
+    distances-measured-in-miles: Distances measured in miles.
+    centimeters: Centimeters
+    measurements-in-centimeters: Measurements in centimeters.
+    inches: Inches
+    measurements-in-inches: Measurements in inches.
+    measurements-in-feet: Measurements in feet.
+    millimeters: Millimeters
+    measurements-in-millimeters: Measurements in millimeters.
+    meters: Meters
+    measurements-in-meters: Measurements in meters.
+    yards: Yards
+    measurements-in-yards: Measurements in yards.
+    grams: Grams
+    weight-in-grams: Weight in grams.
+    ounces: Ounces
+    weight-in-ounces: Weight in ounces.
+    pounds: Pounds
+    weight-in-pounds: Weight in pounds.
+    kilograms: Kilograms
+    weight-in-kilograms: Weight in kilograms.
+    neighborhood: Neighborhood
+    a-small-localized-area-within-a-city: 'A small, localized area within a city, typically residential or community-focused.'
+    city: City
+    an-urban-area-with-its-own-municipal: An urban area with its own municipal government and defined boundaries.
+    a-major-administrative-division-within-a-country: 'A major administrative division within a country, often with its own governing authority.'
+    province: Province
+    a-territorial-division-within-a-country-similar: 'A territorial division within a country, similar to a state, common in non-U.S. regions.'
+    region: Region
+    a-larger-geographic-area-that-may-include: 'A larger geographic area that may include multiple cities, states, or provinces.'
+    country: Country
+    a-sovereign-nation-with-defined-borders-and: A sovereign nation with defined borders and central governance.
+    continent: Continent
+    a-global-landmass-encompassing-multiple-countrie: 'A global landmass encompassing multiple countries (e.g., Asia, Europe, Africa).'
+    initialized: Initialized
+    provider-entry-has-been-created-but-not: Provider entry has been created but not yet configured.
+    configured: Configured
+    provider-credentials-and-settings-are-valid-but: Provider credentials and settings are valid but connection not yet tested.
+    connecting: Connecting
+    attempting-to-establish-a-connection-with-provid: Attempting to establish a connection with provider API.
+    successfully-authenticated-and-connected-to-prov: Successfully authenticated and connected to provider API.
+    synchronizing: Synchronizing
+    currently-syncing-data-devices-vehicles-position: 'Currently syncing data (devices, vehicles, positions, etc.) from provider.'
+    integration-is-healthy-and-data-syncs-are: Integration is healthy and data syncs are occurring normally.
+    degraded: Degraded
+    integration-partially-working-intermittent-error: Integration partially working; intermittent errors or missing data.
+    disconnected: Disconnected
+    connection-lost-or-failed-authentication: Connection lost or failed authentication.
+    provider-integration-encountered-a-fatal-issue: Provider integration encountered a fatal issue.
+    disabled: Disabled
+    manually-disabled-by-the-user: Manually disabled by the user.
+    deprecated-or-replaced-integration-kept-for-reco: 'Deprecated or replaced integration, kept for record.'
+    healthy: Healthy
+    integration-tested-and-stable: Integration tested and stable.
+    minor-issues-detected-e-g-slow-response: 'Minor issues detected (e.g., slow response, nearing quota).'
+    persistent-failure-or-no-data-received-in: Persistent failure or no data received in X hours.
+    gps-tracker: GPS Tracker
+    standalone-gps-tracking-device-installed-in-vehi: Standalone GPS tracking device installed in vehicle or asset.
+    obd-ii-plug-in-device: OBD-II Plug-in Device
+    plugs-into-vehicle-obd-ii-port-reads: 'Plugs into vehicle OBD-II port; reads diagnostics, engine data, and transmits telematics.'
+    can-bus-module: CAN Bus Module
+    hard-wired-module-connected-to-vehicle-can: Hard-wired module connected to vehicle CAN bus for detailed vehicle subsystem data.
+    dash-camera-telematics-unit: Dash Camera Telematics Unit
+    camera-integrated-telematics-module-capturing-vi: Camera + integrated telematics module capturing video and vehicle data.
+    battery-powered-asset-tracker: Battery-Powered Asset Tracker
+    self-powered-wireless-device-for-tracking-non: 'Self-powered wireless device for tracking non-powered assets (trailers, containers, equipment).'
+    smartphone-app-device: Smartphone App Device
+    mobile-device-running-telematics-tracking-app-us: Mobile device running telematics/tracking app using phone sensors and connectivity.
+    hard-wired-black-box-module: Hard-wired Black Box Module
+    permanently-installed-telematics-control-unit-wi: Permanently installed telematics control unit wired to vehicle electrical system for fleet use.
+    mobile-edge-iot-gateway: Mobile Edge / IoT Gateway
+    multi-sensor-iot-gateway-installed-in-vehicle: Multi-sensor/IoT gateway installed in vehicle or asset to aggregate sensor data and telematics.
+    trailer-container-telematic-sensor-node: Trailer/Container Telematic Sensor Node
+    specialised-telematics-node-for-trailers-contain: 'Specialised telematics node for trailers, containers, intermodal assets, tracking location and status.'
+    gps-gnss-receiver: GPS / GNSS Receiver
+    global-positioning-sensor-providing-latitude-lon: 'Global positioning sensor providing latitude/longitude, speed and time information.'
+    accelerometer: Accelerometer
+    measures-linear-acceleration-used-to-detect-hars: 'Measures linear acceleration; used to detect harsh braking, rapid acceleration, and movement.'
+    gyroscope-imu: Gyroscope / IMU
+    inertial-measurement-unit-estimating-orientation: 'Inertial Measurement Unit estimating orientation, yaw/pitch/roll of vehicle or asset.'
+    fuel-level-sensor: Fuel Level Sensor
+    measures-remaining-fuel-in-tank-used-for: Measures remaining fuel in tank; used for fuel monitoring and consumption tracking.
+    tire-pressure-sensor-tpms: Tire Pressure Sensor (TPMS)
+    measures-pressure-and-often-temperature-in-tires: Measures pressure (and often temperature) in tires for safety and maintenance.
+    engine-diagnostic-obd-sensor: Engine Diagnostic / OBD Sensor
+    reads-engine-fault-codes-rpm-engine-hours: 'Reads engine fault codes, RPM, engine hours, and other diagnostics via OBD or CAN.'
+    temperature-sensor: Temperature Sensor
+    monitors-ambient-or-equipment-temperature-used-f: 'Monitors ambient or equipment temperature; used for refrigerated cargo, battery health etc.'
+    humidity-sensor: Humidity Sensor
+    detects-moisture-humidity-levels-in-cargo-or: Detects moisture/humidity levels in cargo or enclosed spaces for condition monitoring.
+    door-hatch-sensor: Door / Hatch Sensor
+    monitors-open-close-status-of-doors-hatches: 'Monitors open/close status of doors, hatches or compartments for security/tracking.'
+    vibration-shock-sensor: Vibration / Shock Sensor
+    measures-vibration-or-shock-events-suitable-for: 'Measures vibration or shock events; suitable for freight, containers or equipment stability monitoring.'
+    battery-voltage-sensor: Battery Voltage Sensor
+    monitors-battery-or-electrical-system-voltage-to: Monitors battery or electrical system voltage to detect low power or charging issues.
+    geofence-entry-exit-event-sensor: Geofence / Entry-Exit Event Sensor
+    triggers-when-asset-enters-exits-defined-geograp: Triggers when asset enters/exits defined geographic zone; used for location-based alerts.
+    idle-time-sensor: Idle Time Sensor
+    tracks-engine-on-with-vehicle-stationary-used: Tracks engine on with vehicle stationary; used to measure idling and optimize fuel/usage.
+    driver-behavior-sensor: Driver Behavior Sensor
+    aggregates-data-speed-braking-cornering-to-score: 'Aggregates data (speed, braking, cornering) to score driving behavior and safety.'
+    device-has-not-reported-a-provider-heartbeat: Device has not reported a provider heartbeat yet.
+    device-record-exists-but-has-not-yet: Device record exists but has not yet been activated or assigned.
+    device-is-online-and-actively-communicating-with: Device is online and actively communicating with the platform.
+    device-is-currently-connected-and-transmitting-l: Device is currently connected and transmitting live data.
+    device-stopped-reporting-recently-and-may-reconn: Device stopped reporting recently and may reconnect without intervention.
+    device-is-powered-off-or-has-not: Device is powered off or has not transmitted data within the expected interval.
+    device-has-not-reported-telemetry-for-more: Device has not reported telemetry for more than a day.
+    sleeping: Sleeping
+    device-in-low-power-mode-awaiting-wake: Device in low-power mode awaiting wake event or scheduled reporting interval.
+    device-is-powered-and-connected-but-not: Device is powered and connected but not moving or transmitting new telemetry.
+    device-is-undergoing-repair-firmware-update-or: 'Device is undergoing repair, firmware update, or service maintenance.'
+    device-is-partially-functional-intermittent-conn: Device is partially functional; intermittent connectivity or incomplete data.
+    device-reported-fault-hardware-issue-or-repeated: 'Device reported fault, hardware issue, or repeated communication errors.'
+    device-lost-connection-to-network-or-telematic: Device lost connection to network or telematic gateway.
+    decommissioned: Decommissioned
+    device-permanently-retired-or-removed-from-activ: Device permanently retired or removed from active fleet use.
+    device-manually-disabled-by-user-or-admin: Device manually disabled by user or admin; data not being accepted.
+    pending-activation: Pending Activation
+    device-provisioned-but-not-yet-verified-or: Device provisioned but not yet verified or linked to telematic source.
+    provisioning: Provisioning
+    device-configuration-or-initialization-is-in-pro: Device configuration or initialization is in progress.
+    sensor-is-online-and-transmitting-readings-as: Sensor is online and transmitting readings as expected.
+    sensor-exists-but-is-not-currently-operational: Sensor exists but is not currently operational or reporting.
+    sensor-is-connected-and-sending-live-data: Sensor is connected and sending live data via its parent device.
+    sensor-has-stopped-sending-data-or-is: Sensor has stopped sending data or is unreachable.
+    calibrating: Calibrating
+    sensor-undergoing-calibration-or-self-test-to: Sensor undergoing calibration or self-test to ensure measurement accuracy.
+    faulty: Faulty
+    sensor-hardware-failure-or-inconsistent-readings: Sensor hardware failure or inconsistent readings detected.
+    sensor-partially-functional-data-irregularities: Sensor partially functional; data irregularities or unstable connection.
+    sensor-temporarily-disabled-for-maintenance-clea: 'Sensor temporarily disabled for maintenance, cleaning, or recalibration.'
+    critical-failure-or-unrecoverable-error-reported: Critical failure or unrecoverable error reported by sensor or gateway.
+    sensor-communication-link-lost-with-device-or: Sensor communication link lost with device or telematic gateway.
+    sensor-manually-disabled-no-data-being-collected: Sensor manually disabled; no data being collected.
+    sensor-permanently-retired-replaced-or-removed-f: 'Sensor permanently retired, replaced, or removed from service.'
+    metric-system: Metric System
+    internationally-adopted-system-based-on-meters-l: 'Internationally adopted system based on meters, liters, and kilograms; used by most countries.'
+    imperial-system: Imperial System
+    traditional-british-system-using-miles-gallons-a: 'Traditional British system using miles, gallons, and pounds; still widely used in the United States.'
+    liters-l: Liters (L)
+    metric-unit-for-measuring-liquid-fuel-standard: Metric unit for measuring liquid fuel; standard in most of the world.
+    gallons-us-gal: Gallons (US gal)
+    us-customary-gallon-equal-to-3-785: 'US customary gallon, equal to 3.785 liters; commonly used in the United States.'
+    gallons-imperial-gal: Gallons (Imperial gal)
+    uk-imperial-gallon-equal-to-4-546: 'UK Imperial gallon, equal to 4.546 liters; historically used in the UK and some Commonwealth countries.'
+    petrol-gasoline: Petrol (Gasoline)
+    traditional-internal-combustion-engine-fuel-wide: 'Traditional internal combustion engine fuel, widely available.'
+    diesel: Diesel
+    fuel-for-compression-ignition-engines-offering-h: 'Fuel for compression ignition engines, offering higher efficiency and torque.'
+    electric: Electric
+    battery-powered-vehicles-producing-zero-tailpipe: Battery-powered vehicles producing zero tailpipe emissions.
+    combines-petrol-diesel-engine-with-an-electric: Combines petrol/diesel engine with an electric motor for better fuel economy.
+    liquefied-petroleum-gas-lpg: Liquefied Petroleum Gas (LPG)
+    alternative-fuel-derived-from-propane-or-butane: 'Alternative fuel derived from propane or butane, lower emissions.'
+    compressed-natural-gas-cng: Compressed Natural Gas (CNG)
+    fuel-stored-at-high-pressure-cleaner-than: 'Fuel stored at high pressure, cleaner than petrol or diesel.'
+    commercial: Commercial
+    used-for-business-operations-such-as-deliveries: 'Used for business operations such as deliveries, services, or company activities.'
+    personal: Personal
+    used-by-an-individual-for-private-non: 'Used by an individual for private, non-business purposes.'
+    mixed: Mixed
+    used-for-both-business-and-personal-purposes: Used for both business and personal purposes.
+    rental: Rental
+    provided-for-short-or-long-term-rental: Provided for short or long-term rental to third parties.
+    part-of-a-company-managed-group-of: Part of a company-managed group of vehicles or assets for organizational use.
+    vehicles-actively-in-use-for-company-operations: Vehicles actively in use for company operations or service delivery.
+    standby: Standby
+    assets-kept-on-standby-for-future-or: Assets kept on standby for future or emergency use.
+    under-maintenance: Under Maintenance
+    vehicles-currently-undergoing-repair-inspection: 'Vehicles currently undergoing repair, inspection, or service.'
+    retired-assets-no-longer-part-of-active: Retired assets no longer part of active operations.
+    in-transit: In Transit
+    assets-currently-being-transported-between-locat: Assets currently being transported between locations.
+    on-loan: On Loan
+    assets-temporarily-loaned-to-another-department: Assets temporarily loaned to another department or client.
+    company-owned: Company Owned
+    vehicles-fully-owned-and-managed-by-the: Vehicles fully owned and managed by the company.
+    leased: Leased
+    vehicles-leased-from-a-third-party-vendor: Vehicles leased from a third-party vendor or lessor under contract.
+    rented: Rented
+    short-term-rental-assets-used-for-temporary: Short-term rental assets used for temporary fleet expansion or projects.
+    financed: Financed
+    vehicles-purchased-through-financing-or-loan-agr: Vehicles purchased through financing or loan agreements.
+    vendor-supplied: Vendor Supplied
+    assets-provided-and-maintained-by-external-vendo: Assets provided and maintained by external vendors.
+    customer-owned: Customer Owned
+    assets-owned-by-a-customer-but-operated: Assets owned by a customer but operated or tracked within the system.
+    sedan: Sedan
+    standard-passenger-car-body-with-a-fixed: Standard passenger car body with a fixed roof and trunk.
+    sport-utility-vehicle-designed-for-passenger-and: Sport utility vehicle designed for passenger and cargo versatility.
+    pickup-truck: Pickup Truck
+    truck-with-an-open-cargo-area-and: Truck with an open cargo area and enclosed cab.
+    multi-purpose-vehicle-for-transporting-passenger: Multi-purpose vehicle for transporting passengers or goods.
+    enclosed-cargo-truck-for-logistics-or-delivery: Enclosed cargo truck for logistics or delivery operations.
+    truck-with-a-flat-open-platform-for: 'Truck with a flat, open platform for hauling oversized loads.'
+    unpowered-vehicle-towed-for-freight-transport: Unpowered vehicle towed for freight transport.
+    bus: Bus
+    passenger-transport-vehicle-with-multiple-seatin: Passenger transport vehicle with multiple seating rows.
+    temperature-controlled-truck-for-transporting-pe: Temperature-controlled truck for transporting perishable goods.
+    vehicle-designed-for-transporting-liquids-such-a: Vehicle designed for transporting liquids such as fuel or water.
+    tipper-truck: Tipper Truck
+    truck-equipped-with-a-hydraulic-bed-for: Truck equipped with a hydraulic bed for dumping bulk materials.
+    car-carrier: Car Carrier
+    trailer-or-truck-configured-for-vehicle-transpor: Trailer or truck configured for vehicle transport.
+    mini-van: Mini Van
+    compact-van-suitable-for-urban-transport-or: Compact van suitable for urban transport or light cargo.
+    panel-van: Panel Van
+    enclosed-van-used-for-deliveries-or-small: Enclosed van used for deliveries or small logistics operations.
+    chassis-cab: Chassis Cab
+    truck-base-with-customizable-rear-body-configura: Truck base with customizable rear body configurations.
+    electric-bus: Electric Bus
+    battery-powered-bus-used-for-sustainable-public: Battery-powered bus used for sustainable public or private transport.
+    two-wheeled-asset-for-rapid-lightweight-transpor: 'Two-wheeled asset for rapid, lightweight transportation.'
+    manual: Manual
+    vehicles-requiring-manual-gear-shifting-by-the: Vehicles requiring manual gear shifting by the driver.
+    automatic: Automatic
+    vehicles-equipped-with-fully-automatic-transmiss: Vehicles equipped with fully automatic transmission systems.
+    semi-automatic: Semi-Automatic
+    combines-manual-control-with-automatic-clutch-op: Combines manual control with automatic clutch operation.
+    cvt-continuously-variable-transmission: CVT (Continuously Variable Transmission)
+    uses-a-belt-and-pulley-system-for: Uses a belt and pulley system for seamless gear ratio transitions.
+    dual-clutch: Dual-Clutch
+    high-performance-transmission-with-two-clutches: High-performance transmission with two clutches for faster shifting.
+    electric-drive: Electric Drive
+    single-speed-transmission-system-used-in-electri: Single-speed transmission system used in electric vehicles (EVs).
+    hours: Hours
+    unit-of-time-measurement-commonly-used-worldwide: 'Unit of time measurement, commonly used worldwide.'
+    car-licence-b: Car Licence (B)
+    standard-passenger-car-licence: Standard passenger car licence.
+    light-truck-licence-c: Light Truck Licence (C)
+    licence-for-rigid-trucks-up-to-8: Licence for rigid trucks up to 8 tonnes GVM.
+    medium-rigid-mr: Medium Rigid (MR)
+    two-axle-rigid-vehicle-up-to-8: Two-axle rigid vehicle up to 8 tonnes.
+    heavy-rigid-hr: Heavy Rigid (HR)
+    three-or-more-axle-rigid-vehicle: Three or more axle rigid vehicle.
+    heavy-combination-hc: Heavy Combination (HC)
+    prime-mover-semi-trailer-combination: Prime mover + semi-trailer combination.
+    multi-combination-mc: Multi-Combination (MC)
+    b-double-road-train-or-multi-trailer: 'B-double, road train, or multi-trailer combination.'
+    motorcycle-licence-a: Motorcycle Licence (A)
+    motorcycle-or-scooter-delivery-licence: Motorcycle or scooter delivery licence.
+    forklift-licence: Forklift Licence
+    certified-forklift-operator: Certified forklift operator.
+    dangerous-goods-dg: Dangerous Goods (DG)
+    certified-to-transport-dangerous-goods-under-adg: Certified to transport dangerous goods under ADG/IMDG codes.
+    hazmat-us-dot: Hazmat (US DOT)
+    us-dot-hazardous-materials-endorsement: US DOT hazardous materials endorsement.
+    adr-hazmat-eu: ADR Hazmat (EU)
+    european-adr-dangerous-goods-driver-certificate: European ADR dangerous goods driver certificate.
+    refrigerated-transport: Refrigerated Transport
+    trained-in-cold-chain-and-temperature-controlled: Trained in cold-chain and temperature-controlled transport.
+    oversize-overweight: Oversize / Overweight
+    certified-for-oversize-or-overweight-load-operat: Certified for oversize or overweight load operations.
+    passenger-transport-2: Passenger Transport
+    authorised-to-carry-fare-paying-passengers: Authorised to carry fare-paying passengers.
+    first-aid: First Aid
+    current-first-aid-certificate: Current first aid certificate.
+    defensive-driving: Defensive Driving
+    advanced-defensive-driving-qualification: Advanced defensive driving qualification.
+    hand-truck-trolley: Hand-truck / Trolley
+    proficient-with-hand-truck-and-trolley-equipment: Proficient with hand-truck and trolley equipment.
+    tail-lift-operation: Tail-lift Operation
+    trained-to-operate-hydraulic-tail-lift: Trained to operate hydraulic tail-lift.
+    crane-hiab: Crane / HIAB
+    certified-to-operate-truck-mounted-crane-hiab: Certified to operate truck-mounted crane/HIAB.
+    pallet-jack: Pallet Jack
+    manual-or-electric-pallet-jack-operation: Manual or electric pallet jack operation.
+    pump-out-tanker: Pump-out / Tanker
+    trained-in-tanker-loading-unloading-and-pump: 'Trained in tanker loading, unloading, and pump operation.'
+    livestock-handling: Livestock Handling
+    experienced-with-live-animal-transport-and-handl: Experienced with live animal transport and handling.
+    fragile-white-goods: Fragile / White Goods
+    trained-in-handling-fragile-or-high-value: Trained in handling fragile or high-value goods.
+    pharmaceutical-medical: Pharmaceutical / Medical
+    experienced-with-pharmaceutical-and-medical-supp: Experienced with pharmaceutical and medical supply chain requirements.
+    cash-in-transit: Cash-in-Transit
+    cleared-and-trained-for-cash-in-transit: Cleared and trained for cash-in-transit operations.
+    contactless-unattended-delivery: Contactless / Unattended Delivery
+    proficient-in-unattended-or-safe-drop-delivery: Proficient in unattended or safe-drop delivery procedures.
+    customer-facing: Customer-facing
+    experienced-in-direct-customer-interaction-and-s: Experienced in direct customer interaction and service.
+    multilingual: Multilingual
+    fluent-in-more-than-one-language: Fluent in more than one language.
+    digital-app-proficient: Digital / App Proficient
+    comfortable-using-mobile-apps-and-digital-pod: Comfortable using mobile apps and digital POD tools.
+    tail-lift: Tail Lift
+    hydraulic-tail-lift-for-loading-unloading-withou: Hydraulic tail-lift for loading/unloading without a dock.
+    truck-mounted-crane-for-self-loading: Truck-mounted crane for self-loading.
+    pallet-racking: Pallet Racking
+    internal-pallet-racking-system: Internal pallet racking system.
+    roller-bed-conveyor-floor: Roller Bed / Conveyor Floor
+    motorised-roller-floor-for-easy-cargo-movement: Motorised roller floor for easy cargo movement.
+    curtainsider: Curtainsider
+    curtain-sided-trailer-for-easy-side-loading: Curtain-sided trailer for easy side-loading.
+    flatbed-step-deck: Flatbed / Step-deck
+    open-flatbed-or-step-deck-for-oversized: Open flatbed or step-deck for oversized loads.
+    refrigerated-reefer: Refrigerated (Reefer)
+    active-refrigeration-unit-for-cold-chain-cargo: Active refrigeration unit for cold-chain cargo.
+    chilled-2-8-c: Chilled (2–8 °C)
+    maintains-chilled-temperature-range-2-8-c: Maintains chilled temperature range 2–8 °C.
+    frozen-18-c: Frozen (< −18 °C)
+    maintains-frozen-temperature-below-18-c: Maintains frozen temperature below −18 °C.
+    ambient-insulated: Ambient / Insulated
+    insulated-body-without-active-cooling: Insulated body without active cooling.
+    heated-warm: Heated / Warm
+    heated-cargo-space-for-temperature-sensitive-goo: Heated cargo space for temperature-sensitive goods in cold climates.
+    dangerous-goods-approved: Dangerous Goods Approved
+    vehicle-certified-and-placarded-for-dangerous-go: Vehicle certified and placarded for dangerous goods.
+    adr-certified-eu: ADR Certified (EU)
+    european-adr-dangerous-goods-vehicle-certificati: European ADR dangerous goods vehicle certification.
+    oversize-permit: Oversize Permit
+    holds-current-oversize-overweight-load-permit: Holds current oversize/overweight load permit.
+    food-grade: Food Grade
+    cargo-area-meets-food-safety-hygiene-standards: Cargo area meets food safety/hygiene standards.
+    pharmaceutical-grade: Pharmaceutical Grade
+    meets-gdp-pharmaceutical-transport-standards: Meets GDP/pharmaceutical transport standards.
+    cash-in-transit-secure: Cash-in-Transit Secure
+    armoured-or-security-fitted-for-cash-in: Armoured or security-fitted for cash-in-transit.
+    gps-live-tracking: GPS / Live Tracking
+    fitted-with-live-gps-tracking-device: Fitted with live GPS tracking device.
+    temperature-logger: Temperature Logger
+    continuous-temperature-data-logging: Continuous temperature data logging.
+    dash-camera: Dash Camera
+    forward-facing-dash-camera-installed: Forward-facing dash camera installed.
+    eld-tachograph: ELD / Tachograph
+    electronic-logging-device-or-digital-tachograph: Electronic logging device or digital tachograph fitted.
+    gross-cargo-weight-in-kilograms: Gross cargo weight in kilograms.
+    weight-lb: Weight (lb)
+    gross-cargo-weight-in-pounds: Gross cargo weight in pounds.
+    volume-m: Volume (m³)
+    total-cargo-volume-in-cubic-metres: Total cargo volume in cubic metres.
+    volume-ft: Volume (ft³)
+    total-cargo-volume-in-cubic-feet: Total cargo volume in cubic feet.
+    pallets: Pallets
+    number-of-standard-eur-au-pallets: Number of standard EUR/AU pallets.
+    parcels-packages: Parcels / Packages
+    count-of-individual-parcels-or-packages: Count of individual parcels or packages.
+    cartons-cases: Cartons / Cases
+    count-of-cartons-or-cases: Count of cartons or cases.
+    linear-metres-ldm: Linear Metres (LDM)
+    loading-metres-floor-space-occupied-by-cargo: Loading metres — floor space occupied by cargo.
+    floor-area-m: Floor Area (m²)
+    cargo-floor-area-in-square-metres: Cargo floor area in square metres.
+    seats-passengers: Seats / Passengers
+    passenger-seat-capacity-for-passenger-transport: Passenger seat capacity (for passenger transport).
+    motorbike-scooter: Motorbike / Scooter
+    up-to-20-kg-0-05-m: 'Up to 20 kg, 0.05 m³, 5 parcels.'
+    small-car-hatchback: Small Car / Hatchback
+    up-to-150-kg-0-3-m: 'Up to 150 kg, 0.3 m³, 20 parcels.'
+    cargo-van-small: Cargo Van (Small)
+    up-to-800-kg-5-m-100: 'Up to 800 kg, 5 m³, 100 parcels.'
+    cargo-van-large: Cargo Van (Large)
+    up-to-1-500-kg-10-m: 'Up to 1,500 kg, 10 m³, 200 parcels.'
+    light-truck-3-5t: Light Truck (3.5t)
+    up-to-3-500-kg-20-m: 'Up to 3,500 kg, 20 m³, 6 pallets.'
+    medium-truck-7-5t: Medium Truck (7.5t)
+    up-to-7-500-kg-40-m: 'Up to 7,500 kg, 40 m³, 14 pallets.'
+    heavy-truck-13-5t: Heavy Truck (13.5t)
+    up-to-13-500-kg-60-m: 'Up to 13,500 kg, 60 m³, 22 pallets.'
+    semi-trailer-26t: Semi-Trailer (26t)
+    up-to-26-000-kg-90-m: 'Up to 26,000 kg, 90 m³, 33 pallets.'
+    b-double-42-5t: B-Double (42.5t)
+    up-to-42-500-kg-150-m: 'Up to 42,500 kg, 150 m³, 54 pallets.'
+    refrigerated-van: Refrigerated Van
+    up-to-1-200-kg-8-m: 'Up to 1,200 kg, 8 m³, cold-chain.'
+    refrigerated-truck-10t: Refrigerated Truck (10t)
+    up-to-10-000-kg-50-m: 'Up to 10,000 kg, 50 m³, cold-chain.'
+    must-be-served-first-sla-breach-imminent: Must be served first — SLA breach imminent or emergency delivery.
+    high-priority-order-serve-before-standard-orders: High-priority order; serve before standard orders.
+    standard: Standard
+    normal-priority-default-for-all-orders: Normal priority — default for all orders.
+    low-priority-order-serve-after-higher-priority: Low-priority order; serve after higher-priority stops.
+    flexible: Flexible
+    no-strict-time-requirement-fill-remaining-capaci: No strict time requirement; fill remaining capacity.
+    early-morning-06-00-09-00: 'Early Morning (06:00–09:00)'
+    pre-business-hours-delivery-window: Pre-business-hours delivery window.
+    morning-08-00-12-00: 'Morning (08:00–12:00)'
+    standard-morning-delivery-window: Standard morning delivery window.
+    midday-11-00-14-00: 'Midday (11:00–14:00)'
+    lunchtime-delivery-window: Lunchtime delivery window.
+    afternoon-12-00-17-00: 'Afternoon (12:00–17:00)'
+    standard-afternoon-delivery-window: Standard afternoon delivery window.
+    business-hours-09-00-17-00: 'Business Hours (09:00–17:00)'
+    full-business-hours-window: Full business-hours window.
+    evening-17-00-21-00: 'Evening (17:00–21:00)'
+    after-hours-residential-delivery: After-hours residential delivery.
+    night-21-00-06-00: 'Night (21:00–06:00)'
+    overnight-or-graveyard-shift-delivery: Overnight or graveyard-shift delivery.
+    am-only-before-12-00: 'AM Only (Before 12:00)'
+    must-be-delivered-before-noon: Must be delivered before noon.
+    pm-only-after-12-00: 'PM Only (After 12:00)'
+    must-be-delivered-after-noon: Must be delivered after noon.
+    anytime: Anytime
+    no-time-restriction-deliver-any-time: No time restriction — deliver any time.
+    minimize-total-distance: Minimize Total Distance
+    produce-routes-with-the-shortest-total-travel: Produce routes with the shortest total travel distance.
+    minimize-total-duration: Minimize Total Duration
+    produce-routes-with-the-shortest-total-travel-2: Produce routes with the shortest total travel time.
+    minimize-vehicles-used: Minimize Vehicles Used
+    use-as-few-vehicles-as-possible-while: Use as few vehicles as possible while serving all orders.
+    balance-workload: Balance Workload
+    distribute-stops-evenly-across-all-available-dri: Distribute stops evenly across all available drivers.
+    maximize-on-time-delivery: Maximize On-Time Delivery
+    prioritise-serving-stops-within-their-time-windo: Prioritise serving stops within their time windows.
+    minimize-overtime: Minimize Overtime
+    keep-driver-working-hours-within-contracted-limi: Keep driver working hours within contracted limits.
+    minimize-fuel-emissions: Minimize Fuel / Emissions
+    optimize-for-lowest-fuel-consumption-and-co: Optimize for lowest fuel consumption and CO₂ output.
+    respect-time-windows: Respect Time Windows
+    enforce-delivery-pickup-time-windows-as-hard: Enforce delivery/pickup time windows as hard constraints.
+    respect-vehicle-capacity: Respect Vehicle Capacity
+    do-not-exceed-vehicle-weight-volume-or: 'Do not exceed vehicle weight, volume, or unit capacity.'
+    respect-driver-skills: Respect Driver Skills
+    only-assign-orders-to-drivers-vehicles-with: Only assign orders to drivers/vehicles with matching skills.
+    respect-max-tasks-per-route: Respect Max Tasks per Route
+    do-not-exceed-the-maximum-number-of: Do not exceed the maximum number of stops per vehicle.
+    respect-max-travel-time: Respect Max Travel Time
+    do-not-exceed-the-maximum-driving-time: Do not exceed the maximum driving time per vehicle/driver.
+    respect-max-distance: Respect Max Distance
+    do-not-exceed-the-maximum-distance-per: Do not exceed the maximum distance per vehicle/driver.
+    allow-unassigned-orders: Allow Unassigned Orders
+    permit-orders-to-remain-unassigned-if-no: Permit orders to remain unassigned if no feasible vehicle exists.
+    pickup-before-delivery: Pickup Before Delivery
+    enforce-pickup-before-dropoff-sequencing-for-p: Enforce pickup-before-dropoff sequencing for P&D orders.
+    return-to-depot: Return to Depot
+    require-vehicles-to-return-to-their-start: Require vehicles to return to their start depot after the last stop.
+    avoid-highways: Avoid Highways
+    route-via-non-highway-roads-where-possible: Route via non-highway roads where possible.
+    avoid-tolls: Avoid Tolls
+    route-to-avoid-toll-roads-where-possible: Route to avoid toll roads where possible.
+    avoid-ferries: Avoid Ferries
+    route-to-avoid-ferry-crossings-where-possible: Route to avoid ferry crossings where possible.
+    quick-drop-parcel-left-at-door: Quick drop — parcel left at door.
+    standard-residential-drop-off: Standard residential drop-off.
+    standard-commercial-delivery: Standard commercial delivery.
+    delivery-with-signature-pod: Delivery with signature/POD.
+    delivery-with-unloading-assistance: Delivery with unloading assistance.
+    larger-delivery-or-installation: Larger delivery or installation.
+    complex-delivery-or-site-inspection: Complex delivery or site inspection.
+    full-hour-on-site-service: Full hour on-site service.
+    extended-on-site-service-or-installation: Extended on-site service or installation.
+    order-reference-id: Order Reference / ID
+    notes-instructions: Notes / Instructions
+    priority: Priority
+    pickup-contact-name: Pickup Contact Name
+    pickup-address: Pickup Address
+    pickup-window-start: Pickup Window Start
+    pickup-window-end: Pickup Window End
+    pickup-service-time-min: Pickup Service Time (min)
+    dropoff-contact-name: Dropoff Contact Name
+    dropoff-address: Dropoff Address
+    delivery-window-start: Delivery Window Start
+    delivery-window-end: Delivery Window End
+    delivery-service-time-min: Delivery Service Time (min)
+    required-skills-comma-separated: Required Skills (comma-separated)
+    imported: Imported
+    reviewed: Reviewed
+    ignored: Ignored
+    choose-the-vehicle-for-this-purchase-confirming: Choose the vehicle for this purchase. Confirming replaces the current vehicle match and may create a Fuel Report according to the integration settings.
+    choose-the-order-or-trip-for-this: Choose the order or trip for this purchase. Confirming replaces the current order link. The vehicle match and review status are unchanged.
+    run-the-integration-s-matching-rules-again: Run the integration’s matching rules again for missing matches. Existing vehicle and order links are kept. Reviewed or ignored status will be replaced with Matched or Unmatched. A Fuel Report may be created if enabled in the integration settings.
+    exclude-this-purchase-from-automatic-matching-wh: Exclude this purchase from automatic matching while keeping it in the ledger. Existing matches and Fuel Reports are kept. You can reprocess it later to resume matching.
+    confirm-that-you-have-checked-this-purchase: 'Confirm that you have checked this purchase. This updates its review status without changing its vehicle, order, or Fuel Report.'
+    saved-leave-empty-to-keep-it: Saved · leave empty to keep it
+    the-lookup-failed: The lookup failed.
+    round-km-h: '{round} km/h'
+    round-days: '{round} days'
+    minutes-min: '{minutes} min'
+    extra-distance: Extra distance
+    extra-time: Extra time
+    late-stops: Late stops
+    any-time: Any time
+    our-own-fleet: Our own fleet
+    offer-to-drivers-nearby: Offer to drivers nearby
+    within-tolocalestring2-m: 'Within {toLocaleString2} m'
+    dispatch-at: Dispatch at
+    delivery: Delivery
+    skills: Skills
+    any-driver: Any driver
+    vehicle-types: Vehicle types
+    metadata: Metadata
+    as-the-order: As the order
+    name-customer: '{name} customer'
+    the-driver: The driver
+    nobody-is-told-none-of-it-concerns: 'Nobody is told: none of it concerns the driver.'
+    total-min: '{total} min'
+    today-time: 'Today {time}'
+    yesterday-time: 'Yesterday {time}'
+    tomorrow-time: 'Tomorrow {time}'
+    floor-min-ago: '{floor} min ago'
+    stops-join-and-at: 'Stops {join} and {at}'
+    minutesline-late: '{minutesLine} late'
+    minutesline-to-spare: '{minutesLine} to spare'
+    stop-will-be-minutesline-late: '{stop} will be {minutesLine} late'
+    on-board: On board
+    no-stop-chosen: No stop chosen
+    label-still-to-come: '{label} still to come.'
+    proof-of-delivery-is-still-to-come: Proof of delivery is still to come.
+    order-id: Order ID
+    tracking-number: Tracking number
+    created: Created
+    dispatched: Dispatched
+    started: Started
+    deliver-between: Deliver between
+    deliver-after: Deliver after
+    deliver-before: Deliver before
+    round-km: '{round} km'
+    finished: Finished
+    took: Took
+    on-time: On time
+    stops-done: Stops done
+    dispatched-not-started: 'Dispatched, not started'
+    at-first-stop: At first stop
+    live-clock: 'Live, {clock}'
+    to-go: To go
+    driving-left: Driving left
+    late: Late
+    tight: Tight
+    lowest: Lowest
+    normal: Normal
+    urgent: Urgent
+    active-active: '{active} active'
+    stale-stale-gps: '{stale} stale GPS'
+    stale-gps: Stale GPS
+    stop-get: 'Stop {get}'
+    get-entities: '{get} entities'
+    a-stop: A stop
+    humanizestatus-priority: '{humanizeStatus} priority'
+    no-tolowercase: 'No {toLowerCase}'
+    device-value: 'Device: {value}'
+    devices-labels: 'Devices: {labels}'

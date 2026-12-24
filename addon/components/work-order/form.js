@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { workOrderCategories, workOrderStatuses } from '../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Maps a user-facing polymorphic type string to the Ember Data model name
@@ -71,9 +72,9 @@ export default class WorkOrderFormComponent extends Component {
      * the work order.
      */
     assigneeTypeOptions = [
-        { value: 'fleet-ops:vendor', label: 'Vendor' },
-        { value: 'fleet-ops:contact', label: 'Contact' },
-        { value: 'Auth:User', label: 'User' },
+        { value: 'fleet-ops:vendor', label: translate('fleetops-js.vendor', 'Vendor') },
+        { value: 'fleet-ops:contact', label: translate('fleetops-js.contact', 'Contact') },
+        { value: 'Auth:User', label: translate('fleetops-js.user', 'User') },
     ];
 
     /** Derived Ember Data model name for the currently selected target type. */

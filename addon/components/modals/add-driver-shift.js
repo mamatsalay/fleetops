@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Modals::AddDriverShift
@@ -85,7 +86,7 @@ export default class ModalsAddDriverShiftComponent extends Component {
         const days = this.selectedDays.map((d) => dayMap[d]).join(', ');
         const opts = this.args.options;
         const times = opts.shiftStartTime && opts.shiftEndTime ? ` · ${opts.shiftStartTime}–${opts.shiftEndTime}` : '';
-        return `Weekly on ${days}${times}`;
+        return translate('fleetops-js.weekly-on-days-times', 'Weekly on {days}{times}', { days, times });
     }
 
     /**

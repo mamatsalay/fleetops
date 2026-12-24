@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class AdminRoutingSettingsComponent extends Component {
     @service fetch;
@@ -21,8 +22,8 @@ export default class AdminRoutingSettingsComponent extends Component {
     @tracked providerExceptions = [];
     @tracked serverRouting = 'road';
     serverRoutingOptions = [
-        { value: 'road', label: 'Road distance from the routing engine' },
-        { value: 'straight_line', label: 'Straight-line estimate (no routing calls)' },
+        { value: 'road', label: translate('fleetops-js.road-distance-from-the-routing-engine', 'Road distance from the routing engine') },
+        { value: 'straight_line', label: translate('fleetops-js.straight-line-estimate-no-routing-calls', 'Straight-line estimate (no routing calls)') },
     ];
     @tracked trackingTrafficEnabled = true;
     @tracked trackingCacheTtlSeconds = 60;
@@ -64,7 +65,7 @@ export default class AdminRoutingSettingsComponent extends Component {
             const osrm = yield this.fetch.post('fleet-ops/settings/admin-osrm-settings', { api_host: this.osrmHost });
             this.applyOsrmSettings(osrm);
             yield this.fetch.post('fleet-ops/settings/admin-tracking-settings', this.trackingSettingsPayload);
-            this.notifications.success('Routing settings saved.');
+            this.notifications.success(translate('fleetops-js.routing-settings-saved', 'Routing settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -79,13 +80,21 @@ export default class AdminRoutingSettingsComponent extends Component {
      * The OSRM row's one line in System admin: where an empty host falls back to.
      */
     get osrmSub() {
-        return this.osrmEnvironmentHost ? `Organizations use it unless they set their own · empty uses ${this.osrmEnvironmentHost}` : 'Organizations use it unless they set their own';
+        return this.osrmEnvironmentHost
+            ? translate('fleetops-js.organizations-use-it-unless-they-set-their', 'Organizations use it unless they set their own · empty uses {osrmEnvironmentHost}', {
+                  osrmEnvironmentHost: this.osrmEnvironmentHost,
+              })
+            : translate('fleetops-js.organizations-use-it-unless-they-set-their-2', 'Organizations use it unless they set their own');
     }
 
     get osrmHelpText() {
         const environment = this.osrmEnvironmentHost ? ` Empty uses OSRM_HOST (${this.osrmEnvironmentHost}).` : '';
 
-        return `The OSRM server organizations use unless they set their own. The public demo server (router.project-osrm.org) only draws map routes; order distance and ETAs never use it.${environment}`;
+        return translate(
+            'fleetops-js.the-osrm-server-organizations-use-unless-they',
+            'The OSRM server organizations use unless they set their own. The public demo server (router.project-osrm.org) only draws map routes; order distance and ETAs never use it.{environment}',
+            { environment }
+        );
     }
 
     applyProviderPolicy(policy = {}) {

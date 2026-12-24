@@ -3,6 +3,7 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 function toRecentList(records) {
     const list = Array.from(records ?? []);
@@ -38,7 +39,7 @@ export default class DevicePanelTabsSensorsComponent extends Component {
         return [
             {
                 sticky: true,
-                label: 'Sensor',
+                label: translate('fleetops-js.sensor', 'Sensor'),
                 valuePath: 'name',
                 cellComponent: 'table/cell/anchor',
                 action: this.sensorActions.panel?.view ?? this.sensorActions.transition.view,
@@ -46,30 +47,30 @@ export default class DevicePanelTabsSensorsComponent extends Component {
                 resizable: true,
             },
             {
-                label: 'Type',
+                label: translate('fleetops-js.type', 'Type'),
                 valuePath: 'type',
                 cellComponent: 'table/cell/base',
                 humanize: true,
                 resizable: true,
             },
             {
-                label: 'Value',
+                label: translate('fleetops-js.value', 'Value'),
                 valuePath: 'last_value',
                 resizable: true,
             },
             {
-                label: 'Unit',
+                label: translate('fleetops-js.unit', 'Unit'),
                 valuePath: 'unit',
                 resizable: true,
             },
             {
-                label: 'Status',
+                label: translate('fleetops-js.status', 'Status'),
                 valuePath: 'status',
                 cellComponent: 'table/cell/status',
                 resizable: true,
             },
             {
-                label: 'Last Reading',
+                label: translate('fleetops-js.last-reading', 'Last Reading'),
                 valuePath: 'lastReadingAt',
                 sortParam: 'last_reading_at',
                 resizable: true,

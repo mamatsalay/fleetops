@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { humanizeStatus } from '../../utils/orders-canvas-context';
 import { dayTime } from '../../utils/order-details';
 import { stopCustomers } from '../../utils/order-customers';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * The order panel's header. On the canvas (V1) the order's QR code leads its tracking number and
@@ -68,7 +69,7 @@ export default class OrderPanelHeaderComponent extends SheetPanelHeaderComponent
     get customerLine() {
         const order = this.args.resource;
         const customers = stopCustomers(order);
-        return customers.length > 1 ? `${customers.length} customers` : (order?.customer?.name ?? order?.customer_name ?? null);
+        return customers.length > 1 ? translate('fleetops-js.count-customers', '{count} customers', { count: customers.length }) : (order?.customer?.name ?? order?.customer_name ?? null);
     }
 
     get typeLine() {

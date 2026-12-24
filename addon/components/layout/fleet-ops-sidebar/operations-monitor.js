@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { registerDestructor } from '@ember/destroyable';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** What changes the listed fleets, drivers and vehicles. */
 const CHANGE_EVENTS = [
@@ -122,18 +123,18 @@ export default class LayoutFleetOpsSidebarOperationsMonitorComponent extends Com
 
     get emptyMessage() {
         if (this.query) {
-            return 'No resources match this search.';
+            return translate('fleetops-js.no-resources-match-this-search', 'No resources match this search.');
         }
 
-        return `No ${this.activeTab} available.`;
+        return translate('fleetops-js.no-activetab-available', 'No {activeTab} available.', { activeTab: this.activeTab });
     }
 
     get emptyState() {
         if (this.hasQuery) {
             return {
                 icon: 'magnifying-glass',
-                title: 'No resources match this search',
-                description: 'Try another driver, vehicle, fleet, public ID, status, or assignment.',
+                title: translate('fleetops-js.no-resources-match-this-search-2', 'No resources match this search'),
+                description: translate('fleetops-js.try-another-driver-vehicle-fleet-public-id', 'Try another driver, vehicle, fleet, public ID, status, or assignment.'),
                 action: 'Clear filter',
             };
         }
@@ -141,20 +142,23 @@ export default class LayoutFleetOpsSidebarOperationsMonitorComponent extends Com
         return {
             drivers: {
                 icon: 'id-card',
-                title: 'No drivers yet',
-                description: 'Create drivers so dispatchers can assign orders and track active work on the live map.',
+                title: translate('fleetops-js.no-drivers-yet', 'No drivers yet'),
+                description: translate(
+                    'fleetops-js.create-drivers-so-dispatchers-can-assign-orders',
+                    'Create drivers so dispatchers can assign orders and track active work on the live map.'
+                ),
                 action: 'Create driver',
             },
             vehicles: {
                 icon: 'truck',
-                title: 'No vehicles yet',
-                description: 'Add vehicles to power live map visibility, driver assignments, and fleet tracking.',
+                title: translate('fleetops-js.no-vehicles-yet', 'No vehicles yet'),
+                description: translate('fleetops-js.add-vehicles-to-power-live-map-visibility', 'Add vehicles to power live map visibility, driver assignments, and fleet tracking.'),
                 action: 'Create vehicle',
             },
             fleets: {
                 icon: 'user-group',
-                title: 'No fleets yet',
-                description: 'Create fleets to organize drivers and vehicles into operational groups.',
+                title: translate('fleetops-js.no-fleets-yet', 'No fleets yet'),
+                description: translate('fleetops-js.create-fleets-to-organize-drivers-and-vehicles', 'Create fleets to organize drivers and vehicles into operational groups.'),
                 action: 'Create fleet',
             },
         }[this.activeTab];
@@ -162,9 +166,9 @@ export default class LayoutFleetOpsSidebarOperationsMonitorComponent extends Com
 
     get tabs() {
         return [
-            { id: 'fleets', label: 'Fleets' },
-            { id: 'drivers', label: 'Drivers' },
-            { id: 'vehicles', label: 'Vehicles' },
+            { id: 'fleets', label: translate('fleetops-js.fleets', 'Fleets') },
+            { id: 'drivers', label: translate('fleetops-js.drivers', 'Drivers') },
+            { id: 'vehicles', label: translate('fleetops-js.vehicles', 'Vehicles') },
         ];
     }
 
@@ -245,7 +249,10 @@ export default class LayoutFleetOpsSidebarOperationsMonitorComponent extends Com
     }
 
     @action fleetSubtitle(fleet) {
-        return `${this.fleetDriverCount(fleet)} drivers - ${this.fleetVehicleCount(fleet)} vehicles`;
+        return translate('fleetops-js.fleetdrivercount-drivers-fleetvehiclecount-vehic', '{fleetDriverCount} drivers - {fleetVehicleCount} vehicles', {
+            fleetDriverCount: this.fleetDriverCount(fleet),
+            fleetVehicleCount: this.fleetVehicleCount(fleet),
+        });
     }
 
     @action isFleetExpanded(fleet) {

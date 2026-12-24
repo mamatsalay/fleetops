@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsIssueCloseComponent extends Component {
     @service currentUser;
@@ -27,12 +28,12 @@ export default class ModalsIssueCloseComponent extends Component {
 
     setupOptions() {
         this.options.title = `Close ${this.issue?.public_id || 'Issue'}`;
-        this.options.acceptButtonText = 'Close Issue';
+        this.options.acceptButtonText = translate('fleetops-js.close-issue', 'Close Issue');
         this.options.acceptButtonIcon = 'circle-check';
         this.options.acceptButtonScheme = 'success';
         this.options.confirm = async (modal) => {
             if (!this.note) {
-                this.notifications.warning('Add a close note before closing the issue.');
+                this.notifications.warning(translate('fleetops-js.add-a-close-note-before-closing-the', 'Add a close note before closing the issue.'));
                 return;
             }
 
@@ -57,7 +58,7 @@ export default class ModalsIssueCloseComponent extends Component {
                 };
 
                 await this.issue.save();
-                this.notifications.success('Issue closed.');
+                this.notifications.success(translate('fleetops-js.issue-closed-2', 'Issue closed.'));
 
                 if (typeof this.options.onSaved === 'function') {
                     await this.options.onSaved(this.issue);

@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ModalsIssueStatusComponent extends Component {
     @service notifications;
@@ -18,8 +19,8 @@ export default class ModalsIssueStatusComponent extends Component {
     }
 
     setupOptions() {
-        this.options.title = 'Change Issue Status';
-        this.options.acceptButtonText = 'Update Status';
+        this.options.title = translate('fleetops-js.change-issue-status', 'Change Issue Status');
+        this.options.acceptButtonText = translate('fleetops-js.update-status', 'Update Status');
         this.options.acceptButtonIcon = 'save';
         this.options.confirm = async (modal) => {
             modal.startLoading();
@@ -27,7 +28,7 @@ export default class ModalsIssueStatusComponent extends Component {
             try {
                 this.issue.status = this.selectedStatus?.value ?? this.issue.status;
                 await this.issue.save();
-                this.notifications.success('Issue status updated.');
+                this.notifications.success(translate('fleetops-js.issue-status-updated', 'Issue status updated.'));
 
                 if (typeof this.options.onSaved === 'function') {
                     await this.options.onSaved(this.issue);

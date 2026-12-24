@@ -6,6 +6,7 @@ import { task } from 'ember-concurrency';
 import MAP_PROVIDER_OPTIONS from '../../utils/map-provider-options';
 import { tilePresetName } from '@fleetbase/ember-ui/utils/map-tile-presets';
 import { isLatitude, isLongitude, isZoom, toCoordinate } from '../../utils/map-default-view';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class SettingsMapController extends Controller {
     @service fetch;
@@ -23,10 +24,10 @@ export default class SettingsMapController extends Controller {
      */
     @tracked mapProviderOptions = MAP_PROVIDER_OPTIONS;
     @tracked googleMapsMapTypeOptions = [
-        { label: 'Roadmap', value: 'roadmap' },
-        { label: 'Satellite', value: 'satellite' },
-        { label: 'Hybrid', value: 'hybrid' },
-        { label: 'Terrain', value: 'terrain' },
+        { label: translate('fleetops-js.roadmap', 'Roadmap'), value: 'roadmap' },
+        { label: translate('fleetops-js.satellite', 'Satellite'), value: 'satellite' },
+        { label: translate('fleetops-js.hybrid', 'Hybrid'), value: 'hybrid' },
+        { label: translate('fleetops-js.terrain', 'Terrain'), value: 'terrain' },
     ];
 
     /**

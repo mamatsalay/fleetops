@@ -5,6 +5,7 @@ import { inject as service } from '@ember/service';
 import { getOwner } from '@ember/application';
 import { task } from 'ember-concurrency';
 import config from '../config/environment';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Base for the dashboard's cards (S2, C2_Dashboard): loads `endpoint` once,
@@ -53,7 +54,7 @@ export default class DashboardCardComponent extends Component {
             this.data = yield this.fetch.get(this.url, this.params);
             this.error = null;
         } catch (error) {
-            this.error = error?.message ?? 'Failed to load';
+            this.error = error?.message ?? translate('fleetops-js.failed-to-load', 'Failed to load');
         }
     }
 

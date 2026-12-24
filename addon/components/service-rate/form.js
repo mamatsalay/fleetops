@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ServiceRateFormComponent extends Component {
     @service orderConfigActions;
@@ -23,9 +24,9 @@ export default class ServiceRateFormComponent extends Component {
 
     get geographyTypes() {
         return [
-            { label: 'Service Area', value: 'service_area' },
-            { label: 'Zone', value: 'zone' },
-            { label: 'Fallback', value: 'fallback' },
+            { label: translate('fleetops-js.service-area', 'Service Area'), value: 'service_area' },
+            { label: translate('fleetops-js.zone', 'Zone'), value: 'zone' },
+            { label: translate('fleetops-js.fallback', 'Fallback'), value: 'fallback' },
         ];
     }
 

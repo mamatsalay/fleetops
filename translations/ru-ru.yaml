@@ -8082,3 +8082,2274 @@ fleetops-ui:
   new-service-rate: Новый тариф
   service-rates-guide: Руководство по тарифам
   'on': Вкл.
+
+fleetops-js:
+  widget-fleet-ops-metrics-legacy: 'Показатели Fleet-Ops (старый)'
+  widget-fleet-ops-kpis: 'Главные показатели Fleet-Ops'
+  widget-earnings: 'Доход'
+  widget-avg-order-value: 'Средняя сумма заказа'
+  widget-distance-travelled: 'Пройденное расстояние'
+  widget-active-orders: 'Активные заказы'
+  widget-drivers-online: 'Водители на связи'
+  widget-open-issues: 'Открытые проблемы'
+  widget-operations-pulse: 'Состояние работы'
+  widget-live-fleet-map: 'Живая карта транспорта'
+  widget-orders-by-status: 'Заказы по статусам'
+  widget-todays-schedule: 'Расписание на сегодня'
+  widget-revenue-trend: 'График выручки'
+  widget-order-volume: 'Количество заказов'
+  widget-on-time-delivery: 'Доставка вовремя'
+  widget-top-drivers: 'Лучшие водители'
+  widget-fuel-cost-efficiency: 'Расход и стоимость топлива'
+  widget-issues-insights: 'Анализ проблем'
+  widget-maintenance-overview: 'Обзор обслуживания'
+  widget-proof-of-delivery: 'Подтверждение доставки'
+  widget-geofence-violations: 'Нарушения геозон'
+  triggers-when-an-order-is-successfully-dispatche: Срабатывает при успешной отправке заказа.
+  triggers-when-an-order-fails-due-to: 'Срабатывает, когда заказ не удаётся выполнить из-за ошибки или исключения.'
+  triggers-when-an-order-is-canceled-by: 'Срабатывает, когда заказ отменён пользователем, водителем или системным процессом.'
+  triggers-when-an-order-is-completed-by: 'Срабатывает, когда заказ завершён водителем или системным процессом.'
+  triggers-when-a-driver-could-not-deliver: 'Срабатывает, когда водитель не смог доставить заказ и записал неудачную попытку.'
+  triggers-when-the-parcel-of-a-failed: 'Срабатывает, когда груз после неудачной доставки возвращается на базу.'
+  triggers-when-the-parcel-of-a-failed-2: 'Срабатывает, когда груз после неудачной доставки сдан на базе.'
+  logical-and-true-if-all-conditions-are: 'Логическое И: Истина, если все условия истинны'
+  logical-or-true-if-at-least-one: 'Логическое ИЛИ: Истина, если хотя бы одно условие истинно'
+  logical-not-inverts-the-truth-value-of: 'Логическое НЕ: Инвертирует значение истинности условия'
+  conditional-logic-executes-the-following-action: 'Условная логика: Выполняет следующее действие, если условие истинно'
+  checks-if-two-values-are-equal: 'Проверяет, равны ли два значения'
+  checks-if-two-values-are-not-equal: 'Проверяет, не равны ли два значения'
+  checks-if-a-value-is-greater-than: 'Проверяет, больше ли значение другого'
+  checks-if-a-value-is-less-than: 'Проверяет, меньше ли значение другого'
+  checks-if-a-value-is-greater-than-2: 'Проверяет, больше или равно ли значение другому'
+  checks-if-a-value-is-less-than-2: 'Проверяет, меньше или равно ли значение другому'
+  checks-if-a-field-or-value-exists: 'Проверяет, существует ли поле или значение'
+  checks-if-an-object-has-a-specific: 'Проверяет, есть ли у объекта определенное свойство или содержит ли коллекция определенный элемент'
+  checks-if-a-string-contains-another-string: 'Проверяет, содержит ли строка другую строку или включает ли массив определенный элемент'
+  checks-if-a-string-begins-with-a: 'Проверяет, начинается ли строка с указанной подстроки'
+  checks-if-a-string-ends-with-a: 'Проверяет, заканчивается ли строка на указанную подстроку'
+  checks-if-a-value-is-within-a: 'Проверяет, находится ли значение в заданном наборе или диапазоне'
+  checks-if-a-value-is-not-within: 'Проверяет, не находится ли значение в заданном наборе или диапазоне'
+  logical-and-true-if-both-operands-are: 'Логическое И, истинно, если оба операнда истинны'
+  logical-or-true-if-at-least-one-2: 'Логическое ИЛИ, истинно, если хотя бы один операнд истинен'
+  logical-not-inverts-the-truth-value: 'Логическое НЕ, инвертирует значение истинности'
+  geocoder-settings-saved: Настройки геокодера сохранены.
+  turns-addresses-into-map-points-and-points: 'Превращает адреса в точки на карте, а точки — в адреса'
+  only-the-providers-switched-on-below-and: Только включённые ниже провайдеры и только с публичным адресом сервера
+  every-organization-uses-the-geocoder-chosen-abov: Все организации используют выбранный выше геокодер
+  google-is-asked-when-this-provider-fails: 'Google подключается, если этот провайдер не ответил или ничего не нашёл'
+  needs-a-google-maps-api-key-under: Нужен ключ Google Maps API в разделе «Сервисы» · без него не используется
+  map-settings-saved: Настройки карты сохранены.
+  the-app-presents-it-before-sign-in: 'Приложение предъявляет его до входа{rotated}'
+  set-rotated-but-this-link-still-carries: 'Задан{rotated}, но в этой ссылке всё ещё API-ключ организации'
+  the-link-carries-an-organization-s-api: 'Пока токен платформы не задан, в ссылке будет API-ключ организации'
+  navigator-app-update-policy-saved: Правила обновления приложения Navigator сохранены.
+  road-distance-from-the-routing-engine: Расстояние по дорогам от сервиса маршрутов
+  straight-line-estimate-no-routing-calls: Оценка по прямой (без запросов к сервису маршрутов)
+  routing-settings-saved: Настройки маршрутов сохранены.
+  organizations-use-it-unless-they-set-their: 'Организации используют его, если не задали свой · если пусто, берётся {osrmEnvironmentHost}'
+  organizations-use-it-unless-they-set-their-2: 'Организации используют его, если не задали свой'
+  the-osrm-server-organizations-use-unless-they: 'Сервер OSRM, который используют организации без своего. Публичный демо-сервер (router.project-osrm.org) только рисует маршруты на карте; расстояние и время прибытия по нему не считаются.{environment}'
+  system-telematics-settings-saved: Системные настройки телематики сохранены.
+  tracking-page-defaults-saved: Настройки страницы отслеживания по умолчанию сохранены.
+  this-order-creation-preview-was-cancelled: Создание этого заказа отменено.
+  fleet-ops-order-was-created: Заказ Fleet-Ops создан.
+  created-order: Созданный заказ
+  select-order-type: Выберите тип заказа
+  add-schedule: Добавить время
+  add-pickup: Добавить погрузку
+  add-dropoff: Добавить выгрузку
+  assign-driver: Назначить водителя
+  assign-vehicle: Назначить транспорт
+  add-order-notes: Добавить примечание к заказу
+  unable-to-calculate-route: Не удалось построить маршрут
+  unable-to-preview-the-route-right-now: Сейчас маршрут показать не удалось.
+  select-pickup-and-dropoff-with-coordinates-to: 'Чтобы увидеть маршрут, выберите погрузку и выгрузку с координатами.'
+  change-account: 'Изменить: {account}'
+  connect-carrier: 'Подключить {carrier}'
+  saved-type-a-new-one-to-replace: 'Сохранено. Введите новое значение, чтобы заменить.'
+  the-connection-could-not-be-tested: Не удалось проверить подключение.
+  field-is-needed: 'Заполните поле «{field}».'
+  the-customer-is-quoted-the-carrier-s: Клиенту называется цена перевозчика.
+  a-carrier-s-price-of-20-00: 'Цена перевозчика 20.00 показывается клиенту как {toFixed}.'
+  connected: Подключено
+  not-working: Не работает
+  not-tested: Не проверено
+  turned-off: Отключено
+  extension-not-installed: Расширение не установлено
+  bookings: Бронирования
+  waiting-for-a-yes: Ждут согласия
+  accounts: Счета учёта
+  overflow-rules: Правила передачи
+  with-carriers-now: Сейчас у перевозчиков
+  finding-still-finding-a-driver: '{finding} ещё ищут водителя'
+  all-have-a-driver-or-are-on: 'У всех есть водитель, или они уже в пути'
+  a-rule-may-not-book-these-alone: Эти заказы правило не может забронировать само
+  nothing-to-decide: Решать нечего
+  paid-to-carriers-today: Оплачено перевозчикам сегодня
+  paid-to-carriers-days-days: 'Оплачено перевозчикам, дней: {days}'
+  carriermoney-margin: 'Наценка: {carrierMoney}'
+  on-time-30-days: 'Вовремя, 30 дней'
+  cancelled-cancelled-by-a-carrier: 'Отменено перевозчиком: {cancelled}'
+  none-cancelled-by-a-carrier: Перевозчики ничего не отменяли
+  today: Сегодня
+  days-days: 'Дней: {days}'
+  account-is-connected: '{account}: подключено.'
+  remove-account: 'Удалить {account}?'
+  open-of-its-bookings-are-still-open: 'Открытых бронирований: {open}. Они останутся у перевозчика, но Fleet-Ops перестанет за ними следить.'
+  its-keys-are-deleted-bookings-it-made: Ключи будут удалены. Сделанные бронирования останутся в списке.
+  remove-account-2: Удалить аккаунт
+  account-removed: '{account}: удалено.'
+  cancel-the-booking-with-carriername: 'Отменить бронирование у {carriername}?'
+  the-carrier-is-told-to-call-it: 'Перевозчику сообщат об отмене. Если водитель уже выехал, он может взять плату. Заказ снова будет ждать водителя.'
+  cancel-booking: Отменить заявку
+  keep-it: Оставить
+  the-booking-with-carriername-is-cancelled: 'Бронирование у {carriername} отменено.'
+  booked-with-carriername: 'Забронировано у {carriername}.'
+  carriername-now-asks-carriermoney-nothing-was-bo: 'Теперь {carriername} просит {carrierMoney}. Ничего не забронировано: подтвердите ещё раз, чтобы забронировать по этой цене.'
+  remove-the-rule-rule: 'Удалить правило «{rule}»?'
+  orders-it-already-sent-to-a-carrier: Уже переданные перевозчику заказы останутся у него. Предложения без ответа будут сняты.
+  remove-rule: Удалить правило
+  change-rule: 'Изменить «{rule}»'
+  new-overflow-rule: Новое правило передачи
+  the-cheapest: Самый дешёвый
+  of-every-price-the-carriers-give: Из всех цен перевозчиков
+  the-fastest: Самый быстрый
+  the-soonest-arrival-the-cheaper-of-two: Самое раннее прибытие; при равном времени — дешевле
+  the-first-that-can: 'Первый, кто может'
+  the-accounts-in-the-order-ticked-the: Аккаунты в порядке выбора; у первого берётся лучшая цена
+  give-the-rule-a-name: Дайте правилу название.
+  say-how-much-the-rule-may-spend: 'Укажите, сколько правило может потратить на заказ без вопроса, или пусть спрашивает каждый раз.'
+  the-rule-data-is-saved: 'Правило «{data}» сохранено.'
+  send-to-a-carrier: Передать перевозчику
+  send-to-a-carrier-value-of-count: 'Передать перевозчику · {value} из {count}'
+  count-of-the-selected-orders-have-a: 'Не вошли заказы, у которых уже есть водитель или которые завершены: {count}.'
+  carriername-now-asks-cost-instead-of-carriermone: 'Теперь {carriername} просит {cost} вместо {carrierMoney}. Ничего не забронировано.'
+  booked-sent-to-a-carrier: 'Передано перевозчику: {booked}.'
+  booked-sent-so-far-nothing-is-spent: 'Уже передано: {booked}. До бронирования деньги не тратятся.'
+  nothing-is-spent-before-you-book: До бронирования деньги не тратятся.
+  skip-this-order: Пропустить этот заказ
+  not-now: Не сейчас
+  book-at-cost: 'Забронировать за {cost}'
+  book-with-carriername: 'Забронировать у {carriername}'
+  needs-attention: Требует внимания
+  settings-saved: Настройки сохранены.
+  you-must-configure-stripe-first-to-accept: 'Чтобы принимать оплату, сначала настройте Stripe.'
+  new-place: Новый адрес
+  edit-place: Изменить место
+  save-changes: Сохранить изменения
+  complete-payment-for-orderconfig-service: 'Завершите оплату услуги {orderConfig}'
+  finalizing-purchase: Завершение покупки
+  completing-purchase-do-not-refresh-or-exit: Завершаем оплату. Не обновляйте и не закрывайте окно...
+  something-went-wrong-trying-to-complete-purchase: Что-то пошло не так при попытке завершить покупку.
+  order-label: Этикетка заказа
+  done: Готово
+  waypoint-label: Этикетка промежуточной точки
+  order-canceled: Заказ отменен.
+  order-rescheduled: Заказ перенесен.
+  delivery-instructions-saved: Указания по доставке сохранены.
+  connection: Подключение
+  sensors: Датчики
+  events: События
+  vehicle: Транспорт
+  info: Информация
+  warning: Предупреждение
+  error: Ошибка
+  critical: Критический
+  high: Высокий
+  event: Событие
+  severity: Важность
+  message: Сообщение
+  code: Код
+  processed: Обработано
+  occurred: Произошло
+  view-event: Просмотреть событие
+  mark-processed: Отметить обработанным
+  sensor: Датчик
+  type: Тип
+  value: Значение
+  unit: Единица
+  status: Статус
+  last-reading: Последнее показание
+  no-valid-position: Нет верного положения
+  processing: Обработка
+  device: Устройство
+  provider: Сервис
+  payload: Груз
+  data: Данные
+  meta: Мета
+  unprocessed: Не обработано
+  edit: Изменить
+  android-phone: Телефон Android
+  unknown: Неизвестно
+  at-limit: Предел достигнут
+  approaching-limit: Скоро предел
+  compliant: В норме
+  join-link-copied: Ссылка для подключения скопирована.
+  all: Все
+  drivers: Водители
+  vehicles: Транспорт
+  online: На связи
+  collapse-all: Свернуть все
+  expand-all: Развернуть все
+  no-matching-resources: Подходящих ресурсов нет
+  no-fleet-resources-assigned: Автопарку ничего не назначено
+  clear-the-current-search-or-filter-to: 'Сбросьте поиск или фильтр, чтобы увидеть весь автопарк.'
+  assign-drivers-or-vehicles-to-make-this: 'Назначьте водителей или машины, чтобы автопарк заработал.'
+  unnamed-resource: Без названия
+  credentials: Учётные данные
+  test: Проверить
+  sync: Синхронизация
+  matching: Сопоставление
+  testing-provider-credentials: Проверяем данные для входа...
+  connection-verified: Подключение проверено
+  connection-failed: Подключиться не удалось
+  ready-to-test: Можно проверять
+  run-a-live-credential-test-before-saving: 'Проверьте данные для входа до сохранения, чтобы убедиться, что заправки будут загружаться.'
+  the-configured-credentials-are-being-checked-wit: Проверяем данные для входа у провайдера топлива.
+  provider-selected-selectedprovider: 'Выбран провайдер: {selectedProvider}'
+  no-provider-selected: Провайдер не выбран
+  connection-test-returned-without-a-message: Проверка вернула ответ без сообщения
+  choose-a-fuel-integration-provider-first: Сначала выберите провайдера топлива.
+  enter-the-required-credentials-before-testing: Перед проверкой введите данные для входа.
+  connection-test-failed: Проверка подключения не прошла.
+  connection-diagnostics-copied: Диагностика подключения скопирована.
+  unable-to-copy-diagnostics: Не удалось скопировать диагностику.
+  not-synced: Не синхронизировано
+  connected-integrations: Подключённые интеграции
+  count-available: 'Доступно: {count}'
+  last-sync: Последняя синхронизация
+  latest-completed-import: Последняя завершённая загрузка
+  unmatched-in-latest-runs: Без сопоставления в последних загрузках
+  need-a-vehicle-or-order: Нужна машина или заказ
+  all-matched: Всё сопоставлено
+  latest-import-spend: Сумма последней загрузки
+  formatliters-imported: 'Загружено: {formatLiters}'
+  reload: Обновить
+  connect-integration: Подключить интеграцию
+  no-spend-recorded: Расходов нет
+  plate-number: Госномер
+  best-default-for-fuel-card-imports-matches: Лучший вариант для топливных карт. Сравнивает госномера без учёта пробелов и регистра.
+  internal-id: Внутренний ID
+  use-when-the-provider-fleet-number-is: 'Подходит, если номер машины у провайдера совпадает с номером, который вы ведёте.'
+  matches-the-vehicle-identification-number-when-t: 'Сравнивает VIN, если провайдер присылает его вместе с операцией.'
+  serial-number: Серийный номер
+  matches-manufacturer-or-fleet-serial-numbers-rec: 'Сравнивает серийные номера производителя или парка, указанные у машины.'
+  call-sign: Позывной
+  matches-operational-call-signs-when-those-are: 'Сравнивает позывные, если они известны провайдеру топлива.'
+  fuel-card-number: Номер топливной карты
+  use-when-each-vehicle-has-a-dedicated: 'Подходит, если у каждой машины своя топливная карта и её номер сохранён.'
+  trip-number-order-reference: Номер рейса или заказа
+  links-the-transaction-to-an-order-when: 'Связывает операцию с заказом, если провайдер присылает номер рейса или заказа. Машину это само по себе не определяет.'
+  provider-vehicle-id: ID машины у провайдера
+  advanced-fallback-only-use-it-when-provider: 'Только запасной вариант: если ID машин провайдера намеренно сохранены в данных машины.'
+  not-started: Не начато
+  unknown-reporter: Автор неизвестен
+  issue-closed: Проблема закрыта
+  issue-re-opened: Проблема открыта снова
+  awaiting-resolution: Ожидает решения
+  this-issue-has-been-closed-and-no: 'Проблема закрыта, действий больше не требуется.'
+  this-issue-was-previously-closed-and-has: Проблема была закрыта и открыта снова.
+  no-resolution-details-have-been-recorded-yet: Решение пока не описано.
+  offline: Не на связи
+  no-resources-match-this-search: По этому запросу ничего не найдено.
+  no-activetab-available: 'Нет данных: {activeTab}.'
+  no-resources-match-this-search-2: По этому запросу ничего не найдено
+  try-another-driver-vehicle-fleet-public-id: 'Попробуйте другого водителя, машину, автопарк, ID, статус или назначение.'
+  no-drivers-yet: Водителей пока нет
+  create-drivers-so-dispatchers-can-assign-orders: 'Добавьте водителей, чтобы диспетчеры назначали заказы и следили за работой на карте.'
+  no-vehicles-yet: Машин пока нет
+  add-vehicles-to-power-live-map-visibility: 'Добавьте машины, чтобы видеть их на карте, назначать водителей и следить за парком.'
+  no-fleets-yet: Автопарков пока нет
+  create-fleets-to-organize-drivers-and-vehicles: 'Создайте автопарки, чтобы объединить водителей и машины в группы.'
+  fleets: Автопарки
+  fleetdrivercount-drivers-fleetvehiclecount-vehic: 'Водителей: {fleetDriverCount}, машин: {fleetVehicleCount}'
+  please-enter-a-description-for-the-line: Введите описание позиции.
+  vendor: Подрядчик
+  driver: Водитель
+  user: Пользователь
+  contact: Контакт
+  time-based-days-weeks-months: 'По времени (дни, недели, месяцы)'
+  distance-based-km-miles: 'По пробегу (км, мили)'
+  engine-hours-based: По моточасам
+  protocol: Протокол
+  state: Состояние
+  service-area: Зона обслуживания
+  timestamp: Время
+  latitude: Широта
+  longitude: Долгота
+  speed-km-h: Скорость (км/ч)
+  heading: Направление
+  altitude-m: Высота (м)
+  no-positions-to-replay: Нет положений для просмотра
+  replay-is-already-running: Просмотр уже идёт
+  no-resource-provided-for-replay: Не выбран объект для просмотра
+  replay-completed: Просмотр завершён
+  weekly-on-days-times: 'Еженедельно: {days}{times}'
+  convert-contact-to-vendor: Сделать контакт подрядчиком
+  create-vendor: Создать подрядчика
+  customer-converted-to-vendor-account: Клиент теперь подрядчик.
+  sandbox-test-account: Тестовый аккаунт
+  production-account: Рабочий аккаунт
+  test-again: Проверить снова
+  run-test: Проверить
+  run-a-connection-test-using-this-integration: Проверьте подключение с сохранёнными данными для входа. Операции при этом не загружаются.
+  waiting-for-the-provider-to-respond: Ждём ответа провайдера…
+  unable-to-complete-the-connection-test-please: Не удалось завершить проверку. Повторите.
+  the-test-result-is-available-but-the: 'Результат проверки есть, но обновить сводку не удалось.'
+  order-trip: Заказ / рейс
+  the-change-was-saved-but-the-displayed: 'Изменение сохранено, но обновить операцию на экране не удалось. Обновите журнал, чтобы увидеть её состояние.'
+  refresh-the-ledger-to-see-the-latest: 'Обновите журнал, чтобы увидеть последние операции.'
+  assign-issue: Назначить проблему
+  customers-cannot-be-assigned-to-issues: Проблему нельзя назначить клиенту.
+  issue-assignment-updated: Назначение изменено.
+  close-issue: Закрыть проблему
+  add-a-close-note-before-closing-the: Перед закрытием добавьте заметку.
+  issue-closed-2: Проблема закрыта.
+  change-issue-status: Изменить статус проблемы
+  update-status: Обновить статус
+  issue-status-updated: Статус проблемы изменён.
+  order-details: Данные заказа
+  order-type: Тип заказа
+  order-reference: Номер заказа
+  groups-rows-into-one-multi-waypoint-order: Объединяет строки в один заказ с несколькими точками
+  order-config-slug: Код настройки заказа
+  scheduled-at: Запланировано на
+  notes: Примечания
+  priority-0-100: Приоритет (0-100)
+  time-window-start: Начало окна доставки
+  time-window-end: Конец окна доставки
+  service-time-min: Время обслуживания (мин)
+  required-skills: Нужные навыки
+  comma-separated: Через запятую
+  pickup-origin: Погрузка / откуда
+  pickup-name: 'Погрузка: название'
+  pickup-street-1: 'Погрузка: улица 1'
+  pickup-street-2: 'Погрузка: улица 2'
+  pickup-city: 'Погрузка: город'
+  pickup-state: 'Погрузка: регион'
+  pickup-postal-code: 'Погрузка: индекс'
+  pickup-country: 'Погрузка: страна'
+  iso-3166-1-alpha-2: Двухбуквенный код ISO 3166-1 alpha-2
+  pickup-phone: 'Погрузка: телефон'
+  pickup-latitude: 'Погрузка: широта'
+  pickup-longitude: 'Погрузка: долгота'
+  dropoff-destination: Выгрузка / куда
+  dropoff-name: 'Выгрузка: название'
+  dropoff-street-1: 'Выгрузка: улица 1'
+  dropoff-street-2: 'Выгрузка: улица 2'
+  dropoff-city: 'Выгрузка: город'
+  dropoff-state: 'Выгрузка: регион'
+  dropoff-postal-code: 'Выгрузка: индекс'
+  dropoff-country: 'Выгрузка: страна'
+  dropoff-phone: 'Выгрузка: телефон'
+  dropoff-latitude: 'Выгрузка: широта'
+  dropoff-longitude: 'Выгрузка: долгота'
+  weight-kg: Вес (кг)
+  volume-m3: Объём (м3)
+  parcels: Посылки
+  cod-amount: Сумма наложенного платежа
+  cod-currency: Валюта наложенного платежа
+  iso-4217-e-g-usd: 'По ISO 4217, например USD'
+  customer: Клиент
+  customer-name: Имя клиента
+  customer-email: Почта клиента
+  used-to-look-up-or-create-a: По нему находим или создаём контакт
+  customer-phone: Телефон клиента
+  customer-type: Тип клиента
+  facilitator: Посредник
+  facilitator-name: Название исполнителя
+  facilitator-email: Почта исполнителя
+  used-to-look-up-or-create-a-2: По ней находим или создаём подрядчика
+  facilitator-phone: Телефон исполнителя
+  facilitator-type: Тип исполнителя
+  vehicle-plate: Госномер машины
+  looks-up-vehicle-by-plate-number: Находит машину по госномеру
+  driver-name: Имя водителя
+  driver-phone: Телефон водителя
+  used-to-look-up-driver: По нему находим водителя
+  driver-email: Почта водителя
+  entity-item-parcel-passenger: 'Груз (позиция, посылка, пассажир)'
+  entity-name: Название груза
+  name-of-the-item-parcel-or-passenger: 'Название позиции, посылки или имя пассажира'
+  entity-type: Тип груза
+  entity-description: Описание груза
+  entity-sku: SKU груза
+  entity-barcode: Штрихкод груза
+  entity-internal-id: Внутренний ID груза
+  declared-value: Заявленная стоимость
+  entity-currency: Валюта груза
+  entity-price: Цена груза
+  entity-sale-price: Цена груза со скидкой
+  entity-weight: Вес груза
+  weight-unit: Единица веса
+  entity-length: Длина груза
+  entity-width: Ширина груза
+  entity-height: Высота груза
+  dimensions-unit: Единица размеров
+  entity-destination: Куда доставить груз
+  select-a-destination-first: Сначала выберите пункт назначения.
+  current-destination-changed-to-waypointid: 'Текущий пункт назначения: {waypointId}.'
+  testing-provider-connection: Проверяем подключение к провайдеру...
+  waiting-for-the-provider-to-accept-the: 'Ждём, когда провайдер примет сохранённые данные для входа.'
+  run-a-connection-test-to-verify-the: Проверьте подключение с сохранёнными данными для входа.
+  sending-saved-provider-connection-test-request: Отправляем запрос на проверку подключения
+  awaiting-provider-response: Ждём ответа провайдера
+  connection-test-has-not-been-run-yet: Подключение ещё не проверялось
+  provider-response-received: Ответ провайдера получен
+  provider-metadata-join: 'Данные провайдера: {join}'
+  test-connection: Проверить подключение
+  connection-test-failed-2: Проверка подключения не прошла
+  unable-to-copy-connection-diagnostics: Не удалось скопировать диагностику подключения.
+  photo-proof-of-delivery-is-still-uploading: Фото для подтверждения доставки ещё загружается.
+  upload-photo-proof-of-delivery-or-choose: Загрузите фото для подтверждения доставки или пропустите подтверждение.
+  this-step-needs-an-inspection-filed-from: На этом шаге нужен осмотр из приложения водителя. Его можно пропустить.
+  order-activity-has-been-updated-to-status: 'Этап заказа изменён: {status}'
+  photo-proof-of-delivery-uploaded: Фото для подтверждения доставки загружено.
+  drivers-drivers-and-orders-orders-are-sample: 'Примеры: водителей — {drivers}, заказов — {orders}'
+  set-up-list-hidden-bring-it-back: 'Список настройки скрыт. Вернуть его можно в настройках Fleet-Ops, раздел «Примеры данных».'
+  you-could-not-be-added-as-a: Не удалось добавить вас как водителя.
+  remove-the-sample-data: Удалить примеры данных?
+  drivers-drivers-vehicles-vehicles-orders-orders: 'Будут удалены водители ({drivers}), машины ({vehicles}), заказы ({orders}), клиенты ({customers}) и их история. Всё, что создали вы, останется.'
+  remove-sample-data: Удалить демо-данные
+  keep-it-for-now: Пока оставить
+  tofixed-km: '{toFixed} км'
+  tolocalestring2-kg: '{toLocaleString2} кг'
+  allocate: Распределить
+  vendors: Подрядчики
+  people: Участники
+  use-our-own-fleet: Взять свой автопарк
+  assign-chosen: 'Назначить: {chosen}'
+  your-own-fleet-carries-the-order: Заказ везёт ваш автопарк.
+  assign-a-driver: Назначить водителя
+  name-phone-or-plate: 'Имя, телефон или госномер'
+  closest-first: Сначала ближайшие
+  free-now: Свободны сейчас
+  can-do-it: Могут выполнить
+  assign-a-vehicle: Назначить машину
+  plate-make-or-type: 'Госномер, марка или тип'
+  fits-this-order: Подходит заказу
+  the-list-could-not-be-loaded: Не удалось загрузить список.
+  nobody-here-fits-that-filter: Никто не подходит под этот фильтр.
+  nothing-found-for-query: 'По запросу «{query}» ничего не найдено.'
+  firstname-has-it: 'Заказ у водителя {firstName}'
+  take-currentfirstname-off: 'Снять с заказа: {currentFirstName}'
+  use-the-driver-s: Взять машину водителя
+  value-km: '{value} км'
+  carrier-s-price: Цена перевозчика
+  added: Добавлено
+  service-quote: Стоимость
+  service: Сервис
+  arrives: Прибытие
+  booked: Оформлен
+  the-carrier-s-reference-is-copied: Номер у перевозчика скопирован.
+  the-browser-did-not-allow-copying-select: 'Браузер не разрешил копирование. Выделите {reference} и скопируйте.'
+  carrier-the-one-chosen-did-not-take: Перевозчик · выбранный не взял заказ
+  carrier-one-can-take-this-order: Перевозчик · есть кому взять этот заказ
+  the-price-went-up-since-this-was: 'С момента предложения цена выросла. Ничего не забронировано: подтвердите ещё раз, чтобы забронировать по новой цене.'
+  tomorrow: Завтра
+  pick-a-day: Выберите день
+  create-and-add: Создать и добавить
+  a-draft-nobody-is-told: 'Черновик, никого не уведомляем'
+  value-is-told-right-away: '{value}: уведомим сразу'
+  add-a-photo-jpg-png-gif-or: 'Добавьте фото: JPG, PNG, GIF или WebP.'
+  the-photo-was-added-to-stop: 'Фото добавлено: {stop}.'
+  no-changes-yet: Изменений пока нет
+  minuteline-late: 'Опоздание: {minuteLine}'
+  now: Сейчас
+  optimized: Оптимизирован
+  the-best-order-could-not-be-worked: Не удалось подобрать лучший порядок.
+  return: Возврат
+  edit-route: Изменить маршрут
+  change-destination: Изменить пункт назначения
+  no-route-optimization-engine-was-selected: Сервис оптимизации маршрута не выбран.
+  close: Закрыть
+  stop-activity: Действия на остановке
+  labels-are-only-available-for-waypoint-stops: Этикетки есть только у промежуточных точек.
+  failed-to-load-waypoint-label: Не удалось загрузить метку контрольной точки.
+  picked-up: Груз забран
+  next: Далее
+  arrived: Прибыл
+  window: Окно
+  time-at-stop: Время на остановке
+  expected: Ожидается
+  none-was-added: Ничего не добавлено.
+  none-yet-the-driver-must-add-a: 'Пока нет. Водитель должен добавить: {wanted}.'
+  none-yet-this-stop-does-not-need: Пока нет. Для этой остановки не требуется.
+  order-has-been-completed: Заказ завершён.
+  order-has-been-canceled: Заказ отменён.
+  order-has-been-dispatched-estimated-start-is: Заказ отправлен. Время начала рассчитано по пути водителя до первой остановки.
+  live-eta-will-begin-once-the-order: 'Время прибытия появится, когда заказ начнут выполнять.'
+  order-completed: Заказ завершён
+  order-canceled-2: Заказ отменён
+  order-dispatched: Заказ отправлен
+  tracking-pending-start: Отслеживание ещё не началось
+  pending-driver-assignment: Водитель не назначен
+  pending-gps-fix: Ждём сигнал GPS
+  pending-start: Ждёт начала
+  driver-live: Водитель на связи
+  driver-stale: Данные водителя устарели
+  driver-missing-gps: Нет GPS водителя
+  no-driver-assigned: Водитель не назначен
+  driver-offline: Водитель не в сети
+  now-heading-to-stop-activestopindex-of-totalstop: 'СЕЙЧАС ЕДЕТ К ОСТАНОВКЕ {activeStopIndex} ИЗ {totalStops}'
+  reported-from-existing-route-data: По имеющимся данным маршрута
+  reported-eta-may-not-reflect-the-latest: Время прибытия может не учитывать последнее положение.
+  stale-driver-location: Положение водителя устарело
+  tracking-estimate-warning: Время прибытия может быть неточным
+  warningscount-warnings: 'Предупреждений: {warningsCount}'
+  fallback: Запасной вариант
+  traffic-aware: С учётом пробок
+  confidence: Точность
+  driver-signal: Сигнал водителя
+  warnings: Предупреждения
+  assign-a-driver-to-start-live-tracking: 'Назначьте водителя, чтобы начать отслеживание и уточнить время прибытия.'
+  driver-location-is-missing-so-eta-accuracy: 'Нет положения водителя, поэтому время прибытия может быть неточным.'
+  driver-location-is-stale-eta-may-not: Положение водителя устарело. Время прибытия может не учитывать последнее движение.
+  using-humanize-fallback-because-the-preferred-tr: 'Используется {humanize}: основной сервис отслеживания недоступен.'
+  humanize-confidence-eta-treat-the-estimate-as: 'Точность времени прибытия: {humanize}. Считайте его приблизительным.'
+  tracking-provider-returned-an-error-showing-the: Сервис отслеживания вернул ошибку. Показываем лучшую доступную оценку.
+  driver-app-ping-sent: Сигнал в приложение водителя отправлен.
+  unable-to-ping-driver-app: Не удалось отправить сигнал в приложение водителя.
+  the-correction-is-added-to-the-activity: Исправление добавится в историю с вашим именем. Ничего не удаляется.
+  driver-is-told-the-order-was-canceled: '{driver} получит сообщение об отмене заказа.'
+  driver-is-told-and-sees-the-order: '{driver} получит сообщение и снова увидит заказ открытым.'
+  an-invoice-already-made-is-not-changed: Уже созданный счёт не изменится. Проверьте его сами.
+  made-from-the-status: Берётся из статуса
+  now-clock: 'Сейчас, {clock}'
+  after-daytime-the-last-update: 'Позже последнего обновления: {dayTime}.'
+  the-attempt-was-recorded-choose-what-happens: 'Попытка записана. Выберите, что делать с посылкой.'
+  the-order-is-canceled: Заказ отменён.
+  the-order-is-open-again: Заказ снова открыт.
+  chat: Чат
+  activity: Активность
+  items: Грузы
+  proof: Подтверждение
+  quote: Расчёт
+  on-the-way-to-next: 'В пути: {next}'
+  vehicle-chosen-for-this-order: Машина · выбрана для этого заказа
+  vehicle-the-driver-s-own: Машина · машина водителя
+  vehicle-their-driver-has-none: Машина · у водителя её нет
+  vehicle-comes-with-the-driver-or-choose: Машина · назначится с водителем или выберите сами
+  fact-copied: '{fact}: скопировано.'
+  the-browser-did-not-allow-copying-select-2: 'Браузер не разрешил копирование. Выделите {value} и скопируйте.'
+  humanize-confidence: 'Точность: {humanize}'
+  next-stop: Следующая остановка
+  finished-by: Завершить до
+  a-file: Файл
+  you-can-still-add-files-and-metadata: 'Можно добавлять файлы и данные, комментировать и исправлять историю.'
+  driver-has-this-order: 'Заказ выполняет {driver}.'
+  this-order-is-on-its-way: Заказ уже в пути.
+  this-order-is-ready: Заказ готов.
+  items-can-only-be-taken-off-and: 'Позиции можно только убирать, а время отправки — только сдвигать раньше.'
+  custom-field: Своё поле
+  still-needed-left: 'Осталось заполнить: {left}'
+  discard-changesline: 'Отменить изменения: {changesLine}?'
+  the-order-stays-as-it-was: Заказ останется прежним.
+  discard: Отменить изменения
+  no-carrier-is-connected-yet-connect-one: Перевозчики ещё не подключены. Подключите отсюда.
+  compare-what-the-carriers-would-charge: Сравните цены перевозчиков.
+  set-where-it-goes-from-and-to: 'Сначала укажите, откуда и куда.'
+  custom-fields: Пользовательские поля
+  count-required: 'Обязательных: {count}'
+  remove-originalfilename: 'Удалить {originalfilename}?'
+  it-is-taken-off-the-order-at: 'Файл сразу исчезнет из заказа, вернуть его нельзя.'
+  remove-file: Убрать файл
+  no-stop-yet: Остановки пока нет
+  copy-from-an-order: Скопировать из заказа
+  copy-to-this-order: Скопировать в этот заказ
+  as-set-for-this-order-type-or: 'Как задано для типа заказа или в настройках, раздел «Отправка».'
+  round-min: '{round} мин'
+  spare-min-to-spare: 'Запас: {spare} мин'
+  choose-a-place: Выберите место
+  keep-the-first-two-stops: Оставить первые две остановки?
+  keep-the-first-two: Оставить первые две
+  your-stops-are-already-in-the-best: Остановки уже стоят в лучшем порядке.
+  the-place-you-picked: Выбранное место
+  pin-moved-tolocalestring2-m: 'Метка сдвинута на {toLocaleString2} м'
+  no-driver-yet: Водителя пока нет
+  not-set: Не задано
+  phone: Телефон
+  the-order-asks-for-none: Для заказа не требуется
+  connect-a-carrier-to-see-prices: 'Подключите перевозчика, чтобы увидеть цены.'
+  choose-one-of-the-prices: Выберите одну из цен.
+  prices-show-once-the-order-has-a: 'Цены появятся, когда у заказа будут погрузка и выгрузка.'
+  use-carriername: 'Выбрать {carriername}'
+  edit-what: 'Изменить: {what}'
+  new-what: 'Создать: {what}'
+  record-is-saved-choose-it-from-the: '{record}: сохранено. Выберите из списка.'
+  looking-up-the-address: Ищем адрес…
+  drag-the-pin-to-the-right-door: Перетащите метку к нужной двери. Адрес обновится сам.
+  search-the-address-or-click-the-map: 'Найдите адрес или щёлкните по карте, чтобы поставить метку.'
+  the-new-place: Новое место
+  pin-moved-tolocalestring2-m-looked: 'Метка сдвинута на {toLocaleString2} м. {looked}'
+  set-the-pickup-first: Сначала укажите погрузку
+  not-known: Неизвестно
+  eta-eta: 'Прибытие: {eta}'
+  no-trip-was-recorded-for-this-order: Поездка по этому заказу не записана.
+  replay: Просмотр поездки
+  the-driver-s-location-is-not-known: Положение водителя пока неизвестно.
+  order-type-2: Тип заказа
+  a-second-stop: Вторая остановка
+  the-first-stop: Первая остановка
+  a-place-for-stop-stop: 'Место для остановки {stop}'
+  proof-method: Способ подтверждения
+  stop-is-not-on-the-map-yet: '{stop}: ещё нет на карте'
+  count-customers: 'Клиентов: {count}'
+  discard-your-changes: Отменить ваши изменения?
+  proof-captured: Подтверждение получено
+  untitled-field: Поле без названия
+  order-config-config-was-deleted: 'Настройка заказа «{config}» удалена.'
+  this-organization-uses-the-system-geocoder: Организация использует системный геокодер.
+  system-geocoder-systemprovidername: 'Системный геокодер · {systemProviderName}'
+  system-geocoder: Системный геокодер
+  your-own-activeprovidername: 'Свой · {activeProviderName}'
+  none-is-set-up-addresses-are-not: Не настроен · адреса не определяются
+  system-activeprovidername: 'Системный · {activeProviderName}'
+  your-saved-geocoder-is-not-in-use: Сохранённый вами геокодер не используется
+  addresses-are-looked-up-with-the-geocoder: 'Адреса определяет геокодер, который выбрал администратор'
+  equipment: Оборудование
+  no-resource-provided-for-position-query: Не выбран объект для запроса положений
+  this-inspection-link-is-missing-its-form: В ссылке на осмотр не хватает формы или токена.
+  that-photo-is-larger-than-10-mb: Фото больше 10 МБ. Попробуйте файл поменьше.
+  too-many-attempts-from-this-device-wait: Слишком много попыток с этого устройства. Подождите минуту и повторите.
+  zone: Зона
+  they-drive-on-the-map-with-no: 'Они ездят по карте, без телефонов и входа'
+  one-for-each-driver: По одной на водителя
+  orders: Заказы
+  done-on-the-way-waiting-and-not: 'Выполненные, в пути, ожидающие и без водителя'
+  customers: Клиенты
+  nobody-gets-texts-or-emails: Никто не получит SMS и писем
+  the-set-up-list-is-back-under: Список настройки снова виден под верхней панелью Fleet-Ops.
+  sample-data-added-open-the-map-to: 'Примеры добавлены. Откройте карту, чтобы увидеть движение.'
+  the-sample-data-did-not-load-nothing: Примеры не загрузились. Ничего не добавлено.
+  sample-data-removed: Демо-данные удалены
+  verified: Подтверждено
+  failed: Ошибка
+  syncing: Загружаем данные
+  synced: Синхронизировано
+  syncing-provider-devices: Загружаем устройства провайдера
+  connection-test: Проверка подключения
+  provider-credentials: Данные для входа
+  device-sync: Загрузка устройств
+  provider-device-discovery: Поиск устройств у провайдера
+  devices-synced: Устройства загружены
+  devices-from-provider: Устройства от провайдера
+  connection-issue: Проблема с подключением
+  sync-issue: Проблема с загрузкой
+  devices-need-vehicles: Устройствам нужны машины
+  unattacheddevicescount-synced-devices-are-waitin: 'Загруженных устройств без машины: {unattacheddevicescount}.'
+  model: Модель
+  serial-number-2: Серийный номер
+  firmware-version: Версия прошивки
+  signal-strength: Уровень сигнала
+  webhook: Вебхук
+  review: Проверить
+  connect-label: 'Подключить {label}'
+  sending-the-configured-credentials-to-the-provid: Отправляем данные для входа провайдеру и ждём ответа.
+  run-a-connection-test-to-verify-credentials: 'Проверьте данные для входа перед сохранением. Если провайдер не поддерживает проверку, можно продолжить и без неё.'
+  credentials-prepared-count-required-fields-prese: 'Данные для входа готовы, заполнено полей: {count}'
+  credentials-incomplete-count-required-fields-mis: 'Данные для входа неполные, не хватает полей: {count}'
+  credential-test-has-not-been-run-yet: Данные для входа ещё не проверялись
+  sending-provider-credential-test-request: Отправляем запрос на проверку данных для входа
+  choose-a-provider-to-continue: 'Чтобы продолжить, выберите провайдера.'
+  enter-the-required-provider-credentials-to-conti: 'Чтобы продолжить, введите данные для входа.'
+  enter-an-integration-name-to-continue: 'Чтобы продолжить, введите название интеграции.'
+  complete-the-required-setup-steps-before-saving: Перед сохранением завершите обязательные шаги.
+  connection-successful: Подключение работает!
+  connections: Подключения
+  synced-devices: Синхронизированные устройства
+  discovered-from-providers: Найдено у провайдеров
+  unattached-devices: Устройства без машины
+  need-a-vehicle: Нужна машина
+  all-attached: Все привязаны
+  health-warnings: Предупреждения о состоянии
+  stale-or-failing-feeds: Данные устарели или не приходят
+  all-feeds-healthy: Все данные приходят
+  connect-provider: Подключить провайдера
+  unable-to-load-telemetry-diagnostics-check-that: 'Не удалось загрузить диагностику телеметрии. Проверьте, что миграция телеметрии выполнена.'
+  unable-to-prepare-the-webhook-url-verify: Не удалось подготовить адрес вебхука. Проверьте публичный HTTPS-адрес API и миграцию телеметрии.
+  unable-to-queue-this-delivery-for-replay: Не удалось поставить доставку в очередь на повтор.
+  stop-value: 'Остановка {value}'
+  attached: Прицеплен
+  admin: Администратор
+  can-manage-vendor-account-settings-and-personnel: Может управлять настройками подрядчика и сотрудниками.
+  member: Участник
+  can-access-the-vendor-customer-workspace: Имеет доступ к кабинету клиента у подрядчика.
+  select-a-contact-to-add: Выберите контакт.
+  name-and-email-are-required: Требуются имя и email.
+  personnel-added: Сотрудник добавлен.
+  personnel-removed: Сотрудник удалён.
+  failed-to-load-fuel-data: Не удалось загрузить данные о топливе
+  failed-to-load-fuel-integration-data: Не удалось загрузить данные топливных интеграций
+  failed-to-load-geofence-data: Не удалось загрузить данные геозон
+  failed-to-load-issues: Не удалось загрузить проблемы
+  failed-to-load-metric: Не удалось загрузить показатель
+  failed-to-load-live-fleet: Не удалось загрузить парк на карте
+  failed-to-load-maintenance-overview: Не удалось загрузить сводку обслуживания
+  failed-to-load-on-time-delivery: Не удалось загрузить доставку в срок
+  failed-to-load-operations-pulse: Не удалось загрузить сводку работы
+  failed-to-load: Не удалось загрузить
+  revenue-formatchartcurrency: 'Выручка: {formatChartCurrency}'
+  failed-to-load-revenue-trend: Не удалось загрузить график выручки
+  overview: Обзор
+  result: Результат
+  error-validating-report-configuration: Ошибка при проверке настроек отчёта
+  delete-selected: Удалить выбранные...
+  title: Заголовок
+  view-report: Просмотреть отчёт...
+  edit-report: Изменить отчёт...
+  delete-report: Удалить отчёт...
+  recent-events: Последние события
+  active: Активен
+  reporting: Передаёт данные
+  out-of-range: Вне допустимых пределов
+  threshold: Порог
+  device-created-successfully: Устройство создано.
+  refresh: Обновить
+  start-date-must-be-on-or-before: Дата начала не должна быть позже даты окончания.
+  imported-transactions: Загруженные транзакции
+  needs-matching: Нужно привязать
+  fuel-reports: Отчёты о топливе
+  fuel-volume: Объём топлива
+  last-test: Последняя проверка
+  no-syncs-yet: Синхронизаций пока нет
+  transactions: Операции
+  fuelnumber-fuel-reports-fuelnumber2-l: 'Отчётов о топливе: {fuelNumber} · {fuelNumber2} л'
+  imported-so-far: Загружено всего
+  no-vehicle-or-order-yet: Машины или заказа пока нет
+  unable-to-refresh-integration-activity-your-curr: 'Не удалось обновить активность интеграции. Прежние данные остались на экране, нажмите «Обновить».'
+  sync-runs: Журнал синхронизации
+  test-fuel-connection: Проверить подключение топлива
+  fuel-integration-settings-saved: Настройки топливной интеграции сохранены.
+  fuel-transaction-sync-queued: Загрузка топливных операций поставлена в очередь.
+  fuel-integration-connected: Топливная интеграция подключена.
+  connect-integration-2: Подключить интеграцию
+  sync-count-selected: 'Загрузить выбранные: {count}'
+  integration: Интеграция
+  provider-key: Ключ провайдера
+  last-sync-2: Последняя загрузка
+  new-in-last-sync: Новых за последнюю загрузку
+  unmatched-in-last-sync: Без сопоставления за последнюю загрузку
+  last-error: Последняя ошибка
+  open-integration: Открыть интеграцию
+  edit-settings: Изменить настройки
+  sync-transactions: Загрузить операции
+  sensor-created-successfully: Датчик создан.
+  telematic: Телематика
+  last-value: Последнее значение
+  unable-to-load-device-attachments: Не удалось загрузить привязки устройств
+  fleetbase-could-not-load-the-full-provider: Не удалось загрузить полный список устройств провайдера. Обновите вкладку или проверьте журнал подключения.
+  sync-devices-before-mapping-vehicles: 'Загрузите устройства, чтобы привязать их к машинам'
+  vehicle-attachment-starts-after-provider-devices: Привязывать машины можно после загрузки устройств провайдера.
+  no-mappings-match-these-filters: Нет привязок по этим фильтрам
+  clear-the-search-and-filters-to-return: 'Сбросьте поиск и фильтры, чтобы увидеть все устройства и привязки.'
+  all-synced-devices-are-mapped: Все загруженные устройства привязаны
+  every-synced-provider-device-in-this-connection: Каждое загруженное устройство этого подключения привязано к машине.
+  attach-synced-devices-to-vehicles: Привяжите загруженные устройства к машинам
+  use-the-unattached-devices-section-below-to: Привяжите каждое устройство в списке ниже. Автоматической привязки всех сразу здесь намеренно нет.
+  assets-mapped: Привязано объектов
+  attached-devices: Подключённые устройства
+  online-devices: Устройств в сети
+  no-devices-match-these-filters: Нет устройств по этим фильтрам
+  clear-the-current-search-and-filters-to: 'Сбросьте поиск и фильтры, чтобы вернуться к списку устройств.'
+  device-sync-is-running: Устройства загружаются
+  devices-are-being-fetched-from-the-provider: 'Получаем устройства от провайдера. Обновите вкладку, когда загрузка закончится.'
+  no-device-sync-has-run-yet: Устройства ещё не загружались
+  sync-devices-from-this-provider-connection-to: 'Загрузите устройства этого провайдера, чтобы получить список и привязать машины.'
+  provider-returned-no-devices: Провайдер не вернул устройств
+  the-connection-synced-successfully-but-the-provi: 'Подключение сработало, но провайдер не вернул устройств для этих данных для входа.'
+  check-provider-permissions-and-account-scope-if: 'Если в кабинете провайдера устройства есть, проверьте права и доступ аккаунта.'
+  unattached: Не привязано
+  offline-unknown: Не в сети / неизвестно
+  actions: Действия
+  sync-devices: Загрузить устройства
+  attach-unassigned: Привязать свободные
+  device-sync-queued: Загрузка устройств поставлена в очередь.
+  no-events-match-these-filters: Нет событий по этим фильтрам
+  clear-the-current-search-and-filters-to-2: 'Сбросьте поиск и фильтры, чтобы увидеть все события подключения.'
+  no-telemetry-events-yet: Событий телеметрии пока нет
+  events-arrive-through-provider-webhooks-or-inges: 'События приходят от провайдера, когда устройства начинают передавать телеметрию.'
+  provider-payloads-headers-and-raw-diagnostics-ar: 'Исходные данные провайдера, заголовки и диагностика здесь намеренно не показаны.'
+  devices-reporting: Устройств передают данные
+  log-entries: Записи журнала
+  sync-records: Записи загрузок
+  connection-tests: Проверки подключения
+  no-sensors-match-these-filters: Нет датчиков по этим фильтрам
+  clear-the-current-search-and-filters-to-3: 'Сбросьте поиск и фильтры, чтобы вернуться ко всем датчикам.'
+  sync-devices-before-reviewing-sensors: 'Загрузите устройства, чтобы увидеть датчики'
+  sensor-inventory-depends-on-synced-devices-and: Список датчиков зависит от загруженных устройств и телеметрии провайдера.
+  no-sensors-reported-yet: Датчиков пока нет
+  devices-are-synced-but-this-provider-has: 'Устройства загружены, но провайдер ещё не передал данных о датчиках.'
+  some-providers-expose-sensors-only-after-live: 'Некоторые провайдеры показывают датчики только после получения телеметрии, данных о топливе или диагностики.'
+  reporting-values: Передают значения
+  parent-devices: Устройства с датчиками
+  view-devices: Показать устройства
+  open-parent-device: Открыть устройство
+  devices: Устройства
+  attachments: Вложения
+  logs: Логи
+  sync-devices-2: Загрузить устройства
+  test-connection-2: Проверить подключение
+  settings: Настройки
+  device-discovery-initiated: Поиск устройств запущен.
+  telematic-created-successfully: Подключение телематики создано.
+  change-the-layout: Изменить вид
+  name: Название
+  view-form: Просмотреть форму
+  edit-form: Изменить форму
+  publish: Опубликовать
+  archive: Архивировать
+  generate-inspection-link: Создать ссылку на осмотр
+  delete-form: Удалить форму
+  inspection: Осмотр
+  form: Форма
+  submitted: Отправлено
+  view-inspection: Просмотреть осмотр
+  edit-inspection: Изменить осмотр
+  submit: Отправить
+  create-issue: Создать проблему
+  create-work-order: Создать заказ-наряд
+  resolve: Закрыть
+  delete-inspection: Удалить осмотр
+  send-to-vendor: Отправить подрядчику
+  select-work-order-category: Выберите категорию заказ-наряда
+  send-work-order-to-vendor: Отправить заказ-наряд подрядчику
+  issue-reported-for-driver: 'Записана проблема: {driver}'
+  source: Источник
+  amount: Сумма
+  quantity: Количество
+  odometer: Одометр
+  reprocess: Обработать снова
+  no-unmatched-fuel-transactions: Операций без сопоставления нет
+  no-transactions-imported-for-this-integration: Для этой интеграции операций нет
+  no-fuel-transactions-imported-yet: Топливных операций пока нет
+  fleet-ops-did-not-find-imported-provider: 'Загруженных счетов, которым нужна машина или рейс, нет.'
+  run-a-sync-from-the-fuel-integration: 'Запустите загрузку на странице топливной интеграции, чтобы счета провайдера попали в журнал.'
+  connect-petroapp-or-another-fuel-integration-the: Подключите PetroApp или другую топливную интеграцию и загрузите операции. Счета провайдера появятся здесь до создания отчётов о топливе.
+  fuel-integrations: Топливные интеграции
+  reprocess-count-selected: 'Обработать снова: {count}'
+  transaction: Операция
+  card-internal: Карта / внутренний номер
+  trip: Рейс
+  station: Станция
+  liters: Литры
+  fuel-report: Отчёт о топливе
+  date: Дата
+  review-details: Посмотреть сведения
+  open-fuel-report: Открыть отчёт о топливе
+  match-to-vehicle: Сопоставить с машиной
+  match-to-order: Сопоставить с заказом
+  reprocess-rematch: Обработать и сопоставить снова
+  ignore-transaction: Не учитывать операцию
+  mark-reviewed: Отметить проверенной
+  this-transaction-does-not-have-a-linked: У этой операции ещё нет отчёта о топливе.
+  select-issue-type: Выберите тип проблемы
+  select-issue-category: Выберите категорию проблемы
+  positions: Местоположения
+  schedules: Расписания
+  work-orders: Рабочие заказы
+  maintenance: Обслуживание
+  created-between: Создано в период
+  last-updated-between: Обновлено в период
+  personnel: Сотрудники
+  changes-saved: Изменения сохранены.
+  route-saved: Маршрут сохранён.
+  driver-has-the-new-route: '{driver} получил(а) новый маршрут.'
+  update-activity: Обновить активность
+  label: Этикетка
+  edit-details: Изменить данные
+  unassign-driver: Снять водителя
+  offer-again: Предложить снова
+  view-order-label: Просмотреть этикетку заказа
+  listen-to-socket-channel: Слушать канал сокета
+  view-metadata: Просмотреть дополнительные данные
+  cancel-order: Отменить заказ
+  delete-order: Удалить заказ
+  optimize-route: Оптимизировать маршрут
+  reassign-driver: Сменить водителя
+  add-to-a-manifest: Добавить в рейсовый лист
+  ping-app: Сигнал в приложение
+  copy-tracking-link: Скопировать ссылку отслеживания
+  unable-to-ping-the-driver-app: Не удалось отправить сигнал в приложение водителя.
+  tracking-link-copied: Ссылка для отслеживания скопирована.
+  new-order: Новый заказ
+  sent-to-carriername: 'Передано: {carriername}.'
+  carriername-now-asks-carriermoney-instead-of-car: 'Теперь {carrierName} просит {carrierMoney} вместо {carrierMoney2}. Ничего не забронировано: выберите перевозчика ещё раз в разделе «Перевозчик».'
+  the-order-is-created-and-carriername-could: 'Заказ создан, но {carrierName} не смог его взять. Повторите в разделе «Перевозчик» в заказе.'
+  payload-id: ID груза
+  carrier: Перевозчик
+  without-driver-assigned: Без водителя
+  shift: Смена
+  place: Место
+  entity: Груз
+  fleet: Автопарк
+  issue: Проблема
+  roadmap: Схема
+  satellite: Спутник
+  hybrid: Гибрид
+  terrain: Рельеф
+  driver-experience: Работа водителя
+  onboarding-and-join: Подключение водителей
+  item-editing: Настройки редактирования полей объекта
+  app-version: Версия приложения
+  review-access: Доступ для проверки
+  notification-settings-successfully-saved: Настройки уведомлений сохранены.
+  purchase-rate-id: ID оплаченного тарифа
+  order: Заказ
+  kilometers: Километры
+  miles: Мили
+  otherwise-this-organization-uses-osrmsystemhost: 'Иначе организация использует {osrmSystemHost}.'
+  otherwise-this-organization-uses-the-platform-os: Иначе организация использует сервер OSRM платформы.
+  routing-and-tracking-settings-saved: Настройки маршрутов и отслеживания сохранены.
+  orders-map: Заказы · карта
+  dispatch-fleet-management-driver-tracking-and-lo: 'Отправка заказов, управление парком, отслеживание водителей и логистика.'
+  create-dispatch-and-track-delivery-orders-in: 'Создавайте, отправляйте и отслеживайте заказы в реальном времени.'
+  places: Места
+  manage-saved-locations-addresses-and-points-of: 'Сохранённые места, адреса и важные точки.'
+  manage-driver-profiles-assignments-and-live-loca: 'Профили, назначения и положение водителей.'
+  view-and-manage-your-vehicle-fleet-and: Просмотр и управление машинами и телематикой.
+  organise-drivers-and-vehicles-into-operational-f: Объединяйте водителей и машины в автопарки.
+  service-rates: Тарифы на услуги
+  configure-pricing-rules-and-service-rate-cards: Настройте правила цен и тарифы.
+  manage-connected-telematics-devices-and-their-se: Подключённые устройства телематики и данные датчиков.
+  reports: Отчёты
+  generate-and-review-operational-analytics-report: Создавайте и смотрите отчёты о работе.
+  orchestrator: Оркестратор
+  intelligently-allocate-and-dispatch-orders-to-av: Автоматически распределяйте заказы между свободными водителями.
+  navigator-app: Приложение Навигатор
+  one-app-for-this-instance-the-link: 'Одно приложение на всю систему: ссылка для водителей и правила обновления'
+  navigator-app-link: Ссылка на приложение Navigator
+  app-update-policy: Правила обновления приложения
+  track-order: Отследить заказ
+  track: Отследить
+  company-tracking: Отслеживание компании
+  deprecated-replaced-by-individual-kpi-tile-widge: 'УСТАРЕЛО: заменено отдельными виджетами показателей. Будет удалено в следующей крупной версии.'
+  orders-in-the-period-active-orders-drivers: 'Заказы за период, активные заказы, водители в сети, заказы без времени и устаревший GPS.'
+  total-earnings-in-the-period-with-trend: Доход за период и его динамика.
+  average-revenue-per-completed-order-with-trend: Средняя выручка с завершённого заказа и её динамика.
+  total-distance-delivered-in-the-period: Общее расстояние доставок за период.
+  live-count-of-orders-currently-in-flight: Сколько заказов выполняется сейчас.
+  live-count-of-drivers-currently-active-on: Сколько водителей сейчас на заказе.
+  pending-issues-across-the-fleet-lower-is: 'Нерешённые проблемы по парку (чем меньше, тем лучше).'
+  live-operational-snapshot-with-day-over-day: Работа сейчас и изменения по сравнению со вчера.
+  real-time-driver-positions-and-active-routes: Положение водителей и активные маршруты в реальном времени.
+  drivers-with-stale-gps-orders-without-a: 'Водители с устаревшим GPS, заказы без водителя и без времени.'
+  the-period-s-orders-created-dispatched-en: 'Заказы за период: созданные, отправленные, в пути и завершённые.'
+  the-next-scheduled-orders-through-tonight-with: Ближайшие заказы до конца дня и их водители.
+  the-latest-order-status-changes: Последние изменения статусов заказов.
+  revenue-over-time-with-period-comparison: Выручка по времени в сравнении с прошлым периодом.
+  orders-created-each-day-stacked-by-status: Созданные за день заказы по статусам.
+  percentage-of-deliveries-completed-within-the-sl: 'Доля доставок, выполненных в срок.'
+  driver-leaderboard-sortable-by-orders-on-time: 'Рейтинг водителей по заказам, доставке в срок или расстоянию.'
+  weekly-fuel-cost-and-cost-per-km: Расходы на топливо по неделям и стоимость километра.
+  provider-spend-unmatched-transactions-and-sync-h: 'Расходы у провайдеров, операции без сопоставления и состояние загрузки.'
+  open-resolved-issues-category-breakdown-and-aver: 'Открытые и решённые проблемы, категории и среднее время решения.'
+  overdue-scheduled-and-ytd-maintenance-spend: 'Просроченное и плановое обслуживание, расходы с начала года.'
+  the-latest-proof-of-delivery-photos-each: Последние фото доставок со ссылками на заказы.
+  dwell-time-outliers-and-geofence-event-hotspots: Долгие стоянки и места частых событий геозон.
+  loading-fleet-ops: Загружаем Fleet-Ops...
+  this-system-is-unable-to-acceot-or: Система сейчас не может принимать оплату. Попросите администратора настроить платежи.
+  your-account-is-already-enabled-to-accept: Ваш аккаунт уже может принимать оплату.
+  it-now-asks-carriermoney-instead-of-carriermoney: 'Теперь цена {carrierMoney} вместо {carrierMoney2}, поэтому ничего не забронировано.'
+  event-marked-processed: Событие отмечено обработанным.
+  schedule-created-successfully: Расписание создано
+  schedule-item-created-successfully: Запись в расписании создана
+  schedule-item-updated-successfully: Запись в расписании изменена
+  schedule-item-deleted-successfully: Запись в расписании удалена
+  availability-set-successfully: Доступность задана
+  create-new-entity: Создать груз
+  edit-publicid: 'Изменить: {publicid}'
+  create-new-layer: Создать слой
+  create: Создать
+  service-area-required-to-create-zone: 'Чтобы создать зону, нужна область обслуживания!'
+  failed-to-load-getting-started-status: Не удалось загрузить состояние настройки
+  generate-link: Создать ссылку
+  inspection-form-published: Форма осмотра опубликована.
+  inspection-form-archived: Форма осмотра отправлена в архив.
+  generate-inspection-link-2: Создать ссылку на осмотр
+  issue-created-from-failed-inspection-items: По неисправностям из осмотра создана проблема.
+  work-order-created-from-failed-inspection-items: По неисправностям из осмотра создан заказ-наряд.
+  inspection-resolved: Осмотр закрыт.
+  issue-reported-on-mm: 'Проблема от {mm}'
+  change-status: Изменить статус
+  re-open-issue: Открыть снова
+  re-open-issue-2: 'Открыть снова: {issue}?'
+  this-will-move-the-issue-back-into: 'Проблема снова станет открытой, а дата решения будет очищена.'
+  issue-re-opened-2: Проблема открыта снова.
+  schedule-paused-successfully: График приостановлен.
+  schedule-resumed-successfully: График возобновлён.
+  trigger-work-order-now: Создать заявку на ремонт сейчас
+  download-ics: Скачать .ics
+  add-to-google-calendar: Добавить в Google Календарь
+  unknown-engine: Неизвестный сервис
+  labels-of-the-stops: Этикетки остановок
+  labels-of-the-items: Этикетки грузов
+  import-order-s-with-spreadsheets: Загрузить заказы из таблицы
+  start-upload: Начать загрузку
+  sample-data-added-3-drivers-3-vehicles: 'Примеры добавлены: 3 водителя, 3 машины и 6 заказов с меткой «Sample».'
+  use-drawing-controls-to-the-right-to: 'Нарисуйте область обслуживания инструментами справа и замкните контур, чтобы сохранить её.'
+  new-selectedlayertype-record-saved: 'Создано ({selectedLayerType}): «{record}».'
+  save-service-area: Сохранить область обслуживания
+  confirm-save: Подтвердить и сохранить
+  edit-service-area: Изменить область обслуживания
+  new-service-area-servicearea-saved: 'Новая область обслуживания «{serviceArea}» сохранена.'
+  use-the-drawing-controls-to-the-right: 'Нарисуйте зону внутри области обслуживания инструментами справа и замкните контур, чтобы сохранить её.'
+  save-zone: Сохранить зону
+  edit-zone: Изменить зону
+  new-zone-zone-added-to-servicearea-service: 'Зона «{zone}» добавлена в область обслуживания «{serviceArea}».'
+  service-area-get: 'Область обслуживания ({get})'
+  zone-get: 'Зона ({get})'
+  send-work-order: Отправить заказ-наряд
+  cancel: Отмена
+  could-not-deliver: Не удалось доставить
+  something-else: Другое
+  choose-what-happened: 'Выберите, что произошло'
+  a-photo-is-needed-first: Сначала нужно фото
+  an-inspection-is-needed-first: Сначала нужен осмотр
+  say-what-went-wrong: 'Опишите, что пошло не так'
+  give-it-a-status: Укажите статус
+  give-the-time: Укажите время
+  record-the-attempt: Записать попытку
+  add-activity: Добавить действие
+  join-or-at: '{join} или {at}'
+  join-and-at: '{join} и {at}'
+  tolocalestring2-km: '{toLocaleString2} км'
+  that-is-kilos-kg-more-than-it: 'Это на {kilos} кг больше, чем может увезти машина.'
+  to-the-first-stop: До первой остановки
+  free-at: Освободится
+  reaches-it: Доедет
+  orders-in-hand: Заказов в работе
+  load-after: Загрузка после
+  works-until: Работает до
+  skipped: Пропущено
+  no-answer-yet: Ответа пока нет
+  finding-a-driver: Ищем водителя
+  on-the-way: В пути
+  out-for-delivery: В доставке
+  delivered: Доставлен
+  problem: Проблема
+  returned: Получено
+  cancelled: Отменён
+  driver-on-the-way-to-pickup: Водитель едет на погрузку
+  type-and-options: Тип и параметры
+  order-type-facilitator-ad-hoc-proof-priority: 'Тип заказа, исполнитель, предложение водителям, подтверждение, приоритет, навыки и тип машины'
+  who-the-order-is-for-and-whose: Для кого заказ и чья каждая остановка
+  stops: Остановки
+  addresses-times-and-what-the-driver-should: 'Адреса, время и что нужно знать водителю'
+  what-is-moved-with-its-size-and: 'Что везём, размеры и вес'
+  notes-and-metadata: Заметки и дополнительные данные
+  company: Компания
+  person: Человек
+  needs-an-address: Нужен адрес
+  not-on-the-map-yet: Ещё нет на карте
+  needs-a-name: Нужно название
+  recently-offline: Недавно пропало
+  long-offline: Давно не в сети
+  never-connected: Не подключалось
+  telematic-device: Устройство телематики
+  provider-id-imei: ID / IMEI у провайдера
+  attached-asset: Подключённый актив
+  telematic-provider: Провайдер телематики
+  last-seen: Последнее появление
+  attachment: Вложение
+  review-recent-events: Посмотреть последние события
+  full-time: Полная занятость
+  permanent-employee-driver: Постоянный водитель в штате
+  part-time: Частичная занятость
+  part-time-or-contract-driver: Водитель на неполный день или по договору
+  contractor: Подрядчик
+  independent-contractor-driver: Независимый водитель по договору
+  owner-operator: Водитель со своей машиной
+  driver-owns-and-operates-own-vehicle: Водитель владеет машиной и сам на ней работает
+  temporary: Временный
+  short-term-or-seasonal-driver: Краткосрочный или сезонный водитель
+  apprentice: Стажёр
+  trainee-or-under-supervision-driver: Водитель на обучении или под присмотром
+  relief-on-call: Подменный
+  covers-shifts-and-peak-demand-as-needed: Подменяет других и выходит в пиковые дни
+  hazmat-certified: Допуск к опасным грузам
+  qualified-to-carry-hazardous-materials: Может перевозить опасные грузы
+  refrigerated-cargo-specialist: Специалист по рефрижераторам
+  experienced-with-temperature-controlled-cargo: Имеет опыт перевозок с температурным режимом
+  oversize-heavy-haul: Негабарит и тяжёлые грузы
+  certified-for-oversize-overweight-loads: Допущен к негабаритным и тяжёлым грузам
+  courier-last-mile: Курьер / последняя миля
+  small-parcel-urban-delivery-specialist: Доставка мелких посылок по городу
+  available: Доступен
+  driver-is-available-for-assignments: Водитель готов к новым заказам
+  inactive: Неактивный
+  driver-is-not-currently-active: Водитель сейчас не работает
+  on-duty: На смене
+  driver-is-working-and-available: Водитель работает и доступен
+  off-duty: Не на смене
+  driver-is-not-working: Водитель не работает
+  on-break: На перерыве
+  driver-is-on-a-scheduled-break: У водителя плановый перерыв
+  suspended: Отстранён
+  driver-is-temporarily-suspended: Водитель временно отстранён
+  terminated: Уволен
+  driver-no-longer-works-with-company: Водитель больше не работает в компании
+  pre-shift: Перед сменой
+  clocked-in-prepping-for-shift: Отметился и готовится к смене
+  training: Обучение
+  in-training-not-available-for-jobs: 'На обучении, заказы не берёт'
+  onboarding: Подключение
+  documents-induction-in-progress: Оформляет документы и проходит инструктаж
+  on-route: В рейсе
+  actively-driving-a-planned-route: Едет по маршруту
+  delayed: Опаздывает
+  experiencing-delay-traffic-weather-etc: 'Задерживается (пробка, погода и другое)'
+  accident-hold: Остановлен из-за аварии
+  temporarily-paused-due-to-incident: Временно остановлен из-за происшествия
+  on-leave: В отпуске
+  approved-leave-period: Согласованный отпуск
+  no-show: Не вышел
+  missed-scheduled-shift: Пропустил смену
+  pending-verification: Ожидает проверки
+  waiting-on-document-compliance-checks: Ждёт проверки документов
+  truck: Грузовик
+  standard-freight-truck: Обычный грузовик
+  van: Фургон
+  cargo-or-delivery-van: Грузовой фургон для доставки
+  trailer: Прицеп
+  detachable-cargo-trailer: Отцепляемый грузовой прицеп
+  motorbike: Мотоцикл
+  two-wheeled-delivery-bike: Мотоцикл или скутер для доставки
+  car: Легковая
+  passenger-car-or-small-vehicle: Легковая или небольшая машина
+  refrigerated-truck: Рефрижератор
+  temperature-controlled-transport: Перевозка с температурным режимом
+  container-truck: Контейнеровоз
+  truck-for-containerized-cargo: Машина для перевозки контейнеров
+  tanker: Цистерна
+  truck-for-liquid-gas-transport: Машина для жидкостей и газа
+  box-truck: Грузовик с кузовом-коробом
+  enclosed-box-body-truck: Грузовик с закрытым кузовом
+  flatbed: Бортовая платформа
+  open-platform-for-oversized-cargo: Открытая платформа для негабаритных грузов
+  pickup: Погрузка
+  light-duty-utility-pickup: Лёгкий пикап
+  bus-minibus: Автобус / микроавтобус
+  passenger-transport: Перевозка пассажиров
+  forklift: Погрузчик
+  material-handling-equipment: Погрузочная техника
+  ev-electric-vehicle: Электромобиль
+  battery-electric-vehicle: Машина на аккумуляторе
+  hybrid-electric-vehicle: Машина с гибридным двигателем
+  charging-trailer: Зарядный прицеп
+  mobile-charging-or-auxiliary-power-unit: Передвижная зарядка или источник питания
+  vehicle-is-ready-for-use: Машина готова к работе
+  in-use: Используется
+  vehicle-is-assigned-to-a-driver-order: Машина назначена водителю или заказу
+  vehicle-is-under-maintenance-or-repair: Машина на обслуживании или в ремонте
+  out-of-service: Выведена из работы
+  vehicle-is-not-operational: Машина не работает
+  reserved: Зарезервирована
+  vehicle-is-reserved-for-a-future-assignment: Машина зарезервирована под будущий заказ
+  retired: Списан
+  vehicle-is-decommissioned: Машина списана
+  staging: Подготовка
+  prepped-and-queued-for-dispatch: Подготовлена и ждёт отправки
+  actively-executing-a-route: Едет по маршруту
+  idle: Простой
+  powered-on-but-not-moving: 'Включена, но не движется'
+  cleaning: Мойка
+  under-wash-detailing: На мойке или чистке
+  awaiting-parts: Ожидает запчасти
+  maintenance-waiting-for-spares: Обслуживание ждёт запчастей
+  inspection-due: Пора на осмотр
+  compliance-inspection-required: Нужен обязательный осмотр
+  inspection-failed: Осмотр не пройден
+  failed-inspection-cannot-dispatch: Осмотр не пройден — отправлять нельзя
+  accident-damage: Авария / повреждение
+  unavailable-due-to-incident: Недоступна из-за происшествия
+  compliance-hold: Остановлена из-за документов
+  blocked-due-to-expired-docs-permits: 'Нельзя использовать: истекли документы или разрешения'
+  stolen: Угнана
+  reported-stolen-do-not-dispatch: Числится в угоне — не отправлять
+  general-vendor-type-for-uncategorized-services: Общий тип для остальных подрядчиков
+  fuel-supplier: Поставщик топлива
+  provides-fuel-for-vehicles: Поставляет топливо для машин
+  maintenance-provider: Сервис обслуживания
+  performs-vehicle-repairs-maintenance: Ремонтирует и обслуживает машины
+  parts-supplier: Поставщик запчастей
+  supplies-vehicle-parts: Поставляет запчасти
+  technology-provider: Поставщик технологий
+  provides-software-or-hardware-services: Поставляет программы или оборудование
+  logistics-partner: Логистический партнёр
+  insurance-provider: Страховая компания
+  provides-insurance-services: Предоставляет страхование
+  towing-service: Эвакуатор
+  roadside-assistance-towing-and-recovery: 'Помощь на дороге, буксировка и эвакуация'
+  leasing-company: Лизинговая компания
+  provides-rental-or-leased-vehicles-and-equipment: Сдаёт машины и оборудование в аренду или лизинг
+  driver-staffing-agency: Агентство по подбору водителей
+  provides-contract-or-temporary-drivers: Предоставляет водителей по договору или временно
+  customs-broker: Таможенный брокер
+  handles-border-clearance-and-regulatory-complian: Занимается таможенным оформлением и документами
+  telematics-provider: Провайдер телематики
+  supplies-gps-eld-and-iot-telematics-services: 'Предоставляет GPS, ELD и IoT-телематику'
+  freight-forwarder: Экспедитор
+  manages-international-and-multi-modal-shipments: Организует международные и мультимодальные перевозки
+  compliance-audit: Соответствие требованиям / аудит
+  regulatory-audits-safety-training: 'Проверки, безопасность, обучение'
+  wash-detailing: Мойка и чистка
+  cleaning-and-sanitization-services: Мойка и дезинфекция
+  tyre-tire-service: Шиномонтаж
+  tyre-sales-repair-and-fitting: 'Продажа, ремонт и установка шин'
+  body-paint-shop: Кузовной ремонт и покраска
+  accident-repair-and-refinishing: Ремонт после аварий и покраска
+  storage-yard: Стоянка
+  short-long-term-vehicle-storage: Краткосрочное и долгосрочное хранение машин
+  charging-network: Сеть зарядок
+  ev-charging-infrastructure-provider: Зарядные станции для электромобилей
+  vendor-is-active-and-available: Подрядчик работает и доступен
+  vendor-is-inactive-or-on-hold: Подрядчик не работает или приостановлен
+  vendor-is-temporarily-suspended: Работа с подрядчиком временно приостановлена
+  blacklisted: В чёрном списке
+  vendor-is-banned-from-operations: Работать с подрядчиком запрещено
+  api-connection-healthy: Связь по API в порядке
+  data-synchronization-in-progress: Идёт загрузка данных
+  integration-error: Ошибка интеграции
+  api-connection-failing-needs-attention: Связь по API не работает — нужно внимание
+  under-review: На рассмотрении
+  being-evaluated-for-approval: Проверяется перед одобрением
+  preferred: Предпочтительный
+  preferred-supplier-with-negotiated-terms: Предпочтительный подрядчик с согласованными условиями
+  prequalified: Предварительно одобрен
+  meets-minimum-standards-conditional: Отвечает минимальным требованиям — условно
+  relationship-formally-ended: Сотрудничество официально завершено
+  end-customer-contact: Контакт конечного клиента
+  vendor-contact: Контакт подрядчика
+  point-of-contact-at-vendor: Контактное лицо подрядчика
+  driver-contact: Контакт водителя
+  driver-or-field-contact: Водитель или контакт на выезде
+  fleet-manager: Начальник автопарка
+  contact-for-managing-fleets: Отвечает за автопарки
+  support: Поддержка
+  general-support-or-helpdesk-contact: Общий контакт поддержки
+  consignor: Грузоотправитель
+  sender-of-goods: Отправитель груза
+  consignee: Грузополучатель
+  receiver-of-goods: Получатель груза
+  accounts-payable: Бухгалтерия
+  billing-and-payments-contact: Контакт по счетам и оплате
+  procurement: Закупки
+  purchasing-contact: Контакт по закупкам
+  site-security: Охрана
+  gatehouse-security-desk: Проходная или пост охраны
+  dock-manager: Начальник погрузки
+  loading-dock-operations-contact: Контакт по погрузке и разгрузке
+  dispatcher: Диспетчер
+  scheduling-and-operations-contact: Контакт по планированию и работе
+  standard-generic-entity-representing-an-item: 'Стандартный универсальный объект, представляющий груз.'
+  parcel: Посылка
+  standard-parcel-or-package-used-by-parcel: Стандартная посылка или отправление.
+  package: Упаковка
+  generic-package-or-boxed-item: Обычная посылка или коробка.
+  product: Товар
+  sellable-product-or-catalog-item: Товар для продажи или позиция каталога.
+  item: Груз
+  generic-inventory-item-when-no-stronger-type: Универсальный предмет инвентаря.
+  sku-inventory-unit: Артикул / SKU
+  stock-keeping-unit-or-tracked-inventory-piece: Единица учета запасов (SKU) или отслеживаемая позиция.
+  document: Документ
+  envelopes-paperwork-and-lightweight-documents: 'Конверты, бумаги и лёгкие документы.'
+  envelope: Конверт
+  flat-document-mailer-or-envelope: Плоский конверт или пакет для документов.
+  box: Коробка
+  single-boxed-shipment-unit: Отдельная упакованная коробка.
+  carton: Картонная коробка
+  single-carton-box-or-case: Картонный ящик или коробка.
+  case: Ящик / Кейс
+  case-packed-goods-or-packaged-case: Упакованный ящик или контейнер.
+  bundle: Связка
+  bundled-or-strapped-items-shipped-together: Связанные или увязанные вместе предметы.
+  bag: Мешок / Пакет
+  bagged-goods-sacks-or-pouches: 'Товары в мешках, пакетах или сумках.'
+  tote: Пластиковый контейнер
+  reusable-tote-bin-or-container: Многоразовый пластиковый лоток или контейнер.
+  crate: Ящик
+  rigid-crate-or-caged-shipment-unit: 'Жесткий ящик, обрешетка или клеть.'
+  pallet: Паллет / Поддон
+  palletized-freight-or-grouped-cargo: Груз на поддоне или паллете.
+  container: Контейнер
+  containerized-shipment-or-storage-container: Контейнерное отправление или транспортный контейнер.
+  freight: Сборный / Крупногабаритный груз
+  loose-freight-or-larger-shipment-unit: Крупный или сборный груз.
+  cargo: Груз
+  general-cargo-not-classified-more-specifically: Общий груз без спецификации.
+  tools-machines-or-operational-equipment: 'Инструменты, приборы или рабочее оборудование.'
+  machinery: Техника / Оборудование
+  industrial-machinery-or-large-mechanical-unit: Промышленное оборудование или тяжелая техника.
+  asset: Объект
+  tracked-business-asset-or-returnable-item: Отслеживаемый актив компании или оборотная тара.
+  returned-goods-or-reverse-logistics-item: Возвратный товар или объект обратной логистики.
+  sample: Пример
+  sample-item-for-trial-demo-or-inspection: Образец товара для демонстрации или испытаний.
+  spare-part: Запасная часть
+  replacement-component-or-service-part: Запчасть или сменный компонент.
+  medical-supply: Медицинские товары
+  healthcare-lab-or-medical-delivery-item: 'Медицинские материалы, препараты или лабораторные образцы.'
+  food: Продукты питания
+  prepared-food-meal-or-grocery-item: 'Готовая еда, блюда или продукты.'
+  beverage: Напитки
+  drink-liquid-refreshment-or-bottled-shipment: 'Напитки, жидкие грузы или бутилированная продукция.'
+  retail-goods: Розничные товары
+  general-consumer-or-retail-merchandise: Товары народного потребления или розничная продукция.
+  passenger: Пассажиры
+  person-transported-as-part-of-the-order: 'Человек, которого везут по заказу.'
+  contact-is-valid-and-in-use: Контакт верный и используется
+  contact-is-no-longer-valid: Контакт больше не действует
+  blocked: Заблокировано
+  contact-is-blocked-from-use: Контакт заблокирован
+  primary: Основной
+  primary-contact-for-an-account-place: Основной контакт клиента или места
+  email-phone-verified: Почта или телефон подтверждены
+  unverified: Не подтверждено
+  contact-details-not-verified: Данные контакта не подтверждены
+  do-not-contact: Не связываться
+  respect-dnc-for-this-contact: С этим контактом связываться нельзя
+  archived: Архивировано
+  kept-for-record-not-actively-used: Хранится для истории; не используется
+  regional-fleet: Региональный автопарк
+  fleet-covering-a-specific-region: Автопарк для одного региона
+  long-haul-fleet: Дальние перевозки
+  fleet-for-cross-country-or-international-routes: Автопарк для междугородних и международных рейсов
+  urban-fleet: Городской автопарк
+  fleet-for-city-local-deliveries: Автопарк для доставки по городу
+  specialized-fleet: Специальный автопарк
+  fleet-for-special-cargo-like-hazmat-or: 'Автопарк для особых грузов: опасных или с температурным режимом'
+  last-mile-fleet: Последняя миля
+  dense-urban-short-drop-operations: Плотная городская доставка на короткие расстояния
+  linehaul-middle-mile: Магистральные перевозки
+  terminal-to-terminal-trunk-routes: Рейсы между терминалами
+  service-fleet: Сервисный автопарк
+  field-service-technician-vehicles: Машины выездных специалистов
+  rental-pool: Прокатный парк
+  pool-of-shared-rental-vehicles: Общие или прокатные машины
+  electric-fleet: Электропарк
+  ev-focused-operations: Работа на электромобилях
+  motorcycle-courier: Мотокурьеры
+  two-wheeler-delivery-fleet: Доставка на мотоциклах и скутерах
+  fleet-is-active-and-operational: Автопарк работает
+  fleet-is-inactive-or-dissolved: Автопарк не работает или расформирован
+  on-hold: На паузе
+  fleet-operations-are-paused: Работа автопарка приостановлена
+  scaling: Расширяется
+  actively-adding-vehicles-drivers: Добавляются машины и водители
+  downsizing: Сокращается
+  reducing-footprint: Уменьшается
+  seasonal: Сезонный
+  operational-during-specific-seasons: Работает в определённые сезоны
+  pilot: Пробный
+  trial-limited-scope-operations: Ограниченная пробная работа
+  decommissioning: Закрывается
+  winding-down-reassigning-assets: Завершает работу; машины передаются
+  refueling: Заправка
+  standard-refueling-log: Обычная заправка
+  top-up: Дозаправка
+  partial-refuel: Частичная заправка
+  full-tank: Полный бак
+  complete-refuel-to-full-capacity: Заправка до полного бака
+  adjustment: Корректировка
+  correction-or-manual-adjustment: Исправление вручную
+  card-transaction: Операция по карте
+  imported-from-fuel-card-processor: Загружена с топливной карты
+  manual-entry: Ручной ввод
+  entered-by-user-driver: Введено пользователем или водителем
+  bulk-refuel: Оптовая заправка
+  yard-or-tank-bulk-fueling-event: Заправка на базе или из цистерны
+  diesel-exhaust-fluid-purchase: Покупка жидкости AdBlue
+  transfer: Перемещение
+  fuel-moved-between-assets-tanks: Топливо перелито между машинами или баками
+  refund-reversal: Возврат / отмена
+  refunded-or-reversed-transaction: Операция возвращена или отменена
+  recorded: Записано
+  fuel-report-has-been-logged: Отчёт о топливе записан
+  fuel-report-verified-by-manager: Отчёт о топливе проверен руководителем
+  disputed: Оспорен
+  fuel-report-is-under-review: Отчёт о топливе на рассмотрении
+  rejected: Отклонён
+  fuel-report-was-rejected: Отчёт о топливе отклонён
+  pending-review: Ожидает проверки
+  awaiting-manager-verification: Ожидает проверки руководителем
+  matched: Сопоставлен
+  matched-to-trip-vehicle-automatically: Автоматически связан с рейсом или машиной
+  unmatched: Без привязки
+  no-matching-trip-vehicle-found: Подходящий рейс или машина не найдены
+  flagged-anomaly: Подозрительный
+  outlier-volume-price-location-time: 'Выбивается по объёму, цене, месту или времени'
+  reimbursed: Возмещён
+  driver-expense-reimbursed: Расход водителя возмещён
+  driver-vehicle-inspection-report-the-daily-walk: 'Ежедневный осмотр машины, который подписывает водитель.'
+  pre-trip: Перед рейсом
+  completed-before-the-vehicle-leaves: Проводится до выезда машины.
+  post-trip: После рейса
+  completed-when-the-vehicle-returns: Проводится по возвращении машины.
+  pre-operational: Перед началом работы
+  checks-performed-before-operation-begins: Проверки до начала работы.
+  post-operational: После окончания работы
+  checks-performed-after-operation-ends: Проверки после окончания работы.
+  safety-inspection: Осмотр безопасности
+  comprehensive-safety-and-compliance-inspection: Полная проверка безопасности и требований.
+  maintenance-inspection: Осмотр при обслуживании
+  scheduled-maintenance-check-and-service-inspecti: Плановая проверка при обслуживании.
+  damage-assessment: Оценка повреждений
+  inspection-to-assess-damage-or-condition-issues: 'Осмотр, чтобы оценить повреждения и состояние.'
+  annual-inspection: Ежегодный осмотр
+  yearly-comprehensive-vehicle-inspection: Полный осмотр машины раз в год.
+  safety: Безопасность
+  general-safety-checklist: Общий чек-лист безопасности.
+  compliance: Соответствие требованиям
+  regulatory-or-audit-checklist: Чек-лист для проверки требований или аудита.
+  workshop-or-technician-checklist: Чек-лист для мастерской или механика.
+  draft: Черновик
+  still-being-written-drivers-cannot-see-it: Форма ещё пишется. Водители её не видят.
+  published: Опубликована
+  available-to-drivers-and-to-the-public: Доступна водителям и по публичной ссылке.
+  retired-kept-for-the-records-already-filed: Больше не используется. Хранится ради заполненных осмотров.
+  minor: Небольшая
+  monitor-it-nothing-stops: Наблюдать. Работа не останавливается.
+  medium: Средний
+  book-it-in: Запишите на ремонт.
+  unsafe-needs-attention-before-the-next-trip: Опасно. Устранить до следующего рейса.
+  immobilise-the-vehicle: Остановите машину.
+  started-but-not-filed: 'Начат, но не отправлен.'
+  filed-by-the-driver-or-the-console: Отправлен водителем или из консоли.
+  needs-review: Требует проверки
+  flagged-for-a-supervisor-to-look-at: Отмечен для проверки руководителем.
+  resolved: Решено
+  follow-up-is-complete: Работа по осмотру завершена.
+  open: Открыть
+  work-order-has-been-created-and-is: Заказ-наряд создан и ждёт планирования или назначения
+  scheduled: Запланирован
+  work-has-been-planned-for-a-specific: Работа запланирована на определённое время
+  assigned: Назначен
+  a-technician-vendor-or-team-has-been: 'Назначен механик, подрядчик или бригада'
+  in-progress: В работе
+  work-is-actively-being-performed: Работа выполняется
+  work-is-blocked-until-required-parts-are: 'Работа стоит, пока нет запчастей'
+  awaiting-vendor: Ожидает подрядчика
+  work-is-waiting-on-a-third-party: Работа ждёт подрядчика или мастерскую
+  work-is-temporarily-paused: Работа временно приостановлена
+  quality-check: Проверка качества
+  work-is-complete-and-awaiting-verification-or: Работа выполнена и ждёт проверки
+  closed: Закрыто
+  work-is-complete-and-recorded-in-maintenance: Работа выполнена и записана в историю обслуживания
+  canceled: Отменён
+  work-order-was-canceled-before-completion: Заказ-наряд отменён до завершения
+  preventive-maintenance-pm: Плановое обслуживание
+  scheduled-service-intended-to-prevent-failures-a: 'Обслуживание по плану, чтобы избежать поломок и простоя'
+  predictive-maintenance: Обслуживание по прогнозу
+  maintenance-triggered-by-forecasts-telematics-di: 'Обслуживание по прогнозам, телематике, диагностике или динамике состояния'
+  condition-based-maintenance: Обслуживание по состоянию
+  service-based-on-measured-asset-condition-or: Обслуживание по измеренному состоянию или показаниям
+  inspection-request: Запрос на осмотр
+  technician-or-compliance-inspection-requested-fo: Нужен осмотр механиком или проверяющим
+  failed-inspection: Осмотр не пройден
+  follow-up-work-created-from-a-failed: 'Работа по неисправности, найденной при осмотре'
+  recall: Отзывная кампания
+  manufacturer-regulatory-or-safety-recall-work: Работы по отзыву производителя или регулятора
+  compliance-safety: Требования / безопасность
+  required-safety-regulatory-or-roadworthiness-wor: Обязательные работы по безопасности и допуску к дорогам
+  general-repair: Общий ремонт
+  general-corrective-repair-that-does-not-fit: 'Ремонт, который не относится к другой категории'
+  mechanical-complaint: Механическая неисправность
+  engine-drivetrain-suspension-steering-or-other-m: 'Двигатель, трансмиссия, подвеска, рулевое управление и другое'
+  electrical-complaint: Неисправность электрики
+  battery-charging-lighting-wiring-sensor-or-elect: 'Аккумулятор, зарядка, свет, проводка, датчики и другая электрика'
+  brake-issue: Проблема с тормозами
+  brake-wear-performance-air-brake-abs-or: 'Износ и работа тормозов, пневмотормоза, ABS и подобное'
+  tire-issue: Проблема с шинами
+  tire-wear-puncture-blowout-alignment-rotation-or: 'Износ, прокол, разрыв, развал-схождение, перестановка или замена'
+  hvac-air-conditioning-issue: Климат-система
+  heating-ventilation-defrost-or-air-conditioning: 'Отопление, вентиляция, обдув стёкол или кондиционер'
+  diesel-exhaust-fluid-scr-emissions-fluid-or: 'Жидкость AdBlue, система SCR или дозирование'
+  fluid-leak: Утечка жидкости
+  oil-coolant-fuel-hydraulic-brake-fluid-or: 'Утечка масла, антифриза, топлива, гидравлики или тормозной жидкости'
+  body-damage: Повреждение кузова
+  non-accident-body-panel-paint-glass-door: 'Повреждение кузова, краски, стёкол или дверей не из-за аварии'
+  accident-damage-2: Повреждение после аварии
+  collision-or-incident-related-inspection-and-rep: Осмотр и ремонт после столкновения или происшествия
+  roadside-assistance: Помощь на дороге
+  tow-recovery-jump-start-lockout-or-field: 'Буксировка, эвакуация, запуск двигателя, вскрытие или выездной ремонт'
+  breakdown: Поломка
+  unplanned-asset-failure-requiring-urgent-repair: 'Внезапная поломка, нужен срочный ремонт'
+  other: Другое
+  work-that-does-not-fit-another-operational: 'Работа, которая не подходит к другим категориям'
+  issue-is-open-and-unresolved: Проблема открыта и не решена
+  pending: Ожидает
+  issue-is-logged-but-work-has-not: 'Проблема записана, работа ещё не началась'
+  triage: Разбор
+  initial-assessment-and-classification: Первичная оценка и распределение
+  backlogged: Отложена
+  issue-is-prioritized-but-not-currently-scheduled: 'Приоритет задан, но срок пока не назначен'
+  issue-is-being-worked-on: Над проблемой работают
+  requires-update: Нужно уточнение
+  additional-information-is-needed-to-proceed: 'Чтобы продолжить, нужны дополнительные сведения'
+  in-review: На проверке
+  issue-is-under-review-or-qa: Проблема на рассмотрении или проверке
+  re-opened: Открыта снова
+  issue-was-closed-resolved-but-has-been: 'Проблема была закрыта, но открыта снова'
+  blocked-pending-required-parts: Стоит в ожидании запчастей
+  waiting-on-third-party-action: Ждёт действий другой стороны
+  monitoring: Мониторинг
+  issue-resolved-but-under-observation: 'Решена, но под наблюдением'
+  escalated: Передана выше
+  issue-escalated-for-higher-review: Передана руководству
+  duplicate: Дублировать
+  merged-into-an-existing-issue: Объединена с существующей проблемой
+  awaiting-manager-or-stakeholder-review: Ждёт решения руководителя
+  issue-has-been-resolved: Проблема решена
+  completed: Завершён
+  work-is-fully-completed-and-verified: Работа полностью выполнена и проверена
+  issue-is-closed-and-no-further-action: 'Проблема закрыта, действий не требуется'
+  won-t-fix: Не будет исправлена
+  accepted-risk-no-action-planned: Риск принят — действий не планируется
+  issue-was-canceled-before-completion: Проблема отменена до завершения
+  vehicle-related-issues-mechanical-electrical-dam: 'Проблемы с машиной (механика, электрика, повреждения, аварии и другое)'
+  driver-related-issues-behavior-training-time-man: 'Проблемы с водителем (поведение, обучение, время, документы, безопасность)'
+  route: Маршрут
+  routing-and-navigation-issues-deviation-blockage: 'Проблемы с маршрутом (отклонение, перекрытия, погода, эффективность)'
+  payload-cargo: Груз
+  cargo-issues-damage-loss-documentation-temperatu: 'Проблемы с грузом (повреждение, потеря, документы, температура)'
+  software-technical: Программы / техника
+  system-app-device-issues-bugs-outages-integratio: 'Проблемы системы, приложения или устройства (ошибки, сбои, интеграции, безопасность)'
+  operational: Рабочие процессы
+  process-resource-vendor-or-cost-issues-complianc: 'Процессы, ресурсы, подрядчики, расходы, требования и документы'
+  customer-service-billing-communications-and-orde: 'Обслуживание клиентов, счета, общение и точность заказов'
+  security: Безопасность
+  unauthorized-access-theft-vandalism-and-data-sec: 'Несанкционированный доступ, кража, вандализм и утечки данных'
+  environmental-sustainability: Экология
+  environmental-hazards-emissions-waste-and-green: 'Экологические риски, выбросы, отходы и экологические программы'
+  mechanical-problems: Механические неисправности
+  issues-related-to-vehicle-mechanical-performance: Проблемы с механикой или поломки.
+  electrical-faults: Неисправности электрики
+  electrical-battery-faults-impacting-operation: 'Неисправности электрики или аккумулятора, которые мешают работе.'
+  accidents-collisions: Аварии и столкновения
+  any-accident-incident-involving-the-vehicle: Любая авария или происшествие с машиной.
+  cosmetic-damages: Внешние повреждения
+  non-critical-bodywork-or-appearance-issues: Некритичные повреждения кузова или внешнего вида.
+  tire-issues: Проблемы с шинами
+  wear-punctures-blowouts-alignment-issues: 'Износ, проколы, разрывы, развал-схождение.'
+  electronics-instruments: Электроника и приборы
+  dash-sensors-telematics-hardware-or-instrument-f: 'Неисправности панели, датчиков, телематики или приборов.'
+  maintenance-alerts: Напоминания об обслуживании
+  scheduled-overdue-maintenance-notifications: Уведомления о плановом или просроченном обслуживании.
+  fuel-efficiency-issues: Расход топлива
+  abnormal-consumption-vs-baseline: Расход отличается от обычного.
+  fuel-shortage: Нехватка топлива
+  unexpected-low-fuel-resulting-in-disruption: 'Неожиданно мало топлива, работа сорвана.'
+  behavior-concerns: Поведение
+  conduct-professionalism-or-policy-adherence: 'Поведение, профессионализм или соблюдение правил.'
+  documentation: Документация
+  licenses-permits-or-expired-credentials: 'Права, разрешения или просроченные документы.'
+  time-management: Соблюдение времени
+  delays-missed-windows-or-poor-scheduling-adheren: 'Задержки, пропущенные сроки или нарушение графика.'
+  communication: Общение
+  driver-dispatch-customer-communication-gaps: Проблемы связи водителя с диспетчером или клиентом.
+  training-needs: Нужно обучение
+  upskilling-or-re-training-required: Требуется обучение или переобучение.
+  health-safety-violations: Нарушения охраны труда
+  h-s-non-compliance-or-incidents: Нарушения охраны труда или происшествия.
+  route-deviation: Отклонение от маршрута
+  departed-from-planned-route: Машина ушла с запланированного маршрута.
+  inefficient-routes: Невыгодные маршруты
+  unnecessary-time-cost-mileage: 'Лишнее время, расходы или пробег.'
+  safety-concerns: Вопросы безопасности
+  hazards-along-the-route: Опасности на маршруте.
+  blocked-routes: Перекрытые дороги
+  road-closures-restrictions-or-access-denied: 'Дорога закрыта, ограничена или нет проезда.'
+  unfavorable-weather-conditions: Плохая погода
+  weather-delays-or-hazards: Задержки или опасность из-за погоды.
+  environmental-considerations: Экологические ограничения
+  environmental-restrictions-along-route: Экологические ограничения на маршруте.
+  cargo-damage-loss: Повреждение или потеря груза
+  goods-damaged-spoiled-or-missing: 'Груз повреждён, испорчен или пропал.'
+  damaged-goods: Повреждённый груз
+  goods-received-delivered-damaged: Груз принят или доставлен повреждённым.
+  misplaced-goods: Потерянный груз
+  misrouted-or-lost-items: Груз ушёл не туда или потерян.
+  documentation-issues: Проблемы с документами
+  incorrect-missing-cargo-docs: Документы на груз неверны или отсутствуют.
+  temperature-sensitive-goods: Груз с температурным режимом
+  cold-chain-or-thermal-control-failures: Нарушен температурный режим.
+  incorrect-cargo-loading: Неправильная погрузка
+  poor-load-plan-or-unsafe-stacking: Плохая расстановка груза или опасная укладка.
+  bugs: Ошибки
+  defects-impacting-workflow: 'Ошибки, которые мешают работе.'
+  system-outage: Сбой системы
+  app-platform-downtime-or-connectivity-loss: 'Приложение или платформа не работает, нет связи.'
+  integration-failures: Сбои интеграций
+  performance: Производительность
+  slow-or-degraded-system-behavior: Система работает медленно.
+  feature-requests: Запросы на новые функции
+  requested-improvements-or-capabilities: Предложения по улучшению.
+  security-vulnerabilities: Уязвимости
+  potential-exploit-or-insecure-config: Возможная уязвимость или небезопасная настройка.
+  regulatory-or-policy-non-compliance: Нарушение требований или правил.
+  paperwork-permits: Документы и разрешения
+  incorrect-expired-documents-or-filings: Документы неверны или просрочены.
+  resource-allocation: Распределение ресурсов
+  insufficient-incorrect-staffing-or-assets: 'Не хватает людей или техники, или они выбраны неверно.'
+  cost-overruns: Перерасход
+  budget-expense-anomalies: Отклонения в бюджете или расходах.
+  internal-comms-failures: Проблемы общения внутри компании.
+  vendor-management-issues: Проблемы с подрядчиками
+  customer-complaint: Жалоба клиента
+  reported-dissatisfaction-or-incident: Клиент недоволен или сообщил о происшествии.
+  service-quality: Качество обслуживания
+  service-below-expectation: Обслуживание ниже ожиданий.
+  billing-discrepancies: Расхождения в счетах
+  invoice-errors-or-disputes: Ошибки в счетах или споры.
+  communication-breakdown: Проблемы общения
+  customer-comms-issues: Проблемы общения с клиентом.
+  order-errors: Ошибки в заказе
+  wrong-item-quantity-address-etc: 'Неверный товар, количество, адрес и другое.'
+  unauthorized-access: Несанкционированный доступ
+  intrusion-or-improper-access: Проникновение или незаконный доступ.
+  theft-vandalism: Кража / вандализм
+  stolen-assets-or-malicious-damage: Кража имущества или умышленное повреждение.
+  data-concerns: Вопросы данных
+  potential-or-actual-data-breach: Возможная или состоявшаяся утечка данных.
+  physical-security: Охрана объектов
+  facility-or-cargo-security-weaknesses: Слабые места в охране объекта или груза.
+  data-integrity-issues: Целостность данных
+  corruption-or-inconsistency-of-data: Данные повреждены или расходятся.
+  fuel-consumption: Потребление топлива
+  excessive-or-abnormal-usage-patterns: Слишком большой или необычный расход.
+  carbon-footprint: Углеродный след
+  emissions-or-footprint-tracking-issues: Вопросы учёта выбросов.
+  waste-management: Обращение с отходами
+  handling-and-disposal-of-waste: Сбор и утилизация отходов.
+  green-initiatives-opportunities: Экологические инициативы
+  improvements-to-sustainability-programs: Улучшение экологических программ.
+  low: Низкий
+  minor-issue-with-little-to-no-operational: 'Мелкая проблема, почти не влияет на работу.'
+  moderate-issue-requiring-attention-but-not-urgen: 'Средняя проблема: нужно внимание, но не срочно.'
+  serious-issue-affecting-operations-that-needs-pr: 'Серьёзная проблема влияет на работу, решить быстро.'
+  severe-issue-causing-major-disruption-requires-i: 'Критическая проблема, работа нарушена; решить немедленно.'
+  scheduled-maintenance: Плановое обслуживание
+  planned-maintenance-tasks-or-service-checks: Запланированные работы или проверки.
+  operational-suggestion: Предложение по работе
+  improvement-idea-or-recommendation-not-an-urgent: 'Идея или рекомендация, не срочно.'
+  warehouse: Склад
+  storage-or-distribution-warehouse: Склад хранения или распределения
+  depot: База
+  operational-depot-or-hub: Рабочая база или узел
+  fuel-station: АЗС
+  refueling-station: Заправочная станция
+  checkpoint: Пункт пропуска
+  border-or-security-checkpoint: Пограничный или охранный пункт
+  customer-location: Адрес клиента
+  customer-delivery-address: Адрес доставки клиенту
+  vendor-facility: Объект подрядчика
+  vendor-owned-site: Площадка подрядчика
+  port: Порт
+  shipping-or-receiving-port: Порт отправки или приёма
+  airport: Аэропорт
+  air-freight-hub: Узел авиаперевозок
+  distribution-center: Распределительный центр
+  regional-dc-fulfillment: Региональный распределительный центр
+  cross-dock: Кросс-док
+  immediate-transfer-minimal-storage: 'Быстрая перегрузка, почти без хранения'
+  micro-hub: Микрохаб
+  urban-mini-warehouse-for-last-mile: Небольшой городской склад для последней мили
+  rest-area-layover: Место отдыха
+  driver-rest-layover-location: Место отдыха или ночёвки водителя
+  weigh-station: Весовой контроль
+  regulatory-weigh-site: Пункт весового контроля
+  toll-plaza: Пункт оплаты дороги
+  toll-payment-checkpoint: Пункт оплаты проезда
+  service-center: Сервисный центр
+  repair-maintenance-facility: Ремонт и обслуживание
+  charging-station: Зарядная станция
+  ev-charging-location: Место зарядки электромобилей
+  place-is-active-and-valid: Место действует
+  place-is-no-longer-used: Место больше не используется
+  restricted: Ограничен доступ
+  place-has-restricted-access: Доступ к месту ограничен
+  place-is-permanently-closed: Место закрыто навсегда
+  new: Новый
+  recently-created-details-may-be-incomplete: Создано недавно — данные могут быть неполными
+  temporarily-closed: Временно закрыто
+  closed-for-a-limited-period: Закрыто на время
+  under-construction: Строится
+  site-works-ongoing: На площадке идут работы
+  permit-required: Нужен пропуск
+  entry-requires-permit-clearance: Для въезда нужен пропуск или разрешение
+  approach-with-caution: Подъезжать осторожно
+  known-access-difficulties-or-hazards: Известны трудности с подъездом или опасности
+  driving: Время в пути
+  optimized-routes-for-motor-vehicles: Маршруты для автомобилей.
+  bicycle: Велосипед
+  optimized-routes-for-bicycles-with-bike-paths: 'Маршруты для велосипеда, по возможности по велодорожкам.'
+  walking: Пешком
+  pedestrian-friendly-routes-suitable-for-walking: Маршруты для пешеходов.
+  scan: Сканировать
+  proof-of-delivery-captured-by-scanning-a: Доставка подтверждается сканированием QR-кода или штрихкода.
+  signature: Подпись
+  proof-of-delivery-confirmed-with-recipient-signa: Доставка подтверждается подписью получателя.
+  photo: Фото
+  proof-of-delivery-recorded-with-a-photo: Доставка подтверждается фото груза.
+  proof-of-delivery-sent-and-confirmed-via: Доставка подтверждается кодом из SMS.
+  per-meter: За метр
+  calculate-cost-based-on-the-number-of: Стоимость считается по пройденным метрам.
+  fixed-rate: Фиксированная ставка
+  charge-a-fixed-rate-per-meter-regardless: Фиксированная ставка за метр при любом расстоянии.
+  multi-zone-distance: Расстояние по нескольким зонам
+  calculate-cost-by-splitting-route-distance-acros: Стоимость считается по участкам маршрута в областях и зонах со своими ценами.
+  parcel-rate: Тариф на посылку
+  charge-a-dynamic-rate-based-on-parcel: Цена зависит от веса и размеров посылки или груза.
+  per-drop-off: За точку выгрузки
+  cost-applied-per-drop-off-point: Стоимость за каждую точку выгрузки.
+  algorithm: Алгоритм
+  cost-calculated-dynamically-using-algorithmic-lo: Стоимость считается по формуле.
+  flat-fee: Фиксированная плата
+  a-fixed-fee-applied-to-all-cod: Одинаковая плата за каждый наложенный платёж.
+  percentage: Процент
+  fee-calculated-as-a-percentage-of-the: Процент от суммы наложенного платежа.
+  a-fixed-surcharge-applied-during-peak-hours: Фиксированная доплата в часы пик.
+  a-surcharge-calculated-as-a-percentage-of: Доплата в часы пик в процентах от базовой цены.
+  meter: Метр
+  distances-measured-in-meters: Расстояния в метрах.
+  kilometer: Километр
+  distances-measured-in-kilometers: Расстояния в километрах.
+  feet: Футы
+  distances-measured-in-feet: Расстояния в футах.
+  yard: Ярд
+  distances-measured-in-yards: Расстояния в ярдах.
+  mile: Миля
+  distances-measured-in-miles: Расстояния в милях.
+  centimeters: Сантиметры
+  measurements-in-centimeters: Размеры в сантиметрах.
+  inches: Дюймы
+  measurements-in-inches: Размеры в дюймах.
+  measurements-in-feet: Размеры в футах.
+  millimeters: Миллиметры
+  measurements-in-millimeters: Размеры в миллиметрах.
+  meters: Метры
+  measurements-in-meters: Размеры в метрах.
+  yards: Ярды
+  measurements-in-yards: Размеры в ярдах.
+  grams: Граммы
+  weight-in-grams: Вес в граммах.
+  ounces: Унции
+  weight-in-ounces: Вес в унциях.
+  pounds: Фунты
+  weight-in-pounds: Вес в фунтах.
+  kilograms: Килограммы
+  weight-in-kilograms: Вес в килограммах.
+  neighborhood: Район
+  a-small-localized-area-within-a-city: 'Небольшой район города, обычно жилой.'
+  city: Город
+  an-urban-area-with-its-own-municipal: Город со своим управлением и границами.
+  a-major-administrative-division-within-a-country: 'Крупная административная единица страны, часто со своим управлением.'
+  province: Провинция
+  a-territorial-division-within-a-country-similar: 'Территориальная единица страны, похожая на область.'
+  region: Регион
+  a-larger-geographic-area-that-may-include: 'Большая территория: несколько городов, областей или провинций.'
+  country: Страна
+  a-sovereign-nation-with-defined-borders-and: Государство со своими границами и управлением.
+  continent: Континент
+  a-global-landmass-encompassing-multiple-countrie: 'Часть света с несколькими странами (например, Азия, Европа, Африка).'
+  initialized: Создано
+  provider-entry-has-been-created-but-not: 'Запись провайдера создана, но ещё не настроена.'
+  configured: Настроен
+  provider-credentials-and-settings-are-valid-but: 'Данные для входа и настройки верны, но подключение не проверено.'
+  connecting: Подключение
+  attempting-to-establish-a-connection-with-provid: Подключаемся к API провайдера.
+  successfully-authenticated-and-connected-to-prov: Подключение к API провайдера установлено.
+  synchronizing: Загрузка данных
+  currently-syncing-data-devices-vehicles-position: 'Загружаем данные провайдера (устройства, машины, положения и другое).'
+  integration-is-healthy-and-data-syncs-are: 'Интеграция в порядке, данные загружаются.'
+  degraded: Работает с перебоями
+  integration-partially-working-intermittent-error: 'Интеграция работает частично: ошибки или пропуски данных.'
+  disconnected: Отключено
+  connection-lost-or-failed-authentication: Связь потеряна или вход не выполнен.
+  provider-integration-encountered-a-fatal-issue: В интеграции с провайдером произошла критическая ошибка.
+  disabled: Отключено
+  manually-disabled-by-the-user: Отключено пользователем.
+  deprecated-or-replaced-integration-kept-for-reco: 'Устаревшая или заменённая интеграция, хранится для истории.'
+  healthy: В порядке
+  integration-tested-and-stable: Интеграция проверена и работает стабильно.
+  minor-issues-detected-e-g-slow-response: 'Есть небольшие проблемы (медленный ответ, близко к лимиту).'
+  persistent-failure-or-no-data-received-in: Постоянный сбой или нет данных несколько часов.
+  gps-tracker: GPS-трекер
+  standalone-gps-tracking-device-installed-in-vehi: Отдельный GPS-трекер в машине или на имуществе.
+  obd-ii-plug-in-device: Устройство в разъём OBD-II
+  plugs-into-vehicle-obd-ii-port-reads: 'Вставляется в разъём OBD-II, читает диагностику и данные двигателя и передаёт телематику.'
+  can-bus-module: Модуль CAN-шины
+  hard-wired-module-connected-to-vehicle-can: Подключён к CAN-шине машины и передаёт подробные данные её систем.
+  dash-camera-telematics-unit: Видеорегистратор с телематикой
+  camera-integrated-telematics-module-capturing-vi: 'Камера с модулем телематики: записывает видео и данные машины.'
+  battery-powered-asset-tracker: Трекер на батарее
+  self-powered-wireless-device-for-tracking-non: 'Беспроводной трекер со своим питанием для прицепов, контейнеров и оборудования.'
+  smartphone-app-device: Приложение на смартфоне
+  mobile-device-running-telematics-tracking-app-us: 'Телефон с приложением отслеживания, использует свои датчики и связь.'
+  hard-wired-black-box-module: Стационарный «чёрный ящик»
+  permanently-installed-telematics-control-unit-wi: 'Блок телематики, постоянно подключённый к электрике машины.'
+  mobile-edge-iot-gateway: Мобильный шлюз IoT
+  multi-sensor-iot-gateway-installed-in-vehicle: 'Шлюз в машине или на имуществе, который собирает данные датчиков и телематики.'
+  trailer-container-telematic-sensor-node: Датчик для прицепа или контейнера
+  specialised-telematics-node-for-trailers-contain: 'Телематика для прицепов и контейнеров: положение и состояние.'
+  gps-gnss-receiver: Приёмник GPS / GNSS
+  global-positioning-sensor-providing-latitude-lon: 'Датчик положения: широта, долгота, скорость и время.'
+  accelerometer: Акселерометр
+  measures-linear-acceleration-used-to-detect-hars: 'Измеряет ускорение; помогает заметить резкое торможение, разгон и движение.'
+  gyroscope-imu: Гироскоп / IMU
+  inertial-measurement-unit-estimating-orientation: Определяет положение и наклоны машины или имущества.
+  fuel-level-sensor: Датчик уровня топлива
+  measures-remaining-fuel-in-tank-used-for: Измеряет остаток топлива в баке; нужен для контроля расхода.
+  tire-pressure-sensor-tpms: Датчик давления в шинах (TPMS)
+  measures-pressure-and-often-temperature-in-tires: Измеряет давление (часто и температуру) в шинах.
+  engine-diagnostic-obd-sensor: Диагностика двигателя / OBD
+  reads-engine-fault-codes-rpm-engine-hours: 'Читает коды ошибок, обороты, моточасы и другую диагностику через OBD или CAN.'
+  temperature-sensor: Датчик температуры
+  monitors-ambient-or-equipment-temperature-used-f: 'Следит за температурой воздуха или оборудования: рефрижераторы, аккумуляторы и другое.'
+  humidity-sensor: Датчик влажности
+  detects-moisture-humidity-levels-in-cargo-or: Измеряет влажность в грузовом отсеке или помещении.
+  door-hatch-sensor: Датчик двери или люка
+  monitors-open-close-status-of-doors-hatches: 'Следит, открыты или закрыты двери, люки и отсеки.'
+  vibration-shock-sensor: Датчик вибрации и ударов
+  measures-vibration-or-shock-events-suitable-for: 'Измеряет вибрацию и удары; подходит для грузов, контейнеров и оборудования.'
+  battery-voltage-sensor: Датчик напряжения аккумулятора
+  monitors-battery-or-electrical-system-voltage-to: 'Следит за напряжением, чтобы заметить разряд или проблемы с зарядкой.'
+  geofence-entry-exit-event-sensor: Датчик входа и выхода из геозоны
+  triggers-when-asset-enters-exits-defined-geograp: Срабатывает при въезде в заданную зону и выезде из неё.
+  idle-time-sensor: Датчик простоя
+  tracks-engine-on-with-vehicle-stationary-used: Отмечает работу двигателя на стоянке; помогает сократить простой и расход.
+  driver-behavior-sensor: Датчик стиля вождения
+  aggregates-data-speed-braking-cornering-to-score: 'Оценивает вождение по скорости, торможению и поворотам.'
+  device-has-not-reported-a-provider-heartbeat: Устройство ещё ни разу не выходило на связь.
+  device-record-exists-but-has-not-yet: 'Запись есть, но устройство ещё не включено или не назначено.'
+  device-is-online-and-actively-communicating-with: Устройство в сети и передаёт данные.
+  device-is-currently-connected-and-transmitting-l: Устройство подключено и передаёт данные в реальном времени.
+  device-stopped-reporting-recently-and-may-reconn: Устройство недавно перестало передавать данные и может подключиться само.
+  device-is-powered-off-or-has-not: Устройство выключено или вовремя не передало данные.
+  device-has-not-reported-telemetry-for-more: Устройство не передавало данные больше суток.
+  sleeping: Спящий режим
+  device-in-low-power-mode-awaiting-wake: Устройство в режиме экономии и ждёт пробуждения или времени отправки.
+  device-is-powered-and-connected-but-not: 'Устройство включено и подключено, но не движется и не передаёт новых данных.'
+  device-is-undergoing-repair-firmware-update-or: 'Устройство в ремонте, обновляется или обслуживается.'
+  device-is-partially-functional-intermittent-conn: 'Устройство работает частично: связь прерывается или данные неполные.'
+  device-reported-fault-hardware-issue-or-repeated: 'Устройство сообщило о сбое, неисправности или ошибках связи.'
+  device-lost-connection-to-network-or-telematic: Устройство потеряло связь с сетью или шлюзом.
+  decommissioned: Списано
+  device-permanently-retired-or-removed-from-activ: Устройство навсегда выведено из работы.
+  device-manually-disabled-by-user-or-admin: Устройство отключено пользователем или администратором; данные не принимаются.
+  pending-activation: Ожидает активации
+  device-provisioned-but-not-yet-verified-or: 'Устройство заведено, но ещё не проверено и не связано с телематикой.'
+  provisioning: Настраивается
+  device-configuration-or-initialization-is-in-pro: Устройство настраивается или запускается.
+  sensor-is-online-and-transmitting-readings-as: Датчик в сети и передаёт показания.
+  sensor-exists-but-is-not-currently-operational: 'Датчик заведён, но сейчас не работает.'
+  sensor-is-connected-and-sending-live-data: Датчик подключён и передаёт данные через своё устройство.
+  sensor-has-stopped-sending-data-or-is: Датчик перестал передавать данные или недоступен.
+  calibrating: Калибровка
+  sensor-undergoing-calibration-or-self-test-to: Датчик калибруется или проверяет себя.
+  faulty: Неисправен
+  sensor-hardware-failure-or-inconsistent-readings: Датчик сломан или даёт противоречивые показания.
+  sensor-partially-functional-data-irregularities: 'Датчик работает частично: сбои в данных или нестабильная связь.'
+  sensor-temporarily-disabled-for-maintenance-clea: 'Датчик временно отключён для обслуживания, чистки или калибровки.'
+  critical-failure-or-unrecoverable-error-reported: Датчик или шлюз сообщил о критической ошибке.
+  sensor-communication-link-lost-with-device-or: Датчик потерял связь с устройством или шлюзом.
+  sensor-manually-disabled-no-data-being-collected: Датчик отключён вручную; данные не собираются.
+  sensor-permanently-retired-replaced-or-removed-f: 'Датчик навсегда выведен из работы, заменён или снят.'
+  metric-system: Метрическая система
+  internationally-adopted-system-based-on-meters-l: 'Метры, литры и килограммы; используется в большинстве стран.'
+  imperial-system: Имперская система
+  traditional-british-system-using-miles-gallons-a: 'Мили, галлоны и фунты; широко используется в США.'
+  liters-l: Литры (л)
+  metric-unit-for-measuring-liquid-fuel-standard: Метрическая единица объёма топлива; принята почти во всём мире.
+  gallons-us-gal: Галлоны (США)
+  us-customary-gallon-equal-to-3-785: 'Американский галлон, 3.785 литра; используется в США.'
+  gallons-imperial-gal: Галлоны (имперские)
+  uk-imperial-gallon-equal-to-4-546: 'Британский галлон, 4.546 литра; раньше использовался в Великобритании и ряде стран.'
+  petrol-gasoline: Бензин
+  traditional-internal-combustion-engine-fuel-wide: Обычное топливо для двигателей внутреннего сгорания.
+  diesel: Дизель
+  fuel-for-compression-ignition-engines-offering-h: 'Топливо для дизельных двигателей, экономичнее и с большей тягой.'
+  electric: Электричество
+  battery-powered-vehicles-producing-zero-tailpipe: Машины на аккумуляторе без выхлопа.
+  combines-petrol-diesel-engine-with-an-electric: 'Бензиновый или дизельный двигатель вместе с электромотором, расход ниже.'
+  liquefied-petroleum-gas-lpg: Сжиженный газ (LPG)
+  alternative-fuel-derived-from-propane-or-butane: 'Пропан или бутан, выбросы ниже.'
+  compressed-natural-gas-cng: Сжатый природный газ (CNG)
+  fuel-stored-at-high-pressure-cleaner-than: 'Топливо под высоким давлением, чище бензина и дизеля.'
+  commercial: Коммерческое
+  used-for-business-operations-such-as-deliveries: 'Для работы компании: доставка, услуги и другое.'
+  personal: Личное
+  used-by-an-individual-for-private-non: 'Для личных поездок, не для бизнеса.'
+  mixed: Смешанное
+  used-for-both-business-and-personal-purposes: 'И для работы, и для личных поездок.'
+  rental: Прокат
+  provided-for-short-or-long-term-rental: Сдаётся другим в аренду на короткий или долгий срок.
+  part-of-a-company-managed-group-of: Входит в автопарк компании.
+  vehicles-actively-in-use-for-company-operations: 'Машины, которые сейчас работают на компанию.'
+  standby: Резерв
+  assets-kept-on-standby-for-future-or: Держится в запасе на будущее или на крайний случай.
+  under-maintenance: На обслуживании
+  vehicles-currently-undergoing-repair-inspection: 'Машины в ремонте, на осмотре или обслуживании.'
+  retired-assets-no-longer-part-of-active: Списано и больше не используется.
+  in-transit: В пути
+  assets-currently-being-transported-between-locat: Перевозится с места на место.
+  on-loan: Одолжено
+  assets-temporarily-loaned-to-another-department: Временно передано другому отделу или клиенту.
+  company-owned: Собственность компании
+  vehicles-fully-owned-and-managed-by-the: Машины полностью принадлежат компании.
+  leased: В лизинге
+  vehicles-leased-from-a-third-party-vendor: Машины в лизинге по договору.
+  rented: В аренде
+  short-term-rental-assets-used-for-temporary: Краткосрочная аренда для временного расширения парка или проекта.
+  financed: В кредите
+  vehicles-purchased-through-financing-or-loan-agr: Машины куплены в кредит или по договору финансирования.
+  vendor-supplied: От подрядчика
+  assets-provided-and-maintained-by-external-vendo: Предоставляют и обслуживают внешние подрядчики.
+  customer-owned: Собственность клиента
+  assets-owned-by-a-customer-but-operated: 'Принадлежит клиенту, но учитывается в системе.'
+  sedan: Седан
+  standard-passenger-car-body-with-a-fixed: Обычная легковая машина с багажником.
+  sport-utility-vehicle-designed-for-passenger-and: Внедорожник для пассажиров и груза.
+  pickup-truck: Пикап
+  truck-with-an-open-cargo-area-and: Машина с открытым кузовом и закрытой кабиной.
+  multi-purpose-vehicle-for-transporting-passenger: Универсальная машина для пассажиров или груза.
+  enclosed-cargo-truck-for-logistics-or-delivery: Закрытый грузовик для логистики и доставки.
+  truck-with-a-flat-open-platform-for: Грузовик с открытой платформой для негабарита.
+  unpowered-vehicle-towed-for-freight-transport: Прицеп без двигателя для перевозки груза.
+  bus: Автобус
+  passenger-transport-vehicle-with-multiple-seatin: Пассажирская машина с несколькими рядами сидений.
+  temperature-controlled-truck-for-transporting-pe: Грузовик с холодильником для скоропортящихся грузов.
+  vehicle-designed-for-transporting-liquids-such-a: 'Машина для перевозки жидкостей, например топлива или воды.'
+  tipper-truck: Самосвал
+  truck-equipped-with-a-hydraulic-bed-for: Грузовик с опрокидываемым кузовом для сыпучих грузов.
+  car-carrier: Автовоз
+  trailer-or-truck-configured-for-vehicle-transpor: Прицеп или грузовик для перевозки машин.
+  mini-van: Минивэн
+  compact-van-suitable-for-urban-transport-or: Компактный фургон для города или лёгкого груза.
+  panel-van: Цельнометаллический фургон
+  enclosed-van-used-for-deliveries-or-small: Закрытый фургон для доставки и небольшой логистики.
+  chassis-cab: Шасси с кабиной
+  truck-base-with-customizable-rear-body-configura: 'Основа грузовика, на которую ставят разные кузова.'
+  electric-bus: Электробус
+  battery-powered-bus-used-for-sustainable-public: Автобус на аккумуляторе.
+  two-wheeled-asset-for-rapid-lightweight-transpor: Двухколёсный транспорт для быстрой доставки лёгких грузов.
+  manual: Вручную
+  vehicles-requiring-manual-gear-shifting-by-the: 'Машины, где водитель переключает передачи сам.'
+  automatic: Автоматически
+  vehicles-equipped-with-fully-automatic-transmiss: Машины с автоматической коробкой передач.
+  semi-automatic: Полуавтомат
+  combines-manual-control-with-automatic-clutch-op: 'Передачи переключаются вручную, сцепление автоматическое.'
+  cvt-continuously-variable-transmission: Вариатор (CVT)
+  uses-a-belt-and-pulley-system-for: Ремень и шкивы плавно меняют передаточное число.
+  dual-clutch: С двойным сцеплением
+  high-performance-transmission-with-two-clutches: Коробка с двумя сцеплениями для быстрого переключения.
+  electric-drive: Электропривод
+  single-speed-transmission-system-used-in-electri: Одноступенчатая трансмиссия электромобилей.
+  hours: Часы
+  unit-of-time-measurement-commonly-used-worldwide: Обычная единица времени.
+  car-licence-b: Права на легковую (B)
+  standard-passenger-car-licence: Обычные права на легковую машину.
+  light-truck-licence-c: Права на лёгкий грузовик (C)
+  licence-for-rigid-trucks-up-to-8: Права на грузовики до 8 тонн полной массы.
+  medium-rigid-mr: Средний грузовик (MR)
+  two-axle-rigid-vehicle-up-to-8: Двухосный грузовик до 8 тонн.
+  heavy-rigid-hr: Тяжёлый грузовик (HR)
+  three-or-more-axle-rigid-vehicle: Грузовик с тремя и более осями.
+  heavy-combination-hc: Тяжёлый автопоезд (HC)
+  prime-mover-semi-trailer-combination: Тягач с полуприцепом.
+  multi-combination-mc: Многозвенный автопоезд (MC)
+  b-double-road-train-or-multi-trailer: Автопоезд с двумя и более прицепами.
+  motorcycle-licence-a: Права на мотоцикл (A)
+  motorcycle-or-scooter-delivery-licence: Права для доставки на мотоцикле или скутере.
+  forklift-licence: Права на погрузчик
+  certified-forklift-operator: Аттестованный оператор погрузчика.
+  dangerous-goods-dg: Опасные грузы (DG)
+  certified-to-transport-dangerous-goods-under-adg: Допущен к перевозке опасных грузов по кодексам ADG/IMDG.
+  hazmat-us-dot: Опасные грузы (US DOT)
+  us-dot-hazardous-materials-endorsement: Допуск US DOT к опасным грузам.
+  adr-hazmat-eu: Опасные грузы ADR (ЕС)
+  european-adr-dangerous-goods-driver-certificate: Европейское свидетельство водителя ADR.
+  refrigerated-transport: Перевозки с холодильником
+  trained-in-cold-chain-and-temperature-controlled: Обучен перевозкам с температурным режимом.
+  oversize-overweight: Негабарит / перевес
+  certified-for-oversize-or-overweight-load-operat: Допущен к негабаритным и тяжёлым грузам.
+  passenger-transport-2: Перевозка людей
+  authorised-to-carry-fare-paying-passengers: Допущен к платной перевозке пассажиров.
+  first-aid: Первая помощь
+  current-first-aid-certificate: Действующее свидетельство о первой помощи.
+  defensive-driving: Безопасное вождение
+  advanced-defensive-driving-qualification: Прошёл курс безопасного вождения.
+  hand-truck-trolley: Ручная тележка
+  proficient-with-hand-truck-and-trolley-equipment: Умеет работать с ручной тележкой.
+  tail-lift-operation: Работа с гидробортом
+  trained-to-operate-hydraulic-tail-lift: Обучен работе с гидробортом.
+  crane-hiab: Кран / КМУ
+  certified-to-operate-truck-mounted-crane-hiab: Допущен к работе с краном-манипулятором.
+  pallet-jack: Гидравлическая тележка
+  manual-or-electric-pallet-jack-operation: Работа с ручной или электрической тележкой для паллет.
+  pump-out-tanker: Цистерна / перекачка
+  trained-in-tanker-loading-unloading-and-pump: Обучен загрузке и разгрузке цистерн и работе с насосом.
+  livestock-handling: Перевозка животных
+  experienced-with-live-animal-transport-and-handl: Имеет опыт перевозки живых животных.
+  fragile-white-goods: Хрупкое / бытовая техника
+  trained-in-handling-fragile-or-high-value: Обучен работе с хрупкими и дорогими грузами.
+  pharmaceutical-medical: Лекарства / медицина
+  experienced-with-pharmaceutical-and-medical-supp: Знает требования к перевозке лекарств и медицинских грузов.
+  cash-in-transit: Инкассация
+  cleared-and-trained-for-cash-in-transit: Проверен и обучен перевозке денег.
+  contactless-unattended-delivery: Доставка без контакта
+  proficient-in-unattended-or-safe-drop-delivery: 'Умеет доставлять без получателя, оставляя груз в безопасном месте.'
+  customer-facing: Работа с клиентами
+  experienced-in-direct-customer-interaction-and-s: Имеет опыт общения с клиентами.
+  multilingual: Знает языки
+  fluent-in-more-than-one-language: Говорит больше чем на одном языке.
+  digital-app-proficient: Уверенно пользуется приложениями
+  comfortable-using-mobile-apps-and-digital-pod: Умеет работать с приложениями и электронным подтверждением доставки.
+  tail-lift: Гидроборт
+  hydraulic-tail-lift-for-loading-unloading-withou: Гидроборт для погрузки и разгрузки без рампы.
+  truck-mounted-crane-for-self-loading: Кран на машине для самостоятельной погрузки.
+  pallet-racking: Стеллажи для паллет
+  internal-pallet-racking-system: Стеллажи для паллет внутри кузова.
+  roller-bed-conveyor-floor: Роликовый пол
+  motorised-roller-floor-for-easy-cargo-movement: Пол с роликами и приводом для перемещения груза.
+  curtainsider: Шторный
+  curtain-sided-trailer-for-easy-side-loading: Прицеп со шторами для боковой погрузки.
+  flatbed-step-deck: Открытая платформа
+  open-flatbed-or-step-deck-for-oversized: Открытая или ступенчатая платформа для негабарита.
+  refrigerated-reefer: С холодильником
+  active-refrigeration-unit-for-cold-chain-cargo: Холодильная установка для грузов с температурным режимом.
+  chilled-2-8-c: Охлаждённый (2–8 °C)
+  maintains-chilled-temperature-range-2-8-c: Держит температуру 2–8 °C.
+  frozen-18-c: Замороженный (< −18 °C)
+  maintains-frozen-temperature-below-18-c: Держит температуру ниже −18 °C.
+  ambient-insulated: С теплоизоляцией
+  insulated-body-without-active-cooling: Кузов с теплоизоляцией без охлаждения.
+  heated-warm: С подогревом
+  heated-cargo-space-for-temperature-sensitive-goo: Кузов с подогревом для грузов в холодную погоду.
+  dangerous-goods-approved: Допуск к опасным грузам
+  vehicle-certified-and-placarded-for-dangerous-go: Машина допущена к перевозке опасных грузов и имеет знаки.
+  adr-certified-eu: Допуск ADR (ЕС)
+  european-adr-dangerous-goods-vehicle-certificati: Европейский допуск машины ADR к опасным грузам.
+  oversize-permit: Разрешение на негабарит
+  holds-current-oversize-overweight-load-permit: Действующее разрешение на негабарит или перевес.
+  food-grade: Для продуктов
+  cargo-area-meets-food-safety-hygiene-standards: Кузов отвечает санитарным требованиям для продуктов.
+  pharmaceutical-grade: Для лекарств
+  meets-gdp-pharmaceutical-transport-standards: Отвечает требованиям GDP к перевозке лекарств.
+  cash-in-transit-secure: Для инкассации
+  armoured-or-security-fitted-for-cash-in: Бронированная или защищённая машина для денег.
+  gps-live-tracking: GPS / отслеживание
+  fitted-with-live-gps-tracking-device: Установлен GPS-трекер.
+  temperature-logger: Регистратор температуры
+  continuous-temperature-data-logging: Постоянная запись температуры.
+  dash-camera: Видеорегистратор
+  forward-facing-dash-camera-installed: Установлена камера с видом вперёд.
+  eld-tachograph: ELD / тахограф
+  electronic-logging-device-or-digital-tachograph: Установлен электронный журнал или цифровой тахограф.
+  gross-cargo-weight-in-kilograms: Вес груза брутто в килограммах.
+  weight-lb: Вес (фунты)
+  gross-cargo-weight-in-pounds: Вес груза брутто в фунтах.
+  volume-m: Объём (м³)
+  total-cargo-volume-in-cubic-metres: Общий объём груза в кубометрах.
+  volume-ft: Объём (фут³)
+  total-cargo-volume-in-cubic-feet: Общий объём груза в кубических футах.
+  pallets: Паллеты
+  number-of-standard-eur-au-pallets: Количество стандартных паллет EUR/AU.
+  parcels-packages: Посылки / упаковки
+  count-of-individual-parcels-or-packages: Количество отдельных посылок или упаковок.
+  cartons-cases: Коробки / ящики
+  count-of-cartons-or-cases: Количество коробок или ящиков.
+  linear-metres-ldm: Погрузочные метры (LDM)
+  loading-metres-floor-space-occupied-by-cargo: 'Длина пола, которую занимает груз.'
+  floor-area-m: Площадь пола (м²)
+  cargo-floor-area-in-square-metres: Площадь пола под груз в квадратных метрах.
+  seats-passengers: Места / пассажиры
+  passenger-seat-capacity-for-passenger-transport: Количество мест для пассажиров.
+  motorbike-scooter: Мотоцикл / скутер
+  up-to-20-kg-0-05-m: 'До 20 кг, 0.05 м³, 5 посылок.'
+  small-car-hatchback: Небольшая легковая / хэтчбек
+  up-to-150-kg-0-3-m: 'До 150 кг, 0.3 м³, 20 посылок.'
+  cargo-van-small: Грузовой фургон (малый)
+  up-to-800-kg-5-m-100: 'До 800 кг, 5 м³, 100 посылок.'
+  cargo-van-large: Грузовой фургон (большой)
+  up-to-1-500-kg-10-m: 'До 1,500 кг, 10 м³, 200 посылок.'
+  light-truck-3-5t: Лёгкий грузовик (3.5 т)
+  up-to-3-500-kg-20-m: 'До 3,500 кг, 20 м³, 6 паллет.'
+  medium-truck-7-5t: Средний грузовик (7.5 т)
+  up-to-7-500-kg-40-m: 'До 7,500 кг, 40 м³, 14 паллет.'
+  heavy-truck-13-5t: Тяжёлый грузовик (13.5 т)
+  up-to-13-500-kg-60-m: 'До 13,500 кг, 60 м³, 22 паллеты.'
+  semi-trailer-26t: Полуприцеп (26 т)
+  up-to-26-000-kg-90-m: 'До 26,000 кг, 90 м³, 33 паллеты.'
+  b-double-42-5t: Автопоезд B-Double (42.5 т)
+  up-to-42-500-kg-150-m: 'До 42,500 кг, 150 м³, 54 паллеты.'
+  refrigerated-van: Фургон-рефрижератор
+  up-to-1-200-kg-8-m: 'До 1,200 кг, 8 м³, с холодильником.'
+  refrigerated-truck-10t: Рефрижератор (10 т)
+  up-to-10-000-kg-50-m: 'До 10,000 кг, 50 м³, с холодильником.'
+  must-be-served-first-sla-breach-imminent: 'Обслужить первым: срок вот-вот нарушится или доставка срочная.'
+  high-priority-order-serve-before-standard-orders: 'Высокий приоритет: обслужить раньше обычных.'
+  standard: Обычный
+  normal-priority-default-for-all-orders: Обычный приоритет — по умолчанию для всех заказов.
+  low-priority-order-serve-after-higher-priority: 'Низкий приоритет: обслужить после более важных.'
+  flexible: Гибкий
+  no-strict-time-requirement-fill-remaining-capaci: Точного времени нет; заполнить оставшееся место.
+  early-morning-06-00-09-00: 'Раннее утро (06:00–09:00)'
+  pre-business-hours-delivery-window: Доставка до начала рабочего дня.
+  morning-08-00-12-00: 'Утро (08:00–12:00)'
+  standard-morning-delivery-window: Обычная утренняя доставка.
+  midday-11-00-14-00: 'Полдень (11:00–14:00)'
+  lunchtime-delivery-window: Доставка в обед.
+  afternoon-12-00-17-00: 'День (12:00–17:00)'
+  standard-afternoon-delivery-window: Обычная дневная доставка.
+  business-hours-09-00-17-00: 'Рабочее время (09:00–17:00)'
+  full-business-hours-window: Весь рабочий день.
+  evening-17-00-21-00: 'Вечер (17:00–21:00)'
+  after-hours-residential-delivery: Доставка на дом после работы.
+  night-21-00-06-00: 'Ночь (21:00–06:00)'
+  overnight-or-graveyard-shift-delivery: Ночная доставка.
+  am-only-before-12-00: 'Только до обеда (до 12:00)'
+  must-be-delivered-before-noon: Доставить до полудня.
+  pm-only-after-12-00: 'Только после обеда (после 12:00)'
+  must-be-delivered-after-noon: Доставить после полудня.
+  anytime: В любое время
+  no-time-restriction-deliver-any-time: Без ограничений по времени.
+  minimize-total-distance: Меньше общее расстояние
+  produce-routes-with-the-shortest-total-travel: Маршруты с наименьшим общим расстоянием.
+  minimize-total-duration: Меньше общее время
+  produce-routes-with-the-shortest-total-travel-2: Маршруты с наименьшим временем в пути.
+  minimize-vehicles-used: Меньше машин
+  use-as-few-vehicles-as-possible-while: Выполнить все заказы как можно меньшим числом машин.
+  balance-workload: Равная нагрузка
+  distribute-stops-evenly-across-all-available-dri: Распределить остановки поровну между водителями.
+  maximize-on-time-delivery: Больше доставок в срок
+  prioritise-serving-stops-within-their-time-windo: В первую очередь успеть к назначенному времени.
+  minimize-overtime: Меньше переработок
+  keep-driver-working-hours-within-contracted-limi: Рабочее время водителей в пределах договора.
+  minimize-fuel-emissions: Меньше топлива и выбросов
+  optimize-for-lowest-fuel-consumption-and-co: Наименьший расход топлива и выбросы CO₂.
+  respect-time-windows: Соблюдать время доставки
+  enforce-delivery-pickup-time-windows-as-hard: Время погрузки и доставки обязательно к соблюдению.
+  respect-vehicle-capacity: Соблюдать вместимость машины
+  do-not-exceed-vehicle-weight-volume-or: 'Не превышать вес, объём и количество мест машины.'
+  respect-driver-skills: Учитывать навыки водителя
+  only-assign-orders-to-drivers-vehicles-with: Назначать заказы только водителям и машинам с нужными навыками.
+  respect-max-tasks-per-route: Соблюдать максимум остановок
+  do-not-exceed-the-maximum-number-of: Не превышать максимум остановок на машину.
+  respect-max-travel-time: Соблюдать максимум времени в пути
+  do-not-exceed-the-maximum-driving-time: Не превышать максимум времени в пути на машину или водителя.
+  respect-max-distance: Соблюдать максимум расстояния
+  do-not-exceed-the-maximum-distance-per: Не превышать максимум расстояния на машину или водителя.
+  allow-unassigned-orders: Разрешить заказы без назначения
+  permit-orders-to-remain-unassigned-if-no: 'Оставить заказ без назначения, если подходящей машины нет.'
+  pickup-before-delivery: Погрузка раньше доставки
+  enforce-pickup-before-dropoff-sequencing-for-p: Погрузка всегда идёт раньше выгрузки.
+  return-to-depot: Возвращаться на базу
+  require-vehicles-to-return-to-their-start: После последней остановки машина возвращается на базу.
+  avoid-highways: Избегать магистралей
+  route-via-non-highway-roads-where-possible: По возможности ехать не по магистралям.
+  avoid-tolls: Избегать платных дорог
+  route-to-avoid-toll-roads-where-possible: По возможности объезжать платные дороги.
+  avoid-ferries: Избегать паромов
+  route-to-avoid-ferry-crossings-where-possible: По возможности не пользоваться паромами.
+  quick-drop-parcel-left-at-door: Быстрая доставка — посылка у двери.
+  standard-residential-drop-off: Обычная доставка на дом.
+  standard-commercial-delivery: Обычная доставка в компанию.
+  delivery-with-signature-pod: Доставка с подписью или подтверждением.
+  delivery-with-unloading-assistance: Доставка с помощью при разгрузке.
+  larger-delivery-or-installation: Крупная доставка или установка.
+  complex-delivery-or-site-inspection: Сложная доставка или осмотр места.
+  full-hour-on-site-service: Час работы на месте.
+  extended-on-site-service-or-installation: Длительная работа или установка на месте.
+  order-reference-id: Номер / ID заказа
+  notes-instructions: Заметки / указания
+  priority: Приоритет
+  pickup-contact-name: 'Погрузка: контактное лицо'
+  pickup-address: Адрес погрузки
+  pickup-window-start: 'Погрузка: не раньше'
+  pickup-window-end: 'Погрузка: не позже'
+  pickup-service-time-min: 'Погрузка: время на месте (мин)'
+  dropoff-contact-name: 'Выгрузка: контактное лицо'
+  dropoff-address: Адрес выгрузки
+  delivery-window-start: 'Доставка: не раньше'
+  delivery-window-end: 'Доставка: не позже'
+  delivery-service-time-min: 'Доставка: время на месте (мин)'
+  required-skills-comma-separated: Нужные навыки (через запятую)
+  imported: Импортирован
+  reviewed: Проверен
+  ignored: Не учитывается
+  choose-the-vehicle-for-this-purchase-confirming: 'Выберите машину для этой покупки. После подтверждения она заменит текущую, и по настройкам интеграции может создаться отчёт о топливе.'
+  choose-the-order-or-trip-for-this: Выберите заказ или рейс для этой покупки. После подтверждения он заменит текущий. Машина и статус проверки не изменятся.
+  run-the-integration-s-matching-rules-again: 'Применить правила сопоставления ещё раз, чтобы найти недостающее. Существующие связи с машиной и заказом останутся. Статус «Проверено» или «Не учитывается» сменится на «Сопоставлено» или «Без сопоставления». Если включено в настройках, может создаться отчёт о топливе.'
+  exclude-this-purchase-from-automatic-matching-wh: 'Исключить покупку из автоматического сопоставления, но оставить в журнале. Связи и отчёты о топливе останутся. Позже её можно обработать снова.'
+  confirm-that-you-have-checked-this-purchase: 'Подтвердите, что проверили покупку. Изменится только статус проверки: машина, заказ и отчёт о топливе останутся прежними.'
+  saved-leave-empty-to-keep-it: 'Сохранено · оставьте пустым, чтобы не менять'
+  the-lookup-failed: Не удалось найти адрес.
+  round-km-h: '{round} км/ч'
+  round-days: 'Дней: {round}'
+  minutes-min: '{minutes} мин'
+  extra-distance: Лишнее расстояние
+  extra-time: Лишнее время
+  late-stops: Остановки с опозданием
+  any-time: В любое время
+  our-own-fleet: Свой автопарк
+  offer-to-drivers-nearby: Предложить водителям рядом
+  within-tolocalestring2-m: 'В пределах {toLocaleString2} м'
+  dispatch-at: Отправить в
+  delivery: Доставка
+  skills: Навыки
+  any-driver: Любой водитель
+  vehicle-types: Типы машин
+  metadata: Метаданные
+  as-the-order: Как у заказа
+  name-customer: 'Клиент: {name}'
+  the-driver: Водитель
+  nobody-is-told-none-of-it-concerns: 'Никого не уведомляем: водителя это не касается.'
+  total-min: '{total} мин'
+  today-time: 'Сегодня {time}'
+  yesterday-time: 'Вчера {time}'
+  tomorrow-time: 'Завтра {time}'
+  floor-min-ago: '{floor} мин назад'
+  stops-join-and-at: 'Остановки {join} и {at}'
+  minutesline-late: 'Опоздание: {minutesLine}'
+  minutesline-to-spare: 'Запас: {minutesLine}'
+  stop-will-be-minutesline-late: '{stop}: опоздание {minutesLine}'
+  on-board: В машине
+  no-stop-chosen: Остановка не выбрана
+  label-still-to-come: '{label}: ещё впереди.'
+  proof-of-delivery-is-still-to-come: Подтверждения доставки ещё нет.
+  order-id: ID заказа
+  tracking-number: Трек-номер
+  created: Создан
+  dispatched: Отправлен
+  started: Начат
+  deliver-between: Доставить в период
+  deliver-after: Доставить после
+  deliver-before: Доставить до
+  round-km: '{round} км'
+  finished: Завершён
+  took: Заняло
+  on-time: По графику
+  stops-done: Пройдено остановок
+  dispatched-not-started: 'Отправлен, не начат'
+  at-first-stop: На первой остановке
+  live-clock: 'На связи, {clock}'
+  to-go: Осталось
+  driving-left: Осталось ехать
+  late: Опаздывают
+  tight: Впритык
+  lowest: Самый низкий
+  normal: Норма
+  urgent: Срочно
+  active-active: 'Активных: {active}'
+  stale-stale-gps: 'Устаревший GPS: {stale}'
+  stale-gps: GPS устарел
+  stop-get: 'Остановка {get}'
+  get-entities: 'Грузов: {get}'
+  a-stop: Остановка
+  humanizestatus-priority: 'Приоритет: {humanizeStatus}'
+  no-tolowercase: 'Нет: {toLowerCase}'
+  device-value: 'Устройство: {value}'
+  devices-labels: 'Устройства: {labels}'

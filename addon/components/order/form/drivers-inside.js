@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { restartableTask, timeout } from 'ember-concurrency';
 import { pointOf } from '../../../utils/map-in-view';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const TYPING_MS = 400;
 const MOST = 100;
@@ -14,10 +15,10 @@ export default class OrderFormDriversInsideComponent extends Component {
 
     get line() {
         if (!pointOf(this.args.point)) {
-            return 'Set the pickup first';
+            return translate('fleetops-js.set-the-pickup-first', 'Set the pickup first');
         }
         if (!this.drivers) {
-            return this.count.isRunning ? 'Counting…' : 'Not known';
+            return this.count.isRunning ? 'Counting…' : translate('fleetops-js.not-known', 'Not known');
         }
         const free = this.drivers.filter((driver) => driver.online && !driver.current_job_id && !driver.current_job_uuid).length;
         const others = this.drivers.length - free;

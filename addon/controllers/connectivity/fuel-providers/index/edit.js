@@ -2,6 +2,7 @@ import Controller from '@ember/controller';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** What the settings sheet changes on a connection; Cancel puts these back. */
 export const FUEL_INTEGRATION_EDITABLE = ['name', 'environment', 'credentials', 'sync_settings'];
@@ -19,7 +20,7 @@ export default class ConnectivityFuelProvidersIndexEditController extends Contro
             this.snapshot = null;
             yield this.hostRouter.refresh();
             yield this.hostRouter.transitionTo('console.fleet-ops.connectivity.fuel-providers.details', connection);
-            this.notifications.success('Fuel integration settings saved.');
+            this.notifications.success(translate('fleetops-js.fuel-integration-settings-saved', 'Fuel integration settings saved.'));
         } catch (error) {
             this.notifications.serverError(error);
         }

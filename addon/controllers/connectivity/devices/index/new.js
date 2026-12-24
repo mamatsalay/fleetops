@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityDevicesIndexNewController extends Controller {
     @service deviceActions;
@@ -21,7 +22,7 @@ export default class ConnectivityDevicesIndexNewController extends Controller {
 
             yield this.hostRouter.refresh();
             yield this.hostRouter.transitionTo('console.fleet-ops.connectivity.devices.index.details', device);
-            this.notifications.success('Device created successfully.');
+            this.notifications.success(translate('fleetops-js.device-created-successfully', 'Device created successfully.'));
             this.resetForm();
         } catch (err) {
             this.notifications.serverError(err);

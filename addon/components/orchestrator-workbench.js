@@ -10,6 +10,7 @@ import { format as formatDate, addDays, parseISO } from 'date-fns';
 import { colorForId, waypointIconHtml } from '../utils/route-colors';
 import { addressBeside } from '../utils/marker-card-content';
 import { rescheduleOrders } from '../utils/reschedule-orders';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Canvas (Map-Canvas+): the steps of the Orchestrator window, in order, and
@@ -717,7 +718,7 @@ export default class OrchestratorWorkbenchComponent extends Component {
         return {
             id: 'legacy',
             mode: 'allocate',
-            label: 'Allocate',
+            label: translate('fleetops-js.allocate', 'Allocate'),
             engine: null,
             allocationStrategy: 'route_aware',
             orderStatuses: ['created'],
@@ -1366,7 +1367,7 @@ export default class OrchestratorWorkbenchComponent extends Component {
 
     formatDistance(metres) {
         if (!metres) return '';
-        return metres >= 1000 ? `${(metres / 1000).toFixed(1)} km` : `${metres} m`;
+        return metres >= 1000 ? translate('fleetops-js.tofixed-km', '{toFixed} km', { toFixed: (metres / 1000).toFixed(1) }) : `${metres} m`;
     }
 
     /* The classic layout's markers: see Map::PlainCards. */

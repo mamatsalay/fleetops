@@ -1,6 +1,7 @@
 import Service, { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class DriverSchedulingService extends Service {
     @service store;
@@ -37,7 +38,7 @@ export default class DriverSchedulingService extends Service {
                 ...data,
             });
             yield schedule.save();
-            this.notifications.success('Schedule created successfully');
+            this.notifications.success(translate('fleetops-js.schedule-created-successfully', 'Schedule created successfully'));
             return schedule;
         } catch (error) {
             this.notifications.serverError(error);
@@ -52,7 +53,7 @@ export default class DriverSchedulingService extends Service {
         try {
             const item = this.store.createRecord('schedule-item', data);
             yield item.save();
-            this.notifications.success('Schedule item created successfully');
+            this.notifications.success(translate('fleetops-js.schedule-item-created-successfully', 'Schedule item created successfully'));
             return item;
         } catch (error) {
             this.notifications.serverError(error);
@@ -67,7 +68,7 @@ export default class DriverSchedulingService extends Service {
         try {
             item.setProperties(data);
             yield item.save();
-            this.notifications.success('Schedule item updated successfully');
+            this.notifications.success(translate('fleetops-js.schedule-item-updated-successfully', 'Schedule item updated successfully'));
             return item;
         } catch (error) {
             this.notifications.serverError(error);
@@ -81,7 +82,7 @@ export default class DriverSchedulingService extends Service {
     @task *deleteScheduleItem(item) {
         try {
             yield item.destroyRecord();
-            this.notifications.success('Schedule item deleted successfully');
+            this.notifications.success(translate('fleetops-js.schedule-item-deleted-successfully', 'Schedule item deleted successfully'));
         } catch (error) {
             this.notifications.serverError(error);
             throw error;
@@ -131,7 +132,7 @@ export default class DriverSchedulingService extends Service {
         try {
             const availability = this.store.createRecord('schedule-availability', data);
             yield availability.save();
-            this.notifications.success('Availability set successfully');
+            this.notifications.success(translate('fleetops-js.availability-set-successfully', 'Availability set successfully'));
             return availability;
         } catch (error) {
             this.notifications.serverError(error);

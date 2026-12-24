@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import buildDeviceTableColumns from '../../../utils/device-table-columns';
 import fleetOpsOptions from '../../../utils/fleet-ops-options';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class ConnectivityDevicesIndexController extends Controller {
     @service deviceActions;
@@ -92,7 +93,7 @@ export default class ConnectivityDevicesIndexController extends Controller {
     @tracked bulkActions = [
         {
             id: 'bulk-delete',
-            label: 'Delete selected...',
+            label: translate('fleetops-js.delete-selected', 'Delete selected...'),
             class: 'text-red-500',
             fn: this.deviceActions.bulkDelete,
             permission: 'fleet-ops delete device',

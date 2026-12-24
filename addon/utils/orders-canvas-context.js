@@ -1,3 +1,4 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
 /**
  * Canvas shell context (crumbs, chips, backdrop request) for the orders pages.
  */
@@ -63,10 +64,10 @@ export function ordersChips(orders) {
     const list = toArray(orders);
     const active = list.filter(isActiveOrder).length;
     const stale = list.filter(isLocationStale).length;
-    const chips = [{ label: `${active} active`, tone: 'info' }];
+    const chips = [{ label: translate('fleetops-js.active-active', '{active} active', { active }), tone: 'info' }];
 
     if (stale > 0) {
-        chips.push({ label: `${stale} stale GPS`, tone: 'warn' });
+        chips.push({ label: translate('fleetops-js.stale-stale-gps', '{stale} stale GPS', { stale }), tone: 'warn' });
     }
 
     return chips;
@@ -134,7 +135,7 @@ export function orderDetailsChips(order) {
     }
 
     if (isLocationStale(order)) {
-        chips.push({ label: 'Stale GPS', tone: 'warn' });
+        chips.push({ label: translate('fleetops-js.stale-gps', 'Stale GPS'), tone: 'warn' });
     }
 
     return chips;

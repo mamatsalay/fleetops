@@ -1,5 +1,6 @@
 import { inject as service } from '@ember/service';
 import ResourceActionService from '@fleetbase/ember-core/services/resource-action';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class DeviceEventActionsService extends ResourceActionService {
     @service fetch;
@@ -42,7 +43,7 @@ export default class DeviceEventActionsService extends ResourceActionService {
 
     async markProcessed(deviceEvent) {
         const response = await this.fetch.post(`device-events/${deviceEvent.id}/mark-processed`);
-        this.notifications.success(response?.message ?? 'Event marked processed.');
+        this.notifications.success(response?.message ?? translate('fleetops-js.event-marked-processed', 'Event marked processed.'));
 
         return response;
     }

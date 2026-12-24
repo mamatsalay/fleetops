@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import missingCustomFields from '../../../utils/missing-custom-fields';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * F1 · The order type's own fields.
@@ -14,12 +15,12 @@ export default class OrderFormCanvasCustomComponent extends Component {
 
     get title() {
         const [group, ...others] = this.groups;
-        return others.length ? 'Custom fields' : (group?.name ?? 'Custom fields');
+        return others.length ? translate('fleetops-js.custom-fields', 'Custom fields') : (group?.name ?? translate('fleetops-js.custom-fields', 'Custom fields'));
     }
 
     get needs() {
         const count = missingCustomFields(this.args.manager).length;
-        return count ? `${count} required` : null;
+        return count ? translate('fleetops-js.count-required', '{count} required', { count }) : null;
     }
 
     get line() {

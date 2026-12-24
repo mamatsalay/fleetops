@@ -1,4 +1,5 @@
 import Component from '@glimmer/component';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class TelematicDetailsComponent extends Component {
     get webhookUrl() {
@@ -24,14 +25,14 @@ export default class TelematicDetailsComponent extends Component {
         if (result === 'success') {
             return {
                 status: 'success',
-                label: 'Verified',
+                label: translate('fleetops-js.verified', 'Verified'),
             };
         }
 
         if (result === 'failed') {
             return {
                 status: 'danger',
-                label: 'Failed',
+                label: translate('fleetops-js.failed', 'Failed'),
             };
         }
 
@@ -42,7 +43,7 @@ export default class TelematicDetailsComponent extends Component {
         if (this.args.resource?.status === 'synchronizing') {
             return {
                 status: 'info',
-                label: 'Syncing',
+                label: translate('fleetops-js.syncing', 'Syncing'),
             };
         }
 
@@ -51,14 +52,14 @@ export default class TelematicDetailsComponent extends Component {
         if (result === 'success') {
             return {
                 status: 'success',
-                label: 'Synced',
+                label: translate('fleetops-js.synced', 'Synced'),
             };
         }
 
         if (result === 'failed') {
             return {
                 status: 'danger',
-                label: 'Failed',
+                label: translate('fleetops-js.failed', 'Failed'),
             };
         }
 
@@ -66,12 +67,12 @@ export default class TelematicDetailsComponent extends Component {
     }
 
     get connectionTestValue() {
-        return this.lastTestStatus?.label ?? 'Not tested';
+        return this.lastTestStatus?.label ?? translate('fleetops-js.not-tested', 'Not tested');
     }
 
     get deviceSyncValue() {
         if (this.args.resource?.status === 'synchronizing') {
-            return 'Syncing provider devices';
+            return translate('fleetops-js.syncing-provider-devices', 'Syncing provider devices');
         }
 
         if (this.args.resource?.meta?.last_sync_result === 'success') {
@@ -82,7 +83,7 @@ export default class TelematicDetailsComponent extends Component {
             return 'Failed';
         }
 
-        return 'Not synced';
+        return translate('fleetops-js.not-synced', 'Not synced');
     }
 
     get deviceSyncDetail() {
@@ -131,9 +132,9 @@ export default class TelematicDetailsComponent extends Component {
         return [
             {
                 icon: 'plug',
-                label: 'Connection test',
+                label: translate('fleetops-js.connection-test', 'Connection test'),
                 value: this.connectionTestValue,
-                help: 'Provider credentials',
+                help: translate('fleetops-js.provider-credentials', 'Provider credentials'),
                 detailLabel: 'Last test',
                 detail: resource?.meta?.last_connection_test,
                 detailIsDate: true,
@@ -144,9 +145,9 @@ export default class TelematicDetailsComponent extends Component {
             },
             {
                 icon: 'satellite-dish',
-                label: 'Device sync',
+                label: translate('fleetops-js.device-sync', 'Device sync'),
                 value: this.deviceSyncValue,
-                help: 'Provider device discovery',
+                help: translate('fleetops-js.provider-device-discovery', 'Provider device discovery'),
                 detailLabel: this.args.resource?.status === 'synchronizing' ? 'Started' : 'Last sync',
                 detail: this.deviceSyncDetail,
                 detailIsDate: true,
@@ -157,9 +158,9 @@ export default class TelematicDetailsComponent extends Component {
             },
             {
                 icon: 'microchip',
-                label: 'Devices synced',
+                label: translate('fleetops-js.devices-synced', 'Devices synced'),
                 value: resource?.meta?.last_sync_total ?? 0,
-                help: 'Devices from provider',
+                help: translate('fleetops-js.devices-from-provider', 'Devices from provider'),
                 detailLabel: 'Sync job',
                 detail: resource?.meta?.last_sync_job_id,
                 detailIsDate: false,
@@ -178,7 +179,7 @@ export default class TelematicDetailsComponent extends Component {
         if (resource?.meta?.last_error) {
             items.push({
                 icon: 'triangle-exclamation',
-                title: 'Connection issue',
+                title: translate('fleetops-js.connection-issue', 'Connection issue'),
                 description: this.userFacingIssueMessage(resource.meta.last_error, 'Connection test failed. Review the provider credentials and try again.'),
                 status: 'warning',
             });
@@ -187,7 +188,7 @@ export default class TelematicDetailsComponent extends Component {
         if (resource?.meta?.last_sync_error) {
             items.push({
                 icon: 'circle-exclamation',
-                title: 'Sync issue',
+                title: translate('fleetops-js.sync-issue', 'Sync issue'),
                 description: this.userFacingIssueMessage(resource.meta.last_sync_error, 'Device sync failed. Review the provider connection and server logs, then try again.'),
                 status: 'warning',
             });
@@ -196,8 +197,10 @@ export default class TelematicDetailsComponent extends Component {
         if (resource?.meta?.unattached_devices_count > 0) {
             items.push({
                 icon: 'truck',
-                title: 'Devices need vehicles',
-                description: `${resource.meta.unattached_devices_count} synced devices are waiting to be attached.`,
+                title: translate('fleetops-js.devices-need-vehicles', 'Devices need vehicles'),
+                description: translate('fleetops-js.unattacheddevicescount-synced-devices-are-waitin', '{unattacheddevicescount} synced devices are waiting to be attached.', {
+                    unattacheddevicescount: resource.meta.unattached_devices_count,
+                }),
                 status: 'warning',
             });
         }
@@ -223,14 +226,14 @@ export default class TelematicDetailsComponent extends Component {
         const resource = this.args.resource;
 
         return [
-            { label: 'Model', value: resource?.model },
-            { label: 'Serial Number', value: resource?.serial_number },
-            { label: 'Firmware Version', value: resource?.firmware_version },
+            { label: translate('fleetops-js.model', 'Model'), value: resource?.model },
+            { label: translate('fleetops-js.serial-number-2', 'Serial Number'), value: resource?.serial_number },
+            { label: translate('fleetops-js.firmware-version', 'Firmware Version'), value: resource?.firmware_version },
             { label: 'IMEI', value: resource?.imei },
             { label: 'ICCID', value: resource?.iccid },
             { label: 'IMSI', value: resource?.imsi },
             { label: 'MSISDN', value: resource?.msisdn },
-            { label: 'Signal Strength', value: resource?.signal_strength },
+            { label: translate('fleetops-js.signal-strength', 'Signal Strength'), value: resource?.signal_strength },
         ];
     }
 }

@@ -1,6 +1,7 @@
 import Component from '@glimmer/component';
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const ACCENT_CLASS = {
     blue: 'feature-accent-blue',
@@ -55,7 +56,7 @@ export default class HomeGettingStartedGuidanceComponent extends Component {
             return 'Done';
         }
 
-        return this.isActiveStep(step) ? 'Next' : 'Not started';
+        return this.isActiveStep(step) ? 'Next' : translate('fleetops-js.not-started', 'Not started');
     }
 
     @action

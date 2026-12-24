@@ -2,6 +2,7 @@ import ResourceActionService from '@fleetbase/ember-core/services/resource-actio
 import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { PANEL_DEFAULTS, closePanelsThen, registeredPanelTabs } from '../utils/context-panel';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceScheduleActionsService extends ResourceActionService {
     @service fetch;
@@ -90,7 +91,7 @@ export default class MaintenanceScheduleActionsService extends ResourceActionSer
         try {
             await this.fetch.post(`maintenance-schedules/${schedule.id}/pause`);
             schedule.set('status', 'paused');
-            this.notifications.success('Schedule paused successfully.');
+            this.notifications.success(translate('fleetops-js.schedule-paused-successfully', 'Schedule paused successfully.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -103,7 +104,7 @@ export default class MaintenanceScheduleActionsService extends ResourceActionSer
         try {
             await this.fetch.post(`maintenance-schedules/${schedule.id}/resume`);
             schedule.set('status', 'active');
-            this.notifications.success('Schedule resumed successfully.');
+            this.notifications.success(translate('fleetops-js.schedule-resumed-successfully', 'Schedule resumed successfully.'));
         } catch (error) {
             this.notifications.serverError(error);
         }
@@ -134,14 +135,24 @@ export default class MaintenanceScheduleActionsService extends ResourceActionSer
                 permission: 'fleet-ops update maintenance-schedule',
                 fn: () => (onEdit ? onEdit(schedule) : closePanelsThen(this.resourceContextPanel, () => this.panel.edit(schedule))),
             },
-            { icon: 'play', helpText: 'Trigger Work Order Now', permission: 'fleet-ops update maintenance-schedule', fn: () => this.triggerNow(schedule) },
+            {
+                icon: 'play',
+                helpText: translate('fleetops-js.trigger-work-order-now', 'Trigger Work Order Now'),
+                permission: 'fleet-ops update maintenance-schedule',
+                fn: () => this.triggerNow(schedule),
+            },
             {
                 icon: 'ellipsis-h',
                 iconPrefix: 'fas',
                 renderInPlace: true,
                 items: [
-                    { text: 'Download .ics', icon: 'download', iconPrefix: 'far', fn: () => this.downloadIcal(schedule) },
-                    { text: 'Add to Google Calendar', icon: 'calendar-plus', iconPrefix: 'fab', fn: () => this.addToGoogleCalendar(schedule) },
+                    { text: translate('fleetops-js.download-ics', 'Download .ics'), icon: 'download', iconPrefix: 'far', fn: () => this.downloadIcal(schedule) },
+                    {
+                        text: translate('fleetops-js.add-to-google-calendar', 'Add to Google Calendar'),
+                        icon: 'calendar-plus',
+                        iconPrefix: 'fab',
+                        fn: () => this.addToGoogleCalendar(schedule),
+                    },
                 ],
             },
             { icon: 'trash', type: 'danger', permission: 'fleet-ops delete maintenance-schedule', fn: () => this.delete(schedule, { onConfirm: onDeleted }) },

@@ -6,6 +6,7 @@ import Point from '@fleetbase/fleetops-data/utils/geojson/point';
 import addressAt, { ADDRESS_KEYS } from '../../../utils/address-at';
 import { pointOf } from '../../../utils/map-in-view';
 import { kmBetween } from '../../../utils/route-plan';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PIN = 'new-order-new-place';
 const PIN_COLOR = '#2563eb';
@@ -45,9 +46,14 @@ export default class OrderFormCreatePlaceComponent extends Component {
 
     get line() {
         if (this.isLooking) {
-            return 'Looking up the address…';
+            return translate('fleetops-js.looking-up-the-address', 'Looking up the address…');
         }
-        return this.movedLine ?? (this.hasPin ? 'Drag the pin to the right door. The address follows.' : 'Search the address, or click the map to put the pin.');
+        return (
+            this.movedLine ??
+            (this.hasPin
+                ? translate('fleetops-js.drag-the-pin-to-the-right-door', 'Drag the pin to the right door. The address follows.')
+                : translate('fleetops-js.search-the-address-or-click-the-map', 'Search the address, or click the map to put the pin.'))
+        );
     }
 
     onMapClick = ({ latlng } = {}) => {
@@ -63,7 +69,7 @@ export default class OrderFormCreatePlaceComponent extends Component {
             return;
         }
         this.mapManager.addMarker(PIN, at.lat, at.lng, {
-            ...this.mapManager.pinOptions({ waypointLabel: '+', waypointColor: PIN_COLOR, isOn: true, title: 'The new place' }),
+            ...this.mapManager.pinOptions({ waypointLabel: '+', waypointColor: PIN_COLOR, isOn: true, title: translate('fleetops-js.the-new-place', 'The new place') }),
             zIndexOffset: 3000,
             draggable: true,
             onDragEnd: (to) => this.moveTo(to),
@@ -107,7 +113,10 @@ export default class OrderFormCreatePlaceComponent extends Component {
         this.address = place.street1 ?? '';
         const metres = from ? Math.round(kmBetween([from.lat, from.lng], [to.lat, to.lng]) * 1000) : null;
         const looked = found.street1 || found.address ? 'The address was looked up again.' : 'No address was found there, so the one here is kept.';
-        this.movedLine = metres === null ? null : `Pin moved ${metres.toLocaleString()} m. ${looked}`;
+        this.movedLine =
+            metres === null
+                ? null
+                : translate('fleetops-js.pin-moved-tolocalestring2-m-looked', 'Pin moved {toLocaleString2} m. {looked}', { toLocaleString2: metres.toLocaleString(), looked });
     }
 
     @action coordinatesChanged() {

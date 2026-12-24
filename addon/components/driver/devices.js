@@ -4,6 +4,7 @@ import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import formatWhen from '../../utils/driver-panel-date';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PLATFORM_OS = { ios: 'iOS', android: 'Android' };
 
@@ -48,7 +49,14 @@ export default class DriverDevicesComponent extends Component {
                 .join(' · ');
             return {
                 ...device,
-                heading: device.name || what || (device.platform === 'ios' ? 'iPhone' : device.platform === 'android' ? 'Android phone' : this.intl.t('driver-devices.unknown-device')),
+                heading:
+                    device.name ||
+                    what ||
+                    (device.platform === 'ios'
+                        ? 'iPhone'
+                        : device.platform === 'android'
+                          ? translate('fleetops-js.android-phone', 'Android phone')
+                          : this.intl.t('driver-devices.unknown-device')),
                 line,
                 version: device.app_version ? (device.app_build ? `${device.app_version} (${device.app_build})` : device.app_version) : null,
                 status,

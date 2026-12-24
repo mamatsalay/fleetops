@@ -3,13 +3,39 @@ import { action } from '@ember/object';
 import { inject as service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const severityOptions = [
-    { label: 'Info', value: 'info' },
-    { label: 'Warning', value: 'warning' },
-    { label: 'Error', value: 'error' },
-    { label: 'Critical', value: 'critical' },
-    { label: 'High', value: 'high' },
+    {
+        get label() {
+            return translate('fleetops-js.info', 'Info');
+        },
+        value: 'info',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.warning', 'Warning');
+        },
+        value: 'warning',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.error', 'Error');
+        },
+        value: 'error',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.critical', 'Critical');
+        },
+        value: 'critical',
+    },
+    {
+        get label() {
+            return translate('fleetops-js.high', 'High');
+        },
+        value: 'high',
+    },
 ];
 
 function toRecentList(records) {
@@ -46,7 +72,7 @@ export default class DevicePanelTabsEventsComponent extends Component {
         return [
             {
                 sticky: true,
-                label: 'Event',
+                label: translate('fleetops-js.event', 'Event'),
                 valuePath: 'event_type',
                 cellComponent: 'table/cell/anchor',
                 action: this.deviceEventActions.panel?.view ?? this.deviceEventActions.transition.view,
@@ -54,30 +80,30 @@ export default class DevicePanelTabsEventsComponent extends Component {
                 resizable: true,
             },
             {
-                label: 'Severity',
+                label: translate('fleetops-js.severity', 'Severity'),
                 valuePath: 'severity',
                 cellComponent: 'table/cell/status',
                 filterOptions: severityOptions,
                 resizable: true,
             },
             {
-                label: 'Message',
+                label: translate('fleetops-js.message', 'Message'),
                 valuePath: 'message',
                 resizable: true,
             },
             {
-                label: 'Code',
+                label: translate('fleetops-js.code', 'Code'),
                 valuePath: 'code',
                 resizable: true,
             },
             {
-                label: 'Processed',
+                label: translate('fleetops-js.processed', 'Processed'),
                 valuePath: 'processedAt',
                 sortParam: 'processed_at',
                 resizable: true,
             },
             {
-                label: 'Occurred',
+                label: translate('fleetops-js.occurred', 'Occurred'),
                 valuePath: 'occurredAt',
                 sortParam: 'occurred_at',
                 resizable: true,
@@ -93,12 +119,12 @@ export default class DevicePanelTabsEventsComponent extends Component {
                 width: 60,
                 actions: [
                     {
-                        label: 'View event',
+                        label: translate('fleetops-js.view-event', 'View event'),
                         fn: this.deviceEventActions.panel?.view ?? this.deviceEventActions.transition.view,
                         permission: 'fleet-ops view device-event',
                     },
                     {
-                        label: 'Mark processed',
+                        label: translate('fleetops-js.mark-processed', 'Mark processed'),
                         fn: this.markProcessed,
                         permission: 'fleet-ops update device-event',
                     },

@@ -5,6 +5,7 @@ import { action } from '@ember/object';
 import { task } from 'ember-concurrency';
 import { debug } from '@ember/debug';
 import { carrierMoney } from '../../../../utils/carrier-format';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OperationsOrdersIndexNewController extends Controller {
     @controller('operations.orders.index') index;
@@ -54,7 +55,7 @@ export default class OperationsOrdersIndexNewController extends Controller {
     }
 
     get sheetTitle() {
-        return this.profile?.form?.labels?.new ?? 'New order';
+        return this.profile?.form?.labels?.new ?? translate('fleetops-js.new-order', 'New order');
     }
 
     get actionButtons() {
@@ -120,14 +121,22 @@ export default class OperationsOrdersIndexNewController extends Controller {
             // Order creation completed
             yield this.hostRouter.transitionTo('console.fleet-ops.operations.orders.index.details', createdOrder);
             if (sent?.booking) {
-                this.notifications.success(`Sent to ${sent.booking.carrier_name}.`);
+                this.notifications.success(translate('fleetops-js.sent-to-carriername', 'Sent to {carriername}.', { carriername: sent.booking.carrier_name }));
             } else if (sent?.changed) {
                 const rate = sent.changed.offer?.rates?.[0];
                 this.notifications.warning(
-                    `${sent.choice.carrierName} now asks ${carrierMoney(rate?.amount, rate?.currency)} instead of ${carrierMoney(sent.changed.seen, rate?.currency)}. Nothing was booked: choose a carrier again under Carrier on the order.`
+                    translate(
+                        'fleetops-js.carriername-now-asks-carriermoney-instead-of-car',
+                        '{carrierName} now asks {carrierMoney} instead of {carrierMoney2}. Nothing was booked: choose a carrier again under Carrier on the order.',
+                        { carrierName: sent.choice.carrierName, carrierMoney: carrierMoney(rate?.amount, rate?.currency), carrierMoney2: carrierMoney(sent.changed.seen, rate?.currency) }
+                    )
                 );
             } else if (sent?.failed) {
-                this.notifications.warning(`The order is created, and ${sent.choice.carrierName} could not take it. See Carrier on the order to try again.`);
+                this.notifications.warning(
+                    translate('fleetops-js.the-order-is-created-and-carriername-could', 'The order is created, and {carrierName} could not take it. See Carrier on the order to try again.', {
+                        carrierName: sent.choice.carrierName,
+                    })
+                );
             }
             this.notifications.success(this.intl.t('common.resource-created-success-name', { resource: this.intl.t('resource.order'), resourceName: createdOrder.tracking }));
         } catch (err) {

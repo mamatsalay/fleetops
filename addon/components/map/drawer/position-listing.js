@@ -9,6 +9,7 @@ import { startOfWeek, endOfWeek, format } from 'date-fns';
 import getModelName from '@fleetbase/ember-core/utils/get-model-name';
 import { buildTrackableOption } from '../../../utils/trackable-option';
 import { positionCard } from '../../../utils/marker-card-content';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const L = window.leaflet || window.L;
 
@@ -144,33 +145,33 @@ export default class MapDrawerPositionListingComponent extends Component {
                 onClick: this.onPositionClicked,
             },
             {
-                label: 'Timestamp',
+                label: translate('fleetops-js.timestamp', 'Timestamp'),
                 valuePath: 'timestamp',
                 cellComponent: 'table/cell/anchor',
                 onClick: this.onPositionClicked,
             },
             {
-                label: 'Latitude',
+                label: translate('fleetops-js.latitude', 'Latitude'),
                 valuePath: 'latitude',
                 cellComponent: 'table/cell/anchor',
                 onClick: this.onPositionClicked,
             },
             {
-                label: 'Longitude',
+                label: translate('fleetops-js.longitude', 'Longitude'),
                 valuePath: 'longitude',
                 cellComponent: 'table/cell/anchor',
                 onClick: this.onPositionClicked,
             },
             {
-                label: 'Speed (km/h)',
+                label: translate('fleetops-js.speed-km-h', 'Speed (km/h)'),
                 valuePath: 'speedKmh',
             },
             {
-                label: 'Heading',
+                label: translate('fleetops-js.heading', 'Heading'),
                 valuePath: 'heading',
             },
             {
-                label: 'Altitude (m)',
+                label: translate('fleetops-js.altitude-m', 'Altitude (m)'),
                 valuePath: 'altitude',
             },
         ];
@@ -221,12 +222,12 @@ export default class MapDrawerPositionListingComponent extends Component {
 
     @action startReplay() {
         if (this.positions.length === 0) {
-            this.notifications.warning('No positions to replay');
+            this.notifications.warning(translate('fleetops-js.no-positions-to-replay', 'No positions to replay'));
             return;
         }
 
         if (this.isReplaying && !this.isPaused) {
-            this.notifications.info('Replay is already running');
+            this.notifications.info(translate('fleetops-js.replay-is-already-running', 'Replay is already running'));
             return;
         }
 
@@ -337,12 +338,12 @@ export default class MapDrawerPositionListingComponent extends Component {
      */
     #initializeReplay() {
         if (!this.resource) {
-            this.notifications.warning('No resource provided for replay');
+            this.notifications.warning(translate('fleetops-js.no-resource-provided-for-replay', 'No resource provided for replay'));
             return;
         }
 
         if (this.positions.length === 0) {
-            this.notifications.warning('No positions to replay');
+            this.notifications.warning(translate('fleetops-js.no-positions-to-replay', 'No positions to replay'));
             return;
         }
 
@@ -356,7 +357,7 @@ export default class MapDrawerPositionListingComponent extends Component {
                 if (data.type === 'complete') {
                     // Replay completed
                     this.#resumeViewportReload();
-                    this.notifications.success('Replay completed');
+                    this.notifications.success(translate('fleetops-js.replay-completed', 'Replay completed'));
                 }
             },
         });

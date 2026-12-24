@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { inject as service } from '@ember/service';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** A place's short label: its name, else its street address. */
 function placeLabel(place) {
@@ -55,6 +56,6 @@ export default class OrderKanbanCardComponent extends Component {
         }
 
         const eta = clock(card?.tracker_data?.eta?.completion_at);
-        return eta ? `ETA ${eta}` : 'no ETA';
+        return eta ? translate('fleetops-js.eta-eta', 'ETA {eta}', { eta }) : 'no ETA';
     }
 }

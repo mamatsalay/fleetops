@@ -9,6 +9,7 @@ import isObject from '@fleetbase/ember-core/utils/is-object';
 import humanize from '@fleetbase/ember-core/utils/humanize';
 import { fieldTypeIcon, groupColumns, fieldSpan, nextFieldSpan } from '@fleetbase/ember-ui/utils/custom-field-layout';
 import contextComponentCallback from '@fleetbase/ember-core/utils/context-component-callback';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /**
  * Component class for managing custom fields within an order configuration.
@@ -119,7 +120,7 @@ export default class OrderConfigManagerCustomFieldsComponent extends Component {
      */
     @action createNewCustomField(group) {
         const customField = this.store.createRecord('custom-field', {
-            label: 'Untitled Field',
+            label: translate('fleetops-js.untitled-field', 'Untitled Field'),
             category_uuid: group.id,
             subject_uuid: this.config.id,
             subject_type: 'order-config',

@@ -11,6 +11,7 @@ import {
     getPayloadIntermediateWaypoints,
     getPayloadRouteCoordinates,
 } from '../../utils/order-route-editing';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderRouteEditorComponent extends Component {
     @service store;
@@ -71,7 +72,7 @@ export default class OrderRouteEditorComponent extends Component {
     get returnStop() {
         return {
             label: 'R',
-            title: 'Return',
+            title: translate('fleetops-js.return', 'Return'),
             badgeStyle: this.badgeStyleForColor('#6B7280'),
         };
     }

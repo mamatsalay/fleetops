@@ -4,6 +4,7 @@ import { feedItems, feedTime } from '@fleetbase/ember-ui/components/activity-fee
 import { isArray } from '@ember/array';
 import { action } from '@ember/object';
 import { changeKind } from '../../utils/activity-kinds';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 const PROOF_WINDOW_MS = 15 * 60 * 1000;
 const timeOf = (value) => new Date(value ?? 0).getTime() || 0;
@@ -57,7 +58,7 @@ export default class OrderStoryComponent extends Component {
             if (nearest) {
                 nearest.change.proofs.push(proof);
             } else {
-                loose.push({ status: { code: 'proof' }, title: 'Proof captured', detail: proof.remarks, at: proof.created_at, proofs: [proof] });
+                loose.push({ status: { code: 'proof' }, title: translate('fleetops-js.proof-captured', 'Proof captured'), detail: proof.remarks, at: proof.created_at, proofs: [proof] });
             }
         }
 

@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class WidgetGeofenceViolationsComponent extends Component {
     static widgetId = 'fleet-ops-geofence-violations-widget';
@@ -20,7 +21,7 @@ export default class WidgetGeofenceViolationsComponent extends Component {
         if (!this.data?.by_zone?.data?.length) return null;
         return [
             {
-                label: 'Events',
+                label: translate('fleetops-js.events', 'Events'),
                 data: this.data.by_zone.data,
                 backgroundColor: '#f59e0b',
             },
@@ -49,7 +50,7 @@ export default class WidgetGeofenceViolationsComponent extends Component {
             this.data = yield this.fetch.get('fleet-ops/analytics/geofence-violations', { period: '7d' });
             this.error = null;
         } catch (e) {
-            this.error = e?.message ?? 'Failed to load geofence data';
+            this.error = e?.message ?? translate('fleetops-js.failed-to-load-geofence-data', 'Failed to load geofence data');
         }
     }
 }

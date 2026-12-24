@@ -3,6 +3,7 @@ import { inject as service } from '@ember/service';
 import { buildIdentityStub } from '../../../utils/identity-cell-resource';
 import relationValue from '../../../utils/relation-value';
 import { tracked } from '@glimmer/tracking';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class MaintenanceMaintenancesIndexController extends Controller {
     @service maintenanceActions;
@@ -60,7 +61,7 @@ export default class MaintenanceMaintenancesIndexController extends Controller {
         return [
             {
                 id: 'bulk-delete',
-                label: 'Delete selected...',
+                label: translate('fleetops-js.delete-selected', 'Delete selected...'),
                 class: 'text-red-500',
                 fn: this.maintenanceActions.bulkDelete,
                 permission: 'fleet-ops delete maintenance',

@@ -4,6 +4,7 @@ import { tracked } from '@glimmer/tracking';
 import { task } from 'ember-concurrency';
 import { registerDestructor } from '@ember/destroyable';
 import { action } from '@ember/object';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class TelematicTelemetryStatusComponent extends Component {
     @service fetch;
@@ -58,7 +59,10 @@ export default class TelematicTelemetryStatusComponent extends Component {
                 this.diagnostics = yield this.fetch.get(`telematics/${this.id}/telemetry-diagnostics`);
                 this.error = null;
             } catch {
-                this.error = 'Unable to load telemetry diagnostics. Check that the telemetry migration is installed.';
+                this.error = translate(
+                    'fleetops-js.unable-to-load-telemetry-diagnostics-check-that',
+                    'Unable to load telemetry diagnostics. Check that the telemetry migration is installed.'
+                );
             }
             yield new Promise((resolve) => {
                 this.timer = setTimeout(resolve, 15000);
@@ -72,7 +76,7 @@ export default class TelematicTelemetryStatusComponent extends Component {
             this.webhookUrl = result.url;
             this.error = null;
         } catch {
-            this.error = 'Unable to prepare the webhook URL. Verify the public HTTPS API URL and telemetry migration.';
+            this.error = translate('fleetops-js.unable-to-prepare-the-webhook-url-verify', 'Unable to prepare the webhook URL. Verify the public HTTPS API URL and telemetry migration.');
         }
     }
 
@@ -89,7 +93,7 @@ export default class TelematicTelemetryStatusComponent extends Component {
             await this.fetch.post(`telematics/${this.id}/telemetry-deliveries/${id}/replay`);
             this.diagnostics = await this.fetch.get(`telematics/${this.id}/telemetry-diagnostics`);
         } catch {
-            this.error = 'Unable to queue this delivery for replay.';
+            this.error = translate('fleetops-js.unable-to-queue-this-delivery-for-replay', 'Unable to queue this delivery for replay.');
         }
     }
 }

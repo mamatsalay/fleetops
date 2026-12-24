@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import { isArray } from '@ember/array';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 export default class OrderImportService extends Service {
     @service fetch;
@@ -15,8 +16,8 @@ export default class OrderImportService extends Service {
 
     @action promptImport(order, options = {}) {
         return this.modalsManager.show('modals/order-import', {
-            title: 'Import order(s) with spreadsheets',
-            acceptButtonText: 'Start Upload',
+            title: translate('fleetops-js.import-order-s-with-spreadsheets', 'Import order(s) with spreadsheets'),
+            acceptButtonText: translate('fleetops-js.start-upload', 'Start Upload'),
             acceptButtonScheme: 'magic',
             acceptButtonIcon: 'upload',
             acceptButtonDisabled: true,

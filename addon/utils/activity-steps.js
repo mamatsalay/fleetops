@@ -1,4 +1,5 @@
 import { changeKind } from './activity-kinds';
+import translate from '@fleetbase/ember-ui/utils/translate';
 
 /** Steps shown on the line: the flow's first and last, and those around where the order is. */
 const MOST_ON_LINE = 5;
@@ -50,7 +51,7 @@ export function stepCards(answer) {
                   key: 'attempt',
                   kind: 'attempt',
                   icon: 'triangle-exclamation',
-                  title: 'Could not deliver',
+                  title: translate('fleetops-js.could-not-deliver', 'Could not deliver'),
                   line: 'Records a failed attempt',
                   effects: answer.attempt.effects ?? [],
                   takesProof: false,
@@ -65,7 +66,7 @@ export function stepCards(answer) {
                       key: 'own',
                       kind: 'own',
                       icon: 'pencil',
-                      title: 'Something else',
+                      title: translate('fleetops-js.something-else', 'Something else'),
                       line: 'Your own status and text',
                       effects: [{ icon: 'wave-square', text: `It is written in the activity, and becomes the ${answer.by_stop ? 'stop' : 'order'}’s status.` }],
                       takesProof: false,
@@ -89,21 +90,21 @@ export const codeFrom = (status) =>
  */
 export function missingFrom(card, draft) {
     if (!card) {
-        return 'Choose what happened';
+        return translate('fleetops-js.choose-what-happened', 'Choose what happened');
     }
     if (card.needsProof && !draft.photos && !draft.skipsProof) {
-        return 'A photo is needed first';
+        return translate('fleetops-js.a-photo-is-needed-first', 'A photo is needed first');
     }
     if (card.needsInspection && !draft.skipsInspection) {
-        return 'An inspection is needed first';
+        return translate('fleetops-js.an-inspection-is-needed-first', 'An inspection is needed first');
     }
     if (card.kind === 'attempt' && !draft.reason) {
-        return 'Say what went wrong';
+        return translate('fleetops-js.say-what-went-wrong', 'Say what went wrong');
     }
     if (card.kind === 'own' && !codeFrom(draft.status)) {
-        return 'Give it a status';
+        return translate('fleetops-js.give-it-a-status', 'Give it a status');
     }
-    return draft.isEarlier && !draft.at ? 'Give the time' : null;
+    return draft.isEarlier && !draft.at ? translate('fleetops-js.give-the-time', 'Give the time') : null;
 }
 
 /** What the button says. */
@@ -112,10 +113,10 @@ export function saveLabel(card, draft) {
         return 'Save';
     }
     if (card.kind === 'attempt') {
-        return 'Record the attempt';
+        return translate('fleetops-js.record-the-attempt', 'Record the attempt');
     }
     if (card.kind === 'own') {
-        return 'Add activity';
+        return translate('fleetops-js.add-activity', 'Add activity');
     }
     return `Mark as ${String(card.title)
         .replace(/^order\s+/i, '')
