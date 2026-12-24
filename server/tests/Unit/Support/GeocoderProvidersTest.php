@@ -493,6 +493,19 @@ test('the fallback provider answers with the first provider that finds something
         ->toThrow(RuntimeException::class, 'fallback down');
 });
 
+test('Photon starts from the server address in the environment', function () {
+    $url = function () {
+        $descriptor = (new GeocoderProviderRegistry())->findByKey('photon');
+
+        return GeocoderSettings::providerSettings($descriptor)['url'];
+    };
+
+    expect($url())->toBe('https://photon.komoot.io');
+
+    config(['fleetops.geocoder.photon_url' => 'http://photon:2322']);
+    expect($url())->toBe('http://photon:2322');
+});
+
 test('the choice starts from the environment and is normalized', function () {
     expect(GeocoderSettings::settings())->toBe(['provider' => 'google', 'timeout' => 2, 'google_fallback' => true, 'providers' => [], 'organizations' => ['enabled' => false, 'providers' => []]]);
 

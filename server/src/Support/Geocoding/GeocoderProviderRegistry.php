@@ -154,7 +154,7 @@ class GeocoderProviderRegistry
                 'docs_url'       => 'https://github.com/komoot/photon',
                 'capabilities'   => ['forward' => true, 'reverse' => true, 'nearby' => false],
                 'schema'         => [
-                    ['key' => 'url', 'label' => 'Server URL', 'type' => 'url', 'required' => true, 'default' => 'https://photon.komoot.io'],
+                    ['key' => 'url', 'label' => 'Server URL', 'type' => 'url', 'required' => true, 'default' => config('fleetops.geocoder.photon_url') ?: 'https://photon.komoot.io'],
                     $apiKey,
                     $apiKeyParameter('api_key'),
                 ],

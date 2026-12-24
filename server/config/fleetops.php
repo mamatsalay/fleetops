@@ -87,6 +87,8 @@ return [
     'geocoder' => [
         'provider' => env('GEOCODER_PROVIDER', 'google'),
         'timeout'  => env('GEOCODER_TIMEOUT', 2),
+        // The Photon server used until an administrator saves another one. Empty is the public Komoot server.
+        'photon_url' => env('PHOTON_URL'),
         // Let organization geocoders point at private network addresses (self-hosted installs only).
         'allow_private_hosts' => env('GEOCODER_ALLOW_PRIVATE_HOSTS', false),
     ],
