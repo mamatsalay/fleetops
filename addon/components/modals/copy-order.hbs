@@ -5,8 +5,8 @@
             <input
                 type="search"
                 class="form-input"
-                placeholder="Tracking number, internal ID or an address"
-                aria-label="Find an order"
+                placeholder={{t "fleetops-ui.tracking-number-internal-id-or-an-address"}}
+                aria-label={{t "fleetops-ui.find-an-order"}}
                 autofocus
                 value={{this.query}}
                 {{on "input" this.search}}
@@ -14,14 +14,14 @@
             {{#if @options.customer}}
                 <label class="fleetops-copy-check">
                     <input type="checkbox" class="form-checkbox" checked={{this.onlyCustomer}} {{on "change" this.toggleCustomer}} />
-                    <span>Only {{@options.customer.name}}</span>
+                    <span>{{t "fleetops-ui.only"}} {{@options.customer.name}}</span>
                 </label>
             {{/if}}
         </div>
 
         <div class="fleetops-copy-list {{if this.load.isRunning 'is-loading'}}">
             <table>
-                <thead><tr><th>Order</th><th>Customer</th><th>Route</th><th class="is-number">Stops</th><th>Date</th></tr></thead>
+                <thead><tr><th>{{t "fleetops-ui.order"}}</th><th>{{t "fleetops-ui.customer"}}</th><th>{{t "fleetops-ui.route"}}</th><th class="is-number">{{t "fleetops-ui.stops"}}</th><th>{{t "fleetops-ui.date"}}</th></tr></thead>
                 <tbody>
                     {{#each this.rows key="order.id" as |row|}}
                         <tr class={{if row.isOn "is-on"}} data-test-copy-order-row={{row.order.id}}>
@@ -43,7 +43,7 @@
         </div>
 
         <fieldset class="fleetops-copy-parts">
-            <legend>What to copy</legend>
+            <legend>{{t "fleetops-ui.what-to-copy"}}</legend>
             {{#each this.parts key="key" as |part|}}
                 <label class="fleetops-copy-check" title={{part.hint}}>
                     <input type="checkbox" class="form-checkbox" checked={{part.isOn}} {{on "change" (fn this.togglePart part.key)}} />

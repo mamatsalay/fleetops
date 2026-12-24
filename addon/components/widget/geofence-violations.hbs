@@ -12,11 +12,11 @@
         {{else if this.data}}
             <div class="grid grid-cols-2 gap-1.5 mb-2">
                 <div class="rounded-md border border-border p-1.5 text-center">
-                    <div class="text-[9px] uppercase text-muted leading-none">Today</div>
+                    <div class="text-[9px] uppercase text-muted leading-none">{{t "fleetops-ui.today"}}</div>
                     <div class="text-lg font-bold leading-tight mt-0.5 {{if this.data.violations_today 'text-warn' 'text-muted'}}">{{this.data.violations_today}}</div>
                 </div>
                 <div class="rounded-md border border-border p-1.5 text-center">
-                    <div class="text-[9px] uppercase text-muted leading-none">Last 7d</div>
+                    <div class="text-[9px] uppercase text-muted leading-none">{{t "fleetops-ui.last-7d"}}</div>
                     <div class="text-lg font-bold text-text leading-tight mt-0.5">{{this.data.violations_period}}</div>
                 </div>
             </div>
@@ -25,7 +25,7 @@
                     {{#if this.zoneDatasets}}
                         <Chart @type="bar" @labels={{this.zoneLabels}} @datasets={{this.zoneDatasets}} @options={{this.zoneOptions}} />
                     {{else}}
-                        <div class="flex items-center justify-center h-full text-[10px] text-muted">No zone activity.</div>
+                        <div class="flex items-center justify-center h-full text-[10px] text-muted">{{t "fleetops-ui.no-zone-activity"}}</div>
                     {{/if}}
                 </div>
                 <div class="min-h-0 overflow-auto divide-y divide-border">
@@ -35,7 +35,7 @@
                             <div class="text-[10px] text-muted truncate">{{or dwell.zone_name "Zone"}} &middot; {{dwell.duration_minutes}}m</div>
                         </div>
                     {{else}}
-                        <div class="text-center text-[10px] text-muted py-3">No dwell outliers.</div>
+                        <div class="text-center text-[10px] text-muted py-3">{{t "fleetops-ui.no-dwell-outliers"}}</div>
                     {{/each}}
                 </div>
             </div>

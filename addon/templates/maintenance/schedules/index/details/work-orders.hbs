@@ -1,6 +1,6 @@
 {{! The work orders this schedule has raised, one row each, newest first. }}
 <div class="fleetops-tm-tab schedule-work-orders-tab">
-    <Settings::Section @title="Work orders" @tip="Work orders this schedule opened when it came due." @count={{@model.length}}>
+    <Settings::Section @title={{t "fleetops-ui.work-orders"}} @tip="Work orders this schedule opened when it came due." @count={{@model.length}}>
         {{#if @model.length}}
             <ul class="fleetops-linked-rows">
                 {{#each @model as |workOrder|}}
@@ -12,7 +12,7 @@
                                 <span class="fleetops-tm-muted">
                                     {{workOrder.public_id}}
                                     {{#if workOrder.opened_at}}
-                                        · Opened
+                                        {{t "fleetops-ui.opened-2"}}
                                         {{format-date workOrder.opened_at "dd MMM yyyy"}}
                                     {{/if}}
                                 </span>
@@ -25,8 +25,8 @@
             </ul>
         {{else}}
             <div class="fb-settings-empty">
-                <span class="fb-settings-empty-title">No work orders yet</span>
-                Work orders appear here when this schedule triggers.
+                <span class="fb-settings-empty-title">{{t "fleetops-ui.no-work-orders-yet"}}</span>
+                {{t "fleetops-ui.work-orders-appear-here-when-this-schedule"}}
             </div>
         {{/if}}
     </Settings::Section>

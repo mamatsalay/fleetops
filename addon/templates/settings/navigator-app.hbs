@@ -1,7 +1,7 @@
 <Settings::Page @title={{t "settings.navigator-app.navigator-app-settings"}}>
     {{! NV2/NV3: one page in tabs. Every tab stays rendered, so the settings bar saves and discards the whole page at once; only the current one shows. }}
-    <p class="fb-settings-muted">How the driver app works for {{this.currentUser.companyName}} · fleet-ops update navigator-settings</p>
-    <nav class="fleetops-nv-tabs" aria-label="Navigator app settings" data-test-navigator-settings-tabs>
+    <p class="fb-settings-muted">{{t "fleetops-ui.how-the-driver-app-works-for"}} {{this.currentUser.companyName}} · fleet-ops update navigator-settings</p>
+    <nav class="fleetops-nv-tabs" aria-label={{t "fleetops-ui.navigator-app-settings"}} data-test-navigator-settings-tabs>
         {{#each this.tabs as |tab|}}
             <button
                 type="button"

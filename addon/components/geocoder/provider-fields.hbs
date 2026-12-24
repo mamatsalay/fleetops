@@ -19,7 +19,7 @@
             />
         {{/if}}
         {{#if (and field.secretSet (not @disabled))}}
-            <Button @size="xs" @icon="trash" @text="Remove" @onClick={{fn @onRemoveSecret field.key}} data-settings-edit data-test-geocoder-remove-secret={{field.key}} />
+            <Button @size="xs" @icon="trash" @text={{t "fleetops-ui.remove"}} @onClick={{fn @onRemoveSecret field.key}} data-settings-edit data-test-geocoder-remove-secret={{field.key}} />
         {{/if}}
     </Settings::Row>
 {{/each}}

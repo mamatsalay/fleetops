@@ -2,17 +2,17 @@
     <table class="fleetops-nof-items" data-test-order-items>
         <thead>
             <tr>
-                <th>Item</th>
-                <th class="is-number">Qty</th>
+                <th>{{t "fleetops-ui.item"}}</th>
+                <th class="is-number">{{t "fleetops-ui.qty"}}</th>
                 {{#if this.isWhole}}
-                    <th>Size</th>
-                    <th class="is-number">Each</th>
+                    <th>{{t "fleetops-ui.size"}}</th>
+                    <th class="is-number">{{t "fleetops-ui.each"}}</th>
                     <th class="is-number">{{this.currency}}</th>
                 {{else}}
-                    <th class="is-number">Each</th>
-                    <th>Barcode</th>
+                    <th class="is-number">{{t "fleetops-ui.each"}}</th>
+                    <th>{{t "fleetops-ui.barcode"}}</th>
                 {{/if}}
-                <th><span class="sr-only">More</span></th>
+                <th><span class="sr-only">{{t "fleetops-ui.more"}}</span></th>
             </tr>
         </thead>
         <tbody>
@@ -43,8 +43,8 @@
                                 <div class="next-dd-menu" role="menu">
                                     <div class="px-1">
                                         <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.open row.entity)}}>{{if row.isOpen "Close" "Edit here"}}</button>
-                                        <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.editEntity row.entity)}}>All fields</button>
-                                        <button type="button" class="next-dd-item text-danger" {{on "click" (dropdown-fn dd this.removeEntity row.entity)}}>Remove</button>
+                                        <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.editEntity row.entity)}}>{{t "fleetops-ui.all-fields"}}</button>
+                                        <button type="button" class="next-dd-item text-danger" {{on "click" (dropdown-fn dd this.removeEntity row.entity)}}>{{t "fleetops-ui.remove"}}</button>
                                     </div>
                                 </div>
                             </DropdownButton>
@@ -59,12 +59,12 @@
 {{/if}}
 
 <div class="fleetops-nof-line">
-    <Button @size="sm" @icon="plus" @text="Item" @onClick={{this.addItem}} @permission="fleet-ops create order" data-test-add-item />
+    <Button @size="sm" @icon="plus" @text={{t "fleetops-ui.item"}} @onClick={{this.addItem}} @permission="fleet-ops create order" data-test-add-item />
     {{#if this.templates.length}}
         <DropdownButton
             @size="sm"
             @icon="cube"
-            @text="From a template"
+            @text={{t "fleetops-ui.from-a-template"}}
             @permission="fleet-ops create order"
             @contentClass="fleetops-nof-templates"
             @renderInPlace={{false}}
@@ -90,9 +90,9 @@
         </DropdownButton>
     {{/if}}
     {{#if this.isWhole}}
-        <Button @size="sm" @type="link" @icon="paste" @text="Paste a list" @onClick={{fn this.toggleAdding "paste"}} />
+        <Button @size="sm" @type="link" @icon="paste" @text={{t "fleetops-ui.paste-a-list"}} @onClick={{fn this.toggleAdding "paste"}} />
     {{else}}
-        <Button @size="sm" @type="link" @icon="barcode" @text="Scan" @onClick={{fn this.toggleAdding "scan"}} />
+        <Button @size="sm" @type="link" @icon="barcode" @text={{t "fleetops-ui.scan"}} @onClick={{fn this.toggleAdding "scan"}} />
     {{/if}}
     <RegistryYield @registry="fleet-ops:component:order:form:payload:entity" as |RegistryComponent|>
         <RegistryComponent @order={{@resource}} @controller={{@controller}} />
@@ -101,19 +101,19 @@
 
 {{#if (eq this.adding "scan")}}
     {{! template-lint-disable no-autofocus-attribute }}
-    <input type="text" class="form-input" placeholder="Scan or type a barcode, then Enter" aria-label="Barcode" autofocus {{on "keydown" this.scan}} />
+    <input type="text" class="form-input" placeholder={{t "fleetops-ui.scan-or-type-a-barcode-then-enter"}} aria-label={{t "fleetops-ui.barcode"}} autofocus {{on "keydown" this.scan}} />
 {{else if (eq this.adding "paste")}}
     <textarea
         class="form-input"
         rows="4"
-        placeholder="Chilled crate, 3, 18"
-        aria-label="Items, one per line: name, quantity, weight in kg"
+        placeholder={{t "fleetops-ui.chilled-crate-3-18"}}
+        aria-label={{t "fleetops-ui.items-one-per-line-name-quantity-weight"}}
         value={{this.pasted}}
         {{on "input" this.setPasted}}
     ></textarea>
     <div class="fleetops-nof-line">
         <Button @size="sm" @type="primary" @text={{concat "Add " this.pastedItems.length " items"}} @disabled={{not this.pastedItems.length}} @onClick={{this.addPasted}} />
-        <span class="fleetops-nof-muted">One per line: name, quantity, kg</span>
+        <span class="fleetops-nof-muted">{{t "fleetops-ui.one-per-line-name-quantity-kg"}}</span>
     </div>
 {{/if}}
 
@@ -121,20 +121,20 @@
     {{#let this.opened as |entity|}}
         <div class="fleetops-nof-item-edit" data-test-item-edit>
             <div class="fleetops-nof-grid">
-                <InputGroup @name="Name" @wrapperClass="fleetops-nof-field"><Input @value={{entity.name}} placeholder="What is being moved" class="form-input" aria-label="Name" /></InputGroup>
-                <InputGroup @name="Goes to" @wrapperClass="fleetops-nof-field">
-                    <select class="form-select form-input" aria-label="Goes to" {{on "change" (fn this.setStop entity)}}>
-                        <option value="" selected={{eq this.openedStop ""}}>No stop yet</option>
+                <InputGroup @name={{t "fleetops-ui.name"}} @wrapperClass="fleetops-nof-field"><Input @value={{entity.name}} placeholder={{t "fleetops-ui.what-is-being-moved"}} class="form-input" aria-label={{t "fleetops-ui.name"}} /></InputGroup>
+                <InputGroup @name={{t "fleetops-ui.goes-to"}} @wrapperClass="fleetops-nof-field">
+                    <select class="form-select form-input" aria-label={{t "fleetops-ui.goes-to"}} {{on "change" (fn this.setStop entity)}}>
+                        <option value="" selected={{eq this.openedStop ""}}>{{t "fleetops-ui.no-stop-yet"}}</option>
                         {{#each @stops as |stop|}}
                             {{#if stop.place}}<option value={{stop.index}} selected={{eq stop.index this.openedStop}}>{{stop.label}} · {{stop.name}}</option>{{/if}}
                         {{/each}}
                     </select>
                 </InputGroup>
-                <InputGroup @name="Quantity" @wrapperClass="fleetops-nof-field">
-                    <input type="number" min="1" class="form-input" value={{this.openedQuantity}} placeholder="1" aria-label="Quantity" {{on "change" (fn this.setQuantity entity)}} />
+                <InputGroup @name={{t "fleetops-ui.quantity"}} @wrapperClass="fleetops-nof-field">
+                    <input type="number" min="1" class="form-input" value={{this.openedQuantity}} placeholder="1" aria-label={{t "fleetops-ui.quantity"}} {{on "change" (fn this.setQuantity entity)}} />
                 </InputGroup>
-                <InputGroup @name="Type" @wrapperClass="fleetops-nof-field">
-                    <select class="form-select form-input" aria-label="Type" {{on "change" (fn this.setField entity "type")}}>
+                <InputGroup @name={{t "fleetops-ui.type"}} @wrapperClass="fleetops-nof-field">
+                    <select class="form-select form-input" aria-label={{t "fleetops-ui.type"}} {{on "change" (fn this.setField entity "type")}}>
                         {{#each (get-fleet-ops-options "entityTypes") as |type|}}<option value={{type.value}} selected={{eq type.value entity.type}}>{{type.label}}</option>{{/each}}
                     </select>
                 </InputGroup>
@@ -156,13 +156,13 @@
                         </div>
                     </InputGroup>
                 {{/each}}
-                <InputGroup @name="Weight" @wrapperClass="fleetops-nof-field">
+                <InputGroup @name={{t "fleetops-ui.weight"}} @wrapperClass="fleetops-nof-field">
                     <div class="fleetops-nof-suffixed">
-                        <input type="number" min="0" step="any" class="fleetops-nof-bare" value={{entity.weight}} placeholder="0" aria-label="Weight" {{on "change" (fn this.setField entity "weight")}} />
+                        <input type="number" min="0" step="any" class="fleetops-nof-bare" value={{entity.weight}} placeholder="0" aria-label={{t "fleetops-ui.weight"}} {{on "change" (fn this.setField entity "weight")}} />
                         <span class="fleetops-nof-unit">{{or entity.weight_unit "kg"}}</span>
                     </div>
                 </InputGroup>
-                <InputGroup @name="Value" @wrapperClass="fleetops-nof-field">
+                <InputGroup @name={{t "fleetops-ui.value"}} @wrapperClass="fleetops-nof-field">
                     <MoneyInput
                         class="w-full"
                         @value={{entity.declared_value}}
@@ -170,7 +170,7 @@
                         @canSelectCurrency={{true}}
                         @onChange={{fn this.setField entity "declared_value"}}
                         @onCurrencyChange={{fn (mut entity.currency)}}
-                        aria-label="Value"
+                        aria-label={{t "fleetops-ui.value"}}
                     />
                 </InputGroup>
                 <InputGroup @name="SKU" @wrapperClass="fleetops-nof-field"><Input @value={{entity.sku}} placeholder="SKU-001" class="form-input" aria-label="SKU" /></InputGroup>

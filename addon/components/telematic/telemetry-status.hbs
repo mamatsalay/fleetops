@@ -1,88 +1,88 @@
 {{! Live telemetry for a connection whose provider ingests durably: polling and webhook state, the last sweep, delivery failures. }}
 <div class="contents" {{did-update this.resourceChanged @resource.id @resource.public_id this.provider.key this.supported}}>
     {{#if this.supported}}
-        <Settings::Section @title="Live telemetry" @tip="Refreshed every 15 seconds. Times are UTC." data-test-telemetry-status>
+        <Settings::Section @title={{t "fleetops-ui.live-telemetry"}} @tip="Refreshed every 15 seconds. Times are UTC." data-test-telemetry-status>
             {{#if this.error}}
                 <div class="fleetops-tm-card-note is-danger" role="alert">{{this.error}}</div>
             {{/if}}
             {{#if this.diagnostics}}
                 <dl class="fleetops-tm-kv is-two">
                     <div class="fleetops-tm-kv-item">
-                        <dt>Polling</dt>
+                        <dt>{{t "fleetops-ui.polling"}}</dt>
                         <dd>{{if this.diagnostics.polling_enabled "Enabled" "Disabled"}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Position webhooks</dt>
+                        <dt>{{t "fleetops-ui.position-webhooks"}}</dt>
                         <dd>{{if this.diagnostics.webhooks_enabled "Enabled" "Disabled"}} · {{smart-humanize this.diagnostics.webhook_state}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Last polling sweep</dt>
+                        <dt>{{t "fleetops-ui.last-polling-sweep"}}</dt>
                         <dd>{{n-a (smart-humanize this.diagnostics.last_poll.status)}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Sweep updated</dt>
+                        <dt>{{t "fleetops-ui.sweep-updated"}}</dt>
                         <dd>{{n-a this.diagnostics.last_poll.updated_at}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Units fetched</dt>
+                        <dt>{{t "fleetops-ui.units-fetched"}}</dt>
                         <dd>{{n-a this.diagnostics.last_poll.units}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Pages</dt>
+                        <dt>{{t "fleetops-ui.pages"}}</dt>
                         <dd>{{n-a this.diagnostics.last_poll.pages}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Applied</dt>
+                        <dt>{{t "fleetops-ui.applied"}}</dt>
                         <dd>{{n-a this.diagnostics.last_poll.applied}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Failed</dt>
+                        <dt>{{t "fleetops-ui.failed"}}</dt>
                         <dd class={{if this.diagnostics.last_poll.failed "fleetops-tm-danger"}}>{{n-a this.diagnostics.last_poll.failed}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Last webhook</dt>
+                        <dt>{{t "fleetops-ui.last-webhook"}}</dt>
                         <dd>{{n-a this.diagnostics.last_webhook.received_at}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Oldest pending</dt>
+                        <dt>{{t "fleetops-ui.oldest-pending"}}</dt>
                         <dd>{{n-a this.diagnostics.oldest_pending_at}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Queue delay (s)</dt>
+                        <dt>{{t "fleetops-ui.queue-delay-s"}}</dt>
                         <dd>{{n-a this.diagnostics.last_ingestion.queue_delay_seconds}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Source delay (s)</dt>
+                        <dt>{{t "fleetops-ui.source-delay-s"}}</dt>
                         <dd>{{n-a this.diagnostics.last_ingestion.source_delay_seconds}}</dd>
                     </div>
                 </dl>
                 {{#if this.diagnostics.last_poll.error}}
-                    <div class="fleetops-tm-card-note is-danger"><b>Last polling error:</b> {{this.diagnostics.last_poll.error}}</div>
+                    <div class="fleetops-tm-card-note is-danger"><b>{{t "fleetops-ui.last-polling-error"}}</b> {{this.diagnostics.last_poll.error}}</div>
                 {{/if}}
             {{else}}{{#unless this.error}}
-                    <div class="fleetops-tm-card-note">Loading telemetry diagnostics…</div>
+                    <div class="fleetops-tm-card-note">{{t "fleetops-ui.loading-telemetry-diagnostics"}}</div>
                 {{/unless}}{{/if}}
             {{#if this.supportsSecureWebhooks}}
                 <details class="fleetops-tm-disclosure">
                     <summary>
                         <FaIcon @icon="chevron-right" @size="xs" class="fleetops-tm-disclosure-caret" />
-                        <span>Webhook setup</span>
-                        {{#if this.provisional}}<span class="fleetops-tm-disclosure-meta">Awaiting verification</span>{{/if}}
+                        <span>{{t "fleetops-ui.webhook-setup"}}</span>
+                        {{#if this.provisional}}<span class="fleetops-tm-disclosure-meta">{{t "fleetops-ui.awaiting-verification"}}</span>{{/if}}
                     </summary>
                     <div class="fleetops-tm-disclosure-body is-padded">
                         {{#if this.registrationInstructions}}<p>{{this.registrationInstructions}}</p>{{/if}}
-                        {{#if this.provisional}}<p>Position webhooks are awaiting verification with a real delivery.</p>{{/if}}
+                        {{#if this.provisional}}<p>{{t "fleetops-ui.position-webhooks-are-awaiting-verification-with"}}</p>{{/if}}
                         <div class="fleetops-tm-inline-actions">
-                            <Button @size="xs" @text="Show registration URL" @disabled={{this.configure.isRunning}} @onClick={{this.reveal}} />
+                            <Button @size="xs" @text={{t "fleetops-ui.show-registration-url"}} @disabled={{this.configure.isRunning}} @onClick={{this.reveal}} />
                             {{#if this.webhookUrl}}
-                                <Button @size="xs" @text="Rotate secret" @disabled={{this.configure.isRunning}} @onClick={{this.rotate}} />
+                                <Button @size="xs" @text={{t "fleetops-ui.rotate-secret"}} @disabled={{this.configure.isRunning}} @onClick={{this.rotate}} />
                             {{/if}}
                         </div>
                         {{#if this.webhookUrl}}
                             <ClickToCopy @value={{this.webhookUrl}} class="fleetops-tm-copy">
-                                <Input @value={{this.webhookUrl}} placeholder="https://" class="form-input fleetops-tm-mono" readonly aria-label="Secure telemetry webhook URL" />
+                                <Input @value={{this.webhookUrl}} placeholder="https://" class="form-input fleetops-tm-mono" readonly aria-label={{t "fleetops-ui.secure-telemetry-webhook-url"}} />
                             </ClickToCopy>
-                            <p>This URL contains a secret. Rotating it immediately invalidates the previous URL and requires registration with the provider again.</p>
+                            <p>{{t "fleetops-ui.this-url-contains-a-secret-rotating-it"}}</p>
                         {{/if}}
                     </div>
                 </details>
@@ -91,7 +91,7 @@
                 <details class="fleetops-tm-disclosure is-danger">
                     <summary>
                         <FaIcon @icon="chevron-right" @size="xs" class="fleetops-tm-disclosure-caret" />
-                        <span>Recent delivery failures</span>
+                        <span>{{t "fleetops-ui.recent-delivery-failures"}}</span>
                         <span class="fleetops-tm-disclosure-meta">{{this.diagnostics.recent_failures.length}}</span>
                     </summary>
                     <ul class="fleetops-tm-failures">
@@ -102,7 +102,7 @@
                                     <span>{{delivery.error}}</span>
                                 </span>
                                 {{#if (eq delivery.status "quarantined")}}
-                                    <Button @size="xs" @text="Replay delivery" @onClick={{fn this.replay delivery.uuid}} />
+                                    <Button @size="xs" @text={{t "fleetops-ui.replay-delivery"}} @onClick={{fn this.replay delivery.uuid}} />
                                 {{/if}}
                             </li>
                         {{/each}}

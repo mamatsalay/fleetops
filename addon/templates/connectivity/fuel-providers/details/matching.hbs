@@ -3,44 +3,44 @@
     <div class="fleetops-fi-columns">
         <div class="fleetops-fi-stack">
             <Settings::Section
-                @title="Matching priority"
+                @title={{t "fleetops-ui.matching-priority"}}
                 @tip="Each purchase is matched by the first identifier, top to bottom, that finds a vehicle or order."
                 @bare={{true}}
                 data-test-fuel-matching
             >
                 <:actions>
-                    <Button @icon="pen" @text="Edit rules" @size="xs" @onClick={{fn this.details.openSettings "matching"}} data-test-fuel-edit-matching />
+                    <Button @icon="pen" @text={{t "fleetops-ui.edit-rules"}} @size="xs" @onClick={{fn this.details.openSettings "matching"}} data-test-fuel-edit-matching />
                 </:actions>
                 <:default>
                     <FuelIntegration::MatchingPriority @order={{@model.sync_settings.matching_order}} />
                 </:default>
             </Settings::Section>
-            <Settings::Section @title="After matching">
-                <Settings::Row @label="Create fuel reports" @sub="Each matched purchase becomes a Fuel Report">
+            <Settings::Section @title={{t "fleetops-ui.after-matching"}}>
+                <Settings::Row @label={{t "fleetops-ui.create-fuel-reports"}} @sub="Each matched purchase becomes a Fuel Report">
                     <span class="fb-settings-tag {{if @model.sync_settings.auto_create_fuel_reports 'is-success'}}">{{if @model.sync_settings.auto_create_fuel_reports "On" "Off"}}</span>
                 </Settings::Row>
             </Settings::Section>
         </div>
 
-        <Settings::Section @title="Latest run">
+        <Settings::Section @title={{t "fleetops-ui.latest-run"}}>
             <:actions>
                 {{#if this.details.latestRun}}<span class="fb-settings-tag is-{{this.details.latestRun.tone}}">{{this.details.latestRun.label}}</span>{{/if}}
             </:actions>
             <:default>
                 {{#if this.details.latestRun.received}}
-                    <Settings::Row @label="Read"><span class="fb-settings-value">{{this.details.latestRun.received}}</span></Settings::Row>
-                    <Settings::Row @label="Matched to a vehicle"><span class="fb-settings-value">{{this.details.latestRun.matched}}</span></Settings::Row>
-                    <Settings::Row @label="Fuel reports created"><span class="fb-settings-value">{{this.details.latestRun.fuel_reports_created}}</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.read"}}><span class="fb-settings-value">{{this.details.latestRun.received}}</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.matched-to-a-vehicle"}}><span class="fb-settings-value">{{this.details.latestRun.matched}}</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.fuel-reports-created"}}><span class="fb-settings-value">{{this.details.latestRun.fuel_reports_created}}</span></Settings::Row>
                 {{else if this.details.latestRun}}
                     <div class="fleetops-fi-card-note">{{this.details.latestRun.result}}</div>
                 {{else}}
-                    <div class="fleetops-fi-card-note">No syncs yet.</div>
+                    <div class="fleetops-fi-card-note">{{t "fleetops-ui.no-syncs-yet-2"}}</div>
                 {{/if}}
-                <Settings::Row @label="Needs matching" @sub="In all imported purchases">
+                <Settings::Row @label={{t "fleetops-ui.needs-matching"}} @sub="In all imported purchases">
                     <span class="fb-settings-tag {{if this.details.totals.unmatched 'is-warning'}}">{{n-a this.details.totals.unmatched "0"}}</span>
                 </Settings::Row>
                 <div class="fleetops-fi-card-foot">
-                    <Button @icon="receipt" @text="Review unmatched" @size="xs" @onClick={{this.reviewUnmatchedTransactions}} data-test-fuel-review-unmatched />
+                    <Button @icon="receipt" @text={{t "fleetops-ui.review-unmatched"}} @size="xs" @onClick={{this.reviewUnmatchedTransactions}} data-test-fuel-review-unmatched />
                 </div>
             </:default>
         </Settings::Section>

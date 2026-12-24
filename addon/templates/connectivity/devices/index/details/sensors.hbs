@@ -11,10 +11,10 @@
 
     <section class="fleetops-tm-table-card">
         <header class="fleetops-tm-table-head">
-            <h3 class="fleetops-tm-table-title">Device sensors<Settings::Tip @text="Filter by type, status, and last reading." /></h3>
+            <h3 class="fleetops-tm-table-title">{{t "fleetops-ui.device-sensors-2"}}<Settings::Tip @text={{t "fleetops-ui.filter-by-type-status-and-last-reading"}} /></h3>
             <div class="fleetops-tm-table-actions">
                 <Layout::Resource::TabularActions
-                    @title="Device Sensors"
+                    @title={{t "fleetops-ui.device-sensors"}}
                     @searchQuery={{this.sensors_query}}
                     @onSearch={{perform this.searchTask}}
                     @columns={{this.columns}}
@@ -32,7 +32,7 @@
 
         <Layout::Resource::Tabular
             @resource="sensor"
-            @title="Device Sensors"
+            @title={{t "fleetops-ui.device-sensors"}}
             @data={{@model}}
             @columns={{this.columns}}
             @page={{this.sensors_page}}

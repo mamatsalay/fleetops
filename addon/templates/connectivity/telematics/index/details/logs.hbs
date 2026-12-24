@@ -10,14 +10,14 @@
     </div>
 
     <Settings::Section
-        @title="Saved activity"
+        @title={{t "fleetops-ui.saved-activity"}}
         @tip="Connection tests, device sync outcomes and audit activity. Operational server logs are not shown here."
         @count={{if this.hasLogs this.logs.length}}
     >
         <:actions>
             <button type="button" class="fb-window-tool" {{on "click" this.refresh}}>
                 <FaIcon @icon="refresh" @size="xs" />
-                Refresh
+                {{t "fleetops-ui.refresh"}}
             </button>
         </:actions>
         <:default>
@@ -38,7 +38,7 @@
                                     >{{or log.status "log"}}</span>
                                 </span>
                                 {{#if log.description}}<span class="fleetops-tm-log-desc">{{log.description}}</span>{{/if}}
-                                {{#if log.metadata.job_id}}<span class="fleetops-tm-mono fleetops-tm-muted">Job {{log.metadata.job_id}}</span>{{/if}}
+                                {{#if log.metadata.job_id}}<span class="fleetops-tm-mono fleetops-tm-muted">{{t "fleetops-ui.job"}} {{log.metadata.job_id}}</span>{{/if}}
                             </span>
                             <time class="fleetops-tm-log-when">{{n-a (format-date-fns log.created_at "dd MMM yyyy, HH:mm")}}</time>
                         </li>
@@ -49,8 +49,8 @@
                     <Telematic::TabEmptyState
                         @tone="info"
                         @icon="list"
-                        @title="No saved logs yet"
-                        @message="Run a connection test or sync devices to create persisted log entries for this provider connection."
+                        @title={{t "fleetops-ui.no-saved-logs-yet"}}
+                        @message={{t "fleetops-ui.run-a-connection-test-or-sync-devices"}}
                         @primaryText="Refresh"
                         @primaryIcon="refresh"
                         @primaryAction={{this.refresh}}

@@ -2,7 +2,7 @@
     {{#in-element this.host insertBefore=null}}
         <section
             class="fleetops-map-hud fleetops-od-live {{if @isShort 'is-short'}}"
-            aria-label="Trip"
+            aria-label={{t "fleetops-ui.trip"}}
             data-test-order-live-bar={{this.bar.mode}}
             {{did-update this.onZoomed @isZoomed}}
             ...attributes
@@ -42,9 +42,9 @@
             {{/each}}
 
             {{#if this.isReplaying}}
-                <Button @size="sm" @icon="xmark" @text={{unless @isShort "End replay"}} @onClick={{this.endReplay}} aria-label="End replay" />
+                <Button @size="sm" @icon="xmark" @text={{unless @isShort "End replay"}} @onClick={{this.endReplay}} aria-label={{t "fleetops-ui.end-replay"}} />
             {{else if @isZoomed}}
-                <Button @size="sm" @icon="route" @text="Whole route" @onClick={{this.wholeRoute}} data-test-order-whole-route />
+                <Button @size="sm" @icon="route" @text={{t "fleetops-ui.whole-route"}} @onClick={{this.wholeRoute}} data-test-order-whole-route />
             {{else}}
                 {{#if this.canFollow}}
                     <Button
@@ -57,7 +57,7 @@
                     />
                 {{/if}}
                 {{#if this.isFollowing}}
-                    <Button @size="sm" @icon="route" @text="Whole route" @onClick={{this.wholeRoute}} />
+                    <Button @size="sm" @icon="route" @text={{t "fleetops-ui.whole-route"}} @onClick={{this.wholeRoute}} />
                 {{/if}}
             {{/if}}
         </section>

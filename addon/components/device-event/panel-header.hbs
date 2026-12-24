@@ -3,7 +3,7 @@
         {{#unless @isProcessed}}
             <Button
                 @icon="check"
-                @text="Mark Processed"
+                @text={{t "fleetops-ui.mark-processed"}}
                 @type="primary"
                 @size="xs"
                 @isLoading={{@isMarkingProcessed}}
@@ -20,7 +20,7 @@
                 {{#unless @isProcessed}}
                     <Button
                         @icon="check"
-                        @text="Mark Processed"
+                        @text={{t "fleetops-ui.mark-processed"}}
                         @type="primary"
                         @size="xs"
                         @isLoading={{@isMarkingProcessed}}

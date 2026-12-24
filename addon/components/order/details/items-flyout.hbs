@@ -1,4 +1,4 @@
-<SheetFlyout @title="Items" @width={{452}} @onClose={{@onClose}} class="fleetops-od-flyout" data-test-order-items-flyout>
+<SheetFlyout @title={{t "fleetops-ui.items-2"}} @width={{452}} @onClose={{@onClose}} class="fleetops-od-flyout" data-test-order-items-flyout>
     <:body>
         <section class="fleetops-od-section">
             {{#if this.groups.length}}
@@ -6,12 +6,12 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Item</th>
-                                <th class="is-number">Qty</th>
-                                <th class="is-number">Each</th>
-                                {{#if this.hasValues}}<th class="is-number">Value</th>{{/if}}
-                                {{#if this.hasStates}}<th>State</th>{{/if}}
-                                <th class="is-action"><span class="sr-only">Label</span></th>
+                                <th>{{t "fleetops-ui.item"}}</th>
+                                <th class="is-number">{{t "fleetops-ui.qty"}}</th>
+                                <th class="is-number">{{t "fleetops-ui.each"}}</th>
+                                {{#if this.hasValues}}<th class="is-number">{{t "fleetops-ui.value"}}</th>{{/if}}
+                                {{#if this.hasStates}}<th>{{t "fleetops-ui.state"}}</th>{{/if}}
+                                <th class="is-action"><span class="sr-only">{{t "fleetops-ui.label"}}</span></th>
                             </tr>
                         </thead>
                         {{#each this.groups key="key" as |group|}}
@@ -33,7 +33,7 @@
                                                 type="button"
                                                 class="fleetops-od-icon"
                                                 aria-label="Print the label of {{item.name}}"
-                                                title="Print label"
+                                                title={{t "fleetops-ui.print-label"}}
                                                 data-test-item-label
                                                 {{on "click" (fn this.entityActions.viewLabel item.entity)}}
                                             ><FaIcon @icon="print" @size="sm" /></button>
@@ -45,12 +45,12 @@
                     </table>
                 </div>
             {{else}}
-                <p class="fleetops-od-none">No items on this order.</p>
+                <p class="fleetops-od-none">{{t "fleetops-ui.no-items-on-this-order"}}</p>
             {{/if}}
             <div class="fleetops-od-row">
                 {{#if this.canUpdate}}
                     {{#if this.destinations.length}}
-                        <DropdownButton @text="Item" @icon="plus" @size="sm" @isLoading={{this.add.isRunning}} @permission="fleet-ops update order" as |dd|>
+                        <DropdownButton @text={{t "fleetops-ui.item"}} @icon="plus" @size="sm" @isLoading={{this.add.isRunning}} @permission="fleet-ops update order" as |dd|>
                             <div class="next-dd-menu mt-1">
                                 {{#each this.destinations key="id" as |destination|}}
                                     <div class="px-1">
@@ -60,11 +60,11 @@
                             </div>
                         </DropdownButton>
                     {{else}}
-                        <Button @size="sm" @icon="plus" @text="Item" @isLoading={{this.add.isRunning}} @permission="fleet-ops update order" @onClick={{fn (perform this.add) null}} />
+                        <Button @size="sm" @icon="plus" @text={{t "fleetops-ui.item"}} @isLoading={{this.add.isRunning}} @permission="fleet-ops update order" @onClick={{fn (perform this.add) null}} />
                     {{/if}}
                 {{/if}}
                 {{#if this.hasManyItems}}
-                    <Button @size="sm" @icon="print" @text="All labels" @permission="fleet-ops view entity" @onClick={{this.printEvery}} data-test-every-item-label />
+                    <Button @size="sm" @icon="print" @text={{t "fleetops-ui.all-labels"}} @permission="fleet-ops view entity" @onClick={{this.printEvery}} data-test-every-item-label />
                 {{/if}}
                 {{#if this.groups.length}}
                     <span class="fleetops-od-total" data-test-order-items-total>
@@ -83,9 +83,9 @@
                 </div>
                 <div class="fleetops-od-row">
                     {{#unless @isClosed}}
-                        <Button @size="sm" @icon="pencil" @text="Edit" @permission="fleet-ops update order" @onClick={{this.edit}} />
+                        <Button @size="sm" @icon="pencil" @text={{t "fleetops-ui.edit"}} @permission="fleet-ops update order" @onClick={{this.edit}} />
                     {{/unless}}
-                    <Button @size="sm" @icon="print" @text="Label" @permission="fleet-ops view entity" @onClick={{this.viewLabel}} />
+                    <Button @size="sm" @icon="print" @text={{t "fleetops-ui.label"}} @permission="fleet-ops view entity" @onClick={{this.viewLabel}} />
                 </div>
             </section>
         {{/if}}

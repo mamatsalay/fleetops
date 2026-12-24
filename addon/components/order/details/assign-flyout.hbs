@@ -6,7 +6,7 @@
                 <input type="search" placeholder={{this.kind.placeholder}} aria-label={{this.kind.placeholder}} value={{this.query}} {{on "input" this.search}} />
                 {{#if this.load.isRunning}}<Spinner />{{/if}}
             </label>
-            <div class="fleetops-od-filters" role="group" aria-label="Show">
+            <div class="fleetops-od-filters" role="group" aria-label={{t "fleetops-ui.show"}}>
                 {{#each this.filters key="key" as |filter|}}
                     <button
                         type="button"
@@ -41,7 +41,7 @@
                             {{#if row.problems.length}}
                                 <div class="fleetops-od-misfit">
                                     <FaIcon @icon="triangle-exclamation" @size="sm" aria-hidden="true" />
-                                    <div>{{#each row.problems as |problem|}}<p>{{problem}}</p>{{/each}}<p>You can still assign the order.</p></div>
+                                    <div>{{#each row.problems as |problem|}}<p>{{problem}}</p>{{/each}}<p>{{t "fleetops-ui.you-can-still-assign-the-order"}}</p></div>
                                 </div>
                             {{/if}}
                         </div>
@@ -51,15 +51,15 @@
                 {{#if this.emptyLine}}
                     <p class="fleetops-od-none">{{this.emptyLine}}</p>
                 {{else}}
-                    <div class="fleetops-od-waiting" role="status"><Spinner /> Working out who is close…</div>
+                    <div class="fleetops-od-waiting" role="status"><Spinner /> {{t "fleetops-ui.working-out-who-is-close"}}</div>
                 {{/if}}
             {{/each}}
         </div>
         {{#if this.canOffer}}
             <button type="button" class="fleetops-od-next" data-test-assign-offer {{on "click" @onOffer}}>
                 <FaIcon @icon="tower-broadcast" @size="sm" aria-hidden="true" />
-                <b>Offer to drivers nearby</b>
-                <span>First to accept</span>
+                <b>{{t "fleetops-ui.offer-to-drivers-nearby"}}</b>
+                <span>{{t "fleetops-ui.first-to-accept"}}</span>
                 <FaIcon @icon="chevron-right" @size="xs" aria-hidden="true" />
             </button>
         {{/if}}

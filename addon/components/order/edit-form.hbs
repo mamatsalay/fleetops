@@ -6,7 +6,7 @@
                 <div class="fleetops-oe-banner" role="status" data-test-order-edit-lock>
                     <FaIcon @icon="lock" @size="sm" aria-hidden="true" />
                     <p><b>{{this.banner.title}}</b> {{this.banner.text}}</p>
-                    {{#if this.isOver}}<Button @size="sm" @text="Correct activity" @permission="fleet-ops update order" @onClick={{this.correct}} />{{/if}}
+                    {{#if this.isOver}}<Button @size="sm" @text={{t "fleetops-ui.correct-activity"}} @permission="fleet-ops update order" @onClick={{this.correct}} />{{/if}}
                 </div>
             {{/if}}
 
@@ -23,13 +23,13 @@
                 />
                 {{#if this.isOver}}
                     <section class="fleetops-od-route">
-                        <h3>Route</h3>
+                        <h3>{{t "fleetops-ui.route"}}</h3>
                         {{#each this.rowsWere key="key" as |row|}}
                             <div class="fleetops-od-route-row is-locked">
                                 <span class="fleetops-od-route-grip"><FaIcon @icon="lock" @size="xs" aria-hidden="true" /></span>
                                 <span class="fleetops-od-mark is-{{row.mark}}">{{#if row.completed}}<FaIcon @icon="check" @size="xs" />{{else}}{{row.label}}{{/if}}</span>
                                 <span class="fleetops-od-stop-main"><strong>{{row.name}}</strong><span>{{row.sub}}</span></span>
-                                <span class="fleetops-od-stop-time"><strong>{{row.time}}</strong>{{#if row.completed}}<span class="is-ok">Done</span>{{/if}}</span>
+                                <span class="fleetops-od-stop-time"><strong>{{row.time}}</strong>{{#if row.completed}}<span class="is-ok">{{t "fleetops-ui.done"}}</span>{{/if}}</span>
                             </div>
                         {{/each}}
                     </section>
@@ -52,7 +52,7 @@
                 {{/if}}
                 <Order::Form::CanvasSection
                     @id="items"
-                    @title="Items"
+                    @title={{t "fleetops-ui.items-2"}}
                     @icon="box"
                     @chevron="chevron-right"
                     @value={{this.itemsLine}}
@@ -87,8 +87,8 @@
     {{/if}}
 
     {{#if this.isItemsOpen}}
-        <SheetFlyout @title="Items" @width={{420}} @onClose={{this.closeFlyout}} @bodyClass="fleetops-nof-ui" data-test-items-flyout>
-            <:badge><span class="fleetops-nof-muted">whole order</span></:badge>
+        <SheetFlyout @title={{t "fleetops-ui.items-2"}} @width={{420}} @onClose={{this.closeFlyout}} @bodyClass="fleetops-nof-ui" data-test-items-flyout>
+            <:badge><span class="fleetops-nof-muted">{{t "fleetops-ui.whole-order"}}</span></:badge>
             <:body>
                 <div class="fleetops-nof-part">
                     {{#if this.locked.items}}<p class="fleetops-nof-note">{{this.locked.items}}</p>{{/if}}
@@ -105,14 +105,14 @@
     {{/if}}
 
     {{#if (and this.isListing this.changes.length)}}
-        <section class="fleetops-oe-changes" aria-label="What you changed" data-test-order-edit-changes>
-            <h4>What you changed <button type="button" class="fleetops-nof-link" {{on "click" this.toggleList}}>Hide</button></h4>
+        <section class="fleetops-oe-changes" aria-label={{t "fleetops-ui.what-you-changed"}} data-test-order-edit-changes>
+            <h4>{{t "fleetops-ui.what-you-changed"}} <button type="button" class="fleetops-nof-link" {{on "click" this.toggleList}}>{{t "fleetops-ui.hide"}}</button></h4>
             <ul>
                 {{#each this.changes key="key" as |change|}}
                     <li>
                         <span title={{change.label}}>{{change.label}}</span>
                         <span title={{change.now}}>{{#if change.was}}<s>{{change.was}}</s>{{/if}} <b>{{change.now}}</b></span>
-                        <button type="button" class="fleetops-nof-link" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>Undo</button>
+                        <button type="button" class="fleetops-nof-link" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>{{t "fleetops-ui.undo"}}</button>
                     </li>
                 {{/each}}
             </ul>
@@ -130,19 +130,19 @@
                     data-test-order-edit-count
                 >{{this.changesLine}}</button>
             {{else if this.isOver}}
-                <span class="fleetops-nof-muted"><FaIcon @icon="lock" @size="xs" /> Locked</span>
+                <span class="fleetops-nof-muted"><FaIcon @icon="lock" @size="xs" /> {{t "fleetops-ui.locked"}}</span>
             {{else}}
-                <span class="fleetops-nof-muted">No changes yet</span>
+                <span class="fleetops-nof-muted">{{t "fleetops-ui.no-changes-yet"}}</span>
             {{/if}}
             {{#if this.missing}}<span class="fleetops-nof-warn" title={{this.missing}}>{{this.missing}}</span>{{/if}}
         </div>
-        {{#if this.isOver}}<Button @icon="copy" @text="Duplicate as new" @permission="fleet-ops create order" @onClick={{this.duplicate}} data-test-order-duplicate />{{/if}}
+        {{#if this.isOver}}<Button @icon="copy" @text={{t "fleetops-ui.duplicate-as-new"}} @permission="fleet-ops create order" @onClick={{this.duplicate}} data-test-order-duplicate />{{/if}}
         <Button @text={{if this.changes.length "Discard" "Close"}} @onClick={{this.discard}} data-test-order-edit-discard />
         {{#if (or this.changes.length (not this.isOver))}}
             <Button
                 @type="primary"
                 @icon="check"
-                @text="Save changes"
+                @text={{t "fleetops-ui.save-changes-2"}}
                 @permission="fleet-ops update order"
                 @disabled={{not this.canSave}}
                 @isLoading={{this.save.isRunning}}

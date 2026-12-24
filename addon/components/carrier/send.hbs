@@ -1,6 +1,6 @@
 {{! Beside the order's own sheet when that asks for it (`@beside`); a sheet of its own from the table. }}
 {{#if @beside}}
-    <SheetFlyout @title="Send to a carrier" @width={{420}} @onClose={{this.close}} class="fleetops-od-flyout fleetops-carrier-sheet" data-test-carrier-send>
+    <SheetFlyout @title={{t "fleetops-ui.send-to-a-carrier"}} @width={{420}} @onClose={{this.close}} class="fleetops-od-flyout fleetops-carrier-sheet" data-test-carrier-send>
         <:body>
             <div class="fleetops-carrier-form">
                 {{#if this.leftOutLine}}<p class="fleetops-carriers-foot" data-test-carrier-send-left-out>{{this.leftOutLine}}</p>{{/if}}
@@ -52,12 +52,12 @@
                             as |quotes|
                         >
                             <div class="fleetops-nof-line">
-                                <Button @size="sm" @icon="arrows-rotate" @text="Ask again" @isLoading={{quotes.isLoading}} @onClick={{quotes.reload}} />
+                                <Button @size="sm" @icon="arrows-rotate" @text={{t "fleetops-ui.ask-again"}} @isLoading={{quotes.isLoading}} @onClick={{quotes.reload}} />
                             </div>
                         </Carrier::Quotes>
                     {{/each}}
                 {{else}}
-                    <p class="fleetops-od-none">Nothing here can go to a carrier.</p>
+                    <p class="fleetops-od-none">{{t "fleetops-ui.nothing-here-can-go-to-a-carrier"}}</p>
                 {{/if}}
             </div>
         </:body>
@@ -67,8 +67,8 @@
                     {{! always in view: what the price that is picked comes to }}
                     <dl class="fleetops-nof-breakdown" data-test-carrier-send-breakdown>
                         <div><dt>{{this.selected.offer.carrier_name}} · {{this.selected.rate.service_name}}</dt><dd>{{this.selected.cost}}</dd></div>
-                        <div><dt>Added to the carrier's price</dt><dd>{{this.selected.margin}}</dd></div>
-                        <div class="is-total"><dt>Service Quote</dt><dd>{{this.selected.quote}}</dd></div>
+                        <div><dt>{{t "fleetops-ui.added-to-the-carrier-s-price"}}</dt><dd>{{this.selected.margin}}</dd></div>
+                        <div class="is-total"><dt>{{t "fleetops-ui.service-quote"}}</dt><dd>{{this.selected.quote}}</dd></div>
                     </dl>
                 {{/if}}
                 <span class="fleetops-carriers-foot">{{this.footLine}}</span>
@@ -142,12 +142,12 @@
                             as |quotes|
                         >
                             <div class="fleetops-nof-line">
-                                <Button @size="sm" @icon="arrows-rotate" @text="Ask again" @isLoading={{quotes.isLoading}} @onClick={{quotes.reload}} />
+                                <Button @size="sm" @icon="arrows-rotate" @text={{t "fleetops-ui.ask-again"}} @isLoading={{quotes.isLoading}} @onClick={{quotes.reload}} />
                             </div>
                         </Carrier::Quotes>
                     {{/each}}
                 {{else}}
-                    <p class="fleetops-od-none">Nothing here can go to a carrier.</p>
+                    <p class="fleetops-od-none">{{t "fleetops-ui.nothing-here-can-go-to-a-carrier"}}</p>
                 {{/if}}
             </div>
         </:body>
@@ -157,8 +157,8 @@
                     {{! always in view: what the price that is picked comes to }}
                     <dl class="fleetops-nof-breakdown" data-test-carrier-send-breakdown>
                         <div><dt>{{this.selected.offer.carrier_name}} · {{this.selected.rate.service_name}}</dt><dd>{{this.selected.cost}}</dd></div>
-                        <div><dt>Added to the carrier's price</dt><dd>{{this.selected.margin}}</dd></div>
-                        <div class="is-total"><dt>Service Quote</dt><dd>{{this.selected.quote}}</dd></div>
+                        <div><dt>{{t "fleetops-ui.added-to-the-carrier-s-price"}}</dt><dd>{{this.selected.margin}}</dd></div>
+                        <div class="is-total"><dt>{{t "fleetops-ui.service-quote"}}</dt><dd>{{this.selected.quote}}</dd></div>
                     </dl>
                 {{/if}}
                 <span class="fleetops-carriers-foot">{{this.footLine}}</span>

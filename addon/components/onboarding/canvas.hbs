@@ -6,7 +6,7 @@
                 <div class="fb-onboard-setup">
                     <button type="button" class="fb-onboard-pill" aria-expanded={{if this.setupOpen "true" "false"}} {{on "click" this.toggleSetup}} data-test-onboard-setup>
                         <FaIcon @icon="wand-magic-sparkles" />
-                        <span>Set up, {{this.progress.completed}} of {{this.progress.total}}</span>
+                        <span>{{t "fleetops-ui.set-up"}} {{this.progress.completed}} of {{this.progress.total}}</span>
                         <FaIcon @icon={{if this.setupOpen "chevron-up" "chevron-down"}} />
                     </button>
                     {{#if this.setupOpen}}
@@ -15,7 +15,7 @@
                                 <button type="button" role="listitem" class="fb-onboard-task is-coach" {{on "click" this.openCoach}} data-test-onboard-open-coach>
                                     <span class="fb-onboard-task-mark"><FaIcon @icon="truck-fast" /></span>
                                     <span class="fb-onboard-task-title">{{if (eq this.state.coach "paused") "Carry on with your first delivery" "Send your first delivery"}}</span>
-                                    <small>5 min</small>
+                                    <small>{{t "fleetops-ui.5-min"}}</small>
                                 </button>
                             {{/if}}
                             {{#each this.steps as |step index|}}
@@ -28,7 +28,7 @@
                                 </button>
                             {{/each}}
                             <div class="fb-onboard-popover-foot">
-                                <button type="button" class="fb-onboard-link" {{on "click" this.hideSetup}} data-test-onboard-hide-setup>Hide this list</button>
+                                <button type="button" class="fb-onboard-link" {{on "click" this.hideSetup}} data-test-onboard-hide-setup>{{t "fleetops-ui.hide-this-list"}}</button>
                             </div>
                         </div>
                     {{/if}}
@@ -38,35 +38,35 @@
             {{#if this.showCarryOn}}
                 <div class="fb-onboard-pill">
                     <FaIcon @icon="truck-fast" />
-                    <span>First delivery, {{this.coachNumber}} of 5</span>
-                    <button type="button" class="fb-onboard-pill-action is-primary" {{on "click" this.startCoach}}>Carry on</button>
+                    <span>{{t "fleetops-ui.first-delivery"}} {{this.coachNumber}} {{t "fleetops-ui.of-5"}}</span>
+                    <button type="button" class="fb-onboard-pill-action is-primary" {{on "click" this.startCoach}}>{{t "fleetops-ui.carry-on"}}</button>
                 </div>
             {{/if}}
 
             {{#if this.showSampleBanner}}
                 <div class="fb-onboard-pill is-sample" data-test-onboard-sample>
-                    <span class="fb-onboard-tag">Sample</span>
+                    <span class="fb-onboard-tag">{{t "fleetops-ui.sample"}}</span>
                     <span>{{this.sampleSummary}}</span>
                     {{#if this.sampleData.canChange}}
-                        <button type="button" class="fb-onboard-pill-action" {{on "click" this.confirmRemoveSample}}>Remove</button>
+                        <button type="button" class="fb-onboard-pill-action" {{on "click" this.confirmRemoveSample}}>{{t "fleetops-ui.remove"}}</button>
                     {{/if}}
                 </div>
             {{else if this.removedNote}}
                 <div class="fb-onboard-pill is-ok" role="status">
                     <FaIcon @icon="check" />
-                    <span>Sample data removed</span>
+                    <span>{{t "fleetops-ui.sample-data-removed"}}</span>
                 </div>
             {{/if}}
         </div>
     </div>
 
     {{#if this.showNudge}}
-        <div class="fb-onboard-tip" role="dialog" aria-label="Your first real order is out">
-            <h3>Your first real order is out</h3>
-            <p>Remove the sample now, so the tables show only your work?</p>
+        <div class="fb-onboard-tip" role="dialog" aria-label={{t "fleetops-ui.your-first-real-order-is-out"}}>
+            <h3>{{t "fleetops-ui.your-first-real-order-is-out"}}</h3>
+            <p>{{t "fleetops-ui.remove-the-sample-now-so-the-tables"}}</p>
             <div class="fb-onboard-actions">
-                <button type="button" class="fb-onboard-button" {{on "click" this.keepSample}}>Keep it</button>
-                <button type="button" class="fb-onboard-button is-primary" {{on "click" this.confirmRemoveSample}}>Remove sample</button>
+                <button type="button" class="fb-onboard-button" {{on "click" this.keepSample}}>{{t "fleetops-ui.keep-it"}}</button>
+                <button type="button" class="fb-onboard-button is-primary" {{on "click" this.confirmRemoveSample}}>{{t "fleetops-ui.remove-sample"}}</button>
             </div>
         </div>
     {{/if}}
@@ -75,44 +75,44 @@
         <div class="fb-onboard-scrim"></div>
         <div class="fb-onboard-dialog" role="dialog" aria-modal="true" aria-labelledby="fb-onboard-welcome-title" data-test-onboard-welcome>
             <div class="fb-onboard-head">
-                <h2 id="fb-onboard-welcome-title">Welcome to Fleetbase{{if this.me.name (concat ", " this.me.name)}}</h2>
-                <p>How do you want to start?</p>
+                <h2 id="fb-onboard-welcome-title">{{t "fleetops-ui.welcome-to-fleetbase"}}{{if this.me.name (concat ", " this.me.name)}}</h2>
+                <p>{{t "fleetops-ui.how-do-you-want-to-start"}}</p>
             </div>
             {{#if (eq this.failed "sample")}}
                 <div class="fb-onboard-alert is-critical" role="alert">
-                    <strong>The sample data did not load</strong>
-                    <span>Nothing was added. Try again, or start another way.</span>
-                    <button type="button" class="fb-onboard-button" {{on "click" (perform this.addSample)}}>Try again</button>
+                    <strong>{{t "fleetops-ui.the-sample-data-did-not-load"}}</strong>
+                    <span>{{t "fleetops-ui.nothing-was-added-try-again-or-start"}}</span>
+                    <button type="button" class="fb-onboard-button" {{on "click" (perform this.addSample)}}>{{t "fleetops-ui.try-again"}}</button>
                 </div>
             {{/if}}
             <button type="button" class="fb-onboard-choice" {{on "click" this.startCoach}} data-test-onboard-first-delivery>
                 <span class="fb-onboard-choice-icon"><FaIcon @icon="truck-fast" /></span>
-                <span class="fb-onboard-choice-text"><strong>Send your first delivery</strong><small>Five minutes. Your own phone plays the driver.</small></span>
+                <span class="fb-onboard-choice-text"><strong>{{t "fleetops-ui.send-your-first-delivery"}}</strong><small>{{t "fleetops-ui.five-minutes-your-own-phone-plays-the"}}</small></span>
                 <FaIcon @icon="chevron-right" />
             </button>
             {{#if this.sampleData.canChange}}
                 <button type="button" class="fb-onboard-choice" {{on "click" (perform this.addSample)}} data-test-onboard-add-sample>
                     <span class="fb-onboard-choice-icon"><FaIcon @icon="play" /></span>
-                    <span class="fb-onboard-choice-text"><strong>Fill it with sample data</strong><small>Drivers and orders moving on the map.</small></span>
+                    <span class="fb-onboard-choice-text"><strong>{{t "fleetops-ui.fill-it-with-sample-data"}}</strong><small>{{t "fleetops-ui.drivers-and-orders-moving-on-the-map"}}</small></span>
                     <FaIcon @icon="chevron-right" />
                 </button>
             {{/if}}
-            <button type="button" class="fb-onboard-link" {{on "click" this.lookAround}} data-test-onboard-look-around>Look around first</button>
+            <button type="button" class="fb-onboard-link" {{on "click" this.lookAround}} data-test-onboard-look-around>{{t "fleetops-ui.look-around-first"}}</button>
         </div>
     {{else if (eq this.view "adding")}}
         <div class="fb-onboard-scrim"></div>
         <div class="fb-onboard-dialog" role="dialog" aria-modal="true" aria-busy="true">
             <div class="fb-onboard-head">
-                <h2>Adding sample data</h2>
-                <p>3 drivers, 3 vehicles, 6 orders and 2 customers, around the middle of the map.</p>
+                <h2>{{t "fleetops-ui.adding-sample-data"}}</h2>
+                <p>{{t "fleetops-ui.3-drivers-3-vehicles-6-orders-and"}}</p>
             </div>
-            <div class="fb-onboard-muted"><Spinner /> About 10 seconds</div>
+            <div class="fb-onboard-muted"><Spinner /> {{t "fleetops-ui.about-10-seconds"}}</div>
         </div>
     {{else if (eq this.view "coach")}}
-        <section class="fb-onboard-coach" aria-label="First delivery" data-test-onboard-coach>
+        <section class="fb-onboard-coach" aria-label={{t "fleetops-ui.first-delivery-2"}} data-test-onboard-coach>
             <div class="fb-onboard-coach-top">
                 {{#if this.canGoBack}}
-                    <button type="button" class="fb-onboard-back" aria-label="Back a step" {{on "click" this.backStep}} data-test-onboard-coach-back><FaIcon @icon="arrow-left" /></button>
+                    <button type="button" class="fb-onboard-back" aria-label={{t "fleetops-ui.back-a-step"}} {{on "click" this.backStep}} data-test-onboard-coach-back><FaIcon @icon="arrow-left" /></button>
                 {{/if}}
                 <span class="fb-onboard-dots">
                     {{#each this.coachDots as |dot index|}}
@@ -126,48 +126,48 @@
                         ></button>
                     {{/each}}
                 </span>
-                <span class="fb-onboard-muted">Step {{this.coachNumber}} of 5</span>
-                <button type="button" class="fb-onboard-link" {{on "click" this.pauseCoach}}>Skip</button>
+                <span class="fb-onboard-muted">{{t "fleetops-ui.step"}} {{this.coachNumber}} {{t "fleetops-ui.of-5"}}</span>
+                <button type="button" class="fb-onboard-link" {{on "click" this.pauseCoach}}>{{t "fleetops-ui.skip"}}</button>
             </div>
 
             {{#if (eq this.coachStep "driver")}}
-                <h3>You are the first driver</h3>
-                <p>We add you as a driver, so your own phone can take the order. Your team comes after.</p>
+                <h3>{{t "fleetops-ui.you-are-the-first-driver"}}</h3>
+                <p>{{t "fleetops-ui.we-add-you-as-a-driver-so"}}</p>
                 <dl class="fb-onboard-dl">
-                    <div><dt>Name</dt><dd>{{this.me.name}}</dd></div>
-                    <div><dt>Email</dt><dd>{{this.me.email}}</dd></div>
-                    {{#if this.me.phone}}<div><dt>Mobile number</dt><dd>{{this.me.phone}}</dd></div>{{/if}}
+                    <div><dt>{{t "fleetops-ui.name"}}</dt><dd>{{this.me.name}}</dd></div>
+                    <div><dt>{{t "fleetops-ui.email"}}</dt><dd>{{this.me.email}}</dd></div>
+                    {{#if this.me.phone}}<div><dt>{{t "fleetops-ui.mobile-number"}}</dt><dd>{{this.me.phone}}</dd></div>{{/if}}
                 </dl>
                 {{#if this.failed}}
                     <div class="fb-onboard-alert is-critical" role="alert"><span>{{this.failed}}</span></div>
                 {{/if}}
                 <div class="fb-onboard-actions">
                     {{#if this.driverId}}
-                        <span class="fb-onboard-muted"><FaIcon @icon="check" /> You are a driver</span>
-                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "app")}}>Next</button>
+                        <span class="fb-onboard-muted"><FaIcon @icon="check" /> {{t "fleetops-ui.you-are-a-driver"}}</span>
+                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "app")}}>{{t "fleetops-ui.next"}}</button>
                     {{else}}
                         <button type="button" class="fb-onboard-button is-primary" disabled={{this.addMeAsDriver.isRunning}} {{on "click" (perform this.addMeAsDriver)}}>
                             {{#if this.addMeAsDriver.isRunning}}<Spinner />{{/if}}
-                            Add me as a driver
+                            {{t "fleetops-ui.add-me-as-a-driver"}}
                         </button>
                     {{/if}}
                 </div>
             {{else if (eq this.coachStep "app")}}
                 {{#if this.driverOnline}}
-                    <h3>There you are</h3>
-                    <p>Your phone is on the map. Everyone you add as a driver shows up like this.</p>
+                    <h3>{{t "fleetops-ui.there-you-are"}}</h3>
+                    <p>{{t "fleetops-ui.your-phone-is-on-the-map-everyone"}}</p>
                     <div class="fb-onboard-actions">
-                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "order")}}>Next</button>
+                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "order")}}>{{t "fleetops-ui.next"}}</button>
                     </div>
                 {{else}}
-                    <h3>Open the app on your phone</h3>
+                    <h3>{{t "fleetops-ui.open-the-app-on-your-phone"}}</h3>
                     {{#if this.appLink.qrCode}}
                         <div class="fb-onboard-qr">
-                            <img src={{this.appLink.qrCode}} alt="QR code that opens Fleetbase Navigator" width="112" height="112" />
-                            <span class="fb-onboard-muted">Scan with your camera, install Fleetbase Navigator, and sign in with {{or this.me.phone this.me.email}}.</span>
+                            <img src={{this.appLink.qrCode}} alt={{t "fleetops-ui.qr-code-that-opens-fleetbase-navigator"}} width="112" height="112" />
+                            <span class="fb-onboard-muted">{{t "fleetops-ui.scan-with-your-camera-install-fleetbase-navigato"}} {{or this.me.phone this.me.email}}.</span>
                         </div>
                     {{else if this.appLinkFailed}}
-                        <p>Install Fleetbase Navigator on your phone, then sign in with {{or this.me.phone this.me.email}}.</p>
+                        <p>{{t "fleetops-ui.install-fleetbase-navigator-on-your-phone-then"}} {{or this.me.phone this.me.email}}.</p>
                         <div class="fb-onboard-stores">
                             <a class="fb-onboard-button" href={{this.stores.ios}} target="_blank" rel="noopener noreferrer"><FaIcon @icon="apple" @prefix="fab" /> App Store</a>
                             <a class="fb-onboard-button" href={{this.stores.android}} target="_blank" rel="noopener noreferrer"><FaIcon @icon="google-play" @prefix="fab" /> Google Play</a>
@@ -175,42 +175,42 @@
                     {{else}}
                         <div class="fb-onboard-qr">
                             <span class="fb-onboard-qr-empty"><Spinner /></span>
-                            <span class="fb-onboard-muted">Getting the code for your phone</span>
+                            <span class="fb-onboard-muted">{{t "fleetops-ui.getting-the-code-for-your-phone"}}</span>
                         </div>
                     {{/if}}
                     {{#if this.phoneLate}}
                         <div class="fb-onboard-alert" role="status">
-                            <strong>We have not seen your phone yet</strong>
-                            <span>Check that location is on for Navigator: Settings, Navigator, Location, Always.</span>
+                            <strong>{{t "fleetops-ui.we-have-not-seen-your-phone-yet"}}</strong>
+                            <span>{{t "fleetops-ui.check-that-location-is-on-for-navigator"}}</span>
                         </div>
                     {{else}}
-                        <div class="fb-onboard-muted"><Spinner /> Waiting for your phone</div>
+                        <div class="fb-onboard-muted"><Spinner /> {{t "fleetops-ui.waiting-for-your-phone"}}</div>
                     {{/if}}
                 {{/if}}
             {{else if (eq this.coachStep "order")}}
-                <h3>Send yourself an order</h3>
-                <p>Fill in a pick up and a drop off near you, choose yourself as the driver, and send it.</p>
+                <h3>{{t "fleetops-ui.send-yourself-an-order"}}</h3>
+                <p>{{t "fleetops-ui.fill-in-a-pick-up-and-a"}}</p>
                 <div class="fb-onboard-actions">
                     {{#if this.orderId}}
-                        <span class="fb-onboard-muted"><FaIcon @icon="check" /> Your order is sent</span>
-                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "accept")}}>Next</button>
+                        <span class="fb-onboard-muted"><FaIcon @icon="check" /> {{t "fleetops-ui.your-order-is-sent"}}</span>
+                        <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn this.goToStep "accept")}}>{{t "fleetops-ui.next"}}</button>
                     {{else}}
-                        <button type="button" class="fb-onboard-button is-primary" {{on "click" this.openNewOrder}}>New order</button>
+                        <button type="button" class="fb-onboard-button is-primary" {{on "click" this.openNewOrder}}>{{t "fleetops-ui.new-order-2"}}</button>
                     {{/if}}
                 </div>
                 {{#if this.watchOrder.isRunning}}
-                    <div class="fb-onboard-muted"><Spinner /> Waiting for the order</div>
+                    <div class="fb-onboard-muted"><Spinner /> {{t "fleetops-ui.waiting-for-the-order"}}</div>
                 {{/if}}
             {{else if (eq this.coachStep "accept")}}
-                <h3>Accept it on your phone</h3>
-                <p>The order is on your phone. Accept it, and start the trip.</p>
-                <div class="fb-onboard-muted"><Spinner /> Waiting for you to accept</div>
+                <h3>{{t "fleetops-ui.accept-it-on-your-phone"}}</h3>
+                <p>{{t "fleetops-ui.the-order-is-on-your-phone-accept"}}</p>
+                <div class="fb-onboard-muted"><Spinner /> {{t "fleetops-ui.waiting-for-you-to-accept"}}</div>
                 <div class="fb-onboard-actions">
-                    <button type="button" class="fb-onboard-button" {{on "click" (fn this.goToStep "tools")}}>Skip ahead</button>
+                    <button type="button" class="fb-onboard-button" {{on "click" (fn this.goToStep "tools")}}>{{t "fleetops-ui.skip-ahead"}}</button>
                 </div>
             {{else if (eq this.coachStep "tools")}}
-                <h3>Connect what you already use</h3>
-                <p>Watch your order move on the map while you look. These suit your kind of business.</p>
+                <h3>{{t "fleetops-ui.connect-what-you-already-use"}}</h3>
+                <p>{{t "fleetops-ui.watch-your-order-move-on-the-map"}}</p>
                 <ul class="fb-onboard-extensions">
                     {{#each this.suggestedExtensions as |extension|}}
                         <li>
@@ -220,7 +220,7 @@
                     {{/each}}
                 </ul>
                 <div class="fb-onboard-actions">
-                    <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn (mut this.view) "done")}}>Done</button>
+                    <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn (mut this.view) "done")}}>{{t "fleetops-ui.done"}}</button>
                 </div>
             {{/if}}
         </section>
@@ -229,11 +229,11 @@
         <div class="fb-onboard-dialog" role="dialog" aria-modal="true" aria-labelledby="fb-onboard-done-title">
             <span class="fb-onboard-badge"><FaIcon @icon="check" /></span>
             <div class="fb-onboard-head">
-                <h2 id="fb-onboard-done-title">Your first delivery is done</h2>
-                <p>Now add the people who drive for you.</p>
+                <h2 id="fb-onboard-done-title">{{t "fleetops-ui.your-first-delivery-is-done"}}</h2>
+                <p>{{t "fleetops-ui.now-add-the-people-who-drive-for"}}</p>
             </div>
-            <button type="button" class="fb-onboard-button is-primary is-wide" {{on "click" this.addDrivers}}>Add your drivers</button>
-            <button type="button" class="fb-onboard-link" {{on "click" this.finishCoach}}>Close</button>
+            <button type="button" class="fb-onboard-button is-primary is-wide" {{on "click" this.addDrivers}}>{{t "fleetops-ui.add-your-drivers"}}</button>
+            <button type="button" class="fb-onboard-link" {{on "click" this.finishCoach}}>{{t "fleetops-ui.close"}}</button>
         </div>
     {{/if}}
 {{/if}}

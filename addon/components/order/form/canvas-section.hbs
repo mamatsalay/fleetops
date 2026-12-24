@@ -11,7 +11,7 @@
         <p class="fleetops-nof-was is-row" data-test-was={{change.key}}>
             <span>{{change.label}}</span>
             <s title={{change.was}}>{{change.was}}</s>
-            <button type="button" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>Undo</button>
+            <button type="button" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>{{t "fleetops-ui.undo"}}</button>
         </p>
     {{/each}}
     {{#if (and @isOpen (has-block))}}

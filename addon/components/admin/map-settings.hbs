@@ -1,8 +1,8 @@
 {{! In System admin › Maps and routing (PS2) it is a tagged section of rows saved from the page's settings bar; as a page of its own it keeps its panel. }}
 {{#if @inSection}}
     <Settings::Draft @onSave={{perform this.saveSettings}} @onDiscard={{perform this.loadSettings}}>
-        <Settings::Section @title="Map provider" @badge="Fleet-Ops" data-test-fleetops-admin-map>
-            <Settings::Row @label="Map provider" @sub="Tiles in the console and tracking pages · organizations can override it" @for="fleetops-admin-map-provider">
+        <Settings::Section @title={{t "fleetops-ui.map-provider"}} @badge="Fleet-Ops" data-test-fleetops-admin-map>
+            <Settings::Row @label={{t "fleetops-ui.map-provider"}} @sub="Tiles in the console and tracking pages · organizations can override it" @for="fleetops-admin-map-provider">
                 <select id="fleetops-admin-map-provider" class="form-select form-input" {{on "change" this.selectMapProvider}}>
                     {{#each this.mapProviderOptions as |providerOption|}}
                         <option value={{providerOption.value}} selected={{eq providerOption.value this.mapProvider}}>{{providerOption.label}}</option>
@@ -15,19 +15,19 @@
         </Settings::Section>
     </Settings::Draft>
 {{else}}
-    <ContentPanel @title="Configure Map" @open={{true}} @wrapperClass="bordered-classic">
-        <InputGroup @name="Default Map Provider" @helpText="Sets the default map provider for all organizations unless they override it in their own Fleet-Ops map settings.">
+    <ContentPanel @title={{t "fleetops-ui.configure-map"}} @open={{true}} @wrapperClass="bordered-classic">
+        <InputGroup @name={{t "fleetops-ui.default-map-provider"}} @helpText={{t "fleetops-ui.sets-the-default-map-provider-for-all"}}>
             <Select
                 class="w-full flex-1"
                 @value={{this.mapProvider}}
                 @options={{this.mapProviderOptions}}
                 @optionLabel="label"
                 @optionValue="value"
-                @placeholder="Select default map provider"
+                @placeholder={{t "fleetops-ui.select-default-map-provider"}}
                 @onSelect={{this.selectMapProvider}}
             />
         </InputGroup>
-        <InputGroup @name="Google Map ID" @value={{this.googleMapsMapId}} @helpText="Required for Google Advanced Markers and cloud-based map styling." />
+        <InputGroup @name="Google Map ID" @value={{this.googleMapsMapId}} @helpText={{t "fleetops-ui.required-for-google-advanced-markers-and-cloud"}} />
     </ContentPanel>
 
     <EmberWormhole @to="next-view-section-subheader-actions">
@@ -35,7 +35,7 @@
             @type="primary"
             @size="sm"
             @icon="save"
-            @text="Save Changes"
+            @text={{t "fleetops-ui.save-changes"}}
             @onClick={{perform this.saveSettings}}
             @isLoading={{or this.saveSettings.isRunning this.loadSettings.isRunning}}
             @disabled={{this.saveSettings.isRunning}}

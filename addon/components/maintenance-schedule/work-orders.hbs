@@ -16,7 +16,7 @@
                             <div class="text-xs text-muted">
                                 {{workOrder.public_id}}
                                 {{#if workOrder.opened_at}}
-                                    &bull; Opened
+                                    {{t "fleetops-ui.opened"}}
                                     {{format-date workOrder.opened_at "dd MMM yyyy"}}
                                 {{/if}}
                             </div>
@@ -32,8 +32,8 @@
     {{else}}
         <div class="flex flex-col items-center justify-center py-12 text-center text-muted">
             <FaIcon @icon="clipboard-list" class="mb-3 text-3xl text-muted" />
-            <p class="text-sm font-medium">No work orders yet</p>
-            <p class="mt-1 text-xs">Work orders will appear here when this schedule triggers.</p>
+            <p class="text-sm font-medium">{{t "fleetops-ui.no-work-orders-yet"}}</p>
+            <p class="mt-1 text-xs">{{t "fleetops-ui.work-orders-will-appear-here-when-this"}}</p>
         </div>
     {{/if}}
 </div>

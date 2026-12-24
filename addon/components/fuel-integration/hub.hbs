@@ -1,7 +1,7 @@
 {{! Fuel Integrations: the same hub as telematics — a stat strip, the integrations as the window's table, providers in a rail. }}
 <div class="fleetops-hub" ...attributes>
     {{#if this.syncErrorCount}}
-        <Layout::Window::Controls @label="Fuel integration health">
+        <Layout::Window::Controls @label={{t "fleetops-ui.fuel-integration-health"}}>
             <span class="fb-settings-tag is-warning" data-test-hub-warnings>{{this.syncErrorCount}} {{if (eq this.syncErrorCount 1) "warning" "warnings"}}</span>
         </Layout::Window::Controls>
     {{/if}}
@@ -21,7 +21,7 @@
         </div>
         <Layout::Resource::Tabular
             @resource="fuel-provider-connection"
-            @title="Integrations"
+            @title={{t "fleetops-ui.integrations"}}
             @searchQuery={{@searchQuery}}
             @onSearch={{@onSearch}}
             @data={{@connections}}
@@ -44,9 +44,9 @@
             }}
         />
     </div>
-    <aside class="fleetops-hub-rail" aria-label="Available integrations" data-test-hub-providers>
+    <aside class="fleetops-hub-rail" aria-label={{t "fleetops-ui.available-integrations"}} data-test-hub-providers>
         <h4 class="fleetops-hub-rail-title">
-            Available integrations
+            {{t "fleetops-ui.available-integrations"}}
             <span class="fb-settings-muted">{{if @providersLoading "…" this.providerCards.length}}</span>
         </h4>
         {{#each this.providerCards as |provider|}}
@@ -62,11 +62,11 @@
                         class="fb-settings-tag is-success fleetops-hub-provider-state"
                         data-test-hub-provider-manage={{provider.key}}
                         {{on "click" (fn this.openProvider provider)}}
-                    >Connected</button>
+                    >{{t "fleetops-ui.connected"}}</button>
                 {{else}}
                     <Button
                         @size="xs"
-                        @text="Connect"
+                        @text={{t "fleetops-ui.connect"}}
                         @permission="fleet-ops create fuel-provider-connection"
                         @onClick={{fn this.openProvider provider}}
                         data-test-hub-provider-connect={{provider.key}}

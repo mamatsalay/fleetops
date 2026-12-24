@@ -23,7 +23,7 @@
             {{#if @resource.quantity_on_hand}}
                 <div class="flex items-center space-x-1">
                     <FaIcon @icon="boxes-stacked" @size="xs" class="text-muted" />
-                    <span>Qty: {{@resource.quantity_on_hand}}</span>
+                    <span>{{t "fleetops-ui.qty-2"}} {{@resource.quantity_on_hand}}</span>
                 </div>
             {{/if}}
             {{#if @resource.unit_cost}}
@@ -47,7 +47,7 @@
             {{yield to="footer"}}
         {{/if}}
         <div class="mt-1">
-            <div class="text-muted text-xs">Last Modified: {{@resource.updatedAt}}</div>
+            <div class="text-muted text-xs">{{t "fleetops-ui.last-modified"}} {{@resource.updatedAt}}</div>
         </div>
     </Card.footer>
 </Layout::Resource::Card>

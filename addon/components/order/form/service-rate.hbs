@@ -9,7 +9,7 @@
                             <div class="mt-1 text-xs opacity-80">{{this.serviceQuoteOverride.description}}</div>
                         {{/if}}
                     </div>
-                    <Badge @hideStatusDot={{true}} @status="info">Locked</Badge>
+                    <Badge @hideStatusDot={{true}} @status="info">{{t "fleetops-ui.locked"}}</Badge>
                 </div>
 
                 {{#if this.serviceQuoteOverride.isLoading}}

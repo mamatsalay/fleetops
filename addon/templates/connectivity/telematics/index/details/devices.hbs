@@ -11,10 +11,10 @@
 
     <section class="fleetops-tm-table-card">
         <header class="fleetops-tm-table-head">
-            <h3 class="fleetops-tm-table-title">Synced devices<Settings::Tip @text="Search provider identifiers, filter attachment state, and open devices for troubleshooting." /></h3>
+            <h3 class="fleetops-tm-table-title">{{t "fleetops-ui.synced-devices"}}<Settings::Tip @text={{t "fleetops-ui.search-provider-identifiers-filter-attachment-st"}} /></h3>
             <div class="fleetops-tm-table-actions">
                 <Layout::Resource::TabularActions
-                    @title="Synced Devices"
+                    @title={{t "fleetops-ui.synced-devices-2"}}
                     @searchQuery={{this.query}}
                     @onSearch={{perform this.deviceActions.controllerSearchTask this}}
                     @columns={{this.columns}}
@@ -49,7 +49,7 @@
         {{else}}
             <Layout::Resource::Tabular
                 @resource="device"
-                @title="Synced Devices"
+                @title={{t "fleetops-ui.synced-devices-2"}}
                 @data={{@model}}
                 @columns={{this.columns}}
                 @page={{this.page}}

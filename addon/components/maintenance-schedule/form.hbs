@@ -1,19 +1,19 @@
 <div class="schedule-form" ...attributes>
 
     {{! ===== IDENTIFICATION ===== }}
-    <ContentPanel @title="Schedule Details" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.schedule-details"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
-            <InputGroup @name="Schedule Name" @wrapperClass="col-span-2">
-                <Input @value={{@resource.name}} @type="text" class="w-full form-input" placeholder="e.g. Oil & Filter Change — Truck #4" disabled={{cannot-write @resource}} />
+            <InputGroup @name={{t "fleetops-ui.schedule-name"}} @wrapperClass="col-span-2">
+                <Input @value={{@resource.name}} @type="text" class="w-full form-input" placeholder={{t "fleetops-ui.e-g-oil-filter-change-truck-4"}} disabled={{cannot-write @resource}} />
             </InputGroup>
 
-            <InputGroup @name="Type">
+            <InputGroup @name={{t "fleetops-ui.type"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.typeOptions}}
                         @selected={{@resource.type}}
                         @onChange={{fn (mut @resource.type)}}
-                        @placeholder="Select Type"
+                        @placeholder={{t "fleetops-ui.select-type"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |type|
@@ -23,13 +23,13 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Status">
+            <InputGroup @name={{t "fleetops-ui.status"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.statusOptions}}
                         @selected={{@resource.status}}
                         @onChange={{fn (mut @resource.status)}}
-                        @placeholder="Select Status"
+                        @placeholder={{t "fleetops-ui.select-status"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |status|
@@ -43,20 +43,20 @@
     </ContentPanel>
 
     {{! ===== ASSET (SUBJECT) ===== }}
-    <ContentPanel @title="Asset" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.asset"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-1">
-                Which asset does this schedule apply to?
+                {{t "fleetops-ui.which-asset-does-this-schedule-apply-to"}}
             </div>
 
-            <InputGroup @name="Asset Type">
+            <InputGroup @name={{t "fleetops-ui.asset-type"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.subjectTypeOptions}}
                         @selected={{this.selectedSubjectType}}
                         @onChange={{this.onSubjectTypeChange}}
-                        @placeholder="Select Asset Type"
+                        @placeholder={{t "fleetops-ui.select-asset-type-2"}}
                         @allowClear={{true}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
@@ -68,12 +68,12 @@
             </InputGroup>
 
             {{#if this.subjectModelName}}
-                <InputGroup @name="Asset">
+                <InputGroup @name={{t "fleetops-ui.asset"}}>
                     <ModelSelect
                         @modelName={{this.subjectModelName}}
                         @selectedItemComponent={{if (resource-component "select-option" this.subjectModelName) (component (resource-component "select-option" this.subjectModelName) compact=true)}}
                         @selectedModel={{@resource.subject}}
-                        @placeholder="Select Asset"
+                        @placeholder={{t "fleetops-ui.select-asset-2"}}
                         @allowClear={{true}}
                         @triggerClass="form-select form-input"
                         @infiniteScroll={{false}}
@@ -97,21 +97,21 @@
     </ContentPanel>
 
     {{! ===== INTERVAL ===== }}
-    <ContentPanel @title="Maintenance Interval" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.maintenance-interval"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-1">
-                How should this maintenance be triggered?
+                {{t "fleetops-ui.how-should-this-maintenance-be-triggered"}}
             </div>
 
             {{! Interval method selector — drives which fields are shown below }}
-            <InputGroup @name="Interval Method" @wrapperClass="col-span-2">
+            <InputGroup @name={{t "fleetops-ui.interval-method"}} @wrapperClass="col-span-2">
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.intervalMethodOptions}}
                         @selected={{this.selectedIntervalMethod}}
                         @onChange={{this.onIntervalMethodChange}}
-                        @placeholder="Select interval method"
+                        @placeholder={{t "fleetops-ui.select-interval-method"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -124,18 +124,18 @@
             {{! TIME-BASED fields }}
             {{#if this.isTimeBased}}
                 <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-3">
-                    Time-Based Interval
+                    {{t "fleetops-ui.time-based-interval"}}
                 </div>
-                <InputGroup @name="Every">
+                <InputGroup @name={{t "fleetops-ui.every"}}>
                     <Input @value={{@resource.interval_value}} @type="number" class="w-full form-input" placeholder="e.g. 3" disabled={{cannot-write @resource}} />
                 </InputGroup>
-                <InputGroup @name="Unit">
+                <InputGroup @name={{t "fleetops-ui.unit"}}>
                     <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                         <PowerSelect
                             @options={{this.intervalUnitOptions}}
                             @selected={{@resource.interval_unit}}
                             @onChange={{fn (mut @resource.interval_unit)}}
-                            @placeholder="Select unit"
+                            @placeholder={{t "fleetops-ui.select-unit"}}
                             @triggerClass="form-select form-input"
                             @disabled={{cannot-write @resource}}
                             as |unit|
@@ -144,7 +144,7 @@
                         </PowerSelect>
                     </div>
                 </InputGroup>
-                <InputGroup @name="Next Due Date" @wrapperClass="col-span-2">
+                <InputGroup @name={{t "fleetops-ui.next-due-date"}} @wrapperClass="col-span-2">
                     <DateTimeInput
                         class="form-input"
                         @value={{@resource.next_due_date}}
@@ -159,12 +159,12 @@
             {{! DISTANCE-BASED fields }}
             {{#if this.isDistanceBased}}
                 <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-3">
-                    Distance-Based Interval
+                    {{t "fleetops-ui.distance-based-interval"}}
                 </div>
-                <InputGroup @name="Every (km)">
+                <InputGroup @name={{t "fleetops-ui.every-km"}}>
                     <Input @value={{@resource.interval_distance}} @type="number" class="w-full form-input" placeholder="e.g. 5000" disabled={{cannot-write @resource}} />
                 </InputGroup>
-                <InputGroup @name="Next Due Odometer (km)">
+                <InputGroup @name={{t "fleetops-ui.next-due-odometer-km"}}>
                     <Input @value={{@resource.next_due_odometer}} @type="number" class="w-full form-input" placeholder="e.g. 47000" disabled={{cannot-write @resource}} />
                 </InputGroup>
             {{/if}}
@@ -172,12 +172,12 @@
             {{! ENGINE HOURS-BASED fields }}
             {{#if this.isEngineHoursBased}}
                 <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-3">
-                    Engine Hours-Based Interval
+                    {{t "fleetops-ui.engine-hours-based-interval"}}
                 </div>
-                <InputGroup @name="Every (Engine Hours)">
+                <InputGroup @name={{t "fleetops-ui.every-engine-hours"}}>
                     <Input @value={{@resource.interval_engine_hours}} @type="number" class="w-full form-input" placeholder="e.g. 250" disabled={{cannot-write @resource}} />
                 </InputGroup>
-                <InputGroup @name="Next Due Engine Hours">
+                <InputGroup @name={{t "fleetops-ui.next-due-engine-hours"}}>
                     <Input @value={{@resource.next_due_engine_hours}} @type="number" class="w-full form-input" placeholder="e.g. 1250" disabled={{cannot-write @resource}} />
                 </InputGroup>
             {{/if}}
@@ -186,20 +186,20 @@
     </ContentPanel>
 
     {{! ===== WORK ORDER DEFAULTS ===== }}
-    <ContentPanel @title="Work Order Defaults" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.work-order-defaults"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
 
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-1">
-                These settings are used when a work order is auto-generated from this schedule.
+                {{t "fleetops-ui.these-settings-are-used-when-a-work"}}
             </div>
 
-            <InputGroup @name="Default Priority">
+            <InputGroup @name={{t "fleetops-ui.default-priority"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.priorityOptions}}
                         @selected={{@resource.default_priority}}
                         @onChange={{fn (mut @resource.default_priority)}}
-                        @placeholder="Select Priority"
+                        @placeholder={{t "fleetops-ui.select-priority"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |priority|
@@ -209,13 +209,13 @@
                 </div>
             </InputGroup>
 
-            <InputGroup @name="Default Assignee Type">
+            <InputGroup @name={{t "fleetops-ui.default-assignee-type"}}>
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.assigneeTypeOptions}}
                         @selected={{this.selectedAssigneeType}}
                         @onChange={{this.onAssigneeTypeChange}}
-                        @placeholder="Select Assignee Type"
+                        @placeholder={{t "fleetops-ui.select-assignee-type"}}
                         @allowClear={{true}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
@@ -227,12 +227,12 @@
             </InputGroup>
 
             {{#if this.assigneeModelName}}
-                <InputGroup @name="Default Assignee" @wrapperClass="col-span-2">
+                <InputGroup @name={{t "fleetops-ui.default-assignee"}} @wrapperClass="col-span-2">
                     <ModelSelect
                         @modelName={{this.assigneeModelName}}
                         @selectedItemComponent={{if (resource-component "select-option" this.assigneeModelName) (component (resource-component "select-option" this.assigneeModelName) compact=true)}}
                         @selectedModel={{@resource.default_assignee}}
-                        @placeholder="Select Default Assignee"
+                        @placeholder={{t "fleetops-ui.select-default-assignee"}}
                         @allowClear={{true}}
                         @triggerClass="form-select form-input"
                         @infiniteScroll={{false}}
@@ -252,12 +252,12 @@
                 </InputGroup>
             {{/if}}
 
-            <InputGroup @name="Instructions" @wrapperClass="col-span-2">
+            <InputGroup @name={{t "fleetops-ui.instructions"}} @wrapperClass="col-span-2">
                 <Textarea
                     @value={{@resource.instructions}}
                     class="w-full form-input"
                     rows="3"
-                    placeholder="Instructions for the technician performing this maintenance..."
+                    placeholder={{t "fleetops-ui.instructions-for-the-technician-performing-this"}}
                     disabled={{cannot-write @resource}}
                 />
             </InputGroup>
@@ -266,14 +266,14 @@
     </ContentPanel>
 
     {{! ===== REMINDER OFFSETS ===== }}
-    <ContentPanel @title="Reminder Emails" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.reminder-emails"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 no-input-group-padding text-xs">
 
             <div class="text-[11px] uppercase tracking-wide text-muted font-semibold mt-1">
-                Send email reminders before the next due date
+                {{t "fleetops-ui.send-email-reminders-before-the-next-due"}}
             </div>
 
-            <InputGroup @name="Reminder Days Before" @wrapperClass="col-span-2">
+            <InputGroup @name={{t "fleetops-ui.reminder-days-before"}} @wrapperClass="col-span-2">
                 <div class="flex flex-wrap gap-1 p-1 border border-border rounded form-input min-h-[36px] items-center">
                     {{#each this.reminderOffsets as |offset index|}}
                         <span class="inline-flex items-center gap-1 bg-info-subtle text-accent text-xs px-2 py-0.5 rounded">
@@ -288,14 +288,14 @@
                         @value={{this.newReminderOffset}}
                         @type="number"
                         class="flex-1 min-w-[80px] border-0 outline-none bg-transparent text-xs p-0"
-                        placeholder="Add days (e.g. 7)"
+                        placeholder={{t "fleetops-ui.add-days-e-g-7"}}
                         min="1"
                         {{on "keydown" this.onReminderOffsetKeydown}}
                         disabled={{cannot-write @resource}}
                     />
                 </div>
                 <p class="text-[11px] text-muted mt-1">
-                    Press Enter or comma to add each offset. The default assignee will receive an email for each configured offset.
+                    {{t "fleetops-ui.press-enter-or-comma-to-add-each"}}
                 </p>
             </InputGroup>
 

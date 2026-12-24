@@ -1,7 +1,7 @@
 {{! The form of an order type with a presentation profile: its sections in one scroll, an index beside them that says which hold anything, and a footer that creates or saves. }}
 <div class="fleetops-pf fleetops-nof-ui {{if this.isNew 'is-new' 'is-edit'}}" data-test-profile-form={{if this.isNew "create" "edit"}} ...attributes>
     <div class="fleetops-pf-main">
-        <nav class="fleetops-pf-index" aria-label="Sections">
+        <nav class="fleetops-pf-index" aria-label={{t "fleetops-ui.sections"}}>
             {{#each this.sections key="key" as |part|}}
                 <button
                     type="button"
@@ -66,7 +66,7 @@
         <span class="fleetops-pf-note">{{this.note}}</span>
         {{#if this.isNew}}
             {{#if @onCancel}}
-                <Button @text="Cancel" @disabled={{@isCreating}} @onClick={{@onCancel}} data-test-profile-form-cancel />
+                <Button @text={{t "fleetops-ui.cancel"}} @disabled={{@isCreating}} @onClick={{@onCancel}} data-test-profile-form-cancel />
             {{/if}}
             <Button
                 @type="primary"
@@ -79,7 +79,7 @@
                 data-test-profile-form-create
             />
         {{else}}
-            <Button @text="Cancel" @disabled={{this.save.isRunning}} @onClick={{this.cancel}} data-test-profile-form-cancel />
+            <Button @text={{t "fleetops-ui.cancel"}} @disabled={{this.save.isRunning}} @onClick={{this.cancel}} data-test-profile-form-cancel />
             <Button
                 @type="primary"
                 @icon="check"

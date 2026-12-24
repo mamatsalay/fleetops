@@ -66,7 +66,7 @@
 
     <CustomField::Yield @subject={{@resource}} @viewMode={{true}} @wrapperClass="bordered-top" />
 
-    <ContentPanel @title="Map" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.map"}} @open={{true}} @wrapperClass="bordered-top">
         <Map::PlainCards as |onLayer|>
             <LeafletMap class="w-full h-48 rounded-md shadow-md border border-border" @lat={{@resource.latitude}} @lng={{@resource.longitude}} @zoom={{17}} @zoomControl={{false}} as |layers|>
                 <layers.themed-tile @source={{(map-tile-source)}} />

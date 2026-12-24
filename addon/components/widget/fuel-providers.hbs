@@ -1,6 +1,6 @@
 <div class="fleet-ops-widget fleet-ops-fuel-providers flex flex-col h-full {{@class}}" ...attributes>
     <div class="flex items-center justify-between px-3 py-1.5 border border-border bg-subtle rounded-t-md shadow-sm">
-        <span class="text-xs font-bold text-text">Fuel Integrations</span>
+        <span class="text-xs font-bold text-text">{{t "fleetops-ui.fuel-integrations"}}</span>
         <FaIcon @icon="gas-pump" class="text-muted" />
     </div>
 
@@ -12,19 +12,19 @@
         {{else if this.data}}
             <div class="grid grid-cols-2 gap-2 mb-3">
                 <div>
-                    <div class="text-[10px] uppercase text-muted">Spend</div>
+                    <div class="text-[10px] uppercase text-muted">{{t "fleetops-ui.spend"}}</div>
                     <div class="text-sm font-bold text-text">{{format-currency this.data.summary.spend this.data.summary.currency}}</div>
                 </div>
                 <div>
-                    <div class="text-[10px] uppercase text-muted">Volume</div>
+                    <div class="text-[10px] uppercase text-muted">{{t "fleetops-ui.volume"}}</div>
                     <div class="text-sm font-bold text-text">{{this.data.summary.volume}} L</div>
                 </div>
                 <div>
-                    <div class="text-[10px] uppercase text-muted">Transactions</div>
+                    <div class="text-[10px] uppercase text-muted">{{t "fleetops-ui.transactions"}}</div>
                     <div class="text-sm font-bold text-text">{{this.data.summary.transactions}}</div>
                 </div>
                 <div>
-                    <div class="text-[10px] uppercase text-muted">Unmatched</div>
+                    <div class="text-[10px] uppercase text-muted">{{t "fleetops-ui.unmatched"}}</div>
                     <div class="text-sm font-bold {{if this.data.summary.unmatched 'text-critical' 'text-ok'}}">{{this.data.summary.unmatched}}</div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
                         <span class="text-muted">{{provider.transactions}} txns</span>
                     </div>
                 {{else}}
-                    <div class="flex items-center justify-center h-full text-xs text-muted">No provider transactions yet</div>
+                    <div class="flex items-center justify-center h-full text-xs text-muted">{{t "fleetops-ui.no-provider-transactions-yet"}}</div>
                 {{/each}}
             </div>
         {{/if}}

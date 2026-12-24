@@ -7,7 +7,7 @@
 >
     <:body>
         <section class="fleetops-od-section">
-            <div class="fleetops-nof-tiles is-three" role="group" aria-label="Which day">
+            <div class="fleetops-nof-tiles is-three" role="group" aria-label={{t "fleetops-ui.which-day"}}>
                 {{#each this.days key="key" as |day|}}
                     <button
                         type="button"
@@ -19,12 +19,12 @@
                 {{/each}}
             </div>
             {{#if this.isPickingDay}}
-                <input type="date" class="form-input fleetops-od-day" min={{this.today}} value={{this.date}} aria-label="Day" {{on "change" this.writeDay}} />
+                <input type="date" class="form-input fleetops-od-day" min={{this.today}} value={{this.date}} aria-label={{t "fleetops-ui.day"}} {{on "change" this.writeDay}} />
             {{/if}}
         </section>
 
         <div class="fleetops-od-cards">
-            {{#if this.shown.length}}<p class="fleetops-od-none">Late stops last, then the smallest detour first</p>{{/if}}
+            {{#if this.shown.length}}<p class="fleetops-od-none">{{t "fleetops-ui.late-stops-last-then-the-smallest-detour"}}</p>{{/if}}
             {{#each this.shown key="id" as |row|}}
                 <div class="fleetops-od-card {{if row.isChosen 'is-on'}}" data-test-manifest={{row.id}}>
                     <button type="button" class="fleetops-od-card-head" aria-pressed={{if row.isChosen "true" "false"}} {{on "click" (fn this.choose row.id)}}>
@@ -42,7 +42,7 @@
                                     {{/each}}
                                 </dl>
                                 <div class="fleetops-od-round">
-                                    {{#if this.fit.passed}}<p class="fleetops-od-none">{{pluralize this.fit.passed "stop"}} behind the driver</p>{{/if}}
+                                    {{#if this.fit.passed}}<p class="fleetops-od-none">{{pluralize this.fit.passed "stop"}} {{t "fleetops-ui.behind-the-driver"}}</p>{{/if}}
                                     <DragSortList @items={{this.items}} @draggingEnabled={{this.canMove}} @handle=".fleetops-od-round-grip" @dragEndAction={{this.sort}} as |item|>
                                         {{#if item.isBlock}}
                                             <div class="fleetops-od-round-own" data-test-manifest-own>
@@ -65,49 +65,48 @@
                                             <p><b>{{this.view.warning.lead}}</b>{{if this.view.warning.rest (concat ", " this.view.warning.rest)}}.</p>
                                             {{#if this.view.isBest}}
                                                 {{#if this.lastPosition}}{{#unless this.view.isLast}}
-                                                        <button type="button" class="fleetops-od-edit" data-test-manifest-last {{on "click" (fn this.moveTo this.lastPosition)}}>Try it as the
-                                                            last stop</button>
+                                                        <button type="button" class="fleetops-od-edit" data-test-manifest-last {{on "click" (fn this.moveTo this.lastPosition)}}>{{t "fleetops-ui.try-it-as-the-last-stop"}}</button>
                                                     {{/unless}}{{/if}}
                                             {{/if}}
                                         </div>
                                     </div>
                                 {{/if}}
                                 <p class="fleetops-od-none">
-                                    {{#if this.view.isBest}}This is the best place.{{else}}<button
+                                    {{#if this.view.isBest}}{{t "fleetops-ui.this-is-the-best-place"}}{{else}}<button
                                             type="button"
                                             class="fleetops-od-edit"
                                             data-test-manifest-best
                                             {{on "click" (fn this.moveTo this.fit.position)}}
-                                        >Back to the best place</button>{{/if}}
+                                        >{{t "fleetops-ui.back-to-the-best-place"}}</button>{{/if}}
                                     {{if this.canMove "Drag the blue row to another one."}}
                                     {{unless this.view.isTimed "No times yet: nobody has said when this round starts."}}
                                     {{if (eq this.fit.measured "straight_line") "Measured in a straight line, as no road routing answered."}}
                                 </p>
                             {{else}}
-                                <div class="fleetops-od-waiting" role="status"><Spinner /> Working out where it fits…</div>
+                                <div class="fleetops-od-waiting" role="status"><Spinner /> {{t "fleetops-ui.working-out-where-it-fits"}}</div>
                             {{/if}}
                         </div>
                     {{/if}}
                 </div>
             {{/each}}
             {{#if this.isLoaded}}
-                {{#unless this.rows.length}}<p class="fleetops-od-none" data-test-manifest-none>No driver has an open manifest that day.</p>{{/unless}}
+                {{#unless this.rows.length}}<p class="fleetops-od-none" data-test-manifest-none>{{t "fleetops-ui.no-driver-has-an-open-manifest-that"}}</p>{{/unless}}
                 <div class="fleetops-od-card {{if this.isNew 'is-on'}}" data-test-manifest-new>
                     <button type="button" class="fleetops-od-card-head" aria-pressed={{if this.isNew "true" "false"}} {{on "click" (fn this.choose "new")}}>
                         <i class="fleetops-od-radio" aria-hidden="true"></i>
                         <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon="plus" /></span>
-                        <span class="fleetops-od-person-main"><strong>New manifest</strong><span>For a driver who has none that day</span></span>
+                        <span class="fleetops-od-person-main"><strong>{{t "fleetops-ui.new-manifest"}}</strong><span>{{t "fleetops-ui.for-a-driver-who-has-none-that"}}</span></span>
                     </button>
                     {{#if this.isNew}}
                         <div class="fleetops-od-card-body">
                             <div class="fleetops-od-fields">
                                 <div class="fleetops-od-field is-wide">
-                                    <span>Driver <em>*</em></span>
+                                    <span>{{t "fleetops-ui.driver"}} <em>*</em></span>
                                     <ModelSelect
                                         @modelName="driver"
                                         @selectedItemComponent={{component "select-option/driver" compact=true}}
                                         @selectedModel={{this.driver}}
-                                        @placeholder="Search every driver"
+                                        @placeholder={{t "fleetops-ui.search-every-driver"}}
                                         @triggerClass="form-select form-input"
                                         @infiniteScroll={{false}}
                                         @renderInPlace={{true}}
@@ -119,12 +118,12 @@
                                     </ModelSelect>
                                 </div>
                                 <div class="fleetops-od-field">
-                                    <span>Vehicle</span>
+                                    <span>{{t "fleetops-ui.vehicle"}}</span>
                                     <ModelSelect
                                         @modelName="vehicle"
                                         @selectedItemComponent={{component "select-option/vehicle" compact=true}}
                                         @selectedModel={{this.vehicle}}
-                                        @placeholder="The driver’s own"
+                                        @placeholder={{t "fleetops-ui.the-driver-s-own"}}
                                         @triggerClass="form-select form-input"
                                         @infiniteScroll={{false}}
                                         @renderInPlace={{true}}
@@ -136,16 +135,16 @@
                                     </ModelSelect>
                                 </div>
                                 <label class="fleetops-od-field">
-                                    <span>Starts at</span>
+                                    <span>{{t "fleetops-ui.starts-at"}}</span>
                                     <input type="time" class="form-input" value={{this.startsAt}} {{on "input" (fn this.write "startsAt")}} />
                                 </label>
                             </div>
-                            <p class="fleetops-od-none">Made as a draft with this order on it. You can add more orders before you publish it.</p>
+                            <p class="fleetops-od-none">{{t "fleetops-ui.made-as-a-draft-with-this-order"}}</p>
                         </div>
                     {{/if}}
                 </div>
             {{else}}
-                <div class="fleetops-od-waiting" role="status"><Spinner /> Measuring the detour on each manifest…</div>
+                <div class="fleetops-od-waiting" role="status"><Spinner /> {{t "fleetops-ui.measuring-the-detour-on-each-manifest"}}</div>
             {{/if}}
         </div>
     </:body>

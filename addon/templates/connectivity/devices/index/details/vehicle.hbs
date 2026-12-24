@@ -30,7 +30,7 @@
                 </div>
                 <dl class="fleetops-tm-kv is-two">
                     <div class="fleetops-tm-kv-item">
-                        <dt>Plate</dt>
+                        <dt>{{t "fleetops-ui.plate"}}</dt>
                         <dd>{{n-a this.plateNumber}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
@@ -38,11 +38,11 @@
                         <dd>{{n-a this.vin}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Call sign</dt>
+                        <dt>{{t "fleetops-ui.call-sign-2"}}</dt>
                         <dd>{{n-a this.callSign}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
-                        <dt>Driver</dt>
+                        <dt>{{t "fleetops-ui.driver"}}</dt>
                         <dd><Driver::Pill
                                 @driver={{resource-relation this.vehicle "driver"}}
                                 @titleFallback={{n-a this.vehicleDriverName}}
@@ -81,9 +81,9 @@
                                     <span class="fleetops-tm-muted">{{n-a (point-coordinates position.coordinates)}}</span>
                                 </span>
                                 <span class="fleetops-device-position-figures">
-                                    <span><span class="fleetops-tm-muted">Speed</span> {{n-a position.speed}}</span>
-                                    <span><span class="fleetops-tm-muted">Heading</span> {{n-a position.heading position.bearing}}</span>
-                                    <span><span class="fleetops-tm-muted">Altitude</span> {{n-a position.altitude}}</span>
+                                    <span><span class="fleetops-tm-muted">{{t "fleetops-ui.speed-2"}}</span> {{n-a position.speed}}</span>
+                                    <span><span class="fleetops-tm-muted">{{t "fleetops-ui.heading"}}</span> {{n-a position.heading position.bearing}}</span>
+                                    <span><span class="fleetops-tm-muted">{{t "fleetops-ui.altitude"}}</span> {{n-a position.altitude}}</span>
                                 </span>
                             </li>
                         {{/each}}

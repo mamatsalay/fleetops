@@ -2,7 +2,7 @@
     <div class="issue-detail-documents-header">
         <div class="issue-detail-documents-title">
             <FaIcon @icon="paperclip" />
-            <span>Attachments</span>
+            <span>{{t "fleetops-ui.attachments"}}</span>
         </div>
     </div>
 
@@ -15,20 +15,20 @@
             <FileDropzone @queue={{queue}} class="issue-detail-dropzone file-dropzone" @disabled={{cannot-write @resource}} as |dropzone|>
                 {{#if dropzone.active}}
                     {{#if dropzone.valid}}
-                        Drop files to attach them to this issue.
+                        {{t "fleetops-ui.drop-files-to-attach-them-to-this"}}
                     {{else}}
-                        This file type is not supported.
+                        {{t "fleetops-ui.this-file-type-is-not-supported"}}
                     {{/if}}
                 {{else if queue.files.length}}
                     <div class="issue-detail-dropzone-ready">
                         <FaIcon @icon="folder-open" />
-                        <span>{{pluralize queue.files.length "file"}} ready for upload</span>
+                        <span>{{pluralize queue.files.length "file"}} {{t "fleetops-ui.ready-for-upload"}}</span>
                     </div>
                     <div class="issue-detail-dropzone-progress">{{queue.progress}}%</div>
                 {{else}}
                     <div class="issue-detail-dropzone-empty">
                         <FaIcon @icon="folder-open" />
-                        <span>Drop documents or images here</span>
+                        <span>{{t "fleetops-ui.drop-documents-or-images-here"}}</span>
                         <FileUpload
                             @name="issue-files"
                             @for="issue-files"
@@ -37,7 +37,7 @@
                             @onFileAdded={{perform this.queueFile}}
                             @disabled={{cannot-write @resource}}
                         >
-                            <a tabindex={{0}} class="btn btn-sm btn-default">select files</a>
+                            <a tabindex={{0}} class="btn btn-sm btn-default">{{t "fleetops-ui.select-files"}}</a>
                         </FileUpload>
                     </div>
                 {{/if}}

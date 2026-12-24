@@ -19,16 +19,16 @@
             {{/each}}
         </div>
 
-        <Settings::Section @title="Matching & review">
+        <Settings::Section @title={{t "fleetops-ui.matching-review"}}>
             <div class="fleetops-fuel-tx-match">
                 <span class="fleetops-fuel-tx-match-icon"><FaIcon @icon="truck" @size="sm" /></span>
                 <span class="fleetops-fuel-tx-match-text">
-                    <span class="fb-settings-muted">Vehicle</span>
+                    <span class="fb-settings-muted">{{t "fleetops-ui.vehicle"}}</span>
                     {{#if this.vehicleResource}}
                         <Vehicle::Pill @vehicle={{this.vehicleResource}} />
                     {{else}}
-                        <span class="fb-settings-muted">Not matched</span>
-                        {{#if @model.plate_number}}<span class="fb-settings-muted">Plate on receipt <code>{{@model.plate_number}}</code></span>{{/if}}
+                        <span class="fb-settings-muted">{{t "fleetops-ui.not-matched"}}</span>
+                        {{#if @model.plate_number}}<span class="fb-settings-muted">{{t "fleetops-ui.plate-on-receipt"}} <code>{{@model.plate_number}}</code></span>{{/if}}
                     {{/if}}
                 </span>
                 <Button @text={{if @model.vehicle_uuid "Change" "Match"}} @type={{unless @model.vehicle_uuid "primary"}} @size="xs" @onClick={{fn this.confirmAction "vehicle"}} />
@@ -36,11 +36,11 @@
             <div class="fleetops-fuel-tx-match">
                 <span class="fleetops-fuel-tx-match-icon"><FaIcon @icon="route" @size="sm" /></span>
                 <span class="fleetops-fuel-tx-match-text">
-                    <span class="fb-settings-muted">Order / trip</span>
+                    <span class="fb-settings-muted">{{t "fleetops-ui.order-trip"}}</span>
                     {{#if this.orderResource}}
                         <Order::Pill @order={{this.orderResource}} />
                     {{else}}
-                        <span class="fb-settings-muted">Not matched</span>
+                        <span class="fb-settings-muted">{{t "fleetops-ui.not-matched"}}</span>
                     {{/if}}
                 </span>
                 <Button @text={{if @model.order_uuid "Change" "Match"}} @size="xs" @onClick={{fn this.confirmAction "order"}} />
@@ -48,19 +48,19 @@
             <div class="fleetops-fuel-tx-match">
                 <span class="fleetops-fuel-tx-match-icon"><FaIcon @icon="file-lines" @size="sm" /></span>
                 <span class="fleetops-fuel-tx-match-text">
-                    <span class="fb-settings-muted">Fuel report</span>
+                    <span class="fb-settings-muted">{{t "fleetops-ui.fuel-report-2"}}</span>
                     {{#if this.fuelReportResource}}
                         <FuelReport::Pill @fuelReport={{this.fuelReportResource}} />
                     {{else}}
-                        <span class="fb-settings-muted">Not created</span>
+                        <span class="fb-settings-muted">{{t "fleetops-ui.not-created"}}</span>
                     {{/if}}
                 </span>
-                {{#if @model.fuel_report_id}}<Button @text="Open" @size="xs" @onClick={{this.openFuelReport}} />{{/if}}
+                {{#if @model.fuel_report_id}}<Button @text={{t "fleetops-ui.open"}} @size="xs" @onClick={{this.openFuelReport}} />{{/if}}
             </div>
             <div class="fleetops-fuel-tx-review">
-                <span class="fb-settings-muted">Checked it yourself?</span>
-                <Button @icon="ban" @text="Ignore" @type="link" @size="xs" @disabled={{eq @model.sync_status "ignored"}} @onClick={{fn this.confirmAction "ignored"}} />
-                <Button @icon="check" @text="Mark reviewed" @size="xs" @disabled={{eq @model.sync_status "reviewed"}} @onClick={{fn this.confirmAction "reviewed"}} />
+                <span class="fb-settings-muted">{{t "fleetops-ui.checked-it-yourself"}}</span>
+                <Button @icon="ban" @text={{t "fleetops-ui.ignore"}} @type="link" @size="xs" @disabled={{eq @model.sync_status "ignored"}} @onClick={{fn this.confirmAction "ignored"}} />
+                <Button @icon="check" @text={{t "fleetops-ui.mark-reviewed"}} @size="xs" @disabled={{eq @model.sync_status "reviewed"}} @onClick={{fn this.confirmAction "reviewed"}} />
             </div>
         </Settings::Section>
 

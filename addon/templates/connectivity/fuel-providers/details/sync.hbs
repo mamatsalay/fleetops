@@ -1,18 +1,18 @@
 {{! Sync runs: import a date range, then the runs so far, as settings cards. }}
 <div class="fleetops-fi-tab">
-    <Settings::Section @title="Import transactions" @tip="Existing transactions are updated; no fuel report is created twice." data-test-fuel-import>
+    <Settings::Section @title={{t "fleetops-ui.import-transactions"}} @tip="Existing transactions are updated; no fuel report is created twice." data-test-fuel-import>
         <div class="fleetops-fi-import">
             <label class="fleetops-fi-import-field">
-                <span class="fleetops-fi-label">From</span>
-                <input type="date" aria-label="Start date" class="form-input" value={{this.from}} data-test-fuel-sync-from {{on "change" (fn this.setDate "from")}} />
+                <span class="fleetops-fi-label">{{t "fleetops-ui.from"}}</span>
+                <input type="date" aria-label={{t "fleetops-ui.start-date-2"}} class="form-input" value={{this.from}} data-test-fuel-sync-from {{on "change" (fn this.setDate "from")}} />
             </label>
             <label class="fleetops-fi-import-field">
-                <span class="fleetops-fi-label">To</span>
-                <input type="date" aria-label="End date" class="form-input" value={{this.to}} data-test-fuel-sync-to {{on "change" (fn this.setDate "to")}} />
+                <span class="fleetops-fi-label">{{t "fleetops-ui.to"}}</span>
+                <input type="date" aria-label={{t "fleetops-ui.end-date-2"}} class="form-input" value={{this.to}} data-test-fuel-sync-to {{on "change" (fn this.setDate "to")}} />
             </label>
             <Button
                 @icon="rotate"
-                @text="Sync transactions"
+                @text={{t "fleetops-ui.sync-transactions"}}
                 @type="primary"
                 @size="sm"
                 @disabled={{this.syncDisabled}}
@@ -22,12 +22,12 @@
             />
         </div>
         {{#if this.dateError}}<div class="fleetops-fi-card-note is-danger" role="alert">{{this.dateError}}</div>{{/if}}
-        {{#if this.details.hasPendingSync}}<div class="fleetops-fi-card-note is-info" role="status">A sync is in progress. Results update on their own.</div>{{/if}}
+        {{#if this.details.hasPendingSync}}<div class="fleetops-fi-card-note is-info" role="status">{{t "fleetops-ui.a-sync-is-in-progress-results-update"}}</div>{{/if}}
     </Settings::Section>
 
-    <Settings::Section @title="Sync history" @tip="The latest 20 runs, in your local time." @count={{this.details.runs.length}}>
+    <Settings::Section @title={{t "fleetops-ui.sync-history"}} @tip="The latest 20 runs, in your local time." @count={{this.details.runs.length}}>
         <:actions>
-            <Button @icon="refresh" @text="Refresh" @size="xs" @onClick={{this.details.refreshActivity}} />
+            <Button @icon="refresh" @text={{t "fleetops-ui.refresh"}} @size="xs" @onClick={{this.details.refreshActivity}} />
         </:actions>
         <:default>
             {{#each this.details.runs as |run|}}
@@ -40,15 +40,15 @@
                     <p class="fleetops-fi-run-result" role="status">{{run.result}}</p>
                     {{#if run.received}}
                         <div class="fleetops-fi-run-counts">
-                            <span>Read {{run.received}}</span><span>Vehicle matched {{run.matched}}</span><span>Fuel reports {{run.fuel_reports_created}}</span>
+                            <span>{{t "fleetops-ui.read"}} {{run.received}}</span><span>{{t "fleetops-ui.vehicle-matched"}} {{run.matched}}</span><span>{{t "fleetops-ui.fuel-reports"}} {{run.fuel_reports_created}}</span>
                         </div>
                     {{/if}}
                 </article>
             {{else}}
                 <div class="fb-settings-empty">
                     <FaIcon @icon="history" />
-                    <span class="fb-settings-empty-title">No sync history yet</span>
-                    <span class="fb-settings-muted">Choose a date range above to start an import.</span>
+                    <span class="fb-settings-empty-title">{{t "fleetops-ui.no-sync-history-yet"}}</span>
+                    <span class="fb-settings-muted">{{t "fleetops-ui.choose-a-date-range-above-to-start"}}</span>
                 </div>
             {{/each}}
         </:default>

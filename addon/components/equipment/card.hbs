@@ -47,7 +47,7 @@
             {{yield to="footer"}}
         {{/if}}
         <div class="mt-1">
-            <div class="text-muted text-xs">Last Modified: {{@resource.updatedAt}}</div>
+            <div class="text-muted text-xs">{{t "fleetops-ui.last-modified"}} {{@resource.updatedAt}}</div>
         </div>
     </Card.footer>
 </Layout::Resource::Card>

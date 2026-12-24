@@ -51,9 +51,9 @@
             <div class="flex items-center justify-between border-b border-border px-3 py-2">
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase text-muted">
                     <FaIcon @icon="terminal" />
-                    <span>Diagnostics</span>
+                    <span>{{t "fleetops-ui.diagnostics"}}</span>
                 </div>
-                <Button @icon="copy" @text="Copy diagnostics" @size="xs" @disabled={{this.runTest.isRunning}} @onClick={{this.copyConnectionDiagnostics}} />
+                <Button @icon="copy" @text={{t "fleetops-ui.copy-diagnostics"}} @size="xs" @disabled={{this.runTest.isRunning}} @onClick={{this.copyConnectionDiagnostics}} />
             </div>
             <div class="max-h-64 overflow-y-auto rounded-b-md border border-border bg-gray-900 p-3 font-mono text-[11px] leading-5 shadow-inner">
                 {{#each this.connectionDiagnosticEntries as |entry|}}

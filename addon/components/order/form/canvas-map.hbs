@@ -5,7 +5,7 @@
             <div class="fleetops-map-hud is-top" role="status" data-test-pick-prompt>
                 <FaIcon @icon="crosshairs" class="fleetops-nof-accent" aria-hidden="true" />
                 <b>{{this.prompt}}</b>
-                <button type="button" class="fleetops-nof-quiet" {{on "click" @onCancelPick}}>Cancel</button>
+                <button type="button" class="fleetops-nof-quiet" {{on "click" @onCancelPick}}>{{t "fleetops-ui.cancel"}}</button>
             </div>
         {{/if}}
 
@@ -20,36 +20,36 @@
                 @onMoveSavedPlace={{@onMoveSavedPlace}}
             />
         {{else if @proposal}}
-            <section class="fleetops-map-hud is-panel" aria-label="A shorter route" data-test-optimize-proposal>
+            <section class="fleetops-map-hud is-panel" aria-label={{t "fleetops-ui.a-shorter-route"}} data-test-optimize-proposal>
                 <dl class="fleetops-nof-facts">
-                    <div><dt><i class="is-before"></i>Your order</dt><dd>{{@proposal.before}}</dd></div>
-                    <div><dt><i></i>Optimized</dt><dd>{{@proposal.after}}</dd></div>
-                    <div><dt>Engine</dt><dd>{{@proposal.engine}}</dd></div>
-                    <div><dt>Saves</dt><dd>{{@proposal.saves}}</dd></div>
+                    <div><dt><i class="is-before"></i>{{t "fleetops-ui.your-order"}}</dt><dd>{{@proposal.before}}</dd></div>
+                    <div><dt><i></i>{{t "fleetops-ui.optimized"}}</dt><dd>{{@proposal.after}}</dd></div>
+                    <div><dt>{{t "fleetops-ui.engine"}}</dt><dd>{{@proposal.engine}}</dd></div>
+                    <div><dt>{{t "fleetops-ui.saves"}}</dt><dd>{{@proposal.saves}}</dd></div>
                 </dl>
                 <div class="fleetops-nof-line">
-                    <Button @size="sm" @type="primary" @icon="check" @text="Apply" @onClick={{@onApply}} data-test-apply-route />
-                    <Button @size="sm" @text="Keep mine" @onClick={{@onKeep}} />
+                    <Button @size="sm" @type="primary" @icon="check" @text={{t "fleetops-ui.apply"}} @onClick={{@onApply}} data-test-apply-route />
+                    <Button @size="sm" @text={{t "fleetops-ui.keep-mine"}} @onClick={{@onKeep}} />
                 </div>
             </section>
         {{else if (and @bar (not @pick))}}
             <div class="fleetops-map-hud" data-test-route-bar>
-                <div><small>Distance</small><b>{{@bar.distance}}</b></div>
+                <div><small>{{t "fleetops-ui.distance"}}</small><b>{{@bar.distance}}</b></div>
                 <span class="fleetops-map-hud-sep"></span>
-                <div><small>Driving</small><b>{{@bar.driving}}</b></div>
+                <div><small>{{t "fleetops-ui.driving"}}</small><b>{{@bar.driving}}</b></div>
                 {{#if @bar.done}}
                     <span class="fleetops-map-hud-sep"></span>
-                    <div><small>Done by</small><b>{{@bar.done}}</b></div>
+                    <div><small>{{t "fleetops-ui.done-by"}}</small><b>{{@bar.done}}</b></div>
                 {{/if}}
                 {{#if @bar.ring}}
                     <span class="fleetops-map-hud-sep"></span>
-                    <div><small>Within {{@bar.ring}}</small><b>{{@bar.free}}</b></div>
+                    <div><small>{{t "fleetops-ui.within"}} {{@bar.ring}}</small><b>{{@bar.free}}</b></div>
                 {{/if}}
                 {{#if @bar.saved}}
                     <span class="fleetops-map-hud-sep"></span>
                     <FaIcon @icon="check" class="fleetops-nof-ok" aria-hidden="true" />
-                    <div><b>Optimized</b><small>{{@bar.saved}}</small></div>
-                    <button type="button" class="fleetops-nof-quiet" {{on "click" @onUndo}} data-test-undo-route>Undo</button>
+                    <div><b>{{t "fleetops-ui.optimized"}}</b><small>{{@bar.saved}}</small></div>
+                    <button type="button" class="fleetops-nof-quiet" {{on "click" @onUndo}} data-test-undo-route>{{t "fleetops-ui.undo"}}</button>
                 {{/if}}
             </div>
         {{/if}}

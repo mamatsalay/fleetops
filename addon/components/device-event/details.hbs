@@ -3,8 +3,8 @@
     <div class="fleetops-event-summary">
         <p class="fleetops-event-message">{{n-a this.message}}</p>
         <div class="fleetops-event-times">
-            <span>Occurred {{n-a (format-date-fns this.occurredAt "dd MMM yyyy, HH:mm")}}</span>
-            <span>Processed {{n-a (format-date-fns this.processedAt "dd MMM yyyy, HH:mm")}}</span>
+            <span>{{t "fleetops-ui.occurred"}} {{n-a (format-date-fns this.occurredAt "dd MMM yyyy, HH:mm")}}</span>
+            <span>{{t "fleetops-ui.processed-2"}} {{n-a (format-date-fns this.processedAt "dd MMM yyyy, HH:mm")}}</span>
             <span class="fleetops-tm-mono">{{n-a @resource.public_id}}</span>
         </div>
     </div>
@@ -21,38 +21,38 @@
         {{/each}}
     </div>
 
-    <Settings::Section @title="Event details" @tip="What the device or provider reported, and how long Fleet-Ops took to process it.">
+    <Settings::Section @title={{t "fleetops-ui.event-details"}} @tip="What the device or provider reported, and how long Fleet-Ops took to process it.">
         <dl class="fleetops-tm-kv is-two">
             <div class="fleetops-tm-kv-item">
-                <dt>Event type</dt>
+                <dt>{{t "fleetops-ui.event-type"}}</dt>
                 <dd>{{n-a (smart-humanize this.eventType)}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Severity</dt>
+                <dt>{{t "fleetops-ui.severity"}}</dt>
                 <dd><Badge @status={{this.severity}}>{{smart-humanize this.severity}}</Badge></dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>State</dt>
+                <dt>{{t "fleetops-ui.state"}}</dt>
                 <dd>{{n-a (smart-humanize @resource.state)}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Code</dt>
+                <dt>{{t "fleetops-ui.code"}}</dt>
                 <dd>{{n-a @resource.code}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Reason</dt>
+                <dt>{{t "fleetops-ui.reason"}}</dt>
                 <dd>{{n-a @resource.reason}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Mileage</dt>
+                <dt>{{t "fleetops-ui.mileage"}}</dt>
                 <dd>{{n-a @resource.mileage}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Age</dt>
+                <dt>{{t "fleetops-ui.age"}}</dt>
                 <dd>{{#if this.ageMinutes}}{{this.ageMinutes}} minutes{{else}}{{n-a null}}{{/if}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Processing delay</dt>
+                <dt>{{t "fleetops-ui.processing-delay"}}</dt>
                 <dd>{{#if this.processingDelay}}{{this.processingDelay}} minutes{{else}}{{n-a null}}{{/if}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
@@ -60,16 +60,16 @@
                 <dd class="fleetops-tm-mono">{{n-a @resource.id}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Comment</dt>
+                <dt>{{t "fleetops-ui.comment"}}</dt>
                 <dd class="whitespace-pre-line">{{n-a @resource.comment}}</dd>
             </div>
         </dl>
     </Settings::Section>
 
-    <Settings::Section @title="Device & provider" @tip="The hardware that sent the event and the connection it came through.">
+    <Settings::Section @title={{t "fleetops-ui.device-provider"}} @tip="The hardware that sent the event and the connection it came through.">
         <dl class="fleetops-tm-kv is-two">
             <div class="fleetops-tm-kv-item">
-                <dt>Device</dt>
+                <dt>{{t "fleetops-ui.device-2"}}</dt>
                 <dd>
                     {{#let (resource-relation this.resource "device") as |device|}}
                         <Device::Pill
@@ -82,7 +82,7 @@
                 </dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Device status</dt>
+                <dt>{{t "fleetops-ui.device-status"}}</dt>
                 <dd data-test-device-event-device-status>
                     {{#if this.deviceStatus}}
                         <Badge @status={{this.deviceStatus}}>{{smart-humanize this.deviceStatus}}</Badge>
@@ -92,11 +92,11 @@
                 </dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Device ID</dt>
+                <dt>{{t "fleetops-ui.device-id-2"}}</dt>
                 <dd>{{n-a @resource.device_id}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Device UUID</dt>
+                <dt>{{t "fleetops-ui.device-uuid"}}</dt>
                 <dd class="fleetops-tm-mono">{{n-a @resource.device_uuid}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
@@ -104,7 +104,7 @@
                 <dd>{{n-a @resource.device_imei}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Serial number</dt>
+                <dt>{{t "fleetops-ui.serial-number"}}</dt>
                 <dd>{{n-a @resource.device_serial_number}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
@@ -112,7 +112,7 @@
                 <dd>{{n-a @resource.ident}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Provider</dt>
+                <dt>{{t "fleetops-ui.provider-2"}}</dt>
                 <dd>
                     {{#let (resource-relation this.resource "telematic") as |telematic|}}
                         <Telematic::Pill
@@ -125,11 +125,11 @@
                 </dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Protocol</dt>
+                <dt>{{t "fleetops-ui.protocol"}}</dt>
                 <dd>{{n-a @resource.protocol}}</dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Telematic UUID</dt>
+                <dt>{{t "fleetops-ui.telematic-uuid"}}</dt>
                 <dd class="fleetops-tm-mono">{{n-a @resource.telematic_uuid}}</dd>
             </div>
         </dl>

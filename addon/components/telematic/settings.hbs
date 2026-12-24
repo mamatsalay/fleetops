@@ -7,30 +7,30 @@
             {{#if this.provider.description}}<span title={{this.provider.description}}>{{this.provider.description}}</span>{{/if}}
         </span>
         <span class="fleetops-tm-summary-tags">
-            <span class="fb-settings-tag {{if this.provider.supports_discovery 'is-success'}}">Discovery</span>
-            <span class="fb-settings-tag {{if this.provider.supports_webhooks 'is-success'}}">Webhooks</span>
+            <span class="fb-settings-tag {{if this.provider.supports_discovery 'is-success'}}">{{t "fleetops-ui.discovery"}}</span>
+            <span class="fb-settings-tag {{if this.provider.supports_webhooks 'is-success'}}">{{t "fleetops-ui.webhooks"}}</span>
             {{#if @resource.public_id}}<span class="fb-settings-tag fleetops-tm-mono">{{@resource.public_id}}</span>{{/if}}
         </span>
     </div>
 
-    <Settings::Section @title="Connection" @tip={{or @footerHelp "Provider identity is locked after the connection is created."}}>
-        <Settings::Row @label="Connection name" @stacked={{true}}>
-            <Input @value={{@resource.name}} placeholder="Name this connection" class="form-input" aria-label="Connection name" data-test-telematic-name />
+    <Settings::Section @title={{t "fleetops-ui.connection"}} @tip={{or @footerHelp "Provider identity is locked after the connection is created."}}>
+        <Settings::Row @label={{t "fleetops-ui.connection-name"}} @stacked={{true}}>
+            <Input @value={{@resource.name}} placeholder={{t "fleetops-ui.name-this-connection"}} class="form-input" aria-label={{t "fleetops-ui.connection-name"}} data-test-telematic-name />
         </Settings::Row>
         <Telematic::CredentialFields
             @resource={{@resource}}
             @fields={{this.credentialFields}}
             @advancedFields={{this.advancedCredentialFields}}
             @onInput={{this.setCredential}}
-            @emptyText="This provider does not define editable credential fields."
+            @emptyText={{t "fleetops-ui.this-provider-does-not-define-editable-credentia"}}
         />
     </Settings::Section>
 
-    <Settings::Section @title="Webhook" @tip="The provider-facing URL Fleet-Ops receives telemetry on, when the provider supports it.">
+    <Settings::Section @title={{t "fleetops-ui.webhook"}} @tip="The provider-facing URL Fleet-Ops receives telemetry on, when the provider supports it.">
         {{#if this.provider.metadata.telemetry.secure_webhooks}}
-            <div class="fleetops-tm-card-note">Use the live telemetry section to obtain the secure registration URL.</div>
+            <div class="fleetops-tm-card-note">{{t "fleetops-ui.use-the-live-telemetry-section-to-obtain"}}</div>
         {{else if this.provider.supports_webhooks}}
-            <Settings::Row @label="Webhook URL" @stacked={{true}}>
+            <Settings::Row @label={{t "fleetops-ui.webhook-url"}} @stacked={{true}}>
                 {{#if this.hasWebhookUrl}}
                     <ClickToCopy @value={{this.webhookUrl}} class="fleetops-tm-copy">
                         <Input @value={{this.webhookUrl}} placeholder="https://" class="form-input fleetops-tm-mono" readonly />
@@ -38,21 +38,21 @@
                 {{else}}
                     <div class="fleetops-tm-callout is-warning">
                         <FaIcon @icon="clock" class="fleetops-tm-callout-icon" />
-                        <span class="fleetops-tm-callout-text">Webhook URL unavailable until this connection has a public ID.</span>
+                        <span class="fleetops-tm-callout-text">{{t "fleetops-ui.webhook-url-unavailable-until-this-connection-ha"}}</span>
                     </div>
                 {{/if}}
             </Settings::Row>
         {{else}}
-            <div class="fleetops-tm-card-note">This provider does not require Fleet-Ops webhook configuration.</div>
+            <div class="fleetops-tm-card-note">{{t "fleetops-ui.this-provider-does-not-require-fleet-ops"}}</div>
         {{/if}}
     </Settings::Section>
 
     <Telematic::TelemetryStatus @resource={{@resource}} @provider={{this.provider}} />
 
-    <Settings::Section @title="Hardware identity" @tip="Optional blackbox metadata for provider hardware installed in the fleet.">
-        <Settings::Row @label="Model"><Input @value={{@resource.model}} placeholder="FMC130" class="form-input" aria-label="Model" /></Settings::Row>
-        <Settings::Row @label="Serial number"><Input @value={{@resource.serial_number}} placeholder="SN-0001" class="form-input" aria-label="Serial number" /></Settings::Row>
-        <Settings::Row @label="Firmware version"><Input @value={{@resource.firmware_version}} placeholder="1.0.0" class="form-input" aria-label="Firmware version" /></Settings::Row>
+    <Settings::Section @title={{t "fleetops-ui.hardware-identity"}} @tip="Optional blackbox metadata for provider hardware installed in the fleet.">
+        <Settings::Row @label={{t "fleetops-ui.model"}}><Input @value={{@resource.model}} placeholder="FMC130" class="form-input" aria-label={{t "fleetops-ui.model"}} /></Settings::Row>
+        <Settings::Row @label={{t "fleetops-ui.serial-number"}}><Input @value={{@resource.serial_number}} placeholder="SN-0001" class="form-input" aria-label={{t "fleetops-ui.serial-number"}} /></Settings::Row>
+        <Settings::Row @label={{t "fleetops-ui.firmware-version"}}><Input @value={{@resource.firmware_version}} placeholder="1.0.0" class="form-input" aria-label={{t "fleetops-ui.firmware-version"}} /></Settings::Row>
         <Settings::Row @label="IMEI"><Input @value={{@resource.imei}} placeholder="350000000000000" class="form-input" aria-label="IMEI" /></Settings::Row>
         <Settings::Row @label="IMSI"><Input @value={{@resource.imsi}} placeholder="310000000000000" class="form-input" aria-label="IMSI" /></Settings::Row>
         <Settings::Row @label="ICCID"><Input @value={{@resource.iccid}} placeholder="8901000000000000000" class="form-input" aria-label="ICCID" /></Settings::Row>

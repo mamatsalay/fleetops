@@ -3,12 +3,12 @@
     <div class="fleetops-admin-sections" data-test-fleetops-admin-telematics>
         <Settings::Draft class="fleetops-admin-sections" @onSave={{perform this.saveSettings}} @onDiscard={{perform this.loadSettings}}>
             <Settings::Section
-                @title="Device events and position history"
+                @title={{t "fleetops-ui.device-events-and-position-history"}}
                 @badge="Fleet-Ops"
                 @tip="The telematics retention policy for all organizations. Organizations choose device event and position history retention within these limits from Fleet-Ops › Settings › Telematics. A maximum takes precedence over organization preferences, inherited defaults and requests to keep history forever. Reducing a maximum can delete existing history at the next cleanup."
             >
                 <Settings::Row
-                    @label="Default device event retention"
+                    @label={{t "fleetops-ui.default-device-event-retention"}}
                     @sub="For organizations that inherit it · 0 keeps them forever"
                     @tip="Retention for organizations that inherit the system default. 0 keeps history forever, subject to the maximum below."
                     @for="fleetops-admin-event-retention"
@@ -18,7 +18,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Maximum device event retention"
+                    @label={{t "fleetops-ui.maximum-device-event-retention"}}
                     @sub="The longest any organization can keep them · 0 sets no maximum"
                     @tip="The longest any organization can keep device events. 0 sets no maximum and allows organizations to keep history forever."
                     @for="fleetops-admin-max-event-retention"
@@ -28,7 +28,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Default position history retention"
+                    @label={{t "fleetops-ui.default-position-history-retention"}}
                     @sub="For organizations that inherit it · 0 keeps it forever"
                     @tip="Retention for organizations that inherit the system default. 0 keeps history forever, subject to the maximum below."
                     @for="fleetops-admin-position-retention"
@@ -38,7 +38,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Maximum position history retention"
+                    @label={{t "fleetops-ui.maximum-position-history-retention"}}
                     @sub="The longest any organization can keep it · 0 sets no maximum"
                     @tip="The longest any organization can keep vehicle and trailer positions. 0 sets no maximum and allows organizations to keep history forever."
                     @for="fleetops-admin-max-position-retention"
@@ -48,7 +48,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Raw payload retention"
+                    @label={{t "fleetops-ui.raw-payload-retention"}}
                     @sub="Strips raw provider payloads from kept events · 0 disables it"
                     @tip="Remove raw provider payloads from retained device events across all organizations after this many days. 0 disables compaction. This does not change how long the event history itself is kept."
                     @for="fleetops-admin-event-compact"
@@ -59,9 +59,9 @@
                 </Settings::Row>
             </Settings::Section>
 
-            <Settings::Section @title="Delivery inbox and sync runs" @badge="Fleet-Ops" @tip="Saved with the policy above.">
+            <Settings::Section @title={{t "fleetops-ui.delivery-inbox-and-sync-runs"}} @badge="Fleet-Ops" @tip="Saved with the policy above.">
                 <Settings::Row
-                    @label="Processed deliveries"
+                    @label={{t "fleetops-ui.processed-deliveries"}}
                     @sub="Delivery envelopes once processed · 0 keeps them forever"
                     @tip="Delete processed delivery envelopes across all organizations after this many hours. 0 keeps them forever."
                     @for="fleetops-admin-processed-retention"
@@ -71,7 +71,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Quarantined deliveries"
+                    @label={{t "fleetops-ui.quarantined-deliveries"}}
                     @sub="Envelopes that could not be processed · 0 keeps them forever"
                     @tip="Delete quarantined delivery envelopes across all organizations after this many days. 0 keeps them forever."
                     @for="fleetops-admin-quarantine-retention"
@@ -81,7 +81,7 @@
                     </Settings::Unit>
                 </Settings::Row>
                 <Settings::Row
-                    @label="Sync run diagnostics"
+                    @label={{t "fleetops-ui.sync-run-diagnostics"}}
                     @sub="Finished sync runs · 0 keeps them forever"
                     @tip="Delete finished sync run diagnostics across all organizations after this many days. 0 keeps them forever."
                     @for="fleetops-admin-sync-run-retention"
@@ -92,19 +92,19 @@
                 </Settings::Row>
             </Settings::Section>
 
-            <Settings::Section @title="Activity logging" @badge="Fleet-Ops" @tip="Saved with the policy above.">
+            <Settings::Section @title={{t "fleetops-ui.activity-logging"}} @badge="Fleet-Ops" @tip="Saved with the policy above.">
                 <Settings::Row
-                    @label="Log telemetry activity"
+                    @label={{t "fleetops-ui.log-telemetry-activity"}}
                     @sub="Every poll can add several activity rows per device"
                     @tip="Write telemetry-driven device, event and vehicle saves to the activity log for all organizations. Every poll can add several activity rows per device."
                 >
-                    <Toggle @isToggled={{this.logTelemetryActivity}} @onToggle={{fn (mut this.logTelemetryActivity)}} aria-label="Log telemetry activity" />
+                    <Toggle @isToggled={{this.logTelemetryActivity}} @onToggle={{fn (mut this.logTelemetryActivity)}} aria-label={{t "fleetops-ui.log-telemetry-activity"}} />
                 </Settings::Row>
             </Settings::Section>
         </Settings::Draft>
 
         <Settings::Section
-            @title="Storage usage"
+            @title={{t "fleetops-ui.storage-usage"}}
             @badge="Fleet-Ops"
             @tip={{concat
                 "Storage usage includes telematics data across all organizations. Cleanup applies system-wide, using the saved system policy and each organization's history preferences within that policy. "
@@ -183,81 +183,79 @@
 {{else}}
     <div class="space-y-6">
         <InfoBlock @type="info" @icon="circle-info" class="mb-4">
-            Configure telematics retention policy and activity logging for all organizations. Organizations can choose device event and position history retention within these limits from
-            Fleet-Ops &rsaquo; Settings &rsaquo; Telematics. A maximum takes precedence over organization preferences, inherited defaults and requests to keep history forever. Reducing a
-            maximum can delete existing history at the next cleanup.
+            {{t "fleetops-ui.configure-telematics-retention-policy-and-activi"}}
         </InfoBlock>
 
-        <ContentPanel @title="System Device Events Retention Policy" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "fleetops-ui.system-device-events-retention-policy"}} @open={{true}} @wrapperClass="bordered-classic">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <InputGroup
-                    @name="Default Device Event Retention (days)"
-                    @helpText="Retention for organizations that inherit the system default. 0 keeps history forever, subject to the maximum below."
+                    @name={{t "fleetops-ui.default-device-event-retention-days"}}
+                    @helpText={{t "fleetops-ui.retention-for-organizations-that-inherit-the-sys"}}
                 >
                     <Input @type="number" @value={{this.eventRetentionDays}} placeholder="30" min="0" max="3650" class="form-input w-full" />
                 </InputGroup>
                 <InputGroup
-                    @name="Maximum Device Event Retention (days)"
-                    @helpText="The longest any organization can keep device events. 0 sets no maximum and allows organizations to keep history forever."
+                    @name={{t "fleetops-ui.maximum-device-event-retention-days"}}
+                    @helpText={{t "fleetops-ui.the-longest-any-organization-can-keep-device"}}
                 >
                     <Input @type="number" @value={{this.maxEventRetentionDays}} placeholder="0" min="0" max="3650" class="form-input w-full" />
                 </InputGroup>
             </div>
         </ContentPanel>
 
-        <ContentPanel @title="System Position History Retention Policy" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "fleetops-ui.system-position-history-retention-policy"}} @open={{true}} @wrapperClass="bordered-classic">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <InputGroup
-                    @name="Default Position History Retention (days)"
-                    @helpText="Retention for organizations that inherit the system default. 0 keeps history forever, subject to the maximum below."
+                    @name={{t "fleetops-ui.default-position-history-retention-days"}}
+                    @helpText={{t "fleetops-ui.retention-for-organizations-that-inherit-the-sys"}}
                 >
                     <Input @type="number" @value={{this.positionRetentionDays}} placeholder="90" min="0" max="3650" class="form-input w-full" />
                 </InputGroup>
                 <InputGroup
-                    @name="Maximum Position History Retention (days)"
-                    @helpText="The longest any organization can keep vehicle and trailer positions. 0 sets no maximum and allows organizations to keep history forever."
+                    @name={{t "fleetops-ui.maximum-position-history-retention-days"}}
+                    @helpText={{t "fleetops-ui.the-longest-any-organization-can-keep-vehicle"}}
                 >
                     <Input @type="number" @value={{this.maxPositionRetentionDays}} placeholder="0" min="0" max="3650" class="form-input w-full" />
                 </InputGroup>
             </div>
         </ContentPanel>
 
-        <ContentPanel @title="System Device Event Raw Payload Retention" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "fleetops-ui.system-device-event-raw-payload-retention"}} @open={{true}} @wrapperClass="bordered-classic">
             <InputGroup
-                @name="Device Event Raw Payload Retention (days)"
-                @helpText="Remove raw provider payloads from retained device events across all organizations after this many days. 0 disables compaction. This does not change how long the event history itself is kept."
+                @name={{t "fleetops-ui.device-event-raw-payload-retention-days"}}
+                @helpText={{t "fleetops-ui.remove-raw-provider-payloads-from-retained-devic"}}
             >
                 <Input @type="number" @value={{this.eventCompactAfterDays}} placeholder="7" min="0" max="3650" class="form-input w-full" />
             </InputGroup>
         </ContentPanel>
 
-        <ContentPanel @title="System Delivery Inbox and Sync Run Retention Policy" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "fleetops-ui.system-delivery-inbox-and-sync-run-retention"}} @open={{true}} @wrapperClass="bordered-classic">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <InputGroup
-                    @name="Processed Delivery Retention (hours)"
-                    @helpText="Delete processed delivery envelopes across all organizations after this many hours. 0 keeps them forever."
+                    @name={{t "fleetops-ui.processed-delivery-retention-hours"}}
+                    @helpText={{t "fleetops-ui.delete-processed-delivery-envelopes-across-all-o"}}
                 >
                     <Input @type="number" @value={{this.processedRetentionHours}} placeholder="24" min="0" max="720" class="form-input w-full" />
                 </InputGroup>
                 <InputGroup
-                    @name="Quarantined Delivery Retention (days)"
-                    @helpText="Delete quarantined delivery envelopes across all organizations after this many days. 0 keeps them forever."
+                    @name={{t "fleetops-ui.quarantined-delivery-retention-days"}}
+                    @helpText={{t "fleetops-ui.delete-quarantined-delivery-envelopes-across-all"}}
                 >
                     <Input @type="number" @value={{this.quarantineRetentionDays}} placeholder="7" min="0" max="365" class="form-input w-full" />
                 </InputGroup>
                 <InputGroup
-                    @name="Sync Run Diagnostics Retention (days)"
-                    @helpText="Delete finished sync run diagnostics across all organizations after this many days. 0 keeps them forever."
+                    @name={{t "fleetops-ui.sync-run-diagnostics-retention-days"}}
+                    @helpText={{t "fleetops-ui.delete-finished-sync-run-diagnostics-across-all"}}
                 >
                     <Input @type="number" @value={{this.syncRunRetentionDays}} placeholder="7" min="0" max="365" class="form-input w-full" />
                 </InputGroup>
             </div>
         </ContentPanel>
 
-        <ContentPanel @title="System Telemetry Activity Logging" @open={{true}} @wrapperClass="bordered-classic">
+        <ContentPanel @title={{t "fleetops-ui.system-telemetry-activity-logging"}} @open={{true}} @wrapperClass="bordered-classic">
             <Toggle
-                @label="Log Telemetry Activity"
-                @helpText="Write telemetry-driven device, event and vehicle saves to the activity log for all organizations. Every poll can add several activity rows per device."
+                @label={{t "fleetops-ui.log-telemetry-activity-2"}}
+                @helpText={{t "fleetops-ui.write-telemetry-driven-device-event-and-vehicle"}}
                 @isToggled={{this.logTelemetryActivity}}
                 @onToggle={{fn (mut this.logTelemetryActivity)}}
             />
@@ -268,7 +266,7 @@
                 @type="primary"
                 @size="sm"
                 @icon="save"
-                @text="Save System Policy"
+                @text={{t "fleetops-ui.save-system-policy"}}
                 @onClick={{perform this.saveSettings}}
                 @disabled={{or this.saveSettings.isRunning this.loadSettings.isRunning (not this.settingsLoaded)}}
                 @isLoading={{or this.saveSettings.isRunning this.loadSettings.isRunning}}
@@ -277,8 +275,7 @@
 
         <ContentPanel @title={{t "settings.telematics.storage-usage"}} @open={{true}} @wrapperClass="bordered-classic">
             <p class="mb-3 text-sm text-muted">
-                Storage usage includes telematics data across all organizations. Cleanup applies system-wide, using the saved system policy and each organization's history preferences within
-                that policy.
+                {{t "fleetops-ui.storage-usage-includes-telematics-data-across-al"}}
             </p>
             <div class="flex items-center justify-end gap-2 mb-3">
                 <Button

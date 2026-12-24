@@ -12,11 +12,11 @@
         {{else if this.data}}
             <div class="grid grid-cols-3 gap-1.5 mb-2">
                 <div class="rounded-md border border-border p-1.5 text-center">
-                    <div class="text-[9px] uppercase text-muted leading-none">Overdue</div>
+                    <div class="text-[9px] uppercase text-muted leading-none">{{t "fleetops-ui.overdue"}}</div>
                     <div class="text-lg font-bold leading-tight mt-0.5 {{if this.data.overdue 'text-critical' 'text-muted'}}">{{this.data.overdue}}</div>
                 </div>
                 <div class="rounded-md border border-border p-1.5 text-center">
-                    <div class="text-[9px] uppercase text-muted leading-none">Next 7d</div>
+                    <div class="text-[9px] uppercase text-muted leading-none">{{t "fleetops-ui.next-7d"}}</div>
                     <div class="text-lg font-bold text-warn leading-tight mt-0.5">{{this.data.scheduled_next_7d}}</div>
                 </div>
                 <div class="rounded-md border border-border p-1.5 text-center">
@@ -37,7 +37,7 @@
                         {{/if}}
                     </div>
                 {{else}}
-                    <div class="text-[10px] text-muted text-center py-3">No upcoming maintenance.</div>
+                    <div class="text-[10px] text-muted text-center py-3">{{t "fleetops-ui.no-upcoming-maintenance"}}</div>
                 {{/each}}
             </div>
         {{/if}}

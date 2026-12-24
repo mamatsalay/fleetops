@@ -8,10 +8,10 @@
             <table class="min-w-full text-xs">
                 <thead>
                     <tr class="border-b border-border">
-                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">Name</th>
-                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">Interval</th>
-                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">Next Due</th>
-                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">Status</th>
+                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">{{t "fleetops-ui.name"}}</th>
+                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">{{t "fleetops-ui.interval"}}</th>
+                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">{{t "fleetops-ui.next-due"}}</th>
+                        <th class="text-left py-2 pr-4 font-semibold text-muted uppercase tracking-wide">{{t "fleetops-ui.status"}}</th>
                         <th class="py-2"></th>
                     </tr>
                 </thead>
@@ -32,8 +32,8 @@
         {{else}}
             <div class="flex flex-col items-center justify-center py-10 text-muted">
                 <FaIcon @icon="calendar-alt" @size="2x" class="mb-3" />
-                <p class="text-sm">No maintenance schedules for this vehicle.</p>
-                <Button @text="Add Schedule" @icon="plus" @size="xs" @type="primary" class="mt-3" @onClick={{this.createSchedule}} />
+                <p class="text-sm">{{t "fleetops-ui.no-maintenance-schedules-for-this-vehicle"}}</p>
+                <Button @text={{t "fleetops-ui.add-schedule"}} @icon="plus" @size="xs" @type="primary" class="mt-3" @onClick={{this.createSchedule}} />
             </div>
         {{/if}}
     {{/if}}

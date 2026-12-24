@@ -4,62 +4,62 @@
         <div role="alert" class="fb-settings-notice is-danger" data-test-fuel-last-error><span class="fb-settings-notice-text">{{@model.last_error}}</span></div>
     {{/if}}
     <div class="fleetops-fi-columns">
-        <Settings::Section @title="Latest sync" data-test-fuel-latest-sync>
+        <Settings::Section @title={{t "fleetops-ui.latest-sync"}} data-test-fuel-latest-sync>
             <:actions>
-                <Button @icon="history" @text="History" @size="xs" @onClick={{transition-to "connectivity.fuel-providers.details.sync"}} />
+                <Button @icon="history" @text={{t "fleetops-ui.history"}} @size="xs" @onClick={{transition-to "connectivity.fuel-providers.details.sync"}} />
             </:actions>
             <:default>
                 {{#if this.details.latestRun}}
                     <Settings::Row @label={{this.details.latestRun.result}} @sub={{concat "Requested dates " this.details.latestRun.window}}>
                         <span class="fb-settings-tag is-{{this.details.latestRun.tone}}">{{this.details.latestRun.label}}</span>
                     </Settings::Row>
-                    <Settings::Row @label="Finished">
+                    <Settings::Row @label={{t "fleetops-ui.finished"}}>
                         <time class="fb-settings-value" dir="ltr">{{this.details.latestRun.date}}</time>
                     </Settings::Row>
                     {{#if this.details.latestRun.received}}
-                        <Settings::Row @label="Read from the provider"><span class="fb-settings-value">{{this.details.latestRun.received}}</span></Settings::Row>
-                        <Settings::Row @label="Matched to a vehicle"><span class="fb-settings-value">{{this.details.latestRun.matched}}</span></Settings::Row>
-                        <Settings::Row @label="Fuel reports created"><span class="fb-settings-value">{{this.details.latestRun.fuel_reports_created}}</span></Settings::Row>
+                        <Settings::Row @label={{t "fleetops-ui.read-from-the-provider"}}><span class="fb-settings-value">{{this.details.latestRun.received}}</span></Settings::Row>
+                        <Settings::Row @label={{t "fleetops-ui.matched-to-a-vehicle"}}><span class="fb-settings-value">{{this.details.latestRun.matched}}</span></Settings::Row>
+                        <Settings::Row @label={{t "fleetops-ui.fuel-reports-created"}}><span class="fb-settings-value">{{this.details.latestRun.fuel_reports_created}}</span></Settings::Row>
                     {{else}}
-                        <div class="fleetops-fi-card-note">If you expected purchases, choose their dates on Sync runs and check they belong to this provider account.</div>
+                        <div class="fleetops-fi-card-note">{{t "fleetops-ui.if-you-expected-purchases-choose-their-dates"}}</div>
                     {{/if}}
                 {{else if this.details.activity}}
                     <div class="fb-settings-empty">
-                        <span class="fb-settings-empty-title">No syncs yet</span>
-                        <span class="fb-settings-muted">Choose a purchase date range on Sync runs to import your first transactions.</span>
+                        <span class="fb-settings-empty-title">{{t "fleetops-ui.no-syncs-yet"}}</span>
+                        <span class="fb-settings-muted">{{t "fleetops-ui.choose-a-purchase-date-range-on-sync"}}</span>
                     </div>
                 {{else}}
                     <div class="fleetops-fi-loading" role="status"><Spinner /></div>
                 {{/if}}
                 {{#if this.details.totals.unmatched}}
-                    <Settings::Row @label="Needs vehicle matching" @sub="Purchases with no vehicle or order yet" class="fleetops-fi-row-warn">
+                    <Settings::Row @label={{t "fleetops-ui.needs-vehicle-matching"}} @sub="Purchases with no vehicle or order yet" class="fleetops-fi-row-warn">
                         <span class="fb-settings-tag is-warning">{{this.details.totals.unmatched}}</span>
-                        <Button @text="Review" @size="xs" @onClick={{transition-to "connectivity.fuel-providers.details.matching"}} />
+                        <Button @text={{t "fleetops-ui.review-2"}} @size="xs" @onClick={{transition-to "connectivity.fuel-providers.details.matching"}} />
                     </Settings::Row>
                 {{/if}}
             </:default>
         </Settings::Section>
 
         <div class="fleetops-fi-stack">
-            <Settings::Section @title="Account & import" data-test-fuel-account>
+            <Settings::Section @title={{t "fleetops-ui.account-import"}} data-test-fuel-account>
                 <:actions>
-                    <Button @icon="cog" @text="Edit" @size="xs" @onClick={{fn this.details.openSettings "credentials"}} />
+                    <Button @icon="cog" @text={{t "fleetops-ui.edit"}} @size="xs" @onClick={{fn this.details.openSettings "credentials"}} />
                 </:actions>
                 <:default>
-                    <Settings::Row @label="Environment"><span class="fb-settings-value">{{this.details.environmentLabel}}</span></Settings::Row>
-                    <Settings::Row @label="Default date range"><span class="fb-settings-value">Last {{n-a @model.sync_settings.window_days}} days</span></Settings::Row>
-                    <Settings::Row @label="Fuel reports">
+                    <Settings::Row @label={{t "fleetops-ui.environment"}}><span class="fb-settings-value">{{this.details.environmentLabel}}</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.default-date-range"}}><span class="fb-settings-value">{{t "fleetops-ui.last"}} {{n-a @model.sync_settings.window_days}} days</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.fuel-reports"}}>
                         <span class="fb-settings-value">{{if @model.sync_settings.auto_create_fuel_reports "Automatic after matching" "Manual"}}</span>
                     </Settings::Row>
                 </:default>
             </Settings::Section>
 
             {{#if this.details.totals}}
-                <Settings::Section @title="Imported so far">
+                <Settings::Section @title={{t "fleetops-ui.imported-so-far"}}>
                     {{#each this.details.metrics as |metric|}}
                         <Settings::Row @label={{metric.label}}><span class="fb-settings-value">{{metric.value}}</span></Settings::Row>
                     {{/each}}
-                    <Settings::Row @label="Spend"><span class="fb-settings-value">{{this.details.spend}}</span></Settings::Row>
+                    <Settings::Row @label={{t "fleetops-ui.spend"}}><span class="fb-settings-value">{{this.details.spend}}</span></Settings::Row>
                 </Settings::Section>
             {{/if}}
         </div>

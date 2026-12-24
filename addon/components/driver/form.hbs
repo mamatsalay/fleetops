@@ -154,18 +154,18 @@
     </ContentPanel>
 
     {{! ORCHESTRATOR CONSTRAINTS }}
-    <ContentPanel @title="Orchestrator Constraints" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.orchestrator-constraints"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-2 no-input-group-padding text-xs">
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-1">
-                Skills & Certifications
+                {{t "fleetops-ui.skills-certifications"}}
             </div>
             <div class="col-span-1 lg:col-span-2">
-                <InputGroup @name="Driver Skills" @helpText="Skills and certifications this driver holds (e.g. refrigerated, hazmat, forklift). Used by the Orchestrator for order matching.">
+                <InputGroup @name={{t "fleetops-ui.driver-skills"}} @helpText={{t "fleetops-ui.skills-and-certifications-this-driver-holds-e"}}>
                     <MultiSelect
                         @options={{get-fleet-ops-options "driverSkills"}}
                         @selected={{@resource.skills}}
                         @onChange={{fn (mut @resource.skills)}}
-                        @placeholder="Select skills…"
+                        @placeholder={{t "fleetops-ui.select-skills"}}
                         @triggerClass="form-select form-input"
                         @disabled={{cannot-write @resource}}
                         as |option|
@@ -175,22 +175,22 @@
                 </InputGroup>
             </div>
             <div class="col-span-1 lg:col-span-2 text-[11px] uppercase tracking-wide text-muted font-semibold mt-3">
-                Route Limits
+                {{t "fleetops-ui.route-limits"}}
             </div>
             <div class="col-span-1 lg:col-span-2 text-xs text-muted -mt-1">
-                Hard caps applied by the Orchestrator when building a single route. These are separate from the driver's shift schedule, which controls availability windows.
+                {{t "fleetops-ui.hard-caps-applied-by-the-orchestrator-when"}}
             </div>
             <InputGroup
-                @name="Max Driving Time (seconds)"
-                @helpText="Maximum total driving time in seconds the Orchestrator may assign to this driver in a single route. Leave blank for no limit. Example: 28800 = 8 hours."
+                @name={{t "fleetops-ui.max-driving-time-seconds"}}
+                @helpText={{t "fleetops-ui.maximum-total-driving-time-in-seconds-the"}}
             >
                 <Input @value={{@resource.max_travel_time}} @type="number" class="form-input w-full" placeholder="e.g. 28800 (8 h)" disabled={{cannot-write @resource}} />
             </InputGroup>
             <InputGroup
-                @name="Max Distance (metres)"
-                @helpText="Maximum total route distance in metres the Orchestrator may assign to this driver in a single route. Leave blank for no limit."
+                @name={{t "fleetops-ui.max-distance-metres"}}
+                @helpText={{t "fleetops-ui.maximum-total-route-distance-in-metres-the"}}
             >
-                <Input @value={{@resource.max_distance}} @type="number" class="form-input w-full" placeholder="e.g. 150000 (150 km)" disabled={{cannot-write @resource}} />
+                <Input @value={{@resource.max_distance}} @type="number" class="form-input w-full" placeholder={{t "fleetops-ui.e-g-150000-150-km"}} disabled={{cannot-write @resource}} />
             </InputGroup>
         </div>
     </ContentPanel>

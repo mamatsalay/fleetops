@@ -1,12 +1,12 @@
 {{! Payments: received customer payments in one card with the totals per currency in its head; without a Stripe account, the connect hero. }}
 <Settings::Page @title={{t "settings.payments.payments"}} @wide={{this.hasStripeConnectAccount}} @isLoading={{this.lookupStripeConnectAccount.isRunning}}>
     {{#if this.hasStripeConnectAccount}}
-        <Settings::Section @title="Payments received" @tip="Customer payments Stripe has completed for your orders." @count={{or @model.meta.total @model.data.length}}>
+        <Settings::Section @title={{t "fleetops-ui.payments-received"}} @tip="Customer payments Stripe has completed for your orders." @count={{or @model.meta.total @model.data.length}}>
             <:actions>
                 {{#each-in @model.amount_totals as |currency total|}}
-                    <span class="fb-settings-tag" data-test-payments-total={{currency}}>Total {{currency}} · {{format-currency total currency}}</span>
+                    <span class="fb-settings-tag" data-test-payments-total={{currency}}>{{t "fleetops-ui.total"}} {{currency}} · {{format-currency total currency}}</span>
                 {{/each-in}}
-                <Button @size="xs" @icon="refresh" @helpText="Refresh" @onClick={{this.reload}} />
+                <Button @size="xs" @icon="refresh" @helpText={{t "fleetops-ui.refresh"}} @onClick={{this.reload}} />
             </:actions>
             <:default>
                 {{#if @model.data.length}}
@@ -41,14 +41,14 @@
                     {{#if this.hasPages}}
                         <div class="fleetops-settings-pager" data-test-payments-pager>
                             <span class="fb-settings-muted">{{@model.meta.from}}–{{@model.meta.to}} of {{@model.meta.total}}</span>
-                            <Button @size="xs" @icon="chevron-left" @helpText="Previous page" @disabled={{this.isFirstPage}} @onClick={{fn this.goToPage -1}} />
-                            <Button @size="xs" @icon="chevron-right" @helpText="Next page" @disabled={{this.isLastPage}} @onClick={{fn this.goToPage 1}} />
+                            <Button @size="xs" @icon="chevron-left" @helpText={{t "fleetops-ui.previous-page"}} @disabled={{this.isFirstPage}} @onClick={{fn this.goToPage -1}} />
+                            <Button @size="xs" @icon="chevron-right" @helpText={{t "fleetops-ui.next-page"}} @disabled={{this.isLastPage}} @onClick={{fn this.goToPage 1}} />
                         </div>
                     {{/if}}
                 {{else}}
                     <div class="fb-settings-empty">
-                        <span class="fb-settings-empty-title">No payment transactions yet</span>
-                        Completed customer payments appear here once Stripe starts sending transaction records.
+                        <span class="fb-settings-empty-title">{{t "fleetops-ui.no-payment-transactions-yet"}}</span>
+                        {{t "fleetops-ui.completed-customer-payments-appear-here-once-str"}}
                     </div>
                 {{/if}}
             </:default>

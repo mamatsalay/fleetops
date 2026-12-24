@@ -1,8 +1,8 @@
 <div class="fleetops-nof-priority is-{{lowercase this.step.label}}" style={{html-safe (concat "--nof-priority:" this.value "%")}} data-test-order-priority ...attributes>
     <div class="fleetops-nof-priority-head">
-        <label for="new-order-priority">Priority</label>
+        <label for="new-order-priority">{{t "fleetops-ui.priority"}}</label>
         <b>{{this.step.label}}</b>
-        <span>{{this.value}} of 100</span>
+        <span>{{this.value}} {{t "fleetops-ui.of-100"}}</span>
     </div>
     <input
         type="range"
@@ -20,5 +20,5 @@
             <button type="button" class={{if step.isOn "is-on"}} disabled={{cannot-write @resource}} tabindex="-1" {{on "click" (fn this.set step.value)}}>{{step.label}}</button>
         {{/each}}
     </div>
-    <p class="fleetops-nof-note">Orders with a higher priority are planned first.</p>
+    <p class="fleetops-nof-note">{{t "fleetops-ui.orders-with-a-higher-priority-are-planned"}}</p>
 </div>

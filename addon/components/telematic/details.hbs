@@ -31,8 +31,8 @@
             <div class="fleetops-tm-callout is-success">
                 <FaIcon @icon="check" class="fleetops-tm-callout-icon" />
                 <span class="fleetops-tm-callout-text">
-                    <b>No immediate attention needed</b>
-                    Connection, sync, and telemetry status are ready for review.
+                    <b>{{t "fleetops-ui.no-immediate-attention-needed"}}</b>
+                    {{t "fleetops-ui.connection-sync-and-telemetry-status-are-ready"}}
                 </span>
             </div>
         {{/each}}
@@ -40,50 +40,50 @@
 
     <Telematic::TelemetryStatus @resource={{@resource}} @provider={{@resource.provider_descriptor}} />
 
-    <Settings::Section @title="Provider connection" @tip="External provider identity and how telemetry reaches Fleet-Ops.">
+    <Settings::Section @title={{t "fleetops-ui.provider-connection"}} @tip="External provider identity and how telemetry reaches Fleet-Ops.">
         <dl class="fleetops-tm-kv">
             <div class="fleetops-tm-kv-item">
-                <dt>Provider</dt>
+                <dt>{{t "fleetops-ui.provider-2"}}</dt>
                 <dd class="fleetops-tm-kv-provider">
                     {{#if @resource.provider_descriptor.icon}}<Image src={{@resource.provider_descriptor.icon}} class="fleetops-tm-kv-icon" alt="" />{{/if}}
                     {{n-a @resource.provider_descriptor.label}}
                 </dd>
             </div>
             <div class="fleetops-tm-kv-item">
-                <dt>Integration ID</dt>
+                <dt>{{t "fleetops-ui.integration-id"}}</dt>
                 <dd class="fleetops-tm-mono">{{n-a @resource.public_id}}</dd>
             </div>
             {{#if @resource.provider_descriptor.metadata.telemetry.secure_webhooks}}
                 <div class="fleetops-tm-kv-item">
-                    <dt>Webhooks</dt>
-                    <dd>Use the live telemetry section to obtain the secure registration URL.</dd>
+                    <dt>{{t "fleetops-ui.webhooks"}}</dt>
+                    <dd>{{t "fleetops-ui.use-the-live-telemetry-section-to-obtain"}}</dd>
                 </div>
             {{else if @resource.provider_descriptor.supports_webhooks}}
                 <div class="fleetops-tm-kv-item">
-                    <dt>Webhook URL</dt>
+                    <dt>{{t "fleetops-ui.webhook-url"}}</dt>
                     <dd>
                         {{#if this.hasWebhookUrl}}
                             <ClickToCopy @value={{this.webhookUrl}} class="fleetops-tm-copy">
                                 <Input @value={{this.webhookUrl}} placeholder="https://" class="form-input fleetops-tm-mono fleetops-tm-url" readonly />
                             </ClickToCopy>
                         {{else}}
-                            <span class="fleetops-tm-warn">Webhook URL unavailable until this integration has a public ID.</span>
+                            <span class="fleetops-tm-warn">{{t "fleetops-ui.webhook-url-unavailable-until-this-integration-h"}}</span>
                         {{/if}}
                     </dd>
                 </div>
             {{else}}
                 <div class="fleetops-tm-kv-item">
-                    <dt>Update mode</dt>
+                    <dt>{{t "fleetops-ui.update-mode"}}</dt>
                     <dd>
-                        Provider polling
-                        <span class="fleetops-tm-kv-sub">Fleet-Ops polls this provider for device snapshots and telemetry updates.</span>
+                        {{t "fleetops-ui.provider-polling"}}
+                        <span class="fleetops-tm-kv-sub">{{t "fleetops-ui.fleet-ops-polls-this-provider-for-device"}}</span>
                     </dd>
                 </div>
             {{/if}}
         </dl>
     </Settings::Section>
 
-    <Settings::Section @title="Hardware identity" @tip="Provider blackbox metadata stored on the integration.">
+    <Settings::Section @title={{t "fleetops-ui.hardware-identity"}} @tip="Provider blackbox metadata stored on the integration.">
         <dl class="fleetops-tm-kv is-two">
             {{#each this.hardwareFields as |field|}}
                 <div class="fleetops-tm-kv-item">
@@ -92,12 +92,12 @@
                 </div>
             {{/each}}
             <div class="fleetops-tm-kv-item">
-                <dt>Online</dt>
+                <dt>{{t "fleetops-ui.online"}}</dt>
                 <dd>
                     {{#if @resource.is_online}}
-                        <span class="fb-settings-tag is-success"><span class="fleetops-tm-dot"></span>Online</span>
+                        <span class="fb-settings-tag is-success"><span class="fleetops-tm-dot"></span>{{t "fleetops-ui.online"}}</span>
                     {{else}}
-                        <span class="fb-settings-tag"><span class="fleetops-tm-dot"></span>Offline</span>
+                        <span class="fb-settings-tag"><span class="fleetops-tm-dot"></span>{{t "fleetops-ui.offline"}}</span>
                     {{/if}}
                 </dd>
             </div>

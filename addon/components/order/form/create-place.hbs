@@ -1,12 +1,12 @@
 <div class="fleetops-nof-part" {{did-insert this.setup}}>
-    <InputGroup @name="Address" @required={{true}} @wrapperClass="fleetops-nof-field">
+    <InputGroup @name={{t "fleetops-ui.address"}} @required={{true}} @wrapperClass="fleetops-nof-field">
         <AutocompleteInput
             @value={{this.address}}
             @fetchUrl="places/lookup"
             @onSelect={{this.chooseAddress}}
             @onTextChange={{this.setStreet}}
-            placeholder="Search an address"
-            aria-label="Address"
+            placeholder={{t "fleetops-ui.search-an-address"}}
+            aria-label={{t "fleetops-ui.address"}}
             class="w-full"
             data-test-create-address
             as |result|
@@ -15,43 +15,43 @@
         </AutocompleteInput>
     </InputGroup>
     <p class="fleetops-nof-note"><FaIcon @icon="crosshairs" @size="sm" aria-hidden="true" /> <span role="status">{{this.line}}</span></p>
-    <InputGroup @name="Name" @wrapperClass="fleetops-nof-field">
-        <Input @value={{@place.name}} class="form-input" placeholder="What you call it" aria-label="Name" data-test-create-name />
+    <InputGroup @name={{t "fleetops-ui.name"}} @wrapperClass="fleetops-nof-field">
+        <Input @value={{@place.name}} class="form-input" placeholder={{t "fleetops-ui.what-you-call-it"}} aria-label={{t "fleetops-ui.name"}} data-test-create-name />
     </InputGroup>
     <div class="fleetops-nof-grid">
-        <InputGroup @name="Phone" @wrapperClass="fleetops-nof-field">
+        <InputGroup @name={{t "fleetops-ui.phone"}} @wrapperClass="fleetops-nof-field">
             <PhoneInput @value={{@place.phone}} @onInput={{fn (mut @place.phone)}} class="form-input w-full" />
         </InputGroup>
-        <InputGroup @name="Access code" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.security_access_code}} class="form-input" placeholder="Gate or door" aria-label="Access code" />
+        <InputGroup @name={{t "fleetops-ui.access-code"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.security_access_code}} class="form-input" placeholder={{t "fleetops-ui.gate-or-door"}} aria-label={{t "fleetops-ui.access-code"}} />
         </InputGroup>
     </div>
 </div>
-<Order::Form::CanvasSection @id="more" @title="More fields" @icon="list" @value={{unless @isMore @moreLine}} @isOpen={{@isMore}} @onToggle={{@onToggleMore}}>
+<Order::Form::CanvasSection @id="more" @title={{t "fleetops-ui.more-fields"}} @icon="list" @value={{unless @isMore @moreLine}} @isOpen={{@isMore}} @onToggle={{@onToggleMore}}>
     <div class="fleetops-nof-grid">
-        <InputGroup @name="Unit or floor" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.street2}} class="form-input" placeholder="#01-12" aria-label="Unit or floor" />
+        <InputGroup @name={{t "fleetops-ui.unit-or-floor"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.street2}} class="form-input" placeholder="#01-12" aria-label={{t "fleetops-ui.unit-or-floor"}} />
         </InputGroup>
-        <InputGroup @name="Building" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.building}} placeholder="Building name or number" class="form-input" aria-label="Building" />
+        <InputGroup @name={{t "fleetops-ui.building"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.building}} placeholder={{t "fleetops-ui.building-name-or-number"}} class="form-input" aria-label={{t "fleetops-ui.building"}} />
         </InputGroup>
-        <InputGroup @name="Neighborhood" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.neighborhood}} placeholder="Neighborhood" class="form-input" aria-label="Neighborhood" />
+        <InputGroup @name={{t "fleetops-ui.neighborhood"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.neighborhood}} placeholder={{t "fleetops-ui.neighborhood"}} class="form-input" aria-label={{t "fleetops-ui.neighborhood"}} />
         </InputGroup>
-        <InputGroup @name="City" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.city}} placeholder="City" class="form-input" aria-label="City" />
+        <InputGroup @name={{t "fleetops-ui.city"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.city}} placeholder={{t "fleetops-ui.city"}} class="form-input" aria-label={{t "fleetops-ui.city"}} />
         </InputGroup>
-        <InputGroup @name="State or province" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.province}} placeholder="State or province" class="form-input" aria-label="State or province" />
+        <InputGroup @name={{t "fleetops-ui.state-or-province"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.province}} placeholder={{t "fleetops-ui.state-or-province"}} class="form-input" aria-label={{t "fleetops-ui.state-or-province"}} />
         </InputGroup>
-        <InputGroup @name="Postal code" @wrapperClass="fleetops-nof-field">
-            <Input @value={{@place.postal_code}} placeholder="Postal code" class="form-input" aria-label="Postal code" />
+        <InputGroup @name={{t "fleetops-ui.postal-code"}} @wrapperClass="fleetops-nof-field">
+            <Input @value={{@place.postal_code}} placeholder={{t "fleetops-ui.postal-code"}} class="form-input" aria-label={{t "fleetops-ui.postal-code"}} />
         </InputGroup>
-        <InputGroup @name="Country" @wrapperClass="fleetops-nof-field">
-            <CountrySelect @value={{@place.country}} @onChange={{fn (mut @place.country)}} @placeholder="Choose a country" />
+        <InputGroup @name={{t "fleetops-ui.country"}} @wrapperClass="fleetops-nof-field">
+            <CountrySelect @value={{@place.country}} @onChange={{fn (mut @place.country)}} @placeholder={{t "fleetops-ui.choose-a-country"}} />
         </InputGroup>
-        <InputGroup @name="Coordinates" @wrapperClass="fleetops-nof-field">
-            <input type="text" class="form-input" value={{this.coordinates}} placeholder="Latitude, longitude" aria-label="Coordinates" {{on "change" this.setCoordinates}} />
+        <InputGroup @name={{t "fleetops-ui.coordinates"}} @wrapperClass="fleetops-nof-field">
+            <input type="text" class="form-input" value={{this.coordinates}} placeholder={{t "fleetops-ui.latitude-longitude"}} aria-label={{t "fleetops-ui.coordinates"}} {{on "change" this.setCoordinates}} />
         </InputGroup>
     </div>
     <CustomField::Yield @subject={{@place}} />

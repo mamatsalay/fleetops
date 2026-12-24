@@ -1,4 +1,4 @@
-<SheetFlyout @title="Proof and files" @onClose={{@onClose}} class="fleetops-od-flyout" data-test-order-proof-flyout>
+<SheetFlyout @title={{t "fleetops-ui.proof-and-files"}} @onClose={{@onClose}} class="fleetops-od-flyout" data-test-order-proof-flyout>
     <:body>
         {{#each this.proof.sections key="stop.key" as |part|}}
             <section class="fleetops-od-section" data-test-proof-of={{part.stop.label}}>
@@ -29,14 +29,14 @@
         {{/each}}
         {{#if this.proof.rest.length}}
             <section class="fleetops-od-section">
-                <h3>Of the whole order</h3>
+                <h3>{{t "fleetops-ui.of-the-whole-order"}}</h3>
                 <Order::Details::ProofTiles @proofs={{this.proof.rest}} />
             </section>
         {{/if}}
 
         {{#let (file-queue name="order-details-files" onFileAdded=(perform this.queueFile) accept=(join "," this.acceptedFileTypes)) as |queue|}}
             <FileDropzone @queue={{queue}} class="fleetops-od-section fleetops-od-files" @disabled={{cannot-write @order}} data-test-order-files as |dropzone|>
-                <h3>Files {{#if dropzone.active}}<span>{{if dropzone.valid "Drop to upload" "This file type can’t be uploaded"}}</span>{{/if}}</h3>
+                <h3>{{t "fleetops-ui.files"}} {{#if dropzone.active}}<span>{{if dropzone.valid "Drop to upload" "This file type can’t be uploaded"}}</span>{{/if}}</h3>
                 {{#each @order.files key="id" as |file|}}
                     <div class="fleetops-od-person">
                         <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon={{this.iconFor file}} /></span>
@@ -44,19 +44,19 @@
                             <a href={{file.url}} target="_blank" rel="noopener noreferrer" class="fleetops-od-name" title={{file.original_filename}}>{{file.original_filename}}</a>
                             {{#if file.file_size}}<span>{{format-bytes file.file_size}}</span>{{/if}}
                         </span>
-                        <a href={{file.url}} download={{file.original_filename}} class="fleetops-od-icon" aria-label="Download {{file.original_filename}}" title="Download"><FaIcon
+                        <a href={{file.url}} download={{file.original_filename}} class="fleetops-od-icon" aria-label="Download {{file.original_filename}}" title={{t "fleetops-ui.download"}}><FaIcon
                                 @icon="download"
                                 @size="sm"
                             /></a>
                         {{#unless (cannot-write @order)}}
-                            <button type="button" class="fleetops-od-icon" aria-label="Delete {{file.original_filename}}" title="Delete" {{on "click" (perform this.removeFile file)}}><FaIcon
+                            <button type="button" class="fleetops-od-icon" aria-label="Delete {{file.original_filename}}" title={{t "fleetops-ui.delete"}} {{on "click" (perform this.removeFile file)}}><FaIcon
                                     @icon="trash"
                                     @size="sm"
                                 /></button>
                         {{/unless}}
                     </div>
                 {{else}}
-                    {{#unless this.uploadQueue.length}}<p class="fleetops-od-none">No files yet.</p>{{/unless}}
+                    {{#unless this.uploadQueue.length}}<p class="fleetops-od-none">{{t "fleetops-ui.no-files-yet"}}</p>{{/unless}}
                 {{/each}}
                 {{#each this.uploadQueue as |file|}}
                     <div class="fleetops-od-person">
@@ -73,7 +73,7 @@
                             @multiple={{true}}
                             @onFileAdded={{perform this.queueFile}}
                         >
-                            <a tabindex={{0}} class="fleetops-od-upload"><FaIcon @icon="upload" @size="xs" aria-hidden="true" /> Add a file</a>
+                            <a tabindex={{0}} class="fleetops-od-upload"><FaIcon @icon="upload" @size="xs" aria-hidden="true" /> {{t "fleetops-ui.add-a-file"}}</a>
                         </FileUpload>
                     </div>
                 {{/unless}}

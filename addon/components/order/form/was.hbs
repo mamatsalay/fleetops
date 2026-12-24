@@ -2,7 +2,7 @@
     {{#if change}}
         <p class="fleetops-nof-was" data-test-was={{@key}}>
             <s title={{change.was}}>{{change.was}}</s>
-            <button type="button" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>Undo</button>
+            <button type="button" aria-label="Undo {{change.label}}" {{on "click" change.undo}}>{{t "fleetops-ui.undo"}}</button>
         </p>
     {{/if}}
 {{/let}}

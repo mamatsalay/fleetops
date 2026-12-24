@@ -4,12 +4,12 @@
         <Button
             @size="xs"
             @icon="paper-plane"
-            @text="Share with drivers…"
+            @text={{t "fleetops-ui.share-with-drivers"}}
             @onClick={{this.toggle}}
             @permission="fleet-ops update navigator-settings"
             aria-expanded={{if this.isOpen "true" "false"}}
         />
-        <span class="fb-settings-muted">Email or SMS, up to 200 drivers · moved here from System admin</span>
+        <span class="fb-settings-muted">{{t "fleetops-ui.email-or-sms-up-to-200-drivers"}}</span>
     </div>
     {{#if this.isOpen}}
         <ModelSelect

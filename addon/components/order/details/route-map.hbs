@@ -5,7 +5,7 @@
             <div class="fleetops-map-hud is-top" role="status" data-test-pick-prompt>
                 <FaIcon @icon="crosshairs" class="fleetops-nof-accent" aria-hidden="true" />
                 <b>{{this.prompt}}</b>
-                <button type="button" class="fleetops-nof-quiet" {{on "click" @onCancelPick}}>Cancel</button>
+                <button type="button" class="fleetops-nof-quiet" {{on "click" @onCancelPick}}>{{t "fleetops-ui.cancel"}}</button>
             </div>
         {{/if}}
 
@@ -20,27 +20,27 @@
                 @onMoveSavedPlace={{@onMoveSavedPlace}}
             />
         {{else if @proposal}}
-            <section class="fleetops-map-hud is-panel is-proposal" aria-label="Optimize the rest of the route" data-test-route-proposal>
+            <section class="fleetops-map-hud is-panel is-proposal" aria-label={{t "fleetops-ui.optimize-the-rest-of-the-route"}} data-test-route-proposal>
                 <header>
                     <FaIcon @icon="wand-magic-sparkles" @size="sm" aria-hidden="true" />
-                    <b>Optimize the rest of the route</b>
-                    <button type="button" class="fleetops-od-icon" aria-label="Close" title="Close" {{on "click" @onKeep}}><FaIcon @icon="xmark" @size="sm" /></button>
+                    <b>{{t "fleetops-ui.optimize-the-rest-of-the-route"}}</b>
+                    <button type="button" class="fleetops-od-icon" aria-label={{t "fleetops-ui.close"}} title={{t "fleetops-ui.close"}} {{on "click" @onKeep}}><FaIcon @icon="xmark" @size="sm" /></button>
                 </header>
                 <div class="fleetops-nof-line">
-                    <div class="fleetops-nof-segmented" role="group" aria-label="What counts">
+                    <div class="fleetops-nof-segmented" role="group" aria-label={{t "fleetops-ui.what-counts"}}>
                         <button
                             type="button"
                             class={{if (eq @proposal.mode "windows") "is-on"}}
                             aria-pressed={{if (eq @proposal.mode "windows") "true" "false"}}
                             {{on "click" (fn @onPropose "windows" null)}}
-                        >Keep to the windows</button>
+                        >{{t "fleetops-ui.keep-to-the-windows"}}</button>
                         <button
                             type="button"
                             class={{if (eq @proposal.mode "shortest") "is-on"}}
                             aria-pressed={{if (eq @proposal.mode "shortest") "true" "false"}}
                             data-test-route-shortest
                             {{on "click" (fn @onPropose "shortest" null)}}
-                        >Shortest</button>
+                        >{{t "fleetops-ui.shortest"}}</button>
                     </div>
                     {{#if this.choosesEngine}}
                         <DropdownButton @size="sm" @text={{this.engine.name}} @renderInPlace={{true}} as |dd|>
@@ -58,7 +58,7 @@
                     <p>{{if (eq @proposal.mode "windows") "The stops are in the best order already to be on time." "This is the shortest order already."}}</p>
                 {{else}}
                     <table>
-                        <thead><tr><th></th><th>To go</th><th>Driving</th><th>Late stops</th><th>Done by</th></tr></thead>
+                        <thead><tr><th></th><th>{{t "fleetops-ui.to-go"}}</th><th>{{t "fleetops-ui.driving"}}</th><th>{{t "fleetops-ui.late-stops"}}</th><th>{{t "fleetops-ui.done-by"}}</th></tr></thead>
                         <tbody>
                             {{#each @proposal.rows key="key" as |row|}}
                                 <tr class={{if row.isNew "is-new"}}>
@@ -73,25 +73,25 @@
                     </table>
                     <p>{{@proposal.line}}</p>
                     <div class="fleetops-nof-line">
-                        <Button @size="sm" @type="primary" @icon="check" @text="Use this route" @onClick={{@onApply}} data-test-route-use />
-                        <button type="button" class="fleetops-nof-quiet" {{on "click" @onKeep}}>Keep mine</button>
+                        <Button @size="sm" @type="primary" @icon="check" @text={{t "fleetops-ui.use-this-route"}} @onClick={{@onApply}} data-test-route-use />
+                        <button type="button" class="fleetops-nof-quiet" {{on "click" @onKeep}}>{{t "fleetops-ui.keep-mine"}}</button>
                     </div>
                 {{/if}}
             </section>
         {{else if (and @bar (not @pick))}}
             <div class="fleetops-map-hud" data-test-route-edit-bar>
-                <div><small>To go</small><b>{{@bar.toGo}}</b></div>
+                <div><small>{{t "fleetops-ui.to-go"}}</small><b>{{@bar.toGo}}</b></div>
                 <span class="fleetops-map-hud-sep"></span>
-                <div><small>Late stops</small><b class={{if @bar.late "is-critical"}}>{{or @bar.late "None"}}</b></div>
+                <div><small>{{t "fleetops-ui.late-stops"}}</small><b class={{if @bar.late "is-critical"}}>{{or @bar.late "None"}}</b></div>
                 {{#if @bar.done}}
                     <span class="fleetops-map-hud-sep"></span>
-                    <div><small>Done by</small><b>{{@bar.done}}</b></div>
+                    <div><small>{{t "fleetops-ui.done-by"}}</small><b>{{@bar.done}}</b></div>
                 {{/if}}
                 {{#if @bar.isOptimized}}
                     <span class="fleetops-map-hud-sep"></span>
                     <FaIcon @icon="check" class="fleetops-nof-ok" aria-hidden="true" />
-                    <b>Optimized</b>
-                    <button type="button" class="fleetops-nof-quiet" {{on "click" @onUndo}} data-test-route-undo>Undo</button>
+                    <b>{{t "fleetops-ui.optimized"}}</b>
+                    <button type="button" class="fleetops-nof-quiet" {{on "click" @onUndo}} data-test-route-undo>{{t "fleetops-ui.undo"}}</button>
                 {{/if}}
             </div>
         {{/if}}

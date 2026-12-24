@@ -6065,3 +6065,1696 @@ avatar-manager:
   empty: Загрузите значок для этого типа и выбирайте его в любой записи.
 sample-data:
   menu: Пример данных
+
+fleetops-ui:
+  no-activity-events: Нет событий активности
+  select-and-add-events-to-fire-once: 'Выберите и добавьте события, которые сработают при достижении активности'
+  add-condition: Добавить условие
+  no-activity-logic: Логика активности не задана
+  add-your-first-activity-logic-to-create: 'Добавьте первое правило, чтобы этапы выбирались автоматически'
+  geocoder: Геокодер
+  geocoding-provider: Сервис геокодирования
+  request-timeout: Время ожидания ответа
+  fall-back-to-google: 'Запасной вариант: Google'
+  organization-geocoders: Геокодеры организаций
+  organizations-may-use-their-own-geocoder: Организации могут использовать свой геокодер
+  no-provider-other-than-google-is-registered: 'Подключён только Google. Чтобы был выбор, установите расширение геокодирования.'
+  test-lookup: Проверка поиска
+  address: Адрес
+  1-main-street-springfield: 'ул. Амира Темура, 1, Ташкент'
+  turns-addresses-into-map-points-and-points: 'Превращает адреса в точки на карте и точки в адреса: для поиска мест, импорта, заказов и приложения водителя. Изменения вступают в силу на всех серверах в течение 30 секунд.'
+  geocoding-provider-2: Сервис геокодирования
+  remove: Убрать
+  request-timeout-2: Время ожидания ответа
+  seconds-this-provider-may-take-to-answer: 'Сколько секунд сервис может отвечать, от 1 до 30.'
+  fall-back-to-google-2: 'Запасной вариант: Google'
+  organization-geocoders-2: Геокодеры организаций
+  an-organization-that-is-allowed-its-own: 'Организация, которой разрешён свой геокодер, настраивает его в разделе «Настройки Fleet-Ops › Маршрутизация». Адрес его сервера должен быть публичным. Google там не предлагается: его ключ задаётся в системных настройках.'
+  organizations-may-use-their-own-geocoder-2: Организации могут использовать свой геокодер
+  test-lookup-2: Проверка поиска
+  looks-one-address-up-with-the-provider: 'Ищет один адрес через выбранный выше сервис с указанными настройками, даже если они не сохранены. Google как запасной вариант не используется, поэтому ответ даёт именно этот сервис.'
+  save-changes: Сохранить изменения
+  map-provider: Сервис карт
+  configure-map: Настроить карту
+  default-map-provider: Сервис карт по умолчанию
+  sets-the-default-map-provider-for-all: 'Сервис карт для всех организаций, если они не выбрали другой в своих настройках карты Fleet-Ops.'
+  select-default-map-provider: Выберите сервис карт по умолчанию
+  required-for-google-advanced-markers-and-cloud: Нужен для расширенных маркеров Google и облачных стилей карты.
+  app-link: Ссылка приложения
+  the-link-could-not-be-made: Не удалось создать ссылку
+  qr-code-that-points-the-navigator-app: 'QR-код, который подключает приложение Navigator к этому серверу'
+  drivers-scan-this-to-point-the-navigator: 'Водители сканируют код, чтобы подключить приложение Navigator к этому серверу, а затем входят в свою организацию.'
+  deep-link: Ссылка для приложения
+  copy-deep-link: Скопировать ссылку для приложения
+  copy-web-link-30-min: Скопировать веб-ссылку · 30 мин
+  download-qr: Скачать QR-код
+  server-address-in-the-link: Адрес сервера в ссылке
+  backend-gap: пока нет на сервере
+  the-link-sends-phones-to-a-different: 'Ссылка ведёт телефоны не на тот адрес, с которого отвечает API'
+  check: Проверьте
+  matches: Совпадает
+  override: Изменить…
+  needs-a-host-override-setting-on-the: Нужна настройка адреса на сервере (пока не реализована). Сейчас ссылка использует url()->secure.
+  platform-token: Токен платформы
+  configured: Настроен
+  not-set: Не задано
+  api-access: Доступ к API
+  update-policy: Правила обновления
+  cancel: Отмена
+  save-policy: Сохранить правила
+  edit-policy: Изменить правила
+  platform: Платформа
+  minimum: Минимальная
+  latest: Последняя
+  required-from: Обязательна с
+  store-url: Ссылка на магазин
+  install-url: Ссылка для установки
+  release-notes: Что нового
+  faster-sign-in: Более быстрый вход
+  none: Нет
+  edit: Изменить
+  organizations-overriding-this: Организации со своими значениями
+  no-endpoint-counts-the-organizations-with-their: Подсчёт организаций со своими версиями на сервере пока не реализован
+  unknown: Неизвестно
+  build-and-push-identity-read-only: Сборка и push-уведомления (только просмотр)
+  link-scheme-app-identifier: Схема ссылок · идентификатор приложения
+  default-push-apns-fcm: 'Push по умолчанию (APNs, FCM)'
+  not-shown-today: Сейчас не показывается
+  provider-access: Доступ к сервисам
+  routing-defaults: Маршрутизация по умолчанию
+  default-routing-engine: Сервис маршрутов по умолчанию
+  select-an-engine: Выберите сервис
+  default-optimization-engine: Сервис оптимизации по умолчанию
+  server-side-routing: Маршрутизация на сервере
+  osrm-server: Сервер OSRM
+  osrm-host: Адрес OSRM
+  organization-exceptions: Исключения для организаций
+  select-providers: Выберите сервисы
+  no-exceptions-every-organization-follows-provide: Исключений нет · все организации следуют разделу «Доступ к сервисам»
+  add-organization: Добавить организацию
+  search-organizations: Поиск организаций
+  live-tracking: Отслеживание сейчас
+  traffic-aware-eta: Время прибытия с учётом пробок
+  summary-cache-ttl: Срок хранения сводки в кэше
+  route-cache-ttl: Срок хранения маршрута в кэше
+  stale-location-threshold: Когда местоположение считается устаревшим
+  fallback-speed: Запасная скорость
+  configure-system-wide-routing-engine-defaults-he: 'Настройте сервисы маршрутов по умолчанию для всей системы. Организации могут изменить их в своих настройках маршрутизации, но только на сервисы, включённые ниже.'
+  provider-access-2: Доступ к сервисам
+  choose-which-providers-organizations-may-use-for: 'Выберите, какие сервисы организации могут использовать для маршрутов на карте, оптимизации, расстояний и отслеживания. Отключённый здесь сервис не вызывается никогда, даже если организация его выбрала: вместо него работают значения по умолчанию ниже. Изменения вступают в силу на всех серверах в течение 30 секунд.'
+  billed-per-request-to-the-platform-s: Каждый запрос оплачивается с ключа Google Maps этой платформы.
+  routing-defaults-2: Маршрутизация по умолчанию
+  default-routing-engine-2: Сервис маршрутов по умолчанию
+  used-for-everything-route-distance-and-time: 'Отвечает за маршруты, расстояния и время для организаций, которые не выбрали свой сервис: маршруты на карте, расстояние и время каждого заказа и ожидаемое время прибытия в пути.'
+  select-default-routing-engine: Выберите сервис маршрутов по умолчанию
+  default-route-optimization-engine: Сервис оптимизации маршрутов по умолчанию
+  decides-the-order-stops-are-visited-in: 'Определяет порядок остановок для организаций, которые не выбрали свой сервис.'
+  select-default-route-optimization-engine: Выберите сервис оптимизации по умолчанию
+  server-side-routing-2: Маршрутизация на сервере
+  straight-line-stops-every-routing-call-for: '«По прямой» сразу отключает для всех организаций все запросы расстояния, времени и ожидаемого прибытия. На маршруты на карте это не влияет.'
+  osrm-server-2: Сервер OSRM
+  osrm-host-2: Адрес OSRM
+  organization-exceptions-2: Исключения для организаций
+  switch-a-provider-on-for-specific-organizations: 'Включите сервис только для отдельных организаций, например Google для клиента, который за него платит.'
+  no-exceptions-every-organization-follows-provide-2: Исключений нет. Все организации следуют разделу «Доступ к сервисам».
+  add-organization-2: Добавить организацию
+  tracking-behaviour: Работа отслеживания
+  live-etas-remaining-distance-and-route-lines: 'Ожидаемое время прибытия, оставшееся расстояние и линии маршрута даёт сервис маршрутов каждой организации. Здесь настраивается только их поведение.'
+  advanced-settings: Дополнительные настройки
+  traffic-aware-eta-2: Время прибытия с учётом пробок
+  use-traffic-aware-provider-calculations-when-sup: 'Учитывать пробки, если сервис это поддерживает.'
+  summary-cache-ttl-2: Срок хранения сводки в кэше
+  route-cache-ttl-2: Срок хранения маршрута в кэше
+  stale-location-threshold-2: Когда местоположение считается устаревшим
+  fallback-speed-2: Запасная скорость
+  device-events-and-position-history: События устройств и история местоположений
+  default-device-event-retention: Хранение событий устройств по умолчанию
+  maximum-device-event-retention: Максимальный срок хранения событий устройств
+  default-position-history-retention: Хранение истории местоположений по умолчанию
+  maximum-position-history-retention: Максимальный срок хранения истории местоположений
+  raw-payload-retention: Хранение исходных данных
+  delivery-inbox-and-sync-runs: Входящие данные и синхронизации
+  processed-deliveries: Обработанные данные
+  quarantined-deliveries: Данные на карантине
+  sync-run-diagnostics: Диагностика синхронизаций
+  activity-logging: Журнал действий
+  log-telemetry-activity: Записывать действия телематики
+  storage-usage: Занятое место
+  configure-telematics-retention-policy-and-activi: 'Настройте сроки хранения телематики и журнал действий для всех организаций. В этих пределах организации сами выбирают сроки хранения событий и местоположений: Fleet-Ops › Настройки › Телематика. Максимум важнее настроек организации, значений по умолчанию и просьб хранить историю вечно. Если уменьшить максимум, при следующей очистке часть истории может удалиться.'
+  system-device-events-retention-policy: Хранение событий устройств в системе
+  default-device-event-retention-days: Хранение событий устройств по умолчанию (дней)
+  retention-for-organizations-that-inherit-the-sys: 'Срок для организаций, которые используют системное значение. 0 — хранить всегда, но не дольше максимума ниже.'
+  maximum-device-event-retention-days: Максимальный срок хранения событий устройств (дней)
+  the-longest-any-organization-can-keep-device: 'Дольше этого срока ни одна организация не может хранить события устройств. 0 — без ограничения, историю можно хранить всегда.'
+  system-position-history-retention-policy: Хранение истории местоположений в системе
+  default-position-history-retention-days: Хранение истории местоположений по умолчанию (дней)
+  maximum-position-history-retention-days: Максимальный срок хранения истории местоположений (дней)
+  the-longest-any-organization-can-keep-vehicle: 'Дольше этого срока ни одна организация не может хранить местоположения транспорта и прицепов. 0 — без ограничения, историю можно хранить всегда.'
+  system-device-event-raw-payload-retention: Хранение исходных данных событий
+  device-event-raw-payload-retention-days: Хранение исходных данных событий (дней)
+  remove-raw-provider-payloads-from-retained-devic: Через столько дней исходные данные сервисов удаляются из сохранённых событий всех организаций. 0 — не удалять. На срок хранения самих событий это не влияет.
+  system-delivery-inbox-and-sync-run-retention: Хранение входящих данных и синхронизаций
+  processed-delivery-retention-hours: Хранение обработанных данных (часов)
+  delete-processed-delivery-envelopes-across-all-o: Через столько часов обработанные данные удаляются у всех организаций. 0 — хранить всегда.
+  quarantined-delivery-retention-days: Хранение данных на карантине (дней)
+  delete-quarantined-delivery-envelopes-across-all: Через столько дней данные на карантине удаляются у всех организаций. 0 — хранить всегда.
+  sync-run-diagnostics-retention-days: Хранение диагностики синхронизаций (дней)
+  delete-finished-sync-run-diagnostics-across-all: Через столько дней диагностика завершённых синхронизаций удаляется у всех организаций. 0 — хранить всегда.
+  system-telemetry-activity-logging: Журнал действий телематики
+  log-telemetry-activity-2: Записывать действия телематики
+  write-telemetry-driven-device-event-and-vehicle: 'Записывать в журнал действий изменения устройств, событий и транспорта от телематики по всем организациям. Каждый опрос может добавить несколько записей на устройство.'
+  save-system-policy: Сохранить системные правила
+  storage-usage-includes-telematics-data-across-al: Занятое место включает данные телематики всех организаций. Очистка работает для всей системы по сохранённым системным правилам и настройкам каждой организации в их пределах.
+  tracking-page: Страница отслеживания
+  generic-tracking-page: Общая страница отслеживания
+  display-name: Отображаемое название
+  accent-colour: Акцентный цвет
+  support-phone: Телефон поддержки
+  support-email: Почта поддержки
+  website: Сайт
+  show-powered-by-fleetbase: Показывать «Работает на Fleetbase»
+  show-powered-by-fleetbase-2: Показывать «Работает на Fleetbase»
+  generic-tracking-page-2: Общая страница отслеживания
+  enable-the-generic-tracking-page: Включить общую страницу отслеживания
+  serves-track-for-every-organization-that-allows: 'Открывает /~/track для всех организаций, которые это разрешили. Организации могут также вести собственную страницу из настроек Fleet-Ops.'
+  shown-before-a-lookup-the-logo-comes: Видна до начала поиска. Логотип берётся из оформления системы.
+  show-powered-by-fleetbase-3: Показывать «Работает на Fleetbase»
+  the-default-for-organizations-that-haven-t: 'Значение по умолчанию для организаций, которые не сделали выбор.'
+  creating-fleet-ops-order: Создаём заказ Fleet-Ops...
+  open-order: Открыть заказ
+  order-type: Тип заказа
+  select-order-type: Выберите тип заказа
+  schedule: График
+  pickup: Погрузка
+  pickup-address: Адрес погрузки
+  dropoff: Выгрузка
+  dropoff-address: Адрес выгрузки
+  driver: Водитель
+  assign-driver: Назначить водителя
+  vehicle: Транспорт
+  assign-vehicle: Назначить транспорт
+  notes: Примечания
+  add-order-notes: Добавить примечание к заказу
+  require-pod: Требовать подтверждение доставки
+  dispatch-after-create: Отправить сразу после создания
+  required-before-apply: Нужно заполнить перед применением
+  create-order: Создать заказ
+  updating-preview: Обновляем предпросмотр...
+  preparing-map-preview: Готовим карту...
+  rendering-route: Строим маршрут...
+  saved-but: 'Сохранено, но'
+  did-not-accept-the-keys: не принял ключи.
+  account: Аккаунт
+  name: Название
+  keys: Ключи
+  type-them-in: Ввести вручную
+  test-mode: Тестовый режим
+  in-fleet-ops: В Fleet-Ops
+  send-orders-to-it: Отправлять ему заказы
+  add-to-the-carrier-s-price: Добавить к цене перевозчика
+  add-at-least: Добавить не менее
+  live-updates: Обновления в реальном времени
+  address-for-the-carrier-s-updates: Адрес для обновлений от перевозчика
+  where-to-find-these-keys: Где найти эти ключи
+  the-connection-is-tested-when-it-is: Подключение проверяется при сохранении.
+  carrier-sections: Разделы перевозчиков
+  review: Проверить →
+  order-reference-or-tracking-number: 'Заказ, номер заявки или трек-номер'
+  search-bookings: Поиск заявок
+  status: Статус
+  every-status: Все статусы
+  with-a-carrier-now: Сейчас у перевозчика
+  delivered: Доставлен
+  cancelled: Отменён
+  problem: Проблема
+  period: Период
+  new-rule: Новое правило
+  reload: Обновить
+  the-carrier-tables-are-not-there-yet: Таблиц перевозчиков ещё нет. Сначала администратор должен выполнить миграции.
+  order: Заказ
+  carrier: Перевозчик
+  arrives: Прибытие
+  carrier-s-price: Цена перевозчика
+  service-quote: Стоимость
+  margin: Наценка
+  booked: Оформлен
+  actions: Действия
+  track: Отследить
+  ask-the-carrier-now: Запросить перевозчика сейчас
+  loading: Загрузка…
+  no-order-went-to-a-carrier-in: За этот период перевозчикам не передано ни одного заказа
+  send-one-from-an-order-s-assign: Передайте заказ на шаге назначения или настройте правило.
+  rule: Правило
+  why-it-asks: Почему спрашивает
+  book: Забронировать
+  skip: Пропустить
+  nothing-waits-for-a-yes: Ничего не ждёт вашего согласия
+  a-rule-asks-here-when-a-booking: 'Правило спросит здесь, если заявка стоит дороже, чем ему разрешено тратить самостоятельно.'
+  added-to-the-carrier-s-price: Добавлено к цене перевозчика
+  open-bookings: Открытые заявки
+  last-said: Последнее сообщение
+  test: Проверить
+  change: Изменить
+  no-account-is-connected: Нет подключённых аккаунтов
+  keys-are-kept-encrypted-and-are-never: Ключи хранятся в зашифрованном виде и после сохранения больше не показываются.
+  which-orders: Какие заказы
+  goes-to: Кому отправляется
+  without-asking: Без вопросов
+  spent-today: Потрачено сегодня
+  'off': Выкл.
+  no-overflow-rule-yet: Правил передачи пока нет
+  a-rule-sends-orders-nobody-of-your: 'Правило передаёт перевозчику заказы, которые не взял никто из ваших: до указанной цены само, выше неё — с вашего согласия.'
+  an-order-always-waits-for-your-own: Заказ всегда сначала ждёт ваших водителей. Правила проверяются сверху вниз; заказ передаёт первое подходящее.
+  carriers: Перевозчики
+  no-carrier-extension-is-installed: Расширения перевозчиков не установлены.
+  asking-the-carriers: Запрашиваем перевозчиков…
+  no-carrier-account-is-switched-on-for: Для Fleet-Ops не включён ни один аккаунт перевозчика.
+  carriers-prices: Цены перевозчиков
+  cheapest: Самый дешёвый
+  soonest: Самый быстрый
+  choose: Выбор
+  who-the-driver-calls: Кому звонит водитель
+  cannot-take-it: не может его взять.
+  cannot-take-it-2: 'не может его взять:'
+  evening-overflow: Передача вечерних заказов
+  wait-for-your-own-drivers: Ждать своих водителей
+  order-types: Типы заказов
+  up-to-a-weight: До веса
+  any-weight: Любой вес
+  between: Между
+  from: С
+  until: До
+  carrier-accounts: Аккаунты перевозчиков
+  no-account-that-can-take-a-booking: 'Пока не подключён ни один аккаунт, который принимает заявки.'
+  picks: Выбирает
+  what-it-may-spend: Сколько может тратить
+  ask-before-every-booking: Спрашивать перед каждой заявкой
+  books-by-itself-up-to: Бронирует само до
+  a-day-s-budget: Лимит на день
+  save-rule: Сохранить правило
+  send-to-a-carrier: Передать перевозчику
+  ask-again: Спросить ещё раз
+  nothing-here-can-go-to-a-carrier: Здесь нечего передать перевозчику.
+  fleet-ops-order-settings: Настройки заказов Fleet-Ops
+  enabled-order-types: Доступные типы заказов
+  enable-payments: Включить оплату
+  enable-customer-to-make-payments-through-portal: Разрешить клиентам платить через портал
+  payment-onboard-must-be-completed-to-enable: 'Чтобы принимать оплату от клиентов, завершите подключение платежей.'
+  completed-payments-onboard: Подключение платежей завершено
+  new-order: Новый заказ
+  select-the-type-of-order-you-want: 'Выберите тип заказа, который хотите создать.'
+  details: Детали
+  orders: Заказы
+  create-new-order: Создать новый заказ
+  search-orders: Поиск заказов
+  date-created: 'Дата создания:'
+  view-label: Открыть этикетку
+  view-route: Показать маршрут
+  locate-driver: Найти водителя
+  cancel-order: Отменить заказ
+  activity: 'Активность:'
+  driver-assigned: Водитель назначен
+  no-driver-assigned: Водитель не назначен
+  delivery-options: 'Параметры доставки:'
+  scheduled-at: Запланировано на
+  reschedule: Перенести
+  access-notes: Как проехать и войти
+  gate-code-loading-dock-reception-notes: 'Код ворот, место разгрузки, указания для проходной'
+  safe-place: Безопасное место
+  leave-at-door-or-safe-place-instructions: Можно ли оставить у двери или в надёжном месте
+  contact-phone: Контактный телефон
+  delivery-contact-phone: Телефон для связи при доставке
+  special-handling: Особые условия
+  fragile-temperature-access-or-handling-notes: 'Хрупкое, температура, доступ, погрузка'
+  save-delivery-instructions: Сохранить указания по доставке
+  items: 'Грузы:'
+  description: 'Описание:'
+  tracking: 'Отслеживание:'
+  price: 'Цена:'
+  service-fee-s: 'Сборы:'
+  select-an-order-to-view-details: 'Выберите заказ, чтобы увидеть подробности'
+  last-seen: 'Последнее появление:'
+  provider: 'Сервис:'
+  signal: 'Сигнал:'
+  device-id: 'ID устройства:'
+  operational-snapshot: Текущее состояние
+  location: Местоположение
+  firmware: Прошивка
+  critical-details: Важные сведения
+  internal-id: Внутренний ID
+  integration: Интеграция
+  identity: Идентификация
+  hardware: Оборудование
+  installation-maintenance: Установка и обслуживание
+  warranty-status: Гарантия и статус
+  no-last-online: Нет данных о последнем подключении
+  telemetry-events: События телеметрии
+  recent-device-events-warning-signals-and-process: 'Последние события устройства, предупреждения и состояние обработки.'
+  sensor-inventory: Датчики
+  recent-sensor-readings-and-health-for-this: Последние показания и состояние датчиков этого устройства.
+  device-sensors: Датчики устройства
+  device-position: 'Местоположение устройства:'
+  provider-transmission: 'Передача от сервиса:'
+  telemetry-timing-utc: Время телеметрии (UTC)
+  device: 'Устройство:'
+  received: 'Получено:'
+  processed: 'Обработано:'
+  source: 'Источник:'
+  queue-delay: '· Задержка очереди:'
+  s-source-delay: 'с · Задержка источника:'
+  live-updates-interrupted-displaying-the-last-rec: Обновления в реальном времени прерваны. Показано последнее полученное местоположение.
+  occurred: Произошло
+  processed-2: Обработано
+  event-details: Подробности события
+  event-type: Тип события
+  severity: Важность
+  state: Состояние
+  code: Код
+  reason: Причина
+  mileage: Пробег
+  age: Возраст
+  processing-delay: Задержка обработки
+  comment: Комментарий
+  device-provider: Устройство и сервис
+  device-2: Устройство
+  device-status: Состояние устройства
+  device-id-2: ID устройства
+  device-uuid: UUID устройства
+  serial-number: Серийный номер
+  provider-2: Сервис
+  protocol: Протокол
+  telematic-uuid: UUID телематики
+  mark-processed: Отметить обработанным
+  orchestrator-constraints: Ограничения планировщика
+  skills-certifications: Навыки и допуски
+  max-driving-time: Макс. время за рулём
+  max-distance: Макс. расстояние
+  driver-skills: Навыки водителя
+  skills-and-certifications-this-driver-holds-e: 'Навыки и допуски водителя (например, рефрижератор, опасные грузы, погрузчик). Планировщик учитывает их при подборе заказов.'
+  select-skills: Выберите навыки…
+  route-limits: Ограничения маршрута
+  hard-caps-applied-by-the-orchestrator-when: 'Жёсткие ограничения, которые планировщик соблюдает при построении одного маршрута. Они не связаны с графиком смен, который задаёт рабочее время.'
+  max-driving-time-seconds: Макс. время за рулём (секунд)
+  maximum-total-driving-time-in-seconds-the: 'Сколько секунд за рулём планировщик может назначить этому водителю в одном маршруте. Оставьте пустым, если ограничения нет. Пример: 28800 = 8 часов.'
+  max-distance-metres: Макс. расстояние (метров)
+  maximum-total-route-distance-in-metres-the: 'Сколько метров планировщик может назначить этому водителю в одном маршруте. Оставьте пустым, если ограничения нет.'
+  e-g-150000-150-km: 'например, 150000 (150 км)'
+  join-code-and-qr: Код подключения и QR
+  the-instance-link-plus-its-join-code: 'Ссылка на систему вместе с кодом: сканирование подключает приложение к этому серверу и начинает регистрацию в этой организации.'
+  copy-link: Копировать ссылку
+  new-code: Новый код…
+  no-join-code: Нет кода подключения
+  last-modified: 'Последнее изменение:'
+  choose-a-common-entity-type-or-switch: Выберите готовый тип груза или укажите свой.
+  enter-custom-entity-type: Введите свой тип груза
+  select-entity-type: Выберите тип груза
+  use-custom-type: Указать свой тип
+  overview: Обзор
+  identity-classification: Идентификация и классификация
+  type: Тип
+  serial-number-2: Серийный номер
+  make-model: Марка и модель
+  manufacturer: Производитель
+  model: Модель
+  assignment: Назначение
+  equipped-status: Установка
+  equipped: Установлено
+  not-equipped: Не установлено
+  equipped-to: Установлено на
+  financials: Финансы
+  purchase-price: Цена покупки
+  purchased-at: Дата покупки
+  depreciated-value: Остаточная стоимость
+  currency: Валюта
+  warranty: Гарантия
+  identification: Идентификация
+  upload-a-new-photo: Загрузить новое фото
+  photos: Фото
+  upload-image: Загрузить изображение
+  supports-jpg-png-gif-up-to-10: 'JPG, PNG или GIF до 10 МБ'
+  equipment-details: Сведения об оборудовании
+  equipment-name: Название оборудования
+  internal-code-or-reference: Внутренний код или номер
+  manufacturer-serial-number: Серийный номер производителя
+  manufacturer-name: Производитель
+  model-designation: Модель
+  type-status: Тип и статус
+  select-equipment-type: Выберите тип оборудования
+  select-status: Выберите статус
+  asset-type: Тип объекта
+  select-asset-type: Выберите тип объекта
+  asset: Объект
+  select-asset-to-equip-on: 'Выберите, куда установлено'
+  purchase-warranty: Покупка и гарантия
+  purchase-information: Сведения о покупке
+  purchase-date: Дата покупки
+  dd-mm-yyyy: ДД-ММ-ГГГГ
+  select-warranty-optional: Выберите гарантию (необязательно)
+  metadata: Метаданные
+  online: На связи
+  hierarchy: Структура
+  search-hierarchy: Поиск по структуре...
+  fleet-hierarchy: Структура автопарков
+  view-details: Подробнее
+  driver-2: Водитель —
+  vehicle-2: Транспорт —
+  clear-filters: Сбросить фильтры
+  setup-steps: Шаги настройки
+  selected: Выбрано
+  no-fuel-integrations-are-available: Доступных топливных интеграций нет.
+  credentials: Учётные данные
+  environment: Среда
+  web-service-url: Адрес веб-сервиса
+  choose-a-fuel-integration-before-entering-creden: Сначала выберите топливную интеграцию.
+  choose-provider: Выберите сервис
+  test-connection: Проверить подключение
+  copy: Копировать
+  import: Импорт
+  default-date-range: Период по умолчанию
+  create-fuel-reports: Создавать отчёты о топливе
+  matching-priority: Порядок сопоставления
+  back: Назад
+  next: Далее
+  fuel-integration-health: Состояние топливной интеграции
+  integrations: Интеграции
+  available-integrations: Доступные интеграции
+  connected: Подключено
+  connect: Подключить
+  priority: Приоритет
+  text: →
+  move-earlier: Выше
+  move-later: Ниже
+  remove-from-matching: Убрать из сопоставления
+  no-automatic-identifiers-are-selected-imported-t: 'Автоматические признаки не выбраны. Загруженные транзакции останутся без привязки, пока их не проверят вручную.'
+  add-an-identifier: Добавить признак
+  all-identifiers-are-in-use: Все признаки уже используются.
+  source-2: Источник
+  correspondence: Переписка
+  attachments: Вложения
+  drop-files-to-attach-them-to-this: 'Перетащите файлы сюда, чтобы прикрепить их к проблеме.'
+  this-file-type-is-not-supported: Этот тип файла не поддерживается.
+  ready-for-upload: готово к загрузке
+  drop-documents-or-images-here: Перетащите сюда документы или изображения
+  select-files: выберите файлы
+  issue-details: Сведения о проблеме
+  classification-ownership-and-reporting-date: 'Классификация, ответственный и дата обращения.'
+  category: Категория
+  reporter: Кто сообщил
+  assignee: Исполнитель
+  date-reported: Дата обращения
+  original-report: Исходное обращение
+  keep-operator-updates-customer-replies-and-inter: 'Храните здесь сообщения операторов, ответы клиентам и внутренние заметки по этой проблеме.'
+  timeline: Хронология
+  resolution-details: Сведения о решении
+  note: Примечание
+  time-to-resolve: Время решения
+  linked-resources: Связанные объекты
+  tags: Теги
+  title: Заголовок
+  issue-report: Отчёт о проблеме
+  reported: Сообщено
+  no-issue-activity-yet: По этой проблеме пока нет действий.
+  live-operations: Работа сейчас
+  drivers-online: Водители на связи
+  vehicles-online: Транспорт на связи
+  show: Показать
+  find-a-fleet-driver-or-vehicle: 'Найти автопарк, водителя или транспорт'
+  show-on-map: Показать на карте
+  edit-details: Изменить данные
+  assign-order: Назначить заказ
+  live-operations-2: Работа сейчас
+  filter-resources: Фильтр...
+  locate-on-map: Показать на карте
+  delete-driver: Удалить водителя
+  delete-vehicle: Удалить транспорт
+  search-fleet-ops: Поиск в Fleet-Ops...
+  costs: Расходы
+  labour-cost: Стоимость работ
+  tax: Налог
+  parts-services: Запчасти и услуги
+  description-2: Описание
+  qty: Кол-во
+  unit-cost: Цена за единицу
+  total: Итого
+  save: Сохранить
+  add: Добавить
+  add-line-item: Добавить позицию
+  labour: Работы
+  parts: Запчасти
+  critical: Критический
+  high: Высокий
+  medium: Средний
+  low: Низкий
+  asset-assignment: Объект и назначение
+  maintainable-asset: Обслуживаемый объект
+  performed-by: Исполнитель
+  linked-work-order: Связанная заявка на ремонт
+  started-at: Начато
+  completed-at: Завершено
+  overdue: Просрочено
+  days-until-due: Дней до срока
+  readings: Показания
+  odometer: Одометр
+  engine-hours: Моточасы
+  duration: Длительность
+  summary: Сводка
+  parts-services-2: Запчасти и услуги
+  no-line-items-recorded: Позиций нет.
+  maintenance-details: Сведения об обслуживании
+  brief-summary-of-the-maintenance-activity: Кратко о работах
+  type-status-priority: 'Тип, статус и приоритет'
+  select-maintenance-type: Выберите тип обслуживания
+  select-priority: Выберите приоритет
+  asset-work-order: Объект и заявка на ремонт
+  select-asset-type-vehicle-equipment: 'Выберите тип объекта (транспорт, оборудование…)'
+  select-asset: Выберите объект
+  performed-by-type: Тип исполнителя
+  select-performer-type-vendor-driver-user: 'Выберите тип исполнителя (подрядчик, водитель, сотрудник…)'
+  select-performer: Выберите исполнителя
+  work-order: Заявка на ремонт
+  link-to-a-work-order-optional: Связать с заявкой на ремонт (необязательно)
+  scheduling-readings: Сроки и показания
+  dates: Даты
+  asset-readings-at-service: Показания при обслуживании
+  odometer-km: Одометр (км)
+  odometer-reading-at-service: Показания одометра при обслуживании
+  engine-hours-at-service: Моточасы при обслуживании
+  additional-notes-about-this-maintenance-activity: Дополнительные заметки об этом обслуживании
+  default-assignee: Исполнитель по умолчанию
+  default-priority: Приоритет по умолчанию
+  interval-triggers: Периодичность
+  time-based: По времени
+  repeat-every: Повторять каждые
+  distance-based: По пробегу
+  every-km: Каждые (км)
+  engine-hours-based: По моточасам
+  every-hours: Каждые (часов)
+  service-history-next-due: История и следующее обслуживание
+  last-service: Последнее обслуживание
+  last-service-date: Дата последнего обслуживания
+  last-odometer: Последние показания одометра
+  last-engine-hours: Последние моточасы
+  next-due: Следующий срок
+  next-due-date: Дата следующего обслуживания
+  next-due-odometer: Одометр для следующего обслуживания
+  next-due-engine-hours: Моточасы для следующего обслуживания
+  instructions: Инструкция
+  upcoming-schedule: Ближайший график
+  scheduled-service: Плановое обслуживание
+  today: Сегодня
+  next-occurrences: Следующие даты
+  reminder-emails: Напоминания по почте
+  the-default-assignee-will-receive-email-reminder: 'Исполнитель по умолчанию получит письма с напоминанием за:'
+  days-before: дней до срока
+  schedule-details: Сведения о графике
+  schedule-name: Название графика
+  e-g-oil-filter-change-truck-4: 'например, замена масла и фильтра — грузовик № 4'
+  select-type: Выберите тип
+  which-asset-does-this-schedule-apply-to: К какому объекту относится этот график?
+  select-asset-type-2: Выберите тип объекта
+  select-asset-2: Выберите объект
+  maintenance-interval: Интервал обслуживания
+  how-should-this-maintenance-be-triggered: По какому признаку назначать обслуживание?
+  interval-method: Способ расчёта
+  select-interval-method: Выберите способ расчёта
+  time-based-interval: Интервал по времени
+  every: Каждые
+  unit: Единица
+  select-unit: Выберите единицу измерения
+  distance-based-interval: Интервал по пробегу
+  next-due-odometer-km: Одометр для следующего обслуживания (км)
+  engine-hours-based-interval: Интервал по моточасам
+  every-engine-hours: Каждые (моточасов)
+  work-order-defaults: Значения для заявок на ремонт
+  these-settings-are-used-when-a-work: 'Применяются, когда заявка на ремонт создаётся по этому графику автоматически.'
+  default-assignee-type: Тип исполнителя по умолчанию
+  select-assignee-type: Выберите тип исполнителя
+  select-default-assignee: Выберите исполнителя по умолчанию
+  instructions-for-the-technician-performing-this: Указания для механика...
+  send-email-reminders-before-the-next-due: Напоминать по почте перед наступлением срока
+  reminder-days-before: За сколько дней напоминать
+  add-days-e-g-7: 'Добавьте дни (например, 7)'
+  press-enter-or-comma-to-add-each: После каждого значения нажмите Enter или запятую. Исполнитель по умолчанию получит письмо в каждый из указанных сроков.
+  opened: • Открыта
+  no-work-orders-yet: Заявок на ремонт пока нет
+  work-orders-will-appear-here-when-this: 'Заявки появятся здесь, когда сработает график.'
+  filter-by-telematic: Фильтр по телематике
+  filter-by-device: Фильтр по устройству
+  select-date-range: Выберите период
+  clear: Очистить
+  loading-events: Загружаем события…
+  no-geofence-events-yet: Событий геозон пока нет
+  events-will-appear-here-in-real-time: 'События появятся здесь сразу, как только водители и транспорт пересекут границы зон.'
+  live: Сейчас
+  stop: Остановка
+  pause: Приостановить
+  resume: Возобновить
+  play: Воспроизвести
+  step-backward: Шаг назад
+  step-forward: Шаг вперёд
+  speed: 'Скорость:'
+  no-drivers-online: Нет водителей на связи ·
+  show-last-known-positions: Показать последние известные местоположения
+  stale-gps: GPS устарел
+  fallback-eta: Приблизительное время прибытия
+  low-eta-confidence: Неточное время прибытия
+  customer: Клиент
+  notify-driver: Уведомить водителя
+  create-a-company-customer-account: Создать аккаунт компании-клиента
+  this-action-will-create-a-vendor-assign: 'Будет создан подрядчик, назначен'
+  as-admin-personnel-and-migrate-any-customer: 'как администратор, а история клиента в портале перейдёт в аккаунт подрядчика.'
+  primary-personnel: Основной сотрудник
+  vendor-name: Название подрядчика
+  company-name: Название компании
+  email: Почта
+  phone: Телефон
+  tracking-number-internal-id-or-an-address: 'Трек-номер, внутренний номер или адрес'
+  find-an-order: Найти заказ
+  only: Только
+  route: Маршрут
+  stops: Остановки
+  date: Дата
+  what-to-copy: Что копировать
+  diagnostics-utc: Диагностика · UTC
+  copy-diagnostics: Скопировать диагностику
+  the-connection-test-has-not-started: Проверка подключения ещё не начата.
+  provider-plate: Номер у сервиса
+  current-vehicle: Текущий транспорт
+  current-order: Текущий заказ
+  fuel-report: Отчёт о топливе
+  new-match: 'Новое соответствие:'
+  confirm-to-save-this-selection: '. Подтвердите, чтобы сохранить выбор.'
+  choose-the-operator-responsible-for-following-up: 'Выберите сотрудника, который займётся этой проблемой.'
+  select-assignee: Выберите исполнителя
+  close-note: Комментарий к закрытию
+  describe-why-this-issue-is-being-closed: 'Опишите, почему закрываете проблему.'
+  resolution-note: Комментарий к решению
+  choose-the-current-workflow-state-for-this: Выберите текущее состояние проблемы.
+  select-status-2: Выберите статус
+  geofence-triggers: События геозоны
+  configure-when-this: 'Настройте, когда эта геозона ('
+  fires-active-geofence-events-entry-and-exit: ') отправляет события. Когда водитель пересекает границу, событие въезда или выезда уходит в вебхуки, каналы WebSocket и уведомления.'
+  trigger-on-entry: Событие при въезде
+  fire-a: Отправлять событие
+  event-when-a-driver-enters-this: ', когда водитель въезжает:'
+  trigger-on-exit: Событие при выезде
+  event-when-a-driver-leaves-this: ', когда водитель выезжает:'
+  dwell-threshold-minutes: Время пребывания (минут)
+  fire-a-geofence-dwelled-event-after-a: 'Отправлять событие geofence.dwelled, когда водитель пробыл внутри границы столько минут. Оставьте пустым, чтобы не отслеживать.'
+  speed-limit-km-h: Ограничение скорости (км/ч)
+  optional-speed-limit-enforced-within-this-bounda: 'Необязательное ограничение скорости внутри границы. Оставьте пустым, если его нет.'
+  drop-to-upload: Перетащите для загрузки
+  invalid-file-type: Недопустимый тип файла
+  skip-2: — пропустить —
+  current: Текущий
+  complete: Завершено
+  no-waypoint-destinations-are-available: Нет точек маршрута.
+  review-the-details-below-before-sending-the: Проверьте сведения перед отправкой. Заявка на ремонт уйдёт по почте назначенному подрядчику.
+  subject: Тема
+  due: Срок
+  recipient: Получатель
+  no-vendor-assigned-to-this-work-order: Подрядчик для этой заявки не назначен.
+  the-assigned-vendor-does-not-have-an: У назначенного подрядчика не указана почта. Добавьте её в карточку подрядчика перед отправкой.
+  loading-activity: Загружаем действия...
+  no-stop-activity: По остановке нет действий
+  this-stop-does-not-have-a-separate: У этой остановки нет отдельной ленты действий.
+  diagnostics: Диагностика
+  refresh-activity: Обновить действия
+  updating-activity-for: Обновляем действия для
+  requires-photo-proof-of-delivery: Нужно фото доставки
+  add-custom-activity: Добавить своё действие
+  photo-proof-required: Нужно фото
+  proof-bypass-enabled: Подтверждение пропускается.
+  proof-uploaded: Подтверждение загружено.
+  uploading-proof: Загружаем подтверждение...
+  upload-proof-before-submitting: Загрузите подтверждение перед отправкой.
+  uploading: Загружаем
+  select-photo: Выбрать фото
+  bypass-proof-of-delivery: Пропустить подтверждение доставки
+  use-only-when-proof-cannot-be-provided: 'Используйте, только если подтверждение нельзя добавить из консоли.'
+  uploaded: Загружено
+  inspection-required: Нужен осмотр
+  inspection-bypass-enabled: Осмотр пропускается.
+  the-driver-files: Водитель заполняет
+  from-the-app-to-reach-this-step: 'в приложении, чтобы дойти до этого шага.'
+  bypass-inspection: Пропустить осмотр
+  use-only-when-the-inspection-cannot-be: 'Используйте, только если осмотр нельзя заполнить в приложении.'
+  fuel-card-number: Номер топливной карты
+  select-driver: Выберите водителя
+  app-store-review-access: Доступ для проверки в магазине приложений
+  reviewer-sign-in: Вход для проверяющего
+  reviewer-driver: Водитель для проверяющего
+  created: Создан
+  share-with-drivers: Отправить водителям…
+  email-or-sms-up-to-200-drivers: 'Почта или SMS, до 200 водителей · раньше было в системном администрировании'
+  set-up: 'Настройка,'
+  5-min: 5 мин
+  hide-this-list: Скрыть этот список
+  first-delivery: 'Первая доставка,'
+  of-5: из 5
+  carry-on: Продолжить
+  sample: Пример
+  sample-data-removed: Демо-данные удалены
+  your-first-real-order-is-out: Ваш первый настоящий заказ в пути
+  remove-the-sample-now-so-the-tables: 'Удалить демо-данные, чтобы в таблицах была только ваша работа?'
+  keep-it: Оставить
+  remove-sample: Удалить демо-данные
+  welcome-to-fleetbase: Добро пожаловать во Fleetbase
+  how-do-you-want-to-start: С чего хотите начать?
+  the-sample-data-did-not-load: Демо-данные не загрузились
+  nothing-was-added-try-again-or-start: Ничего не добавлено. Попробуйте снова или начните по-другому.
+  try-again: Повторить
+  send-your-first-delivery: Оформите первую доставку
+  five-minutes-your-own-phone-plays-the: Пять минут. Роль водителя сыграет ваш телефон.
+  fill-it-with-sample-data: Заполнить демо-данными
+  drivers-and-orders-moving-on-the-map: Водители и заказы движутся по карте.
+  look-around-first: Сначала осмотреться
+  adding-sample-data: Добавляем демо-данные
+  3-drivers-3-vehicles-6-orders-and: '3 водителя, 3 машины, 6 заказов и 2 клиента вокруг центра карты.'
+  about-10-seconds: Около 10 секунд
+  first-delivery-2: Первая доставка
+  back-a-step: На шаг назад
+  step: Шаг
+  you-are-the-first-driver: Первый водитель — вы
+  we-add-you-as-a-driver-so: 'Мы добавим вас как водителя, чтобы заказ принял ваш телефон. Команду добавите позже.'
+  mobile-number: Номер мобильного
+  you-are-a-driver: Вы водитель
+  add-me-as-a-driver: Добавить меня как водителя
+  there-you-are: Вот и вы
+  your-phone-is-on-the-map-everyone: Ваш телефон на карте. Так же будет выглядеть каждый добавленный водитель.
+  open-the-app-on-your-phone: Откройте приложение на телефоне
+  qr-code-that-opens-fleetbase-navigator: 'QR-код, который открывает Fleetbase Navigator'
+  scan-with-your-camera-install-fleetbase-navigato: 'Отсканируйте код камерой, установите Fleetbase Navigator и войдите:'
+  install-fleetbase-navigator-on-your-phone-then: 'Установите на телефон Fleetbase Navigator и войдите:'
+  getting-the-code-for-your-phone: Получаем код для телефона
+  we-have-not-seen-your-phone-yet: Ваш телефон ещё не на связи
+  check-that-location-is-on-for-navigator: 'Проверьте, что для Navigator включена геолокация: Настройки, Navigator, Геопозиция, Всегда.'
+  waiting-for-your-phone: Ждём ваш телефон
+  send-yourself-an-order: Отправьте себе заказ
+  fill-in-a-pick-up-and-a: 'Укажите погрузку и выгрузку рядом с вами, выберите себя водителем и отправьте.'
+  your-order-is-sent: Заказ отправлен
+  new-order-2: Новый заказ
+  waiting-for-the-order: Ждём заказ
+  accept-it-on-your-phone: Примите его на телефоне
+  the-order-is-on-your-phone-accept: Заказ на вашем телефоне. Примите его и начните рейс.
+  waiting-for-you-to-accept: 'Ждём, когда вы примете'
+  skip-ahead: Пропустить
+  connect-what-you-already-use: 'Подключите то, чем уже пользуетесь'
+  watch-your-order-move-on-the-map: 'Пока смотрите, заказ движется на карте. Эти подключения подходят вашему бизнесу.'
+  done: Готово
+  your-first-delivery-is-done: Первая доставка выполнена
+  now-add-the-people-who-drive-for: Теперь добавьте своих водителей.
+  add-your-drivers: Добавить водителей
+  close: Закрыть
+  move-up: Выше
+  move-down: Ниже
+  vehicles-selected: единиц транспорта выбрано
+  no-order-activity: Событий по заказу нет
+  dispatch-or-update-the-order-to-create: 'Отправьте или обновите заказ, чтобы появились действия'
+  activity-2: Активность
+  update-activity: Обновить активность
+  assign-a-facilitator: Назначить посредника
+  vendor-or-person: Компания или человек
+  has-it: Уже назначен
+  orders-with-them: Заказов у него
+  new-facilitator: Новый посредник
+  a-company-or-a-person: Компания или человек
+  who-carries-the-order: Кто везёт заказ
+  you-can-still-assign-the-order: Заказ всё равно можно назначить.
+  working-out-who-is-close: 'Ищем, кто рядом…'
+  offer-to-drivers-nearby: Предложить водителям рядом
+  first-to-accept: Кто первый примет
+  distance-from-the-first-stop: Расстояние от первой остановки
+  how-to-offer-it: Как предлагать заказ
+  who-gets-it: Кто получит
+  nobody-online-and-available-this-close-try: Рядом нет свободных водителей на связи. Попробуйте увеличить расстояние.
+  only-drivers-with-a-vehicle-type-the: Предложение получат только водители с нужным типом транспорта.
+  a-driver-who-accepts-has-the-order: 'Заказ получает водитель, который его принял.'
+  back-to-drivers: Назад к водителям
+  did-not-take-this-order: не взял этот заказ.
+  the-order-is-created-and-nobody-has: 'Заказ создан, но никому не передан. Исправьте в заказе то, на что указал перевозчик, и выберите перевозчика снова.'
+  choose-a-carrier-again: Выбрать перевозчика снова
+  dismiss: Скрыть
+  a-rule-wants-to-send-this-order: Правило хочет передать этот заказ перевозчику.
+  reference: Номер
+  not-given-yet: Ещё не передан
+  what-the-carrier-said: Что ответил перевозчик
+  refresh-status: Обновить статус
+  cancel-booking: Отменить заявку
+  chat: Чат
+  comments: Комментарии
+  earliest-arrival: Самое раннее прибытие
+  latest-arrival: Самое позднее прибытие
+  required-skills: Нужные навыки
+  what-this-does: Что произойдёт
+  items-2: Грузы
+  item: Груз
+  each: Каждый
+  value: Значение
+  label: Этикетка
+  print-label: Напечатать этикетку
+  no-items-on-this-order: В заказе нет груза.
+  all-labels: Все этикетки
+  which-day: На какой день
+  day: День
+  late-stops-last-then-the-smallest-detour: 'Опоздания в конце, затем по наименьшему крюку'
+  behind-the-driver: за водителем
+  try-it-as-the-last-stop: Поставить последней остановкой
+  this-is-the-best-place: Это лучшее место.
+  back-to-the-best-place: Вернуть на лучшее место
+  working-out-where-it-fits: Ищем подходящее место…
+  no-driver-has-an-open-manifest-that: На этот день ни у кого из водителей нет открытого рейсового листа.
+  new-manifest: Новый рейсовый лист
+  for-a-driver-who-has-none-that: 'Для водителя, у которого его на этот день нет'
+  search-every-driver: Искать среди всех водителей
+  the-driver-s-own: Собственный водителя
+  starts-at: Начинается с
+  made-as-a-draft-with-this-order: Создан черновик с этим заказом. До публикации можно добавить другие заказы.
+  measuring-the-detour-on-each-manifest: Считаем крюк для каждого рейсового листа…
+  its-place-is-locked: Место закреплено
+  no-notes: Примечаний нет
+  click-edit-above-to-add-a-note: 'Нажмите «Изменить» выше, чтобы добавить примечание к заказу'
+  another: Ещё
+  add-a-photo: Добавить фото
+  or-drop-it-here: или перетащите сюда
+  proof-and-files: Подтверждения и файлы
+  of-the-whole-order: По всему заказу
+  files: Файлы
+  download: Скачать
+  delete: Удалить
+  no-files-yet: Файлов пока нет.
+  add-a-file: Добавить файл
+  no-proof-of-delivery: Нет подтверждения доставки
+  captured-proof-of-delivery-will-show-up: Здесь появятся подтверждения доставки
+  service-rate: 'Тариф:'
+  no-service-quote-was-chosen-for-this: Для этого заказа не выбран расчёт стоимости.
+  open: Открыть
+  done-so-it-stays-where-it-is: 'Выполнена, поэтому остаётся на месте'
+  add-a-stop-address-or-saved-place: 'Добавить остановку: адрес или сохранённое место'
+  pick-on-map: Указать на карте
+  will-have-no-stop: останется без остановки.
+  items-are-locked-so-they-stay-on: 'Грузы закреплены, поэтому остаются в заказе без остановки.'
+  choose-another-one-under-items: Выберите другую в разделе «Грузы».
+  drag-a-row-or-drag-a-pin: Перетащите строку или метку на карте.
+  done-stops-stay-where-they-are: Выполненные остановки остаются на месте.
+  save-route: Сохранить маршрут
+  optimize-the-rest-of-the-route: Оптимизировать остаток маршрута
+  what-counts: Что важнее
+  keep-to-the-windows: Соблюдать окна доставки
+  shortest: Самый короткий
+  to-go: Осталось
+  driving: Время в пути
+  late-stops: Остановки с опозданием
+  done-by: Закончим к
+  use-this-route: Использовать этот маршрут
+  keep-mine: Оставить мой
+  optimized: Оптимизирован
+  undo: Отменить
+  edit-this-stop: Изменить остановку
+  move-it-on-the-map: Передвинуть на карте
+  all-stops: Все остановки —
+  time: Время
+  no-times-yet: Времени пока нет.
+  people: Участники
+  edit-place: Изменить место
+  copy-tracking-link: Скопировать ссылку отслеживания
+  message: Сообщение
+  phone-at-this-address: Телефон по этому адресу
+  call: Позвонить
+  no-phone-number-at-this-address-a: 'У этого адреса нет телефона. Водитель перевозчика позвонит:'
+  instead: .
+  proof-of-delivery: Подтверждение доставки
+  tracking-and-note: Отслеживание и примечание
+  tracking-number: Трек-номер
+  note-for-the-driver: Примечание для водителя
+  update: Обновить
+  edit-stop: Изменить остановку
+  confidence: точность ·
+  fallback: 'Запасной вариант:'
+  estimated-start: Ожидаемое начало
+  pre-start: До начала
+  pending-start: Ждёт начала
+  based-on-the-assigned-driver-route-to: По маршруту водителя до первой остановки
+  smart-adjusted-eta: Уточнённое время прибытия
+  based-on-provider-route-and-driver-signal: По маршруту и сигналу водителя
+  reported-eta: Время прибытия по данным сервиса
+  eta-confidence: Точность прогноза времени
+  eta: 'Прибытие:'
+  reported-total: Всего по данным сервиса
+  between-stops: Между остановками
+  provider-context: 'Данные сервиса:'
+  updated: Обновлено
+  labels: Этикетки
+  get-order-label: Получить этикетку заказа
+  where-the-order-is: Где сейчас заказ
+  this-order-is-over: Этот заказ завершён.
+  correct-it-to: Исправить на
+  why: Почему
+  for-your-team-kept-with-the-order: 'Для вашей команды, хранится в заказе'
+  for-which-stop: Для какой остановки
+  what-happened: Что произошло
+  what-went-wrong: Что пошло не так
+  then-you-choose-what-happens-to-the: 'Затем вы решите, что делать с грузом.'
+  waiting-for-the-lift: Ждём погрузку
+  what-happened-for-the-record: 'Что произошло, для записи'
+  optional: ', необязательно'
+  there-will-be-no-proof: Подтверждения не будет.
+  it-can-still-be-added-later-also: 'Его можно добавить и позже, даже когда заказ завершён.'
+  add-a-photo-after-all: Всё-таки добавить фото
+  received-by: Кто получил
+  full-name-of-who-took-it: ФИО получателя
+  this-step-asks-for-a-photo: На этом шаге нужно фото.
+  carry-on-without-proof: Продолжить без подтверждения
+  when: Когда
+  earlier: Раньше
+  note-optional: 'Примечание, необязательно'
+  only-your-team-sees-this: Видит только ваша команда
+  working-out-what-can-come-next: 'Выясняем, какие шаги доступны дальше…'
+  the-steps-could-not-be-loaded: Не удалось загрузить шаги.
+  correct-the-order: Исправить заказ
+  open-beside-the-order: Открыть рядом с заказом
+  more: Ещё
+  progress: Ход доставки
+  not-on-a-manifest: Нет в рейсовых листах.
+  it-fits: Помещается
+  s-round-at: — рейс в
+  extra: дополнительно.
+  see: Показать
+  edit-route: Изменить маршрут
+  optimize: Оптимизировать
+  assigned-to: Назначено
+  no-driver-yet: Водителя пока нет
+  no-manifest: Нет рейсового листа
+  manifest-a-driver-s-round-for-a: Рейсовый лист · маршрут водителя на день
+  by-stop: ', по остановкам'
+  no-customer-on-this-order: У этого заказа нет клиента.
+  collect-on-delivery: Оплата при получении
+  codes-and-labels: Коды и этикетки
+  order-label: Этикетка заказа
+  stop-labels: Этикетки остановок
+  all: Все
+  stops-one-file: 'остановок, один файл'
+  item-labels: Этикетки грузов
+  items-one-file: 'грузов, один файл'
+  the-driver-carried-on-without: Водитель продолжил без него.
+  add-it: Добавить
+  tracking-2: Отслеживание
+  recalculate: Пересчитать
+  anything-the-team-or-the-driver-should: 'Всё, что нужно знать команде или водителю'
+  no-notes-2: Примечаний нет.
+  no-metadata: Дополнительных данных нет.
+  correct-activity: Исправить действие
+  whole-order: весь заказ
+  what-you-changed: Что вы изменили
+  hide: Скрыть
+  locked: Закреплено
+  no-changes-yet: Изменений пока нет
+  duplicate-as-new: Создать копию
+  save-changes-2: Сохранить изменения
+  booked-with: Заявка у перевозчика
+  when-the-order-is-created-if-its: 'при создании заказа, если его цена всё ещё'
+  or-less: или меньше.
+  no-carrier-is-connected-yet-somebody-who: 'Перевозчики ещё не подключены. Их может подключить сотрудник, который отвечает за перевозчиков.'
+  files-are-kept-as-soon-as-they: Файлы сохраняются сразу после добавления.
+  drop-files-here-or: Перетащите файлы сюда или
+  size: Размер
+  barcode: Штрихкод
+  all-fields: Все поля
+  from-a-template: Из шаблона
+  paste-a-list: Вставить список
+  scan: Сканировать
+  scan-or-type-a-barcode-then-enter: Отсканируйте или введите штрихкод и нажмите Enter
+  chilled-crate-3-18: 'Паллета с плиткой, 3, 18'
+  items-one-per-line-name-quantity-weight: 'Грузы, по одному в строке: название, количество, вес в кг'
+  one-per-line-name-quantity-kg: 'По одному в строке: название, количество, кг'
+  what-is-being-moved: Что перевозим
+  no-stop-yet: Остановки пока нет
+  quantity: Количество
+  weight: Вес
+  a-shorter-route: Более короткий маршрут
+  your-order: Ваш заказ
+  engine: Сервис маршрутов
+  saves: Экономит
+  apply: Применить
+  distance: Расстояние
+  within: В пределах
+  customers-set-per-stop: 'клиентов, заданы по остановкам'
+  edit-customer: Изменить клиента
+  a-carrier-takes-this-order-turn-off: 'Этот заказ берёт перевозчик. Чтобы выбрать посредника, отключите «Передать перевозчику».'
+  the-carrier: ', перевозчик'
+  our-own-fleet: Свой автопарк
+  your-own-number: Ваш собственный номер
+  use-one-customer: Один клиент
+  copy-from-an-order: Скопировать из заказа
+  use-their-last-order: Взять последний заказ
+  distance-from-the-pickup: Расстояние от погрузки
+  distance-from-the-pickup-in-metres: Расстояние от погрузки в метрах
+  drivers-inside-now: Водителей внутри сейчас
+  ask-for-proof-of-delivery: Запрашивать подтверждение доставки
+  proof-method: Способ подтверждения
+  dispatch-on-create: Отправить при создании
+  the-dispatch-time-is-not-used-while: 'Пока это включено, время отправки не используется.'
+  use-a-service-rate: Применить тариф
+  choose-the-order-type-and-two-places: Сначала выберите тип заказа и два места.
+  service-rate-2: Тариф
+  bill-to: Кому выставить счёт
+  needed-because-stops-have-different-customers-on: 'Нужно, потому что у остановок разные клиенты. Один счёт, этому клиенту.'
+  optimize-route: Оптимизировать маршрут
+  pickup-and-drop-off: Погрузка и выгрузка
+  multiple-stops: Несколько остановок
+  go-back-to-the-pickup-at-the: В конце вернуться к месту погрузки
+  return-optional: 'Возврат, необязательно'
+  return-address: Адрес возврата
+  driver-and-vehicle: Водитель и транспорт
+  whoever-accepts-first: Кто первый примет
+  a-carrier-takes-this-order-turn-off-2: 'Этот заказ берёт перевозчик. Чтобы выбрать водителя, отключите «Передать перевозчику».'
+  brings-its-own: приедет на своей
+  set-the-first-stop-to-see-how: 'Укажите первую остановку, чтобы увидеть, кто на каком расстоянии.'
+  all-drivers: Все водители
+  schedule-and-rules: График и правила
+  dispatch-at: Отправить в
+  dispatched-as-soon-as-it-is-created: 'Отправляется сразу после создания. Чтобы выбрать время, отключите «Отправить при создании».'
+  earliest-delivery: Самая ранняя доставка
+  latest-delivery: Самая поздняя доставка
+  required-skills-2: Нужные навыки
+  any-driver: Любой водитель
+  place: Место
+  address-or-saved-place: Адрес или сохранённое место
+  edit-address: Изменить адрес
+  customer-at-this-stop: Клиент на этой остановке
+  use: Использовать
+  same-as-the-order: Как в заказе
+  the-order-s-customer: Клиент заказа.
+  switch-to-multiple-stops-for-a-customer: 'Чтобы указать клиента для каждой остановки, выберите «Несколько остановок».'
+  contact-and-time: Контакт и время
+  earliest: Не раньше
+  time-at-stop: Время на остановке
+  minutes-at-the-stop: Минут на остановке
+  collects: Получить оплату
+  items-belong-to-the-stop-they-are: 'Груз относится к той остановке, где его выгружают.'
+  proof-here: Подтверждение здесь
+  gate-code-where-to-park-who-to: 'Код ворот, где встать, кого спросить'
+  what-happens-here: Что здесь происходит
+  drop-off: Выгрузка
+  duplicate: Дублировать
+  every-service-of-every-carrier-account-that: 'Все услуги всех включённых аккаунтов перевозчиков, сначала самые дешёвые. Стоимость — это цена перевозчика с надбавкой аккаунта.'
+  choose-the-pickup-and-the-drop-off: Сначала выберите погрузку и выгрузку.
+  the-carriers-below-are-asked-for-a: 'Перевозчики ниже получат запрос цены, как только в заказе будет и то и другое.'
+  no-carrier-is-connected-yet-connect-an: Перевозчики ещё не подключены. Подключите аккаунт ниже; заполненный заказ сохранится.
+  connect-a-carrier: Подключить перевозчика
+  keys-are-kept-encrypted-accounts-bookings-and: 'Ключи хранятся в зашифрованном виде. Аккаунты, заявки и правила передачи: «Подключения», «Перевозчики».'
+  a-phone-number-or-an-email-is: 'Чтобы отправлять отслеживание, хватит телефона или почты.'
+  more-fields: Другие поля
+  choose-a-type: Выберите тип
+  country: Страна
+  choose-a-country: Выберите страну
+  mr-ms-dr: 'Г-н, г-жа, д-р'
+  your-own-reference: Ваш собственный номер
+  search-your-places: Поиск по вашим местам
+  send-a-welcome-email: Отправить приветственное письмо
+  search-an-address: Поиск адреса
+  what-you-call-it: Как вы его называете
+  access-code: Код доступа
+  gate-or-door: Ворота или дверь
+  unit-or-floor: Квартира или этаж
+  building: Здание
+  building-name-or-number: Название или номер здания
+  neighborhood: Район
+  city: Город
+  state-or-province: Область или регион
+  postal-code: Почтовый индекс
+  coordinates: Координаты
+  latitude-longitude: 'Широта, долгота'
+  delivery-window: Окно доставки
+  time-window-start: Начало окна доставки
+  earliest-acceptable-arrival-time-at-the-delivery: 'Самое раннее время прибытия на место. Дата по умолчанию — плановая дата заказа (или дата создания, если она не назначена).'
+  time-window-end: Конец окна доставки
+  latest-acceptable-arrival-time-at-the-delivery: 'Самое позднее время прибытия на место. Дата по умолчанию — плановая дата заказа (или дата создания, если она не назначена).'
+  requirements-priority: Требования и приоритет
+  skills-the-assigned-driver-and-vehicle-must: 'Навыки, которые нужны водителю и транспорту для этого заказа.'
+  select-required-skills: Выберите нужные навыки...
+  orchestrator-priority: Приоритет планировщика
+  priority-score-0-100-higher-values-are: 'Приоритет от 0 до 100. Когда ресурсов не хватает, сначала планируются заказы с большим значением. По умолчанию 0.'
+  keep-the-new-position-for: Сохранить новое положение для
+  this-order-only: Только этого заказа
+  the-saved-place-too: И для сохранённого места
+  put-it-back: Вернуть на место
+  changing-the-saved-place-moves-it-for: 'Если изменить сохранённое место, оно сдвинется для всех будущих заказов.'
+  a-saved-place-is-here: ', сохранённое место, находится здесь'
+  use-saved-place: Взять сохранённое место
+  address-only: Только адрес
+  use-this-address: Использовать этот адрес
+  pick-up-here: Погрузка здесь
+  drop-off-here: Выгрузка здесь
+  of-100: из 100
+  orders-with-a-higher-priority-are-planned: Заказы с большим приоритетом планируются первыми.
+  required: Обязательно
+  any: Любой
+  unassigned: Не назначены
+  trip: Рейс
+  end-replay: Закончить просмотр
+  whole-route: Весь маршрут
+  type-2: 'Тип:'
+  sections: Разделы
+  route-structure: Структура маршрута
+  route-starting-location: Начало маршрута
+  intermediate-stops: Промежуточные остановки
+  drag-to-reorder-stops-between-the-fixed: Перетаскивайте остановки между началом и концом маршрута
+  no-intermediate-stops-yet: Промежуточных остановок пока нет.
+  add-a-stop-to-build-a-mixed: Добавьте остановку между погрузкой и выгрузкой.
+  route-ending-location: Конец маршрута
+  return: Возврат
+  optional-fallback-destination: 'Запасное место назначения, необязательно'
+  same-day-delivery: Доставка в тот же день
+  when-to-use-this-order-type: Когда использовать этот тип заказа
+  lookup-another-order: Найти другой заказ
+  live-map: 'Карта в реальном времени:'
+  status-2: 'Статус:'
+  pos: 'Место:'
+  current-eta: 'Текущее время прибытия:'
+  ect: 'Ожидаемое завершение:'
+  current-destination: 'Текущее место назначения:'
+  next-destination: 'Следующая точка:'
+  enter-your-tracking-number: 'Введите трек-номер:'
+  enter-your-tracking-number-2: Введите трек-номер
+  lookup-order: Найти заказ
+  back-to-console: Назад в консоль
+  geocoder-in-use: Используемый геокодер
+  use-the-system-geocoder: Использовать системный геокодер
+  your-administrator-has-not-allowed-organizations: Администратор не разрешил организациям использовать свой геокодер. Адреса ищет системный геокодер.
+  qty-2: 'Кол-во:'
+  inventory: Запасы
+  quantity-on-hand: Остаток
+  low-stock: Мало на складе
+  in-stock: В наличии
+  out-of-stock: Нет в наличии
+  fitted-to: Установлен на
+  pricing: Цены
+  total-inventory-value: Общая стоимость запасов
+  supplier-warranty: Поставщик и гарантия
+  supplier-vendor: Поставщик / подрядчик
+  part-details: Сведения о запчасти
+  part-name: Название запчасти
+  stock-keeping-unit: Артикул
+  barcode-or-qr-code-value: Значение штрихкода или QR-кода
+  select-part-type: Выберите тип запчасти
+  part-description-and-usage-notes: Описание и применение
+  stock-levels: Остатки
+  quantity-on-hand-2: Остаток
+  current-stock-quantity: Текущий остаток
+  compatibility: Совместимость
+  compatible-asset: Совместимый объект
+  select-compatible-asset-type: Выберите тип совместимого объекта
+  select-compatible-asset: Выберите совместимый объект
+  vendor-warranty: Подрядчик и гарантия
+  supplier: Поставщик
+  vendor: Подрядчик
+  select-vendor: Выберите подрядчика
+  map: Карта
+  date-range: Период
+  filter-by-order: Фильтр по заказу
+  position-metrics: Показатели движения
+  total-distance: Общее расстояние
+  max-speed: Макс. скорость
+  km-h: км/ч
+  avg-speed: Средняя скорость
+  speeding-events: Превышения скорости
+  dwell-times: Стоянки
+  acceleration-events: Резкие ускорения
+  position-data: Данные о местоположении
+  timestamp: Время
+  latitude: Широта
+  longitude: Долгота
+  speed-km-h: Скорость (км/ч)
+  heading: Направление
+  altitude-m: Высота (м)
+  no-positions-found: Местоположений не найдено
+  try-adjusting-your-filters-or-select-a: Измените фильтры или выберите другой период.
+  completed: Завершён
+  current-stop: Текущая остановка
+  optimize-route-2: Оптимизировать маршрут
+  optimize-route-using-an-integrated-optimization: Оптимизировать маршрут подключённым сервисом
+  new-route-optimization: Новая оптимизация маршрута
+  run: Запустить
+  select-orders-to-plan-their-stops: 'Выберите заказы, чтобы спланировать остановки.'
+  sensor-type: Тип датчика
+  thresholds: Пороги
+  minimum-threshold: Минимальный порог
+  maximum-threshold: Максимальный порог
+  threshold-inclusive: Включая сам порог
+  'yes': Да
+  'no': Нет
+  threshold-status: Состояние порога
+  normal: Норма
+  out-of-range: Вне диапазона
+  above-maximum: Выше максимума
+  below-minimum: Ниже минимума
+  last-reading-at: Последнее показание
+  report-frequency: Частота отправки
+  active-status: Активность
+  active: Активен
+  inactive: Неактивный
+  integration-associations: Интеграция и связи
+  select-telematic: Выберите телематику
+  select-device: Выберите устройство
+  report-frequency-seconds: Частота отправки (секунд)
+  frequency-of-sensor-reporting-in-seconds: 'Как часто датчик отправляет данные, в секундах'
+  threshold: Порог
+  min-threshold: Мин. порог
+  max-threshold: Макс. порог
+  select-warranty: Выберите гарантию
+  no-reading-yet: Показаний пока нет
+  configure-when-this-service-area-fires-active: 'Настройте, когда эта зона обслуживания отправляет события. Когда водитель пересекает границу зоны, событие въезда или выезда уходит в вебхуки, каналы WebSocket и уведомления.'
+  event-when-a-driver-enters-this-service: ', когда водитель въезжает в эту зону обслуживания.'
+  event-when-a-driver-leaves-this-service: ', когда водитель выезжает из этой зоны обслуживания.'
+  fire-a-geofence-dwelled-event-after-a-2: 'Отправлять событие geofence.dwelled, когда водитель пробыл в этой зоне обслуживания столько минут. Оставьте пустым, чтобы не отслеживать.'
+  optional-speed-limit-enforced-within-this-servic: 'Необязательное ограничение скорости в этой зоне обслуживания. Оставьте пустым, если его нет.'
+  terms: Условия
+  max-distance-unit: Единица макс. расстояния
+  no-rate-fees-defined: Тарифы не заданы
+  no-per-drop-fees-defined: Плата за остановки не задана
+  multi-zone-distance: Расстояние по нескольким зонам
+  geography-type: Тип территории
+  geography: Территория
+  rate: Тариф
+  unmatched-route-distance: Расстояние вне правил
+  no-geographic-pricing-rules-defined: Правила цен по территориям не заданы
+  calculation-formula: Формула расчёта
+  algorithm-code: Код алгоритма
+  no-parcel-fees-configured: Плата за посылки не настроена
+  additional-fees: Дополнительные сборы
+  cash-on-delivery-cod: Оплата при получении (COD)
+  of-order-value: '% от стоимости заказа'
+  not-configured: Не настроен
+  peak-hours-surcharge: Надбавка в часы пик
+  surcharge: '% надбавки'
+  select-the-maximum-distance-this-service-rate: Выберите максимальное расстояние для этого тарифа
+  price-route-distance-across-multiple-service-are: 'Расчёт по расстоянию через несколько зон обслуживания. При пересечении решает приоритет: если участок подходит под несколько правил, действует правило с наивысшим приоритетом. Для расстояния вне правил можно задать запасное.'
+  add-rule: Добавить правило
+  add-fallback: Добавить запасное правило
+  rule-label: Название правила
+  geography-type-2: Тип территории
+  select-zone: Выберите зону
+  select-service-area: Выберите зону обслуживания
+  distance-unit: Единица измерения расстояния
+  define-a-custom-formula-for-this-service: Задайте свою формулу для этого тарифа. Переменные пишутся в одинарных фигурных скобках.
+  route-distance-in-meters-kilometers-or-miles: ': длина маршрута в метрах, километрах или милях.'
+  route-time-in-seconds-or-minutes: ': время маршрута в секундах или минутах.'
+  total-service-stops-including-pickup-dropoff-and: ': всего остановок, включая погрузку, выгрузку и промежуточные.'
+  intermediate-waypoint-count-only: ': только промежуточные остановки.'
+  parcel-count-and-total-payload-entity-count: ': количество посылок и всех грузов.'
+  total-entity-weight-converted-across-supported-u: ': общий вес грузов в разных единицах.'
+  the-configured-base-fee-for-this-service: ': базовая плата этого тарифа.'
+  supported-functions: 'Доступные функции:'
+  charge-by-distance-in-miles-after-the: Плата за каждую милю после первых 15 миль плюс базовая плата.
+  charge-extra-for-stops-after-the-first: Доплата за остановки после первых двух.
+  combine-waypoint-payload-weight-and-distance-sur: 'Надбавки за остановки, вес и расстояние в одной формуле.'
+  sample-data: Пример данных
+  what-it-is: Что это
+  who-sees-it: Кто это видит
+  what-it-costs: Сколько это стоит
+  how-long-it-stays: Как долго хранится
+  remove-sample-data: Удалить демо-данные
+  add-sample-data: Добавить демо-данные
+  only-administrators-can-add-or-remove-sample: Добавлять и удалять демо-данные могут только администраторы.
+  set-up-list: Список настройки
+  hidden: Скрыто
+  show-it-again: Показать снова
+  advanced-connection-settings: Дополнительные настройки подключения
+  endpoint-overrides: Свои адреса сервиса
+  no-immediate-attention-needed: Срочного внимания ничего не требует
+  connection-sync-and-telemetry-status-are-ready: 'Подключение, синхронизация и телеметрия в порядке.'
+  provider-connection: Подключение к сервису
+  integration-id: ID интеграции
+  webhooks: Вебхуки
+  use-the-live-telemetry-section-to-obtain: Защищённую ссылку для регистрации возьмите в разделе телеметрии в реальном времени.
+  webhook-url: URL вебхука
+  webhook-url-unavailable-until-this-integration-h: 'URL вебхука появится, когда у интеграции будет публичный ID.'
+  update-mode: Способ обновления
+  provider-polling: Опрос сервиса
+  fleet-ops-polls-this-provider-for-device: Fleet-Ops запрашивает у этого сервиса состояние устройств и телеметрию.
+  hardware-identity: Идентификация оборудования
+  offline: Не на связи
+  connection-setup: Настройка подключения
+  choose-a-provider: Выберите сервис
+  no-providers-are-available: Доступных сервисов нет.
+  discovery: Поиск устройств
+  choose-a-provider-before-entering-credentials: Сначала выберите сервис.
+  connection: Подключение
+  connection-name: Название подключения
+  webhook: Вебхук
+  use-this-public-url-in-the-provider: Укажите этот публичный URL в кабинете сервиса.
+  the-webhook-url-will-be-available-after: 'URL вебхука появится, когда у подключения будет публичный ID.'
+  this-provider-does-not-require-fleet-ops: Для этого сервиса вебхук Fleet-Ops не нужен.
+  review-2: Проверить
+  connection-test: Проверка подключения
+  firmware-version: Версия прошивки
+  connectivity-health: Состояние связи
+  connections: Подключения
+  providers: Сервисы
+  name-this-connection: Назовите это подключение
+  this-provider-does-not-define-editable-credentia: У этого сервиса нет настраиваемых учётных данных.
+  webhook-url-unavailable-until-this-connection-ha: 'URL вебхука появится, когда у подключения будет публичный ID.'
+  live-telemetry: Телеметрия в реальном времени
+  polling: Опрос
+  position-webhooks: Вебхуки местоположения
+  last-polling-sweep: Последний опрос
+  sweep-updated: Опрос обновлён
+  units-fetched: Получено объектов
+  pages: Страницы
+  applied: Применено
+  failed: Ошибка
+  last-webhook: Последний вебхук
+  oldest-pending: Самый старый в очереди
+  queue-delay-s: Задержка очереди (с)
+  source-delay-s: Задержка источника (с)
+  last-polling-error: 'Последняя ошибка опроса:'
+  loading-telemetry-diagnostics: Загружаем диагностику телеметрии…
+  webhook-setup: Настройка вебхука
+  awaiting-verification: Ждёт проверки
+  position-webhooks-are-awaiting-verification-with: Вебхуки местоположения будут проверены первой настоящей доставкой.
+  show-registration-url: Показать URL для регистрации
+  rotate-secret: Сменить секрет
+  secure-telemetry-webhook-url: Защищённый URL вебхука телеметрии
+  this-url-contains-a-secret-rotating-it: 'В этом URL есть секрет. Если его сменить, прежний URL сразу перестанет работать и новый нужно будет зарегистрировать у сервиса.'
+  recent-delivery-failures: Последние ошибки доставки
+  replay-delivery: Повторить доставку
+  between-stops-2: Между остановками
+  total-cost: Общая стоимость
+  no-maintenance-history-for-this-vehicle: У этого транспорта нет истории обслуживания.
+  log-maintenance: Записать обслуживание
+  interval: Интервал
+  no-maintenance-schedules-for-this-vehicle: У этого транспорта нет графиков обслуживания.
+  add-schedule: Добавить график
+  no-work-orders-for-this-vehicle: У этого транспорта нет заявок на ремонт.
+  create-work-order: Создать заявку на ремонт
+  vehicle-identification: Идентификация транспорта
+  trim: Комплектация
+  color: Цвет
+  class: Класс
+  assignment-status: Назначение и статус
+  call-sign: Позывной
+  measurement-units: Единицы измерения
+  system-of-measurement: Система измерения
+  fuel-volume-unit: Единица объёма топлива
+  odometer-usage: Одометр и использование
+  odometer-unit: Единица одометра
+  odometer-at-purchase: Одометр при покупке
+  body-usage: Кузов и использование
+  body-type: Тип кузова
+  body-subtype: Подтип кузова
+  usage-type: Вид использования
+  ownership-type: Вид владения
+  fuel-type: Тип топлива
+  transmission: Коробка передач
+  technical-specifications: Технические характеристики
+  powertrain-engine: Двигатель
+  engine-number: Номер двигателя
+  engine-make: Марка двигателя
+  engine-model: Модель двигателя
+  engine-family: Семейство двигателя
+  engine-configuration: Конфигурация двигателя
+  cylinder-arrangement: Расположение цилиндров
+  number-of-cylinders: Количество цилиндров
+  engine-size: Размер двигателя
+  engine-displacement: Рабочий объём двигателя
+  horsepower: Мощность (л. с.)
+  horsepower-rpm: Обороты при макс. мощности
+  torque: Крутящий момент
+  nm: Н·м
+  torque-rpm: Обороты при макс. моменте
+  capacity-dimensions: Вместимость и размеры
+  fuel-capacity: Объём топливного бака
+  payload-capacity: Грузоподъёмность
+  towing-capacity: Масса буксируемого прицепа
+  seating-capacity: Количество мест
+  vehicle-weight: Масса транспорта
+  length: Длина
+  width: Ширина
+  height: Высота
+  cargo-volume: Объём кузова
+  payload-volume: Объём груза
+  pallet-capacity: Вместимость в паллетах
+  parcel-capacity: Вместимость в посылках
+  passenger-volume: Объём салона
+  interior-volume: Внутренний объём
+  ground-clearance: Дорожный просвет
+  bed-length: Длина кузова
+  regulatory-compliance: Нормы и соответствие
+  emission-standard: Экологический класс
+  dpf-equipped: Есть сажевый фильтр (DPF)
+  scr-equipped: Есть система SCR
+  financial-lifecycle: Финансы и срок службы
+  asset-values: Стоимость объекта
+  acquisition-cost: Стоимость приобретения
+  current-value: Текущая стоимость
+  insurance-value: Страховая стоимость
+  depreciation-rate: Норма амортизации (%)
+  lifecycle-service-life: Срок службы
+  estimated-service-life-distance: Ожидаемый срок службы (пробег)
+  service-life-distance-unit: Единица пробега для срока службы
+  estimated-service-life-months: Ожидаемый срок службы (месяцев)
+  lease-expiry-date: Окончание аренды
+  financing-loan: Финансирование (кредит)
+  loan-amount: Сумма кредита
+  number-of-payments: Количество платежей
+  first-payment-date: Дата первого платежа
+  skills-capabilities: Навыки и возможности
+  available-from: Доступен с
+  available-until: Доступен до
+  max-tasks: Макс. заданий
+  vehicle-color: Цвет транспорта
+  select-system-of-measurement: Выберите систему измерения
+  select-fuel-volume-unit: Выберите единицу объёма топлива
+  current-odometer-reading: Текущие показания одометра
+  odometer-reading-at-purchase: Показания одометра при покупке
+  select-body-type: Выберите тип кузова
+  select-body-sub-type: Выберите подтип кузова
+  select-usage-type: Выберите вид использования
+  select-ownership-type: Выберите вид владения
+  select-fuel-type: Выберите вид топлива
+  select-transmission: Выберите коробку передач
+  engine-manufacturer: Производитель двигателя
+  e-g-inline-4-v6: 'например, рядный 4-цилиндровый, V6'
+  rpm-at-max-horsepower: Обороты при максимальной мощности
+  rpm-at-max-torque: Обороты при максимальном моменте
+  fuel-tank-capacity: Объём топливного бака
+  maximum-payload: Грузоподъёмность
+  number-of-seats: Количество мест
+  payload-volume-m: Объём груза (м³)
+  the-maximum-cargo-volume-this-vehicle-can: 'Максимальный объём груза для этого транспорта, в кубометрах.'
+  the-maximum-number-of-standard-pallets-this: Сколько стандартных паллет помещается в этот транспорт.
+  the-maximum-number-of-parcels-or-packages: Сколько посылок помещается в этот транспорт.
+  e-g-euro-6-epa-tier-3: 'например, Евро-6, EPA Tier 3'
+  gvwr-gross-vehicle-weight-rating: GVWR (полная масса транспорта)
+  gcwr-gross-combined-weight-rating: GCWR (полная масса автопоезда)
+  total-distance-2: Общее расстояние
+  number-of-payments-2: Количество платежей
+  vehicle-skills: Возможности транспорта
+  skills-this-vehicle-can-fulfil-e-g: 'Что может этот транспорт (например, рефрижератор, опасные грузы). Планировщик учитывает это при подборе заказов.'
+  availability-window: Время доступности
+  earliest-time-this-vehicle-is-available-for: 'Самое раннее время, когда транспорт можно отправить (ЧЧ:ММ).'
+  hh-mm: 'ЧЧ:ММ'
+  latest-time-this-vehicle-should-complete-its: 'Самое позднее время последней остановки этого транспорта (ЧЧ:ММ).'
+  task-limits: Ограничения заданий
+  maximum-number-of-stops-orders-this-vehicle: 'Сколько остановок или заказов планировщик может назначить этому транспорту за один запуск. Оставьте пустым, если ограничения нет.'
+  personnel: Сотрудники
+  vendor-personnel: Сотрудники подрядчика
+  manage-contacts-assigned-to-this-vendor-account: Управляйте контактами этого подрядчика.
+  existing-contact: Существующий контакт
+  new-contact: Новый контакт
+  contact: Контакт
+  select-existing-customer-contact: Выберите существующий контакт клиента
+  role: Роль
+  select-role: Выберите роль
+  personnel-name: Имя сотрудника
+  create-login: Создать вход
+  add-personnel: Добавить сотрудника
+  loading-personnel: Загружаем сотрудников...
+  no-personnel-added-yet: Сотрудников пока нет.
+  policy-number: Номер полиса
+  expired: Истёк
+  coverage-summary: Что покрывает гарантия
+  start-date: Дата начала
+  end-date: Дата окончания
+  days-remaining: Осталось дней
+  expiring-soon: Скоро закончится
+  policy-document: Документ
+  warranty-details: Сведения о гарантии
+  select-start-date: Выберите дату начала
+  select-end-date: Выберите дату окончания
+  warranty-terms: Условия гарантии
+  policy: Условия полиса
+  legacy: Прежний
+  km-avg: /км в среднем
+  fuel-integrations: Топливные интеграции
+  spend: Расходы
+  volume: Объём
+  transactions: Операции
+  unmatched: Без привязки
+  no-provider-transactions-yet: Транзакций сервиса пока нет
+  last-7d: 7 дней
+  no-zone-activity: Нет активности в зонах.
+  no-dwell-outliers: Долгих стоянок нет.
+  no-issues-yet: Проблем пока нет.
+  resolved-30d: Решено (30 дн.)
+  avg-resolve: Среднее время решения
+  drivers: Водители
+  vehicles: Транспорт
+  active-orders: Активные заказы
+  no-active-drivers-or-vehicles-to-display: Нет активных водителей или транспорта.
+  next-7d: Ближайшие 7 дней
+  no-upcoming-maintenance: Обслуживание не запланировано.
+  status-priority: Статус и приоритет
+  target-asset: Объект работ
+  assigned-vendor: Назначенный подрядчик
+  linked-schedule: Связанный график
+  scheduling: Планирование
+  opened-at: Открыта
+  due-at: Срок
+  closed-at: Закрыта
+  budget: Бюджет
+  estimated-cost: Ожидаемая стоимость
+  approved-budget: Утверждённый бюджет
+  actual-cost: Фактическая стоимость
+  cost-centre: Центр затрат
+  budget-code: Код бюджета
+  completion-cost-breakdown: Завершение и состав расходов
+  asset-readings-at-completion: Показания при завершении
+  cost-breakdown: Состав расходов
+  parts-cost: Стоимость запчастей
+  completion-notes: Комментарий к завершению
+  work-order-details: Сведения о заявке на ремонт
+  auto-generated-if-left-blank: 'Заполнится автоматически, если оставить пустым'
+  brief-description-of-the-work-order: Краткое описание заявки на ремонт
+  work-order-classification: Классификация заявки на ремонт
+  select-category: Выберите категорию
+  target-type: Тип объекта
+  select-target-type: Выберите тип объекта
+  target: Объект
+  select-target-asset: Выберите объект
+  assignee-type: Тип исполнителя
+  select-assignee-type-2: Выберите тип исполнителя
+  step-by-step-instructions-for-the-technician: Пошаговые указания для механика
+  completion-details: Сведения о завершении
+  record-what-was-actually-done-this-will: 'Запишите, что было сделано: запись автоматически попадёт в историю обслуживания.'
+  odometer-at-completion-km: Одометр при завершении (км)
+  engine-hours-at-completion: Моточасы при завершении
+  notes-on-what-was-done-parts-replaced: 'Что сделано, какие запчасти заменены, наблюдения...'
+  service-area-details: Детали зоны обслуживания
+  configure-when-this-zone-fires-active-geofence: 'Настройте, когда эта зона отправляет события. Когда водитель пересекает границу зоны, событие въезда или выезда уходит в вебхуки, каналы WebSocket и уведомления.'
+  event-when-a-driver-enters-this-zone: ', когда водитель въезжает в эту зону.'
+  event-when-a-driver-leaves-this-zone: ', когда водитель выезжает из этой зоны.'
+  fire-a-geofence-dwelled-event-after-a-3: 'Отправлять событие geofence.dwelled, когда водитель пробыл в этой зоне столько минут. Оставьте пустым, чтобы не отслеживать.'
+  optional-speed-limit-enforced-within-this-zone: 'Необязательное ограничение скорости в этой зоне. Оставьте пустым, если его нет.'
+  no-warning-or-unprocessed-events: Предупреждений и необработанных событий нет
+  recent-telemetry-is-reviewed-and-no-warning: 'Последняя телеметрия просмотрена, предупреждений по этому устройству сейчас нет.'
+  telemetry-events-2: События телеметрии
+  filter-by-type-severity-processed-state-and: 'Фильтр по типу, важности, обработке и дате.'
+  device-sensors-2: Датчики устройства
+  filter-by-type-status-and-last-reading: 'Фильтр по типу, статусу и последнему показанию.'
+  plate: Госномер
+  call-sign-2: Позывной
+  speed-2: Скорость
+  altitude: Высота
+  connectivity-events: События подключения
+  latest-sync: Последняя синхронизация
+  history: История
+  finished: Завершён
+  read-from-the-provider: Получено от сервиса
+  matched-to-a-vehicle: Привязано к транспорту
+  fuel-reports-created: Создано отчётов о топливе
+  if-you-expected-purchases-choose-their-dates: 'Если вы ждали покупки, выберите их даты в разделе синхронизаций и проверьте, что они относятся к этому аккаунту.'
+  no-syncs-yet: Синхронизаций пока нет
+  choose-a-purchase-date-range-on-sync: 'Чтобы загрузить первые транзакции, выберите период покупок в разделе синхронизаций.'
+  needs-vehicle-matching: Нужно привязать к транспорту
+  account-import: Аккаунт и загрузка
+  last: Последние
+  fuel-reports: Отчёты о топливе
+  imported-so-far: Загружено всего
+  edit-rules: Изменить правила
+  after-matching: После привязки
+  latest-run: Последний запуск
+  read: Прочитано
+  no-syncs-yet-2: Синхронизаций пока нет.
+  needs-matching: Нужно привязать
+  review-unmatched: Проверить непривязанные
+  import-transactions: Загрузить транзакции
+  start-date-2: Дата начала
+  to: По
+  end-date-2: Дата окончания
+  sync-transactions: Синхронизировать транзакции
+  a-sync-is-in-progress-results-update: Идёт синхронизация. Результаты обновляются сами.
+  sync-history: История синхронизаций
+  refresh: Обновить
+  vehicle-matched: Транспорт найден
+  no-sync-history-yet: Истории синхронизаций пока нет
+  choose-a-date-range-above-to-start: 'Чтобы начать загрузку, выберите период выше.'
+  imported-transactions: Загруженные транзакции
+  fuel-integration: Топливная интеграция
+  back-to-fuel-integrations: Назад к топливным интеграциям
+  fuel-integration-sections: Разделы топливной интеграции
+  settings: Настройки
+  view: Просмотр
+  connect-fuel-integration: Подключить топливную интеграцию
+  synced-devices-loaded: синхронизированных устройств загружено
+  search-assets-or-devices: Поиск объектов или устройств
+  any-status: Любой статус
+  recently-offline: Недавно пропала связь
+  long-offline: Давно не на связи
+  never-connected: Ни разу не подключалось
+  any-vehicle: Любой транспорт
+  unattached: Не привязано
+  choose-an-asset-on-the-right: . Выберите объект справа.
+  select-a-device-then-choose-a-vehicle: 'Выберите устройство, затем транспорт или прицеп.'
+  clear-selection: Снять выбор
+  view-device: Открыть устройство
+  attach: Привязать
+  all-visible-synced-devices-are-mapped-to: Все показанные устройства привязаны к объектам.
+  assets: Объекты
+  choose-an-asset-for: Выберите объект для
+  attached-devices-grouped-by-vehicle-or-trailer: 'Привязанные устройства, по транспорту и прицепам.'
+  attach-here: Привязать сюда
+  move-to-another-asset: Перенести на другой объект
+  detach: Отвязать
+  no-visible-asset-groups-attach-a-device: Объектов не видно. Привяжите устройство слева или измените фильтры.
+  synced-devices: Синхронизированные устройства
+  search-provider-identifiers-filter-attachment-st: 'Ищите по номерам сервиса, фильтруйте по привязке и открывайте устройства для проверки.'
+  synced-devices-2: Синхронизированные устройства
+  filter-events-by-severity-device-type-and: 'Отфильтруйте события по важности, устройству, типу и обработке, затем откройте подробности.'
+  recent-telemetry-is-reviewed-and-no-warning-2: 'Последняя телеметрия просмотрена, предупреждений по этому подключению сейчас нет.'
+  saved-activity: Сохранённые действия
+  job: Задание
+  no-saved-logs-yet: Сохранённых записей пока нет
+  run-a-connection-test-or-sync-devices: 'Проверьте подключение или синхронизируйте устройства, чтобы здесь появились записи.'
+  sensor-readings: Показания датчиков
+  filter-by-type-device-and-reporting-status: 'Отфильтруйте по типу, устройству и состоянию, чтобы увидеть телеметрию этого подключения.'
+  sensor-readings-2: Показания датчиков
+  inspection-forms: Формы осмотра
+  inspections: Осмотры
+  work-orders: Заявки на ремонт
+  opened-2: · Открыта
+  work-orders-appear-here-when-this-schedule: 'Заявки на ремонт появятся здесь, когда сработает этот график.'
+  matching-review: Привязка и проверка
+  not-matched: Не привязано
+  plate-on-receipt: Госномер в чеке
+  order-trip: Заказ / рейс
+  fuel-report-2: Отчёт о топливе
+  not-created: Не создан
+  checked-it-yourself: Проверили сами?
+  ignore: Игнорировать
+  mark-reviewed: Отметить проверенным
+  order-configs: Типы заказов
+  find-a-config: Найти тип заказа
+  no-configs-match: Подходящих типов нет.
+  system-read-only: Системный · только просмотр
+  edited: · изменён
+  order-config-sections: Разделы типа заказа
+  order-activity: Действия по заказу
+  how-the-driver-app-works-for: Как приложение водителя работает для
+  navigator-app-settings: Настройки приложения Navigator
+  payments-received: Полученные платежи
+  previous-page: Предыдущая страница
+  next-page: Следующая страница
+  no-payment-transactions-yet: Платежей пока нет
+  completed-customer-payments-appear-here-once-str: 'Завершённые платежи клиентов появятся здесь, когда Stripe начнёт передавать транзакции.'

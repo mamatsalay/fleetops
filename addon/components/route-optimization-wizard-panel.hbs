@@ -1,10 +1,10 @@
 {{! A route optimisation from the selected orders: a sheet over the routes on the canvas, the right-hand overlay elsewhere, listing the stops it will plan. }}
-<Layout::OverlaySheet @title="New Route Optimization" @width="md" @classicWidth="450px" @resizable={{true}} @onClose={{this.onPressCancel}} @overlayClass="route-optimization-wizard-panel">
+<Layout::OverlaySheet @title={{t "fleetops-ui.new-route-optimization"}} @width="md" @classicWidth="450px" @resizable={{true}} @onClose={{this.onPressCancel}} @overlayClass="route-optimization-wizard-panel">
     <:header>
-        <strong class="route-optimization-wizard-title">New Route Optimization</strong>
+        <strong class="route-optimization-wizard-title">{{t "fleetops-ui.new-route-optimization"}}</strong>
     </:header>
     <:actions>
-        <Button @icon="play" @type="primary" @size="xs" @text="Run" />
+        <Button @icon="play" @type="primary" @size="xs" @text={{t "fleetops-ui.run"}} />
     </:actions>
     <:body>
         <ol class="route-optimization-wizard-stops">
@@ -14,7 +14,7 @@
                     <span>{{waypoint.address}}</span>
                 </li>
             {{else}}
-                <li class="fb-settings-empty">Select orders to plan their stops.</li>
+                <li class="fb-settings-empty">{{t "fleetops-ui.select-orders-to-plan-their-stops"}}</li>
             {{/each}}
         </ol>
     </:body>

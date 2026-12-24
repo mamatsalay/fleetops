@@ -6218,3 +6218,1696 @@ avatar-manager:
     empty: Upload a marker for this type and pick it on any record.
 sample-data:
     menu: Sample data
+
+fleetops-ui:
+    no-activity-events: No activity events
+    select-and-add-events-to-fire-once: Select and add events to fire once activity is reached
+    add-condition: Add condition
+    no-activity-logic: No activity logic
+    add-your-first-activity-logic-to-create: Add your first activity logic to create computed activity decisions
+    geocoder: Geocoder
+    geocoding-provider: Geocoding provider
+    request-timeout: Request timeout
+    fall-back-to-google: Fall back to Google
+    organization-geocoders: Organization geocoders
+    organizations-may-use-their-own-geocoder: Organizations may use their own geocoder
+    no-provider-other-than-google-is-registered: No provider other than Google is registered. Install a geocoding extension to offer one.
+    test-lookup: Test lookup
+    address: Address
+    1-main-street-springfield: '1 Main Street, Springfield'
+    turns-addresses-into-map-points-and-points: 'Turns addresses into map points and points into addresses, for place search, imports, orders and the driver app. Changes apply on every server within 30 seconds.'
+    geocoding-provider-2: Geocoding Provider
+    remove: Remove
+    request-timeout-2: Request Timeout
+    seconds-this-provider-may-take-to-answer: 'Seconds this provider may take to answer, 1 to 30.'
+    fall-back-to-google-2: Fall Back to Google
+    organization-geocoders-2: Organization Geocoders
+    an-organization-that-is-allowed-its-own: 'An organization that is allowed its own geocoder sets it under Fleet-Ops Settings › Routing. Its server must be a public address. Google is not offered: its key is a system setting.'
+    organizations-may-use-their-own-geocoder-2: Organizations May Use Their Own Geocoder
+    test-lookup-2: Test Lookup
+    looks-one-address-up-with-the-provider: 'Looks one address up with the provider and settings above, saved or not. Google is not asked as a fallback, so the answer is this provider''s own.'
+    save-changes: Save Changes
+    map-provider: Map provider
+    configure-map: Configure Map
+    default-map-provider: Default Map Provider
+    sets-the-default-map-provider-for-all: Sets the default map provider for all organizations unless they override it in their own Fleet-Ops map settings.
+    select-default-map-provider: Select default map provider
+    required-for-google-advanced-markers-and-cloud: Required for Google Advanced Markers and cloud-based map styling.
+    app-link: App link
+    the-link-could-not-be-made: The link could not be made
+    qr-code-that-points-the-navigator-app: QR code that points the Navigator app at this server
+    drivers-scan-this-to-point-the-navigator: Drivers scan this to point the Navigator app at this server; they then sign in to their own organization.
+    deep-link: Deep link
+    copy-deep-link: Copy deep link
+    copy-web-link-30-min: Copy web link · 30 min
+    download-qr: Download QR
+    server-address-in-the-link: Server address in the link
+    backend-gap: backend gap
+    the-link-sends-phones-to-a-different: The link sends phones to a different address than the one the API answers on
+    check: Check
+    matches: Matches
+    override: Override…
+    needs-a-host-override-setting-on-the: Needs a host override setting on the server (backend gap). Today the link uses url()->secure.
+    platform-token: Platform token
+    configured: Configured
+    not-set: Not set
+    api-access: API access
+    update-policy: Update policy
+    cancel: Cancel
+    save-policy: Save policy
+    edit-policy: Edit policy
+    platform: Platform
+    minimum: Minimum
+    latest: Latest
+    required-from: Required from
+    store-url: Store URL
+    install-url: Install URL
+    release-notes: Release notes
+    faster-sign-in: Faster sign-in
+    none: None
+    edit: Edit
+    organizations-overriding-this: Organizations overriding this
+    no-endpoint-counts-the-organizations-with-their: No endpoint counts the organizations with their own version override yet (backend gap)
+    unknown: Unknown
+    build-and-push-identity-read-only: Build and push identity (read only)
+    link-scheme-app-identifier: Link scheme · app identifier
+    default-push-apns-fcm: 'Default push (APNs, FCM)'
+    not-shown-today: Not shown today
+    provider-access: Provider access
+    routing-defaults: Routing defaults
+    default-routing-engine: Default routing engine
+    select-an-engine: Select an engine
+    default-optimization-engine: Default optimization engine
+    server-side-routing: Server-side routing
+    osrm-server: OSRM server
+    osrm-host: OSRM host
+    organization-exceptions: Organization exceptions
+    select-providers: Select providers
+    no-exceptions-every-organization-follows-provide: No exceptions · every organization follows Provider access
+    add-organization: Add organization
+    search-organizations: Search organizations
+    live-tracking: Live tracking
+    traffic-aware-eta: Traffic-aware ETA
+    summary-cache-ttl: Summary cache TTL
+    route-cache-ttl: Route cache TTL
+    stale-location-threshold: Stale location threshold
+    fallback-speed: Fallback speed
+    configure-system-wide-routing-engine-defaults-he: 'Configure system-wide routing engine defaults here. Organizations can optionally override these values from their own routing settings, but only with providers that are switched on below.'
+    provider-access-2: Provider Access
+    choose-which-providers-organizations-may-use-for: 'Choose which providers organizations may use for map routing, route optimization, order distance and tracking. A provider switched off here is never called, even if an organization selected it; they fall back to the defaults below. Changes apply on every server within 30 seconds.'
+    billed-per-request-to-the-platform-s: Billed per request to the platform's Google Maps key.
+    routing-defaults-2: Routing Defaults
+    default-routing-engine-2: Default Routing Engine
+    used-for-everything-route-distance-and-time: 'Used for everything route, distance and time for organizations that have not chosen their own: map routes, each order''s distance and time, and live ETAs while it is in progress.'
+    select-default-routing-engine: Select default routing engine
+    default-route-optimization-engine: Default Route Optimization Engine
+    decides-the-order-stops-are-visited-in: 'Decides the order stops are visited in, for organizations that have not chosen their own.'
+    select-default-route-optimization-engine: Select default route optimization engine
+    server-side-routing-2: Server-side Routing
+    straight-line-stops-every-routing-call-for: 'Straight-line stops every routing call for order distance, time and live ETAs at once, for every organization. Map routes are not affected.'
+    osrm-server-2: OSRM Server
+    osrm-host-2: OSRM Host
+    organization-exceptions-2: Organization Exceptions
+    switch-a-provider-on-for-specific-organizations: 'Switch a provider on for specific organizations only, for example Google for a customer who pays for it.'
+    no-exceptions-every-organization-follows-provide-2: No exceptions. Every organization follows Provider Access.
+    add-organization-2: Add Organization
+    tracking-behaviour: Tracking Behaviour
+    live-etas-remaining-distance-and-route-lines: 'Live ETAs, remaining distance and route lines come from each organization''s routing engine. These settings only tune their behaviour.'
+    advanced-settings: Advanced Settings
+    traffic-aware-eta-2: Traffic-Aware ETA
+    use-traffic-aware-provider-calculations-when-sup: Use traffic-aware provider calculations when supported.
+    summary-cache-ttl-2: Summary Cache TTL
+    route-cache-ttl-2: Route Cache TTL
+    stale-location-threshold-2: Stale Location Threshold
+    fallback-speed-2: Fallback Speed
+    device-events-and-position-history: Device events and position history
+    default-device-event-retention: Default device event retention
+    maximum-device-event-retention: Maximum device event retention
+    default-position-history-retention: Default position history retention
+    maximum-position-history-retention: Maximum position history retention
+    raw-payload-retention: Raw payload retention
+    delivery-inbox-and-sync-runs: Delivery inbox and sync runs
+    processed-deliveries: Processed deliveries
+    quarantined-deliveries: Quarantined deliveries
+    sync-run-diagnostics: Sync run diagnostics
+    activity-logging: Activity logging
+    log-telemetry-activity: Log telemetry activity
+    storage-usage: Storage usage
+    configure-telematics-retention-policy-and-activi: 'Configure telematics retention policy and activity logging for all organizations. Organizations can choose device event and position history retention within these limits from Fleet-Ops › Settings › Telematics. A maximum takes precedence over organization preferences, inherited defaults and requests to keep history forever. Reducing a maximum can delete existing history at the next cleanup.'
+    system-device-events-retention-policy: System Device Events Retention Policy
+    default-device-event-retention-days: Default Device Event Retention (days)
+    retention-for-organizations-that-inherit-the-sys: 'Retention for organizations that inherit the system default. 0 keeps history forever, subject to the maximum below.'
+    maximum-device-event-retention-days: Maximum Device Event Retention (days)
+    the-longest-any-organization-can-keep-device: The longest any organization can keep device events. 0 sets no maximum and allows organizations to keep history forever.
+    system-position-history-retention-policy: System Position History Retention Policy
+    default-position-history-retention-days: Default Position History Retention (days)
+    maximum-position-history-retention-days: Maximum Position History Retention (days)
+    the-longest-any-organization-can-keep-vehicle: The longest any organization can keep vehicle and trailer positions. 0 sets no maximum and allows organizations to keep history forever.
+    system-device-event-raw-payload-retention: System Device Event Raw Payload Retention
+    device-event-raw-payload-retention-days: Device Event Raw Payload Retention (days)
+    remove-raw-provider-payloads-from-retained-devic: Remove raw provider payloads from retained device events across all organizations after this many days. 0 disables compaction. This does not change how long the event history itself is kept.
+    system-delivery-inbox-and-sync-run-retention: System Delivery Inbox and Sync Run Retention Policy
+    processed-delivery-retention-hours: Processed Delivery Retention (hours)
+    delete-processed-delivery-envelopes-across-all-o: Delete processed delivery envelopes across all organizations after this many hours. 0 keeps them forever.
+    quarantined-delivery-retention-days: Quarantined Delivery Retention (days)
+    delete-quarantined-delivery-envelopes-across-all: Delete quarantined delivery envelopes across all organizations after this many days. 0 keeps them forever.
+    sync-run-diagnostics-retention-days: Sync Run Diagnostics Retention (days)
+    delete-finished-sync-run-diagnostics-across-all: Delete finished sync run diagnostics across all organizations after this many days. 0 keeps them forever.
+    system-telemetry-activity-logging: System Telemetry Activity Logging
+    log-telemetry-activity-2: Log Telemetry Activity
+    write-telemetry-driven-device-event-and-vehicle: 'Write telemetry-driven device, event and vehicle saves to the activity log for all organizations. Every poll can add several activity rows per device.'
+    save-system-policy: Save System Policy
+    storage-usage-includes-telematics-data-across-al: 'Storage usage includes telematics data across all organizations. Cleanup applies system-wide, using the saved system policy and each organization''s history preferences within that policy.'
+    tracking-page: Tracking page
+    generic-tracking-page: Generic tracking page
+    display-name: Display name
+    accent-colour: Accent colour
+    support-phone: Support phone
+    support-email: Support email
+    website: Website
+    show-powered-by-fleetbase: Show “Powered by Fleetbase”
+    show-powered-by-fleetbase-2: Show Powered by Fleetbase
+    generic-tracking-page-2: Generic Tracking Page
+    enable-the-generic-tracking-page: Enable the generic tracking page
+    serves-track-for-every-organization-that-allows: Serves /~/track for every organization that allows it. Organizations can also run their own page from their Fleet-Ops settings.
+    shown-before-a-lookup-the-logo-comes: Shown before a lookup. The logo comes from the instance branding.
+    show-powered-by-fleetbase-3: Show "Powered by Fleetbase"
+    the-default-for-organizations-that-haven-t: The default for organizations that haven't chosen.
+    creating-fleet-ops-order: Creating Fleet-Ops order...
+    open-order: Open order
+    order-type: Order type
+    select-order-type: Select order type
+    schedule: Schedule
+    pickup: Pickup
+    pickup-address: Pickup address
+    dropoff: Dropoff
+    dropoff-address: Dropoff address
+    driver: Driver
+    assign-driver: Assign driver
+    vehicle: Vehicle
+    assign-vehicle: Assign vehicle
+    notes: Notes
+    add-order-notes: Add order notes
+    require-pod: Require POD
+    dispatch-after-create: Dispatch after create
+    required-before-apply: Required before apply
+    create-order: Create order
+    updating-preview: Updating preview...
+    preparing-map-preview: Preparing map preview...
+    rendering-route: Rendering route...
+    saved-but: 'Saved, but'
+    did-not-accept-the-keys: did not accept the keys.
+    account: Account
+    name: Name
+    keys: Keys
+    type-them-in: Type them in
+    test-mode: Test mode
+    in-fleet-ops: In Fleet-Ops
+    send-orders-to-it: Send orders to it
+    add-to-the-carrier-s-price: Add to the carrier's price
+    add-at-least: Add at least
+    live-updates: Live updates
+    address-for-the-carrier-s-updates: Address for the carrier's updates
+    where-to-find-these-keys: Where to find these keys
+    the-connection-is-tested-when-it-is: The connection is tested when it is saved.
+    carrier-sections: Carrier sections
+    review: Review →
+    order-reference-or-tracking-number: 'Order, reference or tracking number'
+    search-bookings: Search bookings
+    status: Status
+    every-status: Every status
+    with-a-carrier-now: With a carrier now
+    delivered: Delivered
+    cancelled: Cancelled
+    problem: Problem
+    period: Period
+    new-rule: New rule
+    reload: Reload
+    the-carrier-tables-are-not-there-yet: The carrier tables are not there yet. An administrator has to run the migrations first.
+    order: Order
+    carrier: Carrier
+    arrives: Arrives
+    carrier-s-price: Carrier's price
+    service-quote: Service Quote
+    margin: Margin
+    booked: Booked
+    actions: Actions
+    track: Track
+    ask-the-carrier-now: Ask the carrier now
+    loading: Loading…
+    no-order-went-to-a-carrier-in: No order went to a carrier in this period
+    send-one-from-an-order-s-assign: 'Send one from an order''s assign step, or let an overflow rule do it.'
+    rule: Rule
+    why-it-asks: Why it asks
+    book: Book
+    skip: Skip
+    nothing-waits-for-a-yes: Nothing waits for a yes
+    a-rule-asks-here-when-a-booking: A rule asks here when a booking would cost more than it may spend alone.
+    added-to-the-carrier-s-price: Added to the carrier's price
+    open-bookings: Open bookings
+    last-said: Last said
+    test: Test
+    change: Change
+    no-account-is-connected: No account is connected
+    keys-are-kept-encrypted-and-are-never: Keys are kept encrypted and are never shown again after they are saved.
+    which-orders: Which orders
+    goes-to: Goes to
+    without-asking: Without asking
+    spent-today: Spent today
+    'off': 'Off'
+    no-overflow-rule-yet: No overflow rule yet
+    a-rule-sends-orders-nobody-of-your: 'A rule sends orders nobody of your own took to a carrier: by itself up to a price you set, and with your yes above it.'
+    an-order-always-waits-for-your-own: An order always waits for your own drivers first. Rules are tried from the top; the first one that fits an order places it.
+    carriers: Carriers
+    no-carrier-extension-is-installed: No carrier extension is installed.
+    asking-the-carriers: Asking the carriers…
+    no-carrier-account-is-switched-on-for: No carrier account is switched on for Fleet-Ops.
+    carriers-prices: Carriers' prices
+    cheapest: Cheapest
+    soonest: Soonest
+    choose: Choose
+    who-the-driver-calls: Who the driver calls
+    cannot-take-it: cannot take it.
+    cannot-take-it-2: 'cannot take it:'
+    evening-overflow: Evening overflow
+    wait-for-your-own-drivers: Wait for your own drivers
+    order-types: Order types
+    up-to-a-weight: Up to a weight
+    any-weight: Any weight
+    between: Between
+    from: From
+    until: Until
+    carrier-accounts: Carrier accounts
+    no-account-that-can-take-a-booking: No account that can take a booking is connected yet.
+    picks: Picks
+    what-it-may-spend: What it may spend
+    ask-before-every-booking: Ask before every booking
+    books-by-itself-up-to: Books by itself up to
+    a-day-s-budget: A day's budget
+    save-rule: Save rule
+    send-to-a-carrier: Send to a carrier
+    ask-again: Ask again
+    nothing-here-can-go-to-a-carrier: Nothing here can go to a carrier.
+    fleet-ops-order-settings: Fleet-Ops Order Settings
+    enabled-order-types: Enabled Order Types
+    enable-payments: Enable Payments
+    enable-customer-to-make-payments-through-portal: Enable customer to make payments through portal
+    payment-onboard-must-be-completed-to-enable: Payment onboard must be completed to enable payments from customers.
+    completed-payments-onboard: Completed Payments Onboard
+    new-order: New Order
+    select-the-type-of-order-you-want: Select the type of order you want to create.
+    details: Details
+    orders: Orders
+    create-new-order: Create new order
+    search-orders: Search orders
+    date-created: 'Date Created:'
+    view-label: View Label
+    view-route: View Route
+    locate-driver: Locate Driver
+    cancel-order: Cancel Order
+    activity: 'Activity:'
+    driver-assigned: Driver Assigned
+    no-driver-assigned: No Driver Assigned
+    delivery-options: 'Delivery Options:'
+    scheduled-at: Scheduled At
+    reschedule: Reschedule
+    access-notes: Access Notes
+    gate-code-loading-dock-reception-notes: 'Gate code, loading dock, reception notes'
+    safe-place: Safe Place
+    leave-at-door-or-safe-place-instructions: Leave-at-door or safe-place instructions
+    contact-phone: Contact Phone
+    delivery-contact-phone: Delivery contact phone
+    special-handling: Special Handling
+    fragile-temperature-access-or-handling-notes: 'Fragile, temperature, access, or handling notes'
+    save-delivery-instructions: Save Delivery Instructions
+    items: 'Items:'
+    description: 'Description:'
+    tracking: 'Tracking:'
+    price: 'Price:'
+    service-fee-s: 'Service Fee''s:'
+    select-an-order-to-view-details: Select an Order to view Details
+    last-seen: 'Last seen:'
+    provider: 'Provider:'
+    signal: 'Signal:'
+    device-id: 'Device ID:'
+    operational-snapshot: Operational Snapshot
+    location: Location
+    firmware: Firmware
+    critical-details: Critical Details
+    internal-id: Internal ID
+    integration: Integration
+    identity: Identity
+    hardware: Hardware
+    installation-maintenance: Installation & Maintenance
+    warranty-status: Warranty & Status
+    no-last-online: No last online
+    telemetry-events: Telemetry Events
+    recent-device-events-warning-signals-and-process: 'Recent device events, warning signals, and processing state.'
+    sensor-inventory: Sensor Inventory
+    recent-sensor-readings-and-health-for-this: Recent sensor readings and health for this device.
+    device-sensors: Device Sensors
+    device-position: 'Device position:'
+    provider-transmission: 'Provider transmission:'
+    telemetry-timing-utc: Telemetry timing (UTC)
+    device: 'Device:'
+    received: 'Received:'
+    processed: 'Processed:'
+    source: 'Source:'
+    queue-delay: '· Queue delay:'
+    s-source-delay: 's · Source delay:'
+    live-updates-interrupted-displaying-the-last-rec: Live updates interrupted. Displaying the last received position.
+    occurred: Occurred
+    processed-2: Processed
+    event-details: Event details
+    event-type: Event type
+    severity: Severity
+    state: State
+    code: Code
+    reason: Reason
+    mileage: Mileage
+    age: Age
+    processing-delay: Processing delay
+    comment: Comment
+    device-provider: Device & provider
+    device-2: Device
+    device-status: Device status
+    device-id-2: Device ID
+    device-uuid: Device UUID
+    serial-number: Serial number
+    provider-2: Provider
+    protocol: Protocol
+    telematic-uuid: Telematic UUID
+    mark-processed: Mark Processed
+    orchestrator-constraints: Orchestrator Constraints
+    skills-certifications: Skills & Certifications
+    max-driving-time: Max Driving Time
+    max-distance: Max Distance
+    driver-skills: Driver Skills
+    skills-and-certifications-this-driver-holds-e: 'Skills and certifications this driver holds (e.g. refrigerated, hazmat, forklift). Used by the Orchestrator for order matching.'
+    select-skills: Select skills…
+    route-limits: Route Limits
+    hard-caps-applied-by-the-orchestrator-when: 'Hard caps applied by the Orchestrator when building a single route. These are separate from the driver''s shift schedule, which controls availability windows.'
+    max-driving-time-seconds: Max Driving Time (seconds)
+    maximum-total-driving-time-in-seconds-the: 'Maximum total driving time in seconds the Orchestrator may assign to this driver in a single route. Leave blank for no limit. Example: 28800 = 8 hours.'
+    max-distance-metres: Max Distance (metres)
+    maximum-total-route-distance-in-metres-the: Maximum total route distance in metres the Orchestrator may assign to this driver in a single route. Leave blank for no limit.
+    e-g-150000-150-km: e.g. 150000 (150 km)
+    join-code-and-qr: Join code and QR
+    the-instance-link-plus-its-join-code: 'The instance link plus its join code: scanning connects the app to this server and starts sign-up for this organization.'
+    copy-link: Copy link
+    new-code: New code…
+    no-join-code: No join code
+    last-modified: 'Last Modified:'
+    choose-a-common-entity-type-or-switch: Choose a common entity type or switch to a custom value.
+    enter-custom-entity-type: Enter custom entity type
+    select-entity-type: Select entity type
+    use-custom-type: Use custom type
+    overview: Overview
+    identity-classification: Identity & Classification
+    type: Type
+    serial-number-2: Serial Number
+    make-model: Make & Model
+    manufacturer: Manufacturer
+    model: Model
+    assignment: Assignment
+    equipped-status: Equipped Status
+    equipped: Equipped
+    not-equipped: Not Equipped
+    equipped-to: Equipped To
+    financials: Financials
+    purchase-price: Purchase Price
+    purchased-at: Purchased At
+    depreciated-value: Depreciated Value
+    currency: Currency
+    warranty: Warranty
+    identification: Identification
+    upload-a-new-photo: Upload a new photo
+    photos: Photos
+    upload-image: Upload Image
+    supports-jpg-png-gif-up-to-10: 'Supports JPG, PNG, GIF up to 10 MB'
+    equipment-details: Equipment Details
+    equipment-name: Equipment name
+    internal-code-or-reference: Internal code or reference
+    manufacturer-serial-number: Manufacturer serial number
+    manufacturer-name: Manufacturer name
+    model-designation: Model designation
+    type-status: Type & Status
+    select-equipment-type: Select Equipment Type
+    select-status: Select Status
+    asset-type: Asset Type
+    select-asset-type: Select asset type
+    asset: Asset
+    select-asset-to-equip-on: Select asset to equip on
+    purchase-warranty: Purchase & Warranty
+    purchase-information: Purchase Information
+    purchase-date: Purchase Date
+    dd-mm-yyyy: DD-MM-YYYY
+    select-warranty-optional: Select Warranty (optional)
+    metadata: Metadata
+    online: Online
+    hierarchy: Hierarchy
+    search-hierarchy: Search hierarchy...
+    fleet-hierarchy: Fleet hierarchy
+    view-details: View details
+    driver-2: Driver -
+    vehicle-2: Vehicle -
+    clear-filters: Clear filters
+    setup-steps: Setup steps
+    selected: Selected
+    no-fuel-integrations-are-available: No fuel integrations are available.
+    credentials: Credentials
+    environment: Environment
+    web-service-url: Web service URL
+    choose-a-fuel-integration-before-entering-creden: Choose a fuel integration before entering credentials.
+    choose-provider: Choose provider
+    test-connection: Test connection
+    copy: Copy
+    import: Import
+    default-date-range: Default date range
+    create-fuel-reports: Create fuel reports
+    matching-priority: Matching priority
+    back: Back
+    next: Next
+    fuel-integration-health: Fuel integration health
+    integrations: Integrations
+    available-integrations: Available integrations
+    connected: Connected
+    connect: Connect
+    priority: Priority
+    text: '->'
+    move-earlier: Move earlier
+    move-later: Move later
+    remove-from-matching: Remove from matching
+    no-automatic-identifiers-are-selected-imported-t: No automatic identifiers are selected. Imported transactions will stay unmatched until reviewed manually.
+    add-an-identifier: Add an identifier
+    all-identifiers-are-in-use: All identifiers are in use.
+    source-2: Source
+    correspondence: Correspondence
+    attachments: Attachments
+    drop-files-to-attach-them-to-this: Drop files to attach them to this issue.
+    this-file-type-is-not-supported: This file type is not supported.
+    ready-for-upload: ready for upload
+    drop-documents-or-images-here: Drop documents or images here
+    select-files: select files
+    issue-details: Issue Details
+    classification-ownership-and-reporting-date: 'Classification, ownership, and reporting date.'
+    category: Category
+    reporter: Reporter
+    assignee: Assignee
+    date-reported: Date Reported
+    original-report: Original report
+    keep-operator-updates-customer-replies-and-inter: 'Keep operator updates, customer replies, and internal follow-up attached to this issue.'
+    timeline: Timeline
+    resolution-details: Resolution Details
+    note: Note
+    time-to-resolve: Time to resolve
+    linked-resources: Linked Resources
+    tags: Tags
+    title: Title
+    issue-report: Issue Report
+    reported: Reported
+    no-issue-activity-yet: No issue activity yet.
+    live-operations: Live operations
+    drivers-online: Drivers online
+    vehicles-online: Vehicles online
+    show: Show
+    find-a-fleet-driver-or-vehicle: 'Find a fleet, driver or vehicle'
+    show-on-map: Show on map
+    edit-details: Edit details
+    assign-order: Assign order
+    live-operations-2: Live Operations
+    filter-resources: Filter resources...
+    locate-on-map: Locate on map
+    delete-driver: Delete driver
+    delete-vehicle: Delete vehicle
+    search-fleet-ops: Search Fleet-Ops...
+    costs: Costs
+    labour-cost: Labour Cost
+    tax: Tax
+    parts-services: Parts & Services
+    description-2: Description
+    qty: Qty
+    unit-cost: Unit Cost
+    total: Total
+    save: Save
+    add: Add
+    add-line-item: Add line item
+    labour: Labour
+    parts: Parts
+    critical: Critical
+    high: High
+    medium: Medium
+    low: Low
+    asset-assignment: Asset & Assignment
+    maintainable-asset: Maintainable Asset
+    performed-by: Performed By
+    linked-work-order: Linked Work Order
+    started-at: Started At
+    completed-at: Completed At
+    overdue: Overdue
+    days-until-due: Days Until Due
+    readings: Readings
+    odometer: Odometer
+    engine-hours: Engine Hours
+    duration: Duration
+    summary: Summary
+    parts-services-2: Parts & Services
+    no-line-items-recorded: No line items recorded.
+    maintenance-details: Maintenance Details
+    brief-summary-of-the-maintenance-activity: Brief summary of the maintenance activity
+    type-status-priority: 'Type, Status & Priority'
+    select-maintenance-type: Select Maintenance Type
+    select-priority: Select Priority
+    asset-work-order: Asset & Work Order
+    select-asset-type-vehicle-equipment: 'Select asset type (Vehicle, Equipment…)'
+    select-asset: Select asset
+    performed-by-type: Performed By Type
+    select-performer-type-vendor-driver-user: 'Select performer type (Vendor, Driver, User…)'
+    select-performer: Select performer
+    work-order: Work Order
+    link-to-a-work-order-optional: Link to a Work Order (optional)
+    scheduling-readings: Scheduling & Readings
+    dates: Dates
+    asset-readings-at-service: Asset Readings at Service
+    odometer-km: Odometer (km)
+    odometer-reading-at-service: Odometer reading at service
+    engine-hours-at-service: Engine hours at service
+    additional-notes-about-this-maintenance-activity: Additional notes about this maintenance activity
+    default-assignee: Default Assignee
+    default-priority: Default Priority
+    interval-triggers: Interval Triggers
+    time-based: Time-Based
+    repeat-every: Repeat Every
+    distance-based: Distance-Based
+    every-km: Every (km)
+    engine-hours-based: Engine Hours-Based
+    every-hours: Every (hours)
+    service-history-next-due: Service History & Next Due
+    last-service: Last Service
+    last-service-date: Last Service Date
+    last-odometer: Last Odometer
+    last-engine-hours: Last Engine Hours
+    next-due: Next Due
+    next-due-date: Next Due Date
+    next-due-odometer: Next Due Odometer
+    next-due-engine-hours: Next Due Engine Hours
+    instructions: Instructions
+    upcoming-schedule: Upcoming Schedule
+    scheduled-service: Scheduled service
+    today: Today
+    next-occurrences: Next occurrences
+    reminder-emails: Reminder Emails
+    the-default-assignee-will-receive-email-reminder: 'The default assignee will receive email reminders at:'
+    days-before: days before
+    schedule-details: Schedule Details
+    schedule-name: Schedule Name
+    e-g-oil-filter-change-truck-4: 'e.g. Oil & Filter Change — Truck #4'
+    select-type: Select Type
+    which-asset-does-this-schedule-apply-to: Which asset does this schedule apply to?
+    select-asset-type-2: Select Asset Type
+    select-asset-2: Select Asset
+    maintenance-interval: Maintenance Interval
+    how-should-this-maintenance-be-triggered: How should this maintenance be triggered?
+    interval-method: Interval Method
+    select-interval-method: Select interval method
+    time-based-interval: Time-Based Interval
+    every: Every
+    unit: Unit
+    select-unit: Select unit
+    distance-based-interval: Distance-Based Interval
+    next-due-odometer-km: Next Due Odometer (km)
+    engine-hours-based-interval: Engine Hours-Based Interval
+    every-engine-hours: Every (Engine Hours)
+    work-order-defaults: Work Order Defaults
+    these-settings-are-used-when-a-work: These settings are used when a work order is auto-generated from this schedule.
+    default-assignee-type: Default Assignee Type
+    select-assignee-type: Select Assignee Type
+    select-default-assignee: Select Default Assignee
+    instructions-for-the-technician-performing-this: Instructions for the technician performing this maintenance...
+    send-email-reminders-before-the-next-due: Send email reminders before the next due date
+    reminder-days-before: Reminder Days Before
+    add-days-e-g-7: Add days (e.g. 7)
+    press-enter-or-comma-to-add-each: Press Enter or comma to add each offset. The default assignee will receive an email for each configured offset.
+    opened: • Opened
+    no-work-orders-yet: No work orders yet
+    work-orders-will-appear-here-when-this: Work orders will appear here when this schedule triggers.
+    filter-by-telematic: Filter by Telematic
+    filter-by-device: Filter by Device
+    select-date-range: Select date range
+    clear: Clear
+    loading-events: Loading events…
+    no-geofence-events-yet: No geofence events yet
+    events-will-appear-here-in-real-time: Events will appear here in real time as drivers and vehicles cross zone and service area boundaries.
+    live: Live
+    stop: Stop
+    pause: Pause
+    resume: Resume
+    play: Play
+    step-backward: Step backward
+    step-forward: Step forward
+    speed: 'Speed:'
+    no-drivers-online: No drivers online ·
+    show-last-known-positions: Show last known positions
+    stale-gps: Stale GPS
+    fallback-eta: Fallback ETA
+    low-eta-confidence: Low ETA Confidence
+    customer: Customer
+    notify-driver: Notify driver
+    create-a-company-customer-account: Create a company customer account
+    this-action-will-create-a-vendor-assign: 'This action will create a vendor, assign'
+    as-admin-personnel-and-migrate-any-customer: 'as admin personnel, and migrate any customer-owned portal history to the vendor account.'
+    primary-personnel: Primary Personnel
+    vendor-name: Vendor Name
+    company-name: Company name
+    email: Email
+    phone: Phone
+    tracking-number-internal-id-or-an-address: 'Tracking number, internal ID or an address'
+    find-an-order: Find an order
+    only: Only
+    route: Route
+    stops: Stops
+    date: Date
+    what-to-copy: What to copy
+    diagnostics-utc: Diagnostics · UTC
+    copy-diagnostics: Copy diagnostics
+    the-connection-test-has-not-started: The connection test has not started.
+    provider-plate: Provider plate
+    current-vehicle: Current vehicle
+    current-order: Current order
+    fuel-report: Fuel Report
+    new-match: 'New match:'
+    confirm-to-save-this-selection: . Confirm to save this selection.
+    choose-the-operator-responsible-for-following-up: Choose the operator responsible for following up on this issue.
+    select-assignee: Select assignee
+    close-note: Close Note
+    describe-why-this-issue-is-being-closed: Describe why this issue is being closed.
+    resolution-note: Resolution note
+    choose-the-current-workflow-state-for-this: Choose the current workflow state for this issue.
+    select-status-2: Select status
+    geofence-triggers: Geofence Triggers
+    configure-when-this: Configure when this
+    fires-active-geofence-events-entry-and-exit: 'fires active geofence events. Entry and exit events are dispatched to webhooks, WebSocket channels, and the notification system whenever a driver crosses the boundary.'
+    trigger-on-entry: Trigger on Entry
+    fire-a: Fire a
+    event-when-a-driver-enters-this: event when a driver enters this
+    trigger-on-exit: Trigger on Exit
+    event-when-a-driver-leaves-this: event when a driver leaves this
+    dwell-threshold-minutes: Dwell Threshold (minutes)
+    fire-a-geofence-dwelled-event-after-a: Fire a geofence.dwelled event after a driver has been inside this boundary for this many minutes. Leave blank to disable dwell tracking.
+    speed-limit-km-h: Speed Limit (km/h)
+    optional-speed-limit-enforced-within-this-bounda: Optional speed limit enforced within this boundary. Leave blank for no limit.
+    drop-to-upload: Drop to upload
+    invalid-file-type: Invalid file type
+    skip-2: — skip —
+    current: Current
+    complete: Complete
+    no-waypoint-destinations-are-available: No waypoint destinations are available.
+    review-the-details-below-before-sending-the: Review the details below before sending. The work order will be emailed to the assigned vendor.
+    subject: Subject
+    due: Due
+    recipient: Recipient
+    no-vendor-assigned-to-this-work-order: No vendor assigned to this work order.
+    the-assigned-vendor-does-not-have-an: The assigned vendor does not have an email address on file. Please update the vendor record before sending.
+    loading-activity: Loading activity...
+    no-stop-activity: No stop activity
+    this-stop-does-not-have-a-separate: This stop does not have a separate activity stream.
+    diagnostics: Diagnostics
+    refresh-activity: Refresh activity
+    updating-activity-for: Updating activity for
+    requires-photo-proof-of-delivery: Requires photo proof of delivery
+    add-custom-activity: Add custom activity
+    photo-proof-required: Photo proof required
+    proof-bypass-enabled: Proof bypass enabled.
+    proof-uploaded: Proof uploaded.
+    uploading-proof: Uploading proof...
+    upload-proof-before-submitting: Upload proof before submitting.
+    uploading: Uploading
+    select-photo: Select photo
+    bypass-proof-of-delivery: Bypass proof of delivery
+    use-only-when-proof-cannot-be-provided: Use only when proof cannot be provided from the console.
+    uploaded: Uploaded
+    inspection-required: Inspection required
+    inspection-bypass-enabled: Inspection bypass enabled.
+    the-driver-files: The driver files
+    from-the-app-to-reach-this-step: from the app to reach this step.
+    bypass-inspection: Bypass inspection
+    use-only-when-the-inspection-cannot-be: Use only when the inspection cannot be filed from the app.
+    fuel-card-number: Fuel Card Number
+    select-driver: Select Driver
+    app-store-review-access: App store review access
+    reviewer-sign-in: Reviewer sign-in
+    reviewer-driver: Reviewer driver
+    created: Created
+    share-with-drivers: Share with drivers…
+    email-or-sms-up-to-200-drivers: 'Email or SMS, up to 200 drivers · moved here from System admin'
+    set-up: 'Set up,'
+    5-min: 5 min
+    hide-this-list: Hide this list
+    first-delivery: 'First delivery,'
+    of-5: of 5
+    carry-on: Carry on
+    sample: Sample
+    sample-data-removed: Sample data removed
+    your-first-real-order-is-out: Your first real order is out
+    remove-the-sample-now-so-the-tables: 'Remove the sample now, so the tables show only your work?'
+    keep-it: Keep it
+    remove-sample: Remove sample
+    welcome-to-fleetbase: Welcome to Fleetbase
+    how-do-you-want-to-start: How do you want to start?
+    the-sample-data-did-not-load: The sample data did not load
+    nothing-was-added-try-again-or-start: 'Nothing was added. Try again, or start another way.'
+    try-again: Try again
+    send-your-first-delivery: Send your first delivery
+    five-minutes-your-own-phone-plays-the: Five minutes. Your own phone plays the driver.
+    fill-it-with-sample-data: Fill it with sample data
+    drivers-and-orders-moving-on-the-map: Drivers and orders moving on the map.
+    look-around-first: Look around first
+    adding-sample-data: Adding sample data
+    3-drivers-3-vehicles-6-orders-and: '3 drivers, 3 vehicles, 6 orders and 2 customers, around the middle of the map.'
+    about-10-seconds: About 10 seconds
+    first-delivery-2: First delivery
+    back-a-step: Back a step
+    step: Step
+    you-are-the-first-driver: You are the first driver
+    we-add-you-as-a-driver-so: 'We add you as a driver, so your own phone can take the order. Your team comes after.'
+    mobile-number: Mobile number
+    you-are-a-driver: You are a driver
+    add-me-as-a-driver: Add me as a driver
+    there-you-are: There you are
+    your-phone-is-on-the-map-everyone: Your phone is on the map. Everyone you add as a driver shows up like this.
+    open-the-app-on-your-phone: Open the app on your phone
+    qr-code-that-opens-fleetbase-navigator: QR code that opens Fleetbase Navigator
+    scan-with-your-camera-install-fleetbase-navigato: 'Scan with your camera, install Fleetbase Navigator, and sign in with'
+    install-fleetbase-navigator-on-your-phone-then: 'Install Fleetbase Navigator on your phone, then sign in with'
+    getting-the-code-for-your-phone: Getting the code for your phone
+    we-have-not-seen-your-phone-yet: We have not seen your phone yet
+    check-that-location-is-on-for-navigator: 'Check that location is on for Navigator: Settings, Navigator, Location, Always.'
+    waiting-for-your-phone: Waiting for your phone
+    send-yourself-an-order: Send yourself an order
+    fill-in-a-pick-up-and-a: 'Fill in a pick up and a drop off near you, choose yourself as the driver, and send it.'
+    your-order-is-sent: Your order is sent
+    new-order-2: New order
+    waiting-for-the-order: Waiting for the order
+    accept-it-on-your-phone: Accept it on your phone
+    the-order-is-on-your-phone-accept: 'The order is on your phone. Accept it, and start the trip.'
+    waiting-for-you-to-accept: Waiting for you to accept
+    skip-ahead: Skip ahead
+    connect-what-you-already-use: Connect what you already use
+    watch-your-order-move-on-the-map: Watch your order move on the map while you look. These suit your kind of business.
+    done: Done
+    your-first-delivery-is-done: Your first delivery is done
+    now-add-the-people-who-drive-for: Now add the people who drive for you.
+    add-your-drivers: Add your drivers
+    close: Close
+    move-up: Move up
+    move-down: Move down
+    vehicles-selected: vehicles selected
+    no-order-activity: No order activity
+    dispatch-or-update-the-order-to-create: Dispatch or update the order to create activity
+    activity-2: Activity
+    update-activity: Update activity
+    assign-a-facilitator: Assign a facilitator
+    vendor-or-person: Vendor or person
+    has-it: Has it
+    orders-with-them: Orders with them
+    new-facilitator: New facilitator
+    a-company-or-a-person: A company or a person
+    who-carries-the-order: Who carries the order
+    you-can-still-assign-the-order: You can still assign the order.
+    working-out-who-is-close: Working out who is close…
+    offer-to-drivers-nearby: Offer to drivers nearby
+    first-to-accept: First to accept
+    distance-from-the-first-stop: Distance from the first stop
+    how-to-offer-it: How to offer it
+    who-gets-it: Who gets it
+    nobody-online-and-available-this-close-try: Nobody online and available this close. Try further away.
+    only-drivers-with-a-vehicle-type-the: Only drivers with a vehicle type the order asks for are asked.
+    a-driver-who-accepts-has-the-order: A driver who accepts has the order.
+    back-to-drivers: Back to drivers
+    did-not-take-this-order: did not take this order.
+    the-order-is-created-and-nobody-has: 'The order is created and nobody has it. Correct what the carrier names on the order, then choose a carrier again.'
+    choose-a-carrier-again: Choose a carrier again
+    dismiss: Dismiss
+    a-rule-wants-to-send-this-order: A rule wants to send this order to a carrier.
+    reference: Reference
+    not-given-yet: Not given yet
+    what-the-carrier-said: What the carrier said
+    refresh-status: Refresh status
+    cancel-booking: Cancel booking
+    chat: Chat
+    comments: Comments
+    earliest-arrival: Earliest Arrival
+    latest-arrival: Latest Arrival
+    required-skills: Required Skills
+    what-this-does: What this does
+    items-2: Items
+    item: Item
+    each: Each
+    value: Value
+    label: Label
+    print-label: Print label
+    no-items-on-this-order: No items on this order.
+    all-labels: All labels
+    which-day: Which day
+    day: Day
+    late-stops-last-then-the-smallest-detour: 'Late stops last, then the smallest detour first'
+    behind-the-driver: behind the driver
+    try-it-as-the-last-stop: Try it as the last stop
+    this-is-the-best-place: This is the best place.
+    back-to-the-best-place: Back to the best place
+    working-out-where-it-fits: Working out where it fits…
+    no-driver-has-an-open-manifest-that: No driver has an open manifest that day.
+    new-manifest: New manifest
+    for-a-driver-who-has-none-that: For a driver who has none that day
+    search-every-driver: Search every driver
+    the-driver-s-own: The driver’s own
+    starts-at: Starts at
+    made-as-a-draft-with-this-order: Made as a draft with this order on it. You can add more orders before you publish it.
+    measuring-the-detour-on-each-manifest: Measuring the detour on each manifest…
+    its-place-is-locked: Its place is locked
+    no-notes: No notes
+    click-edit-above-to-add-a-note: Click edit above to add a note to this order
+    another: Another
+    add-a-photo: Add a photo
+    or-drop-it-here: ', or drop it here'
+    proof-and-files: Proof and files
+    of-the-whole-order: Of the whole order
+    files: Files
+    download: Download
+    delete: Delete
+    no-files-yet: No files yet.
+    add-a-file: Add a file
+    no-proof-of-delivery: No proof of delivery
+    captured-proof-of-delivery-will-show-up: Captured proof of delivery will show up here
+    service-rate: 'Service rate:'
+    no-service-quote-was-chosen-for-this: No service quote was chosen for this order.
+    open: Open
+    done-so-it-stays-where-it-is: 'Done, so it stays where it is'
+    add-a-stop-address-or-saved-place: 'Add a stop: address or saved place'
+    pick-on-map: Pick on map
+    will-have-no-stop: will have no stop.
+    items-are-locked-so-they-stay-on: 'Items are locked, so they stay on the order without one.'
+    choose-another-one-under-items: Choose another one under Items.
+    drag-a-row-or-drag-a-pin: 'Drag a row, or drag a pin on the map.'
+    done-stops-stay-where-they-are: Done stops stay where they are.
+    save-route: Save route
+    optimize-the-rest-of-the-route: Optimize the rest of the route
+    what-counts: What counts
+    keep-to-the-windows: Keep to the windows
+    shortest: Shortest
+    to-go: To go
+    driving: Driving
+    late-stops: Late stops
+    done-by: Done by
+    use-this-route: Use this route
+    keep-mine: Keep mine
+    optimized: Optimized
+    undo: Undo
+    edit-this-stop: Edit this stop
+    move-it-on-the-map: Move it on the map
+    all-stops: All Stops -
+    time: Time
+    no-times-yet: No times yet.
+    people: People
+    edit-place: Edit place
+    copy-tracking-link: Copy tracking link
+    message: Message
+    phone-at-this-address: Phone at this address
+    call: Call
+    no-phone-number-at-this-address-a: No phone number at this address. A carrier's driver calls the
+    instead: instead.
+    proof-of-delivery: Proof of delivery
+    tracking-and-note: Tracking and note
+    tracking-number: Tracking number
+    note-for-the-driver: Note for the driver
+    update: Update
+    edit-stop: Edit stop
+    confidence: confidence ·
+    fallback: 'Fallback:'
+    estimated-start: Estimated start
+    pre-start: Pre-start
+    pending-start: Pending start
+    based-on-the-assigned-driver-route-to: Based on the assigned driver route to the first stop
+    smart-adjusted-eta: Smart adjusted ETA
+    based-on-provider-route-and-driver-signal: Based on provider route and driver signal
+    reported-eta: Reported ETA
+    eta-confidence: ETA confidence
+    eta: 'ETA:'
+    reported-total: Reported total
+    between-stops: Between stops
+    provider-context: 'Provider context:'
+    updated: Updated
+    labels: Labels
+    get-order-label: Get Order Label
+    where-the-order-is: Where the order is
+    this-order-is-over: This order is over.
+    correct-it-to: Correct it to
+    why: Why
+    for-your-team-kept-with-the-order: 'For your team, kept with the order'
+    for-which-stop: For which stop
+    what-happened: What happened
+    what-went-wrong: What went wrong
+    then-you-choose-what-happens-to-the: Then you choose what happens to the parcel.
+    waiting-for-the-lift: Waiting for the lift
+    what-happened-for-the-record: 'What happened, for the record'
+    optional: ', optional'
+    there-will-be-no-proof: There will be no proof.
+    it-can-still-be-added-later-also: 'It can still be added later, also when the order is finished.'
+    add-a-photo-after-all: Add a photo after all
+    received-by: Received by
+    full-name-of-who-took-it: Full name of who took it
+    this-step-asks-for-a-photo: This step asks for a photo.
+    carry-on-without-proof: Carry on without proof
+    when: When
+    earlier: Earlier
+    note-optional: 'Note, optional'
+    only-your-team-sees-this: Only your team sees this
+    working-out-what-can-come-next: Working out what can come next…
+    the-steps-could-not-be-loaded: The steps could not be loaded.
+    correct-the-order: Correct the order
+    open-beside-the-order: Open beside the order
+    more: More
+    progress: Progress
+    not-on-a-manifest: Not on a manifest.
+    it-fits: It fits
+    s-round-at: ’s round at
+    extra: extra.
+    see: See
+    edit-route: Edit route
+    optimize: Optimize
+    assigned-to: Assigned to
+    no-driver-yet: No driver yet
+    no-manifest: No manifest
+    manifest-a-driver-s-round-for-a: Manifest · a driver’s round for a day
+    by-stop: ', by stop'
+    no-customer-on-this-order: No customer on this order.
+    collect-on-delivery: Collect on delivery
+    codes-and-labels: Codes and labels
+    order-label: Order label
+    stop-labels: Stop labels
+    all: All
+    stops-one-file: 'stops, one file'
+    item-labels: Item labels
+    items-one-file: 'items, one file'
+    the-driver-carried-on-without: The driver carried on without.
+    add-it: Add it
+    tracking-2: Tracking
+    recalculate: Recalculate
+    anything-the-team-or-the-driver-should: Anything the team or the driver should know
+    no-notes-2: No notes.
+    no-metadata: No metadata.
+    correct-activity: Correct activity
+    whole-order: whole order
+    what-you-changed: What you changed
+    hide: Hide
+    locked: Locked
+    no-changes-yet: No changes yet
+    duplicate-as-new: Duplicate as new
+    save-changes-2: Save changes
+    booked-with: Booked with
+    when-the-order-is-created-if-its: 'when the order is created, if its price is still'
+    or-less: or less.
+    no-carrier-is-connected-yet-somebody-who: No carrier is connected yet. Somebody who manages carriers can connect one.
+    files-are-kept-as-soon-as-they: Files are kept as soon as they are added.
+    drop-files-here-or: Drop files here or
+    size: Size
+    barcode: Barcode
+    all-fields: All fields
+    from-a-template: From a template
+    paste-a-list: Paste a list
+    scan: Scan
+    scan-or-type-a-barcode-then-enter: 'Scan or type a barcode, then Enter'
+    chilled-crate-3-18: 'Chilled crate, 3, 18'
+    items-one-per-line-name-quantity-weight: 'Items, one per line: name, quantity, weight in kg'
+    one-per-line-name-quantity-kg: 'One per line: name, quantity, kg'
+    what-is-being-moved: What is being moved
+    no-stop-yet: No stop yet
+    quantity: Quantity
+    weight: Weight
+    a-shorter-route: A shorter route
+    your-order: Your order
+    engine: Engine
+    saves: Saves
+    apply: Apply
+    distance: Distance
+    within: Within
+    customers-set-per-stop: 'customers, set per stop'
+    edit-customer: Edit customer
+    a-carrier-takes-this-order-turn-off: A carrier takes this order. Turn off Send to a carrier to choose a facilitator.
+    the-carrier: ', the carrier'
+    our-own-fleet: Our own fleet
+    your-own-number: Your own number
+    use-one-customer: Use one customer
+    copy-from-an-order: Copy from an order
+    use-their-last-order: Use their last order
+    distance-from-the-pickup: Distance from the pickup
+    distance-from-the-pickup-in-metres: Distance from the pickup in metres
+    drivers-inside-now: Drivers inside now
+    ask-for-proof-of-delivery: Ask for proof of delivery
+    proof-method: Proof method
+    dispatch-on-create: Dispatch on create
+    the-dispatch-time-is-not-used-while: The dispatch time is not used while this is on.
+    use-a-service-rate: Use a service rate
+    choose-the-order-type-and-two-places: Choose the order type and two places first.
+    service-rate-2: Service rate
+    bill-to: Bill to
+    needed-because-stops-have-different-customers-on: 'Needed because stops have different customers. One invoice, to this customer.'
+    optimize-route: Optimize route
+    pickup-and-drop-off: Pickup and drop-off
+    multiple-stops: Multiple stops
+    go-back-to-the-pickup-at-the: Go back to the pickup at the end
+    return-optional: 'Return, optional'
+    return-address: Return address
+    driver-and-vehicle: Driver and vehicle
+    whoever-accepts-first: Whoever accepts first
+    a-carrier-takes-this-order-turn-off-2: A carrier takes this order. Turn off Send to a carrier to choose a driver.
+    brings-its-own: brings its own
+    set-the-first-stop-to-see-how: Set the first stop to see how far away each one is.
+    all-drivers: All drivers
+    schedule-and-rules: Schedule and rules
+    dispatch-at: Dispatch at
+    dispatched-as-soon-as-it-is-created: Dispatched as soon as it is created. Turn off “Dispatch on create” to choose a time.
+    earliest-delivery: Earliest delivery
+    latest-delivery: Latest delivery
+    required-skills-2: Required skills
+    any-driver: Any driver
+    place: Place
+    address-or-saved-place: Address or saved place
+    edit-address: Edit address
+    customer-at-this-stop: Customer at this stop
+    use: Use
+    same-as-the-order: Same as the order
+    the-order-s-customer: The order’s customer.
+    switch-to-multiple-stops-for-a-customer: Switch to Multiple stops for a customer per stop.
+    contact-and-time: Contact and time
+    earliest: Earliest
+    time-at-stop: Time at stop
+    minutes-at-the-stop: Minutes at the stop
+    collects: Collects
+    items-belong-to-the-stop-they-are: Items belong to the stop they are dropped at.
+    proof-here: Proof here
+    gate-code-where-to-park-who-to: 'Gate code, where to park, who to ask for'
+    what-happens-here: What happens here
+    drop-off: Drop-off
+    duplicate: Duplicate
+    every-service-of-every-carrier-account-that: 'Every service of every carrier account that is on, the cheapest first. The Service Quote is the carrier''s price with what the account adds to it.'
+    choose-the-pickup-and-the-drop-off: Choose the pickup and the drop-off first.
+    the-carriers-below-are-asked-for-a: The carriers below are asked for a price as soon as the order has both.
+    no-carrier-is-connected-yet-connect-an: No carrier is connected yet. Connect an account with one below; the order you are writing is kept.
+    connect-a-carrier: Connect a carrier
+    keys-are-kept-encrypted-accounts-bookings-and: 'Keys are kept encrypted. Accounts, bookings and overflow rules are under Connectivity, Carriers.'
+    a-phone-number-or-an-email-is: A phone number or an email is enough to send tracking.
+    more-fields: More fields
+    choose-a-type: Choose a type
+    country: Country
+    choose-a-country: Choose a country
+    mr-ms-dr: 'Mr, Ms, Dr'
+    your-own-reference: Your own reference
+    search-your-places: Search your places
+    send-a-welcome-email: Send a welcome email
+    search-an-address: Search an address
+    what-you-call-it: What you call it
+    access-code: Access code
+    gate-or-door: Gate or door
+    unit-or-floor: Unit or floor
+    building: Building
+    building-name-or-number: Building name or number
+    neighborhood: Neighborhood
+    city: City
+    state-or-province: State or province
+    postal-code: Postal code
+    coordinates: Coordinates
+    latitude-longitude: 'Latitude, longitude'
+    delivery-window: Delivery Window
+    time-window-start: Time Window Start
+    earliest-acceptable-arrival-time-at-the-delivery: Earliest acceptable arrival time at the delivery location. The date defaults to the order's scheduled date (or creation date if not yet scheduled).
+    time-window-end: Time Window End
+    latest-acceptable-arrival-time-at-the-delivery: Latest acceptable arrival time at the delivery location. The date defaults to the order's scheduled date (or creation date if not yet scheduled).
+    requirements-priority: Requirements & Priority
+    skills-the-assigned-driver-and-vehicle-must: Skills the assigned driver and vehicle must have to fulfil this order.
+    select-required-skills: Select required skills...
+    orchestrator-priority: Orchestrator Priority
+    priority-score-0-100-higher-values-are: Priority score 0-100. Higher values are scheduled first when capacity is constrained. Default is 0.
+    keep-the-new-position-for: Keep the new position for
+    this-order-only: This order only
+    the-saved-place-too: The saved place too
+    put-it-back: Put it back
+    changing-the-saved-place-moves-it-for: Changing the saved place moves it for every future order.
+    a-saved-place-is-here: ', a saved place, is here'
+    use-saved-place: Use saved place
+    address-only: Address only
+    use-this-address: Use this address
+    pick-up-here: Pick up here
+    drop-off-here: Drop off here
+    of-100: of 100
+    orders-with-a-higher-priority-are-planned: Orders with a higher priority are planned first.
+    required: Required
+    any: Any
+    unassigned: Unassigned
+    trip: Trip
+    end-replay: End replay
+    whole-route: Whole route
+    type-2: 'Type:'
+    sections: Sections
+    route-structure: Route Structure
+    route-starting-location: Route starting location
+    intermediate-stops: Intermediate Stops
+    drag-to-reorder-stops-between-the-fixed: Drag to reorder stops between the fixed endpoints
+    no-intermediate-stops-yet: No intermediate stops yet.
+    add-a-stop-to-build-a-mixed: Add a stop to build a mixed route between pickup and dropoff.
+    route-ending-location: Route ending location
+    return: Return
+    optional-fallback-destination: Optional fallback destination
+    same-day-delivery: Same-day delivery
+    when-to-use-this-order-type: When to use this order type
+    lookup-another-order: Lookup another order
+    live-map: 'Live Map:'
+    status-2: 'Status:'
+    pos: 'Pos:'
+    current-eta: 'Current ETA:'
+    ect: 'ECT:'
+    current-destination: 'Current Destination:'
+    next-destination: 'Next Destination:'
+    enter-your-tracking-number: 'Enter your tracking number:'
+    enter-your-tracking-number-2: Enter your tracking number
+    lookup-order: Lookup Order
+    back-to-console: Back to Console
+    geocoder-in-use: Geocoder in use
+    use-the-system-geocoder: Use the system geocoder
+    your-administrator-has-not-allowed-organizations: Your administrator has not allowed organizations to use their own geocoder. Addresses are looked up with the system geocoder.
+    qty-2: 'Qty:'
+    inventory: Inventory
+    quantity-on-hand: Quantity on Hand
+    low-stock: Low Stock
+    in-stock: In Stock
+    out-of-stock: Out of Stock
+    fitted-to: Fitted To
+    pricing: Pricing
+    total-inventory-value: Total Inventory Value
+    supplier-warranty: Supplier & Warranty
+    supplier-vendor: Supplier / Vendor
+    part-details: Part Details
+    part-name: Part name
+    stock-keeping-unit: Stock Keeping Unit
+    barcode-or-qr-code-value: Barcode or QR code value
+    select-part-type: Select Part Type
+    part-description-and-usage-notes: Part description and usage notes
+    stock-levels: Stock Levels
+    quantity-on-hand-2: Quantity On Hand
+    current-stock-quantity: Current stock quantity
+    compatibility: Compatibility
+    compatible-asset: Compatible Asset
+    select-compatible-asset-type: Select compatible asset type
+    select-compatible-asset: Select compatible asset
+    vendor-warranty: Vendor & Warranty
+    supplier: Supplier
+    vendor: Vendor
+    select-vendor: Select Vendor
+    map: Map
+    date-range: Date Range
+    filter-by-order: Filter by order
+    position-metrics: Position Metrics
+    total-distance: Total Distance
+    max-speed: Max Speed
+    km-h: km/h
+    avg-speed: Avg Speed
+    speeding-events: Speeding Events
+    dwell-times: Dwell Times
+    acceleration-events: Acceleration Events
+    position-data: Position Data
+    timestamp: Timestamp
+    latitude: Latitude
+    longitude: Longitude
+    speed-km-h: Speed (km/h)
+    heading: Heading
+    altitude-m: Altitude (m)
+    no-positions-found: No Positions Found
+    try-adjusting-your-filters-or-select-a: Try adjusting your filters or select a different date range.
+    completed: Completed
+    current-stop: Current Stop
+    optimize-route-2: Optimize Route
+    optimize-route-using-an-integrated-optimization: Optimize route using an integrated optimization engine
+    new-route-optimization: New Route Optimization
+    run: Run
+    select-orders-to-plan-their-stops: Select orders to plan their stops.
+    sensor-type: Sensor Type
+    thresholds: Thresholds
+    minimum-threshold: Minimum Threshold
+    maximum-threshold: Maximum Threshold
+    threshold-inclusive: Threshold Inclusive
+    'yes': 'Yes'
+    'no': 'No'
+    threshold-status: Threshold Status
+    normal: Normal
+    out-of-range: Out of Range
+    above-maximum: Above Maximum
+    below-minimum: Below Minimum
+    last-reading-at: Last Reading At
+    report-frequency: Report Frequency
+    active-status: Active Status
+    active: Active
+    inactive: Inactive
+    integration-associations: Integration & Associations
+    select-telematic: Select Telematic
+    select-device: Select Device
+    report-frequency-seconds: Report Frequency (Seconds)
+    frequency-of-sensor-reporting-in-seconds: Frequency of sensor reporting in seconds
+    threshold: Threshold
+    min-threshold: Min Threshold
+    max-threshold: Max Threshold
+    select-warranty: Select Warranty
+    no-reading-yet: No reading yet
+    configure-when-this-service-area-fires-active: 'Configure when this service area fires active geofence events. Entry and exit events are dispatched to webhooks, WebSocket channels, and the notification system whenever a driver crosses the service area boundary.'
+    event-when-a-driver-enters-this-service: event when a driver enters this service area.
+    event-when-a-driver-leaves-this-service: event when a driver leaves this service area.
+    fire-a-geofence-dwelled-event-after-a-2: Fire a geofence.dwelled event after a driver has been inside this service area for this many minutes. Leave blank to disable dwell tracking.
+    optional-speed-limit-enforced-within-this-servic: Optional speed limit enforced within this service area. Leave blank for no limit.
+    terms: Terms
+    max-distance-unit: Max Distance Unit
+    no-rate-fees-defined: No rate fees defined
+    no-per-drop-fees-defined: No per drop fees defined
+    multi-zone-distance: Multi-zone Distance
+    geography-type: Geography Type
+    geography: Geography
+    rate: Rate
+    unmatched-route-distance: Unmatched route distance
+    no-geographic-pricing-rules-defined: No geographic pricing rules defined
+    calculation-formula: Calculation Formula
+    algorithm-code: Algorithm Code
+    no-parcel-fees-configured: No parcel fees configured
+    additional-fees: Additional Fees
+    cash-on-delivery-cod: Cash on Delivery (COD)
+    of-order-value: '% of order value'
+    not-configured: Not configured
+    peak-hours-surcharge: Peak Hours Surcharge
+    surcharge: '% surcharge'
+    select-the-maximum-distance-this-service-rate: Select the maximum distance this service rate supports
+    price-route-distance-across-multiple-service-are: 'Price route distance across multiple service areas or zones. Priority controls overlap: if a route segment matches more than one rule, the highest-priority rule is used. Unmatched distance can use a fallback rule.'
+    add-rule: Add Rule
+    add-fallback: Add Fallback
+    rule-label: Rule label
+    geography-type-2: Geography type
+    select-zone: Select zone
+    select-service-area: Select service area
+    distance-unit: Distance unit
+    define-a-custom-formula-for-this-service: Define a custom formula for this service rate using variables wrapped in a single pair of curly braces.
+    route-distance-in-meters-kilometers-or-miles: ': route distance in meters, kilometers, or miles.'
+    route-time-in-seconds-or-minutes: ': route time in seconds or minutes.'
+    total-service-stops-including-pickup-dropoff-and: ': total service stops including pickup, dropoff, and intermediate waypoints.'
+    intermediate-waypoint-count-only: ': intermediate waypoint count only.'
+    parcel-count-and-total-payload-entity-count: ': parcel count and total payload entity count.'
+    total-entity-weight-converted-across-supported-u: ': total entity weight converted across supported units.'
+    the-configured-base-fee-for-this-service: ': the configured base fee for this service rate.'
+    supported-functions: 'Supported functions:'
+    charge-by-distance-in-miles-after-the: 'Charge by distance in miles after the first 15 miles, plus the base fee.'
+    charge-extra-for-stops-after-the-first: Charge extra for stops after the first 2 service stops.
+    combine-waypoint-payload-weight-and-distance-sur: 'Combine waypoint, payload weight, and distance surcharges in one formula.'
+    sample-data: Sample data
+    what-it-is: What it is
+    who-sees-it: Who sees it
+    what-it-costs: What it costs
+    how-long-it-stays: How long it stays
+    remove-sample-data: Remove sample data
+    add-sample-data: Add sample data
+    only-administrators-can-add-or-remove-sample: Only administrators can add or remove sample data.
+    set-up-list: Set-up list
+    hidden: Hidden
+    show-it-again: Show it again
+    advanced-connection-settings: Advanced connection settings
+    endpoint-overrides: Endpoint overrides
+    no-immediate-attention-needed: No immediate attention needed
+    connection-sync-and-telemetry-status-are-ready: 'Connection, sync, and telemetry status are ready for review.'
+    provider-connection: Provider connection
+    integration-id: Integration ID
+    webhooks: Webhooks
+    use-the-live-telemetry-section-to-obtain: Use the live telemetry section to obtain the secure registration URL.
+    webhook-url: Webhook URL
+    webhook-url-unavailable-until-this-integration-h: Webhook URL unavailable until this integration has a public ID.
+    update-mode: Update mode
+    provider-polling: Provider polling
+    fleet-ops-polls-this-provider-for-device: Fleet-Ops polls this provider for device snapshots and telemetry updates.
+    hardware-identity: Hardware identity
+    offline: Offline
+    connection-setup: Connection setup
+    choose-a-provider: Choose a provider
+    no-providers-are-available: No providers are available.
+    discovery: Discovery
+    choose-a-provider-before-entering-credentials: Choose a provider before entering credentials.
+    connection: Connection
+    connection-name: Connection name
+    webhook: Webhook
+    use-this-public-url-in-the-provider: Use this public URL in the provider dashboard.
+    the-webhook-url-will-be-available-after: The webhook URL will be available after this connection has a public ID.
+    this-provider-does-not-require-fleet-ops: This provider does not require Fleet-Ops webhook configuration.
+    review-2: Review
+    connection-test: Connection test
+    firmware-version: Firmware version
+    connectivity-health: Connectivity health
+    connections: Connections
+    providers: Providers
+    name-this-connection: Name this connection
+    this-provider-does-not-define-editable-credentia: This provider does not define editable credential fields.
+    webhook-url-unavailable-until-this-connection-ha: Webhook URL unavailable until this connection has a public ID.
+    live-telemetry: Live telemetry
+    polling: Polling
+    position-webhooks: Position webhooks
+    last-polling-sweep: Last polling sweep
+    sweep-updated: Sweep updated
+    units-fetched: Units fetched
+    pages: Pages
+    applied: Applied
+    failed: Failed
+    last-webhook: Last webhook
+    oldest-pending: Oldest pending
+    queue-delay-s: Queue delay (s)
+    source-delay-s: Source delay (s)
+    last-polling-error: 'Last polling error:'
+    loading-telemetry-diagnostics: Loading telemetry diagnostics…
+    webhook-setup: Webhook setup
+    awaiting-verification: Awaiting verification
+    position-webhooks-are-awaiting-verification-with: Position webhooks are awaiting verification with a real delivery.
+    show-registration-url: Show registration URL
+    rotate-secret: Rotate secret
+    secure-telemetry-webhook-url: Secure telemetry webhook URL
+    this-url-contains-a-secret-rotating-it: This URL contains a secret. Rotating it immediately invalidates the previous URL and requires registration with the provider again.
+    recent-delivery-failures: Recent delivery failures
+    replay-delivery: Replay delivery
+    between-stops-2: Between Stops
+    total-cost: Total Cost
+    no-maintenance-history-for-this-vehicle: No maintenance history for this vehicle.
+    log-maintenance: Log Maintenance
+    interval: Interval
+    no-maintenance-schedules-for-this-vehicle: No maintenance schedules for this vehicle.
+    add-schedule: Add Schedule
+    no-work-orders-for-this-vehicle: No work orders for this vehicle.
+    create-work-order: Create Work Order
+    vehicle-identification: Vehicle Identification
+    trim: Trim
+    color: Color
+    class: Class
+    assignment-status: Assignment & Status
+    call-sign: Call Sign
+    measurement-units: Measurement & Units
+    system-of-measurement: System of Measurement
+    fuel-volume-unit: Fuel Volume Unit
+    odometer-usage: Odometer & Usage
+    odometer-unit: Odometer Unit
+    odometer-at-purchase: Odometer at Purchase
+    body-usage: Body & Usage
+    body-type: Body Type
+    body-subtype: Body Subtype
+    usage-type: Usage Type
+    ownership-type: Ownership Type
+    fuel-type: Fuel Type
+    transmission: Transmission
+    technical-specifications: Technical Specifications
+    powertrain-engine: Powertrain & Engine
+    engine-number: Engine Number
+    engine-make: Engine Make
+    engine-model: Engine Model
+    engine-family: Engine Family
+    engine-configuration: Engine Configuration
+    cylinder-arrangement: Cylinder Arrangement
+    number-of-cylinders: Number of Cylinders
+    engine-size: Engine Size
+    engine-displacement: Engine Displacement
+    horsepower: Horsepower
+    horsepower-rpm: Horsepower RPM
+    torque: Torque
+    nm: Nm
+    torque-rpm: Torque RPM
+    capacity-dimensions: Capacity & Dimensions
+    fuel-capacity: Fuel Capacity
+    payload-capacity: Payload Capacity
+    towing-capacity: Towing Capacity
+    seating-capacity: Seating Capacity
+    vehicle-weight: Vehicle Weight
+    length: Length
+    width: Width
+    height: Height
+    cargo-volume: Cargo Volume
+    payload-volume: Payload Volume
+    pallet-capacity: Pallet Capacity
+    parcel-capacity: Parcel Capacity
+    passenger-volume: Passenger Volume
+    interior-volume: Interior Volume
+    ground-clearance: Ground Clearance
+    bed-length: Bed Length
+    regulatory-compliance: Regulatory & Compliance
+    emission-standard: Emission Standard
+    dpf-equipped: DPF Equipped
+    scr-equipped: SCR Equipped
+    financial-lifecycle: Financial & Lifecycle
+    asset-values: Asset Values
+    acquisition-cost: Acquisition Cost
+    current-value: Current Value
+    insurance-value: Insurance Value
+    depreciation-rate: Depreciation Rate (%)
+    lifecycle-service-life: Lifecycle & Service Life
+    estimated-service-life-distance: Estimated Service Life (Distance)
+    service-life-distance-unit: Service Life Distance Unit
+    estimated-service-life-months: Estimated Service Life (Months)
+    lease-expiry-date: Lease Expiry Date
+    financing-loan: Financing (Loan)
+    loan-amount: Loan Amount
+    number-of-payments: Number of Payments
+    first-payment-date: First Payment Date
+    skills-capabilities: Skills & Capabilities
+    available-from: Available From
+    available-until: Available Until
+    max-tasks: Max Tasks
+    vehicle-color: Vehicle Color
+    select-system-of-measurement: Select System of Measurement
+    select-fuel-volume-unit: Select Fuel Volume Unit
+    current-odometer-reading: Current Odometer Reading
+    odometer-reading-at-purchase: Odometer reading at purchase
+    select-body-type: Select body type
+    select-body-sub-type: Select body sub-type
+    select-usage-type: Select usage type
+    select-ownership-type: Select ownership type
+    select-fuel-type: Select fuel type
+    select-transmission: Select transmission
+    engine-manufacturer: Engine Manufacturer
+    e-g-inline-4-v6: 'e.g., Inline-4, V6'
+    rpm-at-max-horsepower: RPM at Max Horsepower
+    rpm-at-max-torque: RPM at Max Torque
+    fuel-tank-capacity: Fuel Tank Capacity
+    maximum-payload: Maximum Payload
+    number-of-seats: Number of Seats
+    payload-volume-m: Payload Volume (m³)
+    the-maximum-cargo-volume-this-vehicle-can: 'The maximum cargo volume this vehicle can carry, in cubic metres.'
+    the-maximum-number-of-standard-pallets-this: The maximum number of standard pallets this vehicle can carry.
+    the-maximum-number-of-parcels-or-packages: The maximum number of parcels or packages this vehicle can carry.
+    e-g-euro-6-epa-tier-3: 'e.g., Euro 6, EPA Tier 3'
+    gvwr-gross-vehicle-weight-rating: GVWR (Gross Vehicle Weight Rating)
+    gcwr-gross-combined-weight-rating: GCWR (Gross Combined Weight Rating)
+    total-distance-2: Total distance
+    number-of-payments-2: Number of payments
+    vehicle-skills: Vehicle Skills
+    skills-this-vehicle-can-fulfil-e-g: 'Skills this vehicle can fulfil (e.g. refrigerated, hazmat). Used by the Orchestrator for order matching.'
+    availability-window: Availability Window
+    earliest-time-this-vehicle-is-available-for: 'Earliest time this vehicle is available for dispatch (HH:MM).'
+    hh-mm: 'HH:MM'
+    latest-time-this-vehicle-should-complete-its: 'Latest time this vehicle should complete its last stop (HH:MM).'
+    task-limits: Task Limits
+    maximum-number-of-stops-orders-this-vehicle: Maximum number of stops/orders this vehicle can be assigned per Orchestrator run. Leave blank for no limit.
+    personnel: Personnel
+    vendor-personnel: Vendor personnel
+    manage-contacts-assigned-to-this-vendor-account: Manage contacts assigned to this vendor account.
+    existing-contact: Existing contact
+    new-contact: New contact
+    contact: Contact
+    select-existing-customer-contact: Select existing customer contact
+    role: Role
+    select-role: Select role
+    personnel-name: Personnel name
+    create-login: Create login
+    add-personnel: Add Personnel
+    loading-personnel: Loading personnel...
+    no-personnel-added-yet: No personnel added yet.
+    policy-number: Policy Number
+    expired: Expired
+    coverage-summary: Coverage Summary
+    start-date: Start Date
+    end-date: End Date
+    days-remaining: Days Remaining
+    expiring-soon: Expiring Soon
+    policy-document: Policy Document
+    warranty-details: Warranty Details
+    select-start-date: Select Start Date
+    select-end-date: Select End Date
+    warranty-terms: Warranty Terms
+    policy: Policy
+    legacy: Legacy
+    km-avg: /km avg
+    fuel-integrations: Fuel Integrations
+    spend: Spend
+    volume: Volume
+    transactions: Transactions
+    unmatched: Unmatched
+    no-provider-transactions-yet: No provider transactions yet
+    last-7d: Last 7d
+    no-zone-activity: No zone activity.
+    no-dwell-outliers: No dwell outliers.
+    no-issues-yet: No issues yet.
+    resolved-30d: Resolved (30d)
+    avg-resolve: Avg Resolve
+    drivers: Drivers
+    vehicles: Vehicles
+    active-orders: Active orders
+    no-active-drivers-or-vehicles-to-display: No active drivers or vehicles to display.
+    next-7d: Next 7d
+    no-upcoming-maintenance: No upcoming maintenance.
+    status-priority: Status & Priority
+    target-asset: Target Asset
+    assigned-vendor: Assigned Vendor
+    linked-schedule: Linked Schedule
+    scheduling: Scheduling
+    opened-at: Opened At
+    due-at: Due At
+    closed-at: Closed At
+    budget: Budget
+    estimated-cost: Estimated Cost
+    approved-budget: Approved Budget
+    actual-cost: Actual Cost
+    cost-centre: Cost Centre
+    budget-code: Budget Code
+    completion-cost-breakdown: Completion & Cost Breakdown
+    asset-readings-at-completion: Asset Readings at Completion
+    cost-breakdown: Cost Breakdown
+    parts-cost: Parts Cost
+    completion-notes: Completion Notes
+    work-order-details: Work Order Details
+    auto-generated-if-left-blank: Auto-generated if left blank
+    brief-description-of-the-work-order: Brief description of the work order
+    work-order-classification: Work Order Classification
+    select-category: Select Category
+    target-type: Target Type
+    select-target-type: Select target type
+    target: Target
+    select-target-asset: Select target asset
+    assignee-type: Assignee Type
+    select-assignee-type-2: Select assignee type
+    step-by-step-instructions-for-the-technician: Step-by-step instructions for the technician
+    completion-details: Completion Details
+    record-what-was-actually-done-this-will: Record what was actually done — this will auto-create a Maintenance History entry.
+    odometer-at-completion-km: Odometer at Completion (km)
+    engine-hours-at-completion: Engine Hours at Completion
+    notes-on-what-was-done-parts-replaced: 'Notes on what was done, parts replaced, observations...'
+    service-area-details: Service Area Details
+    configure-when-this-zone-fires-active-geofence: 'Configure when this zone fires active geofence events. Entry and exit events are dispatched to webhooks, WebSocket channels, and the notification system whenever a driver crosses the zone boundary.'
+    event-when-a-driver-enters-this-zone: event when a driver enters this zone.
+    event-when-a-driver-leaves-this-zone: event when a driver leaves this zone.
+    fire-a-geofence-dwelled-event-after-a-3: Fire a geofence.dwelled event after a driver has been inside this zone for this many minutes. Leave blank to disable dwell tracking.
+    optional-speed-limit-enforced-within-this-zone: Optional speed limit enforced within this zone. Leave blank for no limit.
+    no-warning-or-unprocessed-events: No warning or unprocessed events
+    recent-telemetry-is-reviewed-and-no-warning: Recent telemetry is reviewed and no warning-level events are currently visible for this device.
+    telemetry-events-2: Telemetry events
+    filter-by-type-severity-processed-state-and: 'Filter by type, severity, processed state, and date.'
+    device-sensors-2: Device sensors
+    filter-by-type-status-and-last-reading: 'Filter by type, status, and last reading.'
+    plate: Plate
+    call-sign-2: Call sign
+    speed-2: Speed
+    altitude: Altitude
+    connectivity-events: Connectivity Events
+    latest-sync: Latest sync
+    history: History
+    finished: Finished
+    read-from-the-provider: Read from the provider
+    matched-to-a-vehicle: Matched to a vehicle
+    fuel-reports-created: Fuel reports created
+    if-you-expected-purchases-choose-their-dates: 'If you expected purchases, choose their dates on Sync runs and check they belong to this provider account.'
+    no-syncs-yet: No syncs yet
+    choose-a-purchase-date-range-on-sync: Choose a purchase date range on Sync runs to import your first transactions.
+    needs-vehicle-matching: Needs vehicle matching
+    account-import: Account & import
+    last: Last
+    fuel-reports: Fuel reports
+    imported-so-far: Imported so far
+    edit-rules: Edit rules
+    after-matching: After matching
+    latest-run: Latest run
+    read: Read
+    no-syncs-yet-2: No syncs yet.
+    needs-matching: Needs matching
+    review-unmatched: Review unmatched
+    import-transactions: Import transactions
+    start-date-2: Start date
+    to: To
+    end-date-2: End date
+    sync-transactions: Sync transactions
+    a-sync-is-in-progress-results-update: A sync is in progress. Results update on their own.
+    sync-history: Sync history
+    refresh: Refresh
+    vehicle-matched: Vehicle matched
+    no-sync-history-yet: No sync history yet
+    choose-a-date-range-above-to-start: Choose a date range above to start an import.
+    imported-transactions: Imported transactions
+    fuel-integration: Fuel integration
+    back-to-fuel-integrations: Back to fuel integrations
+    fuel-integration-sections: Fuel integration sections
+    settings: Settings
+    view: View
+    connect-fuel-integration: Connect fuel integration
+    synced-devices-loaded: synced devices loaded
+    search-assets-or-devices: Search assets or devices
+    any-status: Any status
+    recently-offline: Recently offline
+    long-offline: Long offline
+    never-connected: Never connected
+    any-vehicle: Any vehicle
+    unattached: Unattached
+    choose-an-asset-on-the-right: . Choose an asset on the right.
+    select-a-device-then-choose-a-vehicle: 'Select a device, then choose a vehicle or trailer.'
+    clear-selection: Clear selection
+    view-device: View device
+    attach: Attach
+    all-visible-synced-devices-are-mapped-to: All visible synced devices are mapped to assets.
+    assets: Assets
+    choose-an-asset-for: Choose an asset for
+    attached-devices-grouped-by-vehicle-or-trailer: Attached devices grouped by vehicle or trailer.
+    attach-here: Attach here
+    move-to-another-asset: Move to another asset
+    detach: Detach
+    no-visible-asset-groups-attach-a-device: No visible asset groups. Attach a device from the left pane or adjust the filters.
+    synced-devices: Synced devices
+    search-provider-identifiers-filter-attachment-st: 'Search provider identifiers, filter attachment state, and open devices for troubleshooting.'
+    synced-devices-2: Synced Devices
+    filter-events-by-severity-device-type-and: 'Filter events by severity, device, type, and processed state before opening details.'
+    recent-telemetry-is-reviewed-and-no-warning-2: Recent telemetry is reviewed and no warning-level events are currently visible in this connection.
+    saved-activity: Saved activity
+    job: Job
+    no-saved-logs-yet: No saved logs yet
+    run-a-connection-test-or-sync-devices: Run a connection test or sync devices to create persisted log entries for this provider connection.
+    sensor-readings: Sensor readings
+    filter-by-type-device-and-reporting-status: 'Filter by type, device, and reporting status to see what telemetry this connection produces.'
+    sensor-readings-2: Sensor Readings
+    inspection-forms: Inspection Forms
+    inspections: Inspections
+    work-orders: Work orders
+    opened-2: · Opened
+    work-orders-appear-here-when-this-schedule: Work orders appear here when this schedule triggers.
+    matching-review: Matching & review
+    not-matched: Not matched
+    plate-on-receipt: Plate on receipt
+    order-trip: Order / trip
+    fuel-report-2: Fuel report
+    not-created: Not created
+    checked-it-yourself: Checked it yourself?
+    ignore: Ignore
+    mark-reviewed: Mark reviewed
+    order-configs: Order configs
+    find-a-config: Find a config
+    no-configs-match: No configs match.
+    system-read-only: System · read-only
+    edited: · edited
+    order-config-sections: Order config sections
+    order-activity: Order activity
+    how-the-driver-app-works-for: How the driver app works for
+    navigator-app-settings: Navigator app settings
+    payments-received: Payments received
+    previous-page: Previous page
+    next-page: Next page
+    no-payment-transactions-yet: No payment transactions yet
+    completed-customer-payments-appear-here-once-str: Completed customer payments appear here once Stripe starts sending transaction records.

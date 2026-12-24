@@ -1,7 +1,7 @@
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
     <div class="modal-body-container">
         <div class="mb-4 rounded-md border border-border bg-subtle px-4 py-3">
-            <div class="text-xs font-semibold uppercase text-muted">Stop</div>
+            <div class="text-xs font-semibold uppercase text-muted">{{t "fleetops-ui.stop"}}</div>
             <div class="mt-1 text-sm font-semibold text-text">{{this.stopName}}</div>
             <div class="mt-1 text-xs text-muted">{{or this.place.address this.place.street1}}</div>
         </div>
@@ -9,7 +9,7 @@
         {{#if this.loadActivity.isRunning}}
             <div class="flex items-center justify-center p-8 text-sm text-muted">
                 <FaIcon @icon="spinner" @spin={{true}} class="mr-2" />
-                Loading activity...
+                {{t "fleetops-ui.loading-activity"}}
             </div>
         {{else if this.trackingNumberUuid}}
             <Order::ActivityList @activity={{this.activity}} @resource={{hash status=this.stop.status}} />
@@ -18,8 +18,8 @@
                 <div class="flex items-center justify-center rounded-xl border border-dashed border-border bg-subtle p-6">
                     <div class="text-center">
                         <FaIcon @icon="layer-group" @size="2x" class="mb-2 text-muted" />
-                        <div class="text-sm font-medium text-muted">No stop activity</div>
-                        <div class="mt-1 text-xs text-muted">This stop does not have a separate activity stream.</div>
+                        <div class="text-sm font-medium text-muted">{{t "fleetops-ui.no-stop-activity"}}</div>
+                        <div class="mt-1 text-xs text-muted">{{t "fleetops-ui.this-stop-does-not-have-a-separate"}}</div>
                     </div>
                 </div>
             </div>

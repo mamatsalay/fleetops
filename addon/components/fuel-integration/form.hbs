@@ -1,6 +1,6 @@
 {{! Connect or edit a fuel integration: a compact stepper, the step's settings cards, then Cancel · Back · Next in the footer. It fills a sheet's body. }}
 <div class="fleetops-fi-form" ...attributes>
-    <nav class="fleetops-fi-steps" aria-label="Setup steps">
+    <nav class="fleetops-fi-steps" aria-label={{t "fleetops-ui.setup-steps"}}>
         {{#each this.setupSteps as |step index|}}
             <button
                 type="button"
@@ -18,7 +18,7 @@
     <div class="fleetops-fi-form-body">
         <div class="fb-settings-page-column is-sheet">
             {{#if (eq this.activeStepKey "provider")}}
-                <Settings::Section @title="Provider" @tip="The system that sends fuel card bills, purchases, stations or vehicle fuel identifiers.">
+                <Settings::Section @title={{t "fleetops-ui.provider-2"}} @tip="The system that sends fuel card bills, purchases, stations or vehicle fuel identifiers.">
                     {{#if this.loadProviders.isRunning}}
                         <div class="fleetops-fi-loading"><Spinner /></div>
                     {{else}}
@@ -42,11 +42,11 @@
                                     {{/if}}
                                 </span>
                                 {{#if provider.selected}}
-                                    <span class="fb-settings-tag is-success"><FaIcon @icon="check" @size="xs" /> Selected</span>
+                                    <span class="fb-settings-tag is-success"><FaIcon @icon="check" @size="xs" /> {{t "fleetops-ui.selected"}}</span>
                                 {{/if}}
                             </button>
                         {{else}}
-                            <div class="fb-settings-empty">No fuel integrations are available.</div>
+                            <div class="fb-settings-empty">{{t "fleetops-ui.no-fuel-integrations-are-available"}}</div>
                         {{/each}}
                     {{/if}}
                 </Settings::Section>
@@ -59,8 +59,8 @@
                             {{#if this.selectedProvider.description}}<span class="fleetops-fi-provider-desc">{{this.selectedProvider.description}}</span>{{/if}}
                         </span>
                     </div>
-                    <Settings::Section @title="Credentials" @tip="Stored on the connection and used to test it and to import its transactions.">
-                        <Settings::Row @label="Environment" @for={{concat this.fieldId "-environment"}}>
+                    <Settings::Section @title={{t "fleetops-ui.credentials"}} @tip="Stored on the connection and used to test it and to import its transactions.">
+                        <Settings::Row @label={{t "fleetops-ui.environment"}} @for={{concat this.fieldId "-environment"}}>
                             <select id={{concat this.fieldId "-environment"}} class="form-select" data-test-fuel-environment {{on "change" this.setEnvironment}}>
                                 <option value="sandbox" selected={{eq this.environment "sandbox"}}>{{this.sandboxLabel}}</option>
                                 <option value="production" selected={{eq this.environment "production"}}>{{this.productionLabel}}</option>
@@ -100,23 +100,23 @@
                             {{/if}}
                         {{/each}}
                         {{#if this.baseUrl}}
-                            <Settings::Row @label="Web service URL" @stacked={{true}}>
+                            <Settings::Row @label={{t "fleetops-ui.web-service-url"}} @stacked={{true}}>
                                 <code class="fleetops-fi-url" data-test-fuel-base-url>Web Service URL: {{this.baseUrl}}</code>
                             </Settings::Row>
                         {{/if}}
                     </Settings::Section>
                 {{else}}
-                    <Settings::Section @title="Credentials">
+                    <Settings::Section @title={{t "fleetops-ui.credentials"}}>
                         <div class="fb-settings-empty">
-                            Choose a fuel integration before entering credentials.
+                            {{t "fleetops-ui.choose-a-fuel-integration-before-entering-creden"}}
                             {{#unless this.isEditing}}
-                                <Button @text="Choose provider" @size="xs" @onClick={{fn this.goToStep 0}} />
+                                <Button @text={{t "fleetops-ui.choose-provider"}} @size="xs" @onClick={{fn this.goToStep 0}} />
                             {{/unless}}
                         </div>
                     </Settings::Section>
                 {{/if}}
             {{else if (eq this.activeStepKey "test")}}
-                <Settings::Section @title="Test connection" @tip="Checks that the provider accepts these credentials before you save.">
+                <Settings::Section @title={{t "fleetops-ui.test-connection"}} @tip="Checks that the provider accepts these credentials before you save.">
                     <div class="fleetops-fi-test is-{{this.connectionState}}">
                         <span class="fleetops-fi-test-icon">
                             {{#if (eq this.connectionState "testing")}}<Spinner />{{else if (eq this.connectionState "success")}}<FaIcon @icon="check" />{{else if
@@ -157,7 +157,7 @@
                             {{if this.showDiagnostics "Hide diagnostics" "Show diagnostics"}}
                         </button>
                         {{#if this.showDiagnostics}}
-                            <Button @icon="copy" @text="Copy" @size="xs" @onClick={{this.copyDiagnostics}} />
+                            <Button @icon="copy" @text={{t "fleetops-ui.copy"}} @size="xs" @onClick={{this.copyDiagnostics}} />
                         {{/if}}
                     </div>
                     {{#if this.showDiagnostics}}
@@ -172,12 +172,12 @@
                     {{/if}}
                 </Settings::Section>
             {{else if (eq this.activeStepKey "sync")}}
-                <Settings::Section @title="Import">
-                    <Settings::Row @label="Name" @sub="How this integration shows in lists" @for={{concat this.fieldId "-name"}}>
+                <Settings::Section @title={{t "fleetops-ui.import"}}>
+                    <Settings::Row @label={{t "fleetops-ui.name"}} @sub="How this integration shows in lists" @for={{concat this.fieldId "-name"}}>
                         <input id={{concat this.fieldId "-name"}} type="text" class="form-input" value={{@resource.name}} placeholder={{or this.selectedProvider.label "Name this connection"}} data-test-fuel-name-input {{on "input" this.setName}} />
                     </Settings::Row>
                     <Settings::Row
-                        @label="Default date range"
+                        @label={{t "fleetops-ui.default-date-range"}}
                         @sub="When a sync names no dates"
                         @tip="How many days back a sync imports when no date range is chosen."
                         @for={{concat this.fieldId "-window"}}
@@ -197,21 +197,21 @@
                         </Settings::Unit>
                     </Settings::Row>
                     <Settings::Row
-                        @label="Create fuel reports"
+                        @label={{t "fleetops-ui.create-fuel-reports"}}
                         @sub="When a purchase is matched to a vehicle"
                         @tip="Provider bills stay in Fuel Transactions. A Fuel Report is created only once a transaction is matched to a vehicle."
                     >
                         <Toggle
                             @isToggled={{this.syncSettings.auto_create_fuel_reports}}
                             @onToggle={{fn this.setSyncSetting "auto_create_fuel_reports"}}
-                            aria-label="Create fuel reports"
+                            aria-label={{t "fleetops-ui.create-fuel-reports"}}
                             data-test-fuel-auto-reports
                         />
                     </Settings::Row>
                 </Settings::Section>
             {{else}}
                 <Settings::Section
-                    @title="Matching priority"
+                    @title={{t "fleetops-ui.matching-priority"}}
                     @tip="Which provider identifiers match a purchase to a vehicle, most reliable first."
                     @count={{this.matchingOrder.length}}
                     @bare={{true}}
@@ -224,14 +224,14 @@
 
     <footer class="fleetops-fi-footer">
         <span class="fleetops-fi-footer-help">{{@footerHelp}}</span>
-        <Button @text="Cancel" @size="sm" @type="link" @onClick={{@onCancel}} data-test-fuel-cancel />
+        <Button @text={{t "fleetops-ui.cancel"}} @size="sm" @type="link" @onClick={{@onCancel}} data-test-fuel-cancel />
         {{#if this.activeStep}}
-            <Button @text="Back" @size="sm" @onClick={{this.previousStep}} data-test-fuel-back-step />
+            <Button @text={{t "fleetops-ui.back"}} @size="sm" @onClick={{this.previousStep}} data-test-fuel-back-step />
         {{/if}}
         {{#if this.isLastStep}}
             <Button @icon="check" @text={{@saveLabel}} @type="primary" @size="sm" @isLoading={{@isSaving}} @disabled={{@isSaving}} @onClick={{@onSave}} data-test-fuel-save />
         {{else}}
-            <Button @text="Next" @type="primary" @size="sm" @onClick={{this.nextStep}} data-test-fuel-next />
+            <Button @text={{t "fleetops-ui.next"}} @type="primary" @size="sm" @onClick={{this.nextStep}} data-test-fuel-next />
         {{/if}}
     </footer>
 </div>

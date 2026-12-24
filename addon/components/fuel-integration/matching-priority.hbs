@@ -1,13 +1,13 @@
 {{! The identifiers that match a purchase to a vehicle, first to last; when @editable, each can move or go, and the rest can be added. }}
 <div class="fleetops-fi-matching" ...attributes>
     {{#if this.hasSelectedFields}}
-        <ol class="fleetops-fi-rules" aria-label="Matching priority">
+        <ol class="fleetops-fi-rules" aria-label={{t "fleetops-ui.matching-priority"}}>
             {{#each this.selectedFields as |field|}}
                 <li class="fleetops-fi-rule" data-test-matching-priority-row={{field.key}}>
-                    <span class="fleetops-fi-rank" data-test-matching-priority-rank><span class="sr-only">Priority </span>{{field.priority}}</span>
+                    <span class="fleetops-fi-rank" data-test-matching-priority-rank><span class="sr-only">{{t "fleetops-ui.priority"}} </span>{{field.priority}}</span>
                     <span class="fleetops-fi-rule-text">
                         <strong>{{field.label}}</strong>
-                        <span data-test-matching-priority-map>{{field.source}} -&gt; {{field.target}}</span>
+                        <span data-test-matching-priority-map>{{field.source}} {{t "fleetops-ui.text"}} {{field.target}}</span>
                         <span class="fleetops-fi-rule-desc">{{field.description}}</span>
                     </span>
                     {{#if @editable}}
@@ -16,7 +16,7 @@
                                 data-test-matching-move-up={{field.key}}
                                 @icon="arrow-up"
                                 @size="xs"
-                                @helpText="Move earlier"
+                                @helpText={{t "fleetops-ui.move-earlier"}}
                                 @disabled={{not field.canMoveUp}}
                                 @onClick={{fn this.moveField field -1}}
                             />
@@ -24,11 +24,11 @@
                                 data-test-matching-move-down={{field.key}}
                                 @icon="arrow-down"
                                 @size="xs"
-                                @helpText="Move later"
+                                @helpText={{t "fleetops-ui.move-later"}}
                                 @disabled={{not field.canMoveDown}}
                                 @onClick={{fn this.moveField field 1}}
                             />
-                            <Button data-test-matching-remove={{field.key}} @icon="times" @size="xs" @helpText="Remove from matching" @onClick={{fn this.removeField field}} />
+                            <Button data-test-matching-remove={{field.key}} @icon="times" @size="xs" @helpText={{t "fleetops-ui.remove-from-matching"}} @onClick={{fn this.removeField field}} />
                         </span>
                     {{/if}}
                 </li>
@@ -36,14 +36,14 @@
         </ol>
     {{else}}
         <div class="fb-settings-card fb-settings-empty" data-test-matching-empty-state>
-            No automatic identifiers are selected. Imported transactions will stay unmatched until reviewed manually.
+            {{t "fleetops-ui.no-automatic-identifiers-are-selected-imported-t"}}
         </div>
     {{/if}}
 
     {{#if @editable}}
         {{#if this.availableFields.length}}
             <div class="fleetops-fi-available">
-                <span class="fleetops-fi-available-title">Add an identifier</span>
+                <span class="fleetops-fi-available-title">{{t "fleetops-ui.add-an-identifier"}}</span>
                 {{#each this.availableFields as |field|}}
                     <button
                         type="button"
@@ -58,7 +58,7 @@
                 {{/each}}
             </div>
         {{else}}
-            <span class="fleetops-fi-hint">All identifiers are in use.</span>
+            <span class="fleetops-fi-hint">{{t "fleetops-ui.all-identifiers-are-in-use"}}</span>
         {{/if}}
     {{/if}}
 </div>

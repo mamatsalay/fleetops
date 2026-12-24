@@ -1,5 +1,5 @@
 <div class="form-wrapper" ...attributes>
-    <ContentPanel @title="Service Area Details" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.service-area-details"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="space-y-2">
             <InputGroup
                 @name={{t "modals.zone-form.name"}}
@@ -31,11 +31,10 @@
         </div>
     </ContentPanel>
 
-    <ContentPanel @title="Geofence Triggers" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.geofence-triggers"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="space-y-4">
             <p class="text-sm text-muted">
-                Configure when this zone fires active geofence events. Entry and exit events are dispatched to webhooks,
-                WebSocket channels, and the notification system whenever a driver crosses the zone boundary.
+                {{t "fleetops-ui.configure-when-this-zone-fires-active-geofence"}}
             </p>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -48,9 +47,9 @@
                         />
                     </div>
                     <div>
-                        <p class="text-sm font-medium text-text">Trigger on Entry</p>
+                        <p class="text-sm font-medium text-text">{{t "fleetops-ui.trigger-on-entry"}}</p>
                         <p class="text-xs text-muted mt-0.5">
-                            Fire a <code class="font-mono">geofence.entered</code> event when a driver enters this zone.
+                            {{t "fleetops-ui.fire-a"}} <code class="font-mono">geofence.entered</code> {{t "fleetops-ui.event-when-a-driver-enters-this-zone"}}
                         </p>
                     </div>
                 </div>
@@ -64,28 +63,28 @@
                         />
                     </div>
                     <div>
-                        <p class="text-sm font-medium text-text">Trigger on Exit</p>
+                        <p class="text-sm font-medium text-text">{{t "fleetops-ui.trigger-on-exit"}}</p>
                         <p class="text-xs text-muted mt-0.5">
-                            Fire a <code class="font-mono">geofence.exited</code> event when a driver leaves this zone.
+                            {{t "fleetops-ui.fire-a"}} <code class="font-mono">geofence.exited</code> {{t "fleetops-ui.event-when-a-driver-leaves-this-zone"}}
                         </p>
                     </div>
                 </div>
             </div>
 
             <InputGroup
-                @name="Dwell Threshold (minutes)"
+                @name={{t "fleetops-ui.dwell-threshold-minutes"}}
                 @value={{@resource.dwell_threshold_minutes}}
                 @type="number"
                 @placeholder="e.g. 10"
-                @helpText="Fire a geofence.dwelled event after a driver has been inside this zone for this many minutes. Leave blank to disable dwell tracking."
+                @helpText={{t "fleetops-ui.fire-a-geofence-dwelled-event-after-a-3"}}
             />
 
             <InputGroup
-                @name="Speed Limit (km/h)"
+                @name={{t "fleetops-ui.speed-limit-km-h"}}
                 @value={{@resource.speed_limit_kmh}}
                 @type="number"
                 @placeholder="e.g. 50"
-                @helpText="Optional speed limit enforced within this zone. Leave blank for no limit."
+                @helpText={{t "fleetops-ui.optional-speed-limit-enforced-within-this-zone"}}
             />
         </div>
     </ContentPanel>

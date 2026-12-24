@@ -2,22 +2,22 @@
     <div class="fleetops-nof-fold">
         <div class="fleetops-nof-fold-head">
             <FaIcon @icon="tower-broadcast" @fixedWidth={{true}} class="fleetops-nof-muted" aria-hidden="true" />
-            <b>Driver and vehicle</b>
-            <span class="fleetops-nof-fold-value">Whoever accepts first</span>
+            <b>{{t "fleetops-ui.driver-and-vehicle"}}</b>
+            <span class="fleetops-nof-fold-value">{{t "fleetops-ui.whoever-accepts-first"}}</span>
         </div>
     </div>
 {{else if this.carrier}}
-    <div class="fleetops-nof-fold" title="A carrier takes this order. Turn off Send to a carrier to choose a driver." data-test-driver-carrier>
+    <div class="fleetops-nof-fold" title={{t "fleetops-ui.a-carrier-takes-this-order-turn-off-2"}} data-test-driver-carrier>
         <div class="fleetops-nof-fold-head">
             <FaIcon @icon="truck-fast" @fixedWidth={{true}} class="fleetops-nof-muted" aria-hidden="true" />
-            <b>Driver and vehicle</b>
-            <span class="fleetops-nof-fold-value">{{this.carrier.carrierName}} brings its own</span>
+            <b>{{t "fleetops-ui.driver-and-vehicle"}}</b>
+            <span class="fleetops-nof-fold-value">{{this.carrier.carrierName}} {{t "fleetops-ui.brings-its-own"}}</span>
         </div>
     </div>
 {{else if (or this.show.driver this.show.vehicle)}}
     <Order::Form::CanvasSection
         @id="driver"
-        @title="Driver and vehicle"
+        @title={{t "fleetops-ui.driver-and-vehicle"}}
         @icon="user"
         @value={{this.driverLine}}
         @was={{this.driverWas}}
@@ -25,7 +25,7 @@
         @onToggle={{@onToggle}}
     >
         {{#if this.show.driver}}
-            <div class="fleetops-nof-drivers" role="group" aria-label="Driver" {{did-insert (perform this.findDrivers)}} {{did-update (perform this.findDrivers) this.searchKey}}>
+            <div class="fleetops-nof-drivers" role="group" aria-label={{t "fleetops-ui.driver"}} {{did-insert (perform this.findDrivers)}} {{did-update (perform this.findDrivers) this.searchKey}}>
                 {{#each this.candidates key="id" as |row|}}
                     <button
                         type="button"
@@ -51,7 +51,7 @@
                         }}</p>
                 {{/each}}
             </div>
-            {{#if (and this.candidates.length (not @startsAt))}}<p class="fleetops-nof-note">Set the first stop to see how far away each one is.</p>{{/if}}
+            {{#if (and this.candidates.length (not @startsAt))}}<p class="fleetops-nof-note">{{t "fleetops-ui.set-the-first-stop-to-see-how"}}</p>{{/if}}
             {{#if this.misfit}}<p class="fleetops-nof-note is-warn" data-test-driver-misfit>{{this.misfit}}</p>{{/if}}
             {{#if this.isChoosing}}
                 <ModelSelect
@@ -59,7 +59,7 @@
                     @selectedItemComponent={{component "select-option/driver" compact=true}}
                     @selectedModel={{@resource.driver_assigned}}
                     @query={{if @resource.facilitator (hash facilitator=@resource.facilitator.id) (hash)}}
-                    @placeholder="Search every driver"
+                    @placeholder={{t "fleetops-ui.search-every-driver"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @renderInPlace={{true}}
@@ -73,12 +73,12 @@
                 </ModelSelect>
             {{/if}}
             <div class="fleetops-nof-line">
-                <Button @size="sm" @icon="magnifying-glass" @text="All drivers" @onClick={{this.toggleChoosing}} />
-                {{#if @resource.driver_assigned}}<Button @size="sm" @type="link" @text="No driver yet" @onClick={{this.clearDriver}} />{{/if}}
+                <Button @size="sm" @icon="magnifying-glass" @text={{t "fleetops-ui.all-drivers"}} @onClick={{this.toggleChoosing}} />
+                {{#if @resource.driver_assigned}}<Button @size="sm" @type="link" @text={{t "fleetops-ui.no-driver-yet"}} @onClick={{this.clearDriver}} />{{/if}}
             </div>
         {{/if}}
         {{#if (and this.show.vehicle (not this.carrier))}}
-            <InputGroup @name="Vehicle" @wrapperClass="fleetops-nof-field">
+            <InputGroup @name={{t "fleetops-ui.vehicle"}} @wrapperClass="fleetops-nof-field">
                 <ModelSelect
                     @modelName="vehicle"
                     @selectedItemComponent={{component "select-option/vehicle" compact=true}}
@@ -113,7 +113,7 @@
 
 <Order::Form::CanvasSection
     @id="schedule"
-    @title="Schedule and rules"
+    @title={{t "fleetops-ui.schedule-and-rules"}}
     @icon="clock"
     @value={{this.scheduleLine}}
     @was={{this.scheduleWas}}
@@ -123,7 +123,7 @@
 >
     {{#if @scheduleLock}}<p class="fleetops-nof-note">{{@scheduleLock}}</p>{{/if}}
     {{#if this.show.schedule}}
-        <InputGroup @name="Dispatch at" @wrapperClass="fleetops-nof-field">
+        <InputGroup @name={{t "fleetops-ui.dispatch-at"}} @wrapperClass="fleetops-nof-field">
             <DateTimeInput
                 class="form-input"
                 @value={{@resource.scheduled_at}}
@@ -132,35 +132,35 @@
                 @disabled={{or @isDispatched @scheduleLock (cannot-write @resource)}}
             />
         </InputGroup>
-        {{#if @isDispatched}}<p class="fleetops-nof-note">Dispatched as soon as it is created. Turn off “Dispatch on create” to choose a time.</p>{{/if}}
+        {{#if @isDispatched}}<p class="fleetops-nof-note">{{t "fleetops-ui.dispatched-as-soon-as-it-is-created"}}</p>{{/if}}
     {{/if}}
     <div class="fleetops-nof-grid">
-        <InputGroup @name="Earliest delivery" @wrapperClass="fleetops-nof-field">
+        <InputGroup @name={{t "fleetops-ui.earliest-delivery"}} @wrapperClass="fleetops-nof-field">
             <input
                 type="time"
                 class="form-input"
                 value={{this.earliest}}
-                aria-label="Earliest delivery"
+                aria-label={{t "fleetops-ui.earliest-delivery"}}
                 disabled={{or @scheduleLock (cannot-write @resource)}}
                 {{on "change" (fn this.setTimeWindow "time_window_start")}}
             />
         </InputGroup>
-        <InputGroup @name="Latest delivery" @wrapperClass="fleetops-nof-field">
+        <InputGroup @name={{t "fleetops-ui.latest-delivery"}} @wrapperClass="fleetops-nof-field">
             <input
                 type="time"
                 class="form-input"
                 value={{this.latest}}
-                aria-label="Latest delivery"
+                aria-label={{t "fleetops-ui.latest-delivery"}}
                 disabled={{or @scheduleLock (cannot-write @resource)}}
                 {{on "change" (fn this.setTimeWindow "time_window_end")}}
             />
         </InputGroup>
-        <InputGroup @name="Required skills" @wrapperClass="fleetops-nof-field">
+        <InputGroup @name={{t "fleetops-ui.required-skills-2"}} @wrapperClass="fleetops-nof-field">
             <MultiSelect
                 @options={{get-fleet-ops-options "driverSkills"}}
                 @selected={{@resource.required_skills}}
                 @onChange={{fn (mut @resource.required_skills)}}
-                @placeholder="Any driver"
+                @placeholder={{t "fleetops-ui.any-driver"}}
                 @triggerClass="form-select form-input"
                 @disabled={{cannot-write @resource}}
                 as |option|

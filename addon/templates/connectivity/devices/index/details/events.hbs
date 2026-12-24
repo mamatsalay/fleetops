@@ -13,8 +13,8 @@
         <Telematic::TabEmptyState
             @tone="success"
             @icon="check"
-            @title="No warning or unprocessed events"
-            @message="Recent telemetry is reviewed and no warning-level events are currently visible for this device."
+            @title={{t "fleetops-ui.no-warning-or-unprocessed-events"}}
+            @message={{t "fleetops-ui.recent-telemetry-is-reviewed-and-no-warning"}}
             @primaryText="Refresh"
             @primaryIcon="refresh"
             @primaryAction={{this.refresh}}
@@ -23,10 +23,10 @@
 
     <section class="fleetops-tm-table-card">
         <header class="fleetops-tm-table-head">
-            <h3 class="fleetops-tm-table-title">Telemetry events<Settings::Tip @text="Filter by type, severity, processed state, and date." /></h3>
+            <h3 class="fleetops-tm-table-title">{{t "fleetops-ui.telemetry-events-2"}}<Settings::Tip @text={{t "fleetops-ui.filter-by-type-severity-processed-state-and"}} /></h3>
             <div class="fleetops-tm-table-actions">
                 <Layout::Resource::TabularActions
-                    @title="Telemetry Events"
+                    @title={{t "fleetops-ui.telemetry-events"}}
                     @searchQuery={{this.events_query}}
                     @onSearch={{perform this.searchTask}}
                     @columns={{this.columns}}
@@ -44,7 +44,7 @@
 
         <Layout::Resource::Tabular
             @resource="device-event"
-            @title="Telemetry Events"
+            @title={{t "fleetops-ui.telemetry-events"}}
             @data={{@model}}
             @columns={{this.columns}}
             @page={{this.events_page}}

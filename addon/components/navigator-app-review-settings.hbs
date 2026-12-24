@@ -1,16 +1,16 @@
 {{! NV3: App store review access for this organization's Navigator app: the test number and code Apple and Google reviewers sign in with. Moved from System admin, where it already acted on the admin's own organization. Its actions save at once, so the settings bar ignores it. }}
-<Settings::Section @title="App store review access" @tip={{t "navigator-app-review-settings.lede"}} data-test-navigator-app-review data-settings-ignore>
+<Settings::Section @title={{t "fleetops-ui.app-store-review-access"}} @tip={{t "navigator-app-review-settings.lede"}} data-test-navigator-app-review data-settings-ignore>
     {{#if this.load.isRunning}}
         <Settings::Row><Skeleton @width="40%" @height="12px" /></Settings::Row>
     {{else if this.status}}
-        <Settings::Row @label="Reviewer sign-in" @sub={{this.signInSub}} @tip={{t "navigator-app-review-settings.where"}}>
+        <Settings::Row @label={{t "fleetops-ui.reviewer-sign-in"}} @sub={{this.signInSub}} @tip={{t "navigator-app-review-settings.where"}}>
             <span class="fb-settings-tag {{if this.enabled 'is-success'}}" data-test-navigator-app-review-status>
                 {{if this.enabled (t "navigator-app-review-settings.on") (t "navigator-app-review-settings.off")}}
             </span>
             {{#if this.enabled}}
                 <Button
                     @size="xs"
-                    @text="New code…"
+                    @text={{t "fleetops-ui.new-code"}}
                     @onClick={{this.regenerate}}
                     @isLoading={{this.save.isRunning}}
                     @permission={{this.permission}}
@@ -26,9 +26,9 @@
                 <ClickToCopy @value={{this.code}} class="form-input fb-settings-copy is-code" data-test-navigator-app-review-code>{{this.code}}</ClickToCopy>
             </Settings::Row>
         {{/if}}
-        <Settings::Row @label="Reviewer driver" @sub="“App Reviewer”, left out of dispatch" @tip={{t "navigator-app-review-settings.driver"}}>
+        <Settings::Row @label={{t "fleetops-ui.reviewer-driver"}} @sub="“App Reviewer”, left out of dispatch" @tip={{t "navigator-app-review-settings.driver"}}>
             {{#if this.enabled}}
-                <span class="fb-settings-tag">Created</span>
+                <span class="fb-settings-tag">{{t "fleetops-ui.created"}}</span>
             {{/if}}
         </Settings::Row>
         <div class="fb-settings-row fb-settings-actions">

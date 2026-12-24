@@ -1,6 +1,6 @@
 {{#if this.isShown}}
     <Order::Form::OptionRow
-        @title="Send to a carrier"
+        @title={{t "fleetops-ui.send-to-a-carrier"}}
         @hint={{this.hint}}
         @icon="truck-fast"
         @isOn={{this.isOn}}
@@ -14,17 +14,17 @@
             <div class="fleetops-nof-carrier-line" data-test-order-form-carrier-chosen>
                 {{#if this.chosen.logo}}<img class="fleetops-nof-carrier-logo" src={{this.chosen.logo}} alt="" />{{else}}<FaIcon @icon="truck-fast" aria-hidden="true" />{{/if}}
                 <span class="fleetops-nof-carrier-main"><b>{{this.chosen.carrierName}} · {{this.chosen.serviceName}}</b><span>{{this.chosenLine}}</span></span>
-                <Button @size="sm" @text="Change" @onClick={{@onOpen}} data-test-order-form-carrier-change />
+                <Button @size="sm" @text={{t "fleetops-ui.change"}} @onClick={{@onOpen}} data-test-order-form-carrier-change />
             </div>
-            <p class="fleetops-nof-note">Booked with {{this.chosen.carrierName}} when the order is created, if its price is still {{this.chosenCost}} or less.</p>
+            <p class="fleetops-nof-note">{{t "fleetops-ui.booked-with"}} {{this.chosen.carrierName}} {{t "fleetops-ui.when-the-order-is-created-if-its"}} {{this.chosenCost}} {{t "fleetops-ui.or-less"}}</p>
         {{else}}
             <p class="fleetops-nof-note">{{if this.hasAccounts "Choose a carrier in the window beside the form." "Connect a carrier in the window beside the form."}}</p>
         {{/if}}
     </Order::Form::OptionRow>
 {{else if this.isMissing}}
     <Order::Form::OptionRow
-        @title="Send to a carrier"
-        @hint="No carrier is connected yet. Somebody who manages carriers can connect one."
+        @title={{t "fleetops-ui.send-to-a-carrier"}}
+        @hint={{t "fleetops-ui.no-carrier-is-connected-yet-somebody-who"}}
         @icon="truck-fast"
         @isOn={{false}}
         @onToggle={{this.noop}}

@@ -14,7 +14,7 @@
                 <DropdownButton
                     @size="sm"
                     @icon="wand-magic-sparkles"
-                    @text="Optimize route"
+                    @text={{t "fleetops-ui.optimize-route"}}
                     @disabled={{not this.canOptimize}}
                     @isLoading={{this.optimize.isRunning}}
                     @horizontalPosition="right"
@@ -35,7 +35,7 @@
                     <Button
                         @size="sm"
                         @icon="wand-magic-sparkles"
-                        @text="Optimize route"
+                        @text={{t "fleetops-ui.optimize-route"}}
                         @disabled={{not this.canOptimize}}
                         @isLoading={{this.optimize.isRunning}}
                         @onClick={{perform this.optimize engine.key}}
@@ -47,21 +47,21 @@
     </div>
 
     {{#if this.allowsMultipleWaypoints}}
-        <div class="fleetops-nof-segmented" role="group" aria-label="Route">
+        <div class="fleetops-nof-segmented" role="group" aria-label={{t "fleetops-ui.route"}}>
             <button
                 type="button"
                 class={{unless this.multipleWaypoints "is-on"}}
                 aria-pressed={{if this.multipleWaypoints "false" "true"}}
                 {{on "click" (fn this.setMode false)}}
                 data-test-route-mode="two"
-            >Pickup and drop-off</button>
+            >{{t "fleetops-ui.pickup-and-drop-off"}}</button>
             <button
                 type="button"
                 class={{if this.multipleWaypoints "is-on"}}
                 aria-pressed={{if this.multipleWaypoints "true" "false"}}
                 {{on "click" (fn this.setMode true)}}
                 data-test-route-mode="multiple"
-            >Multiple stops</button>
+            >{{t "fleetops-ui.multiple-stops"}}</button>
         </div>
     {{/if}}
 
@@ -97,12 +97,12 @@
                         <SelectOption::Place @option={{place}} />
                     </ModelSelect>
                 </div>
-                <Button @size="sm" @icon="location-dot" @text="Pick on map" @onClick={{fn this.startPick null}} data-test-add-on-map />
+                <Button @size="sm" @icon="location-dot" @text={{t "fleetops-ui.pick-on-map"}} @onClick={{fn this.startPick null}} data-test-add-on-map />
             </div>
         {{/each}}
         {{#if (gt this.stops.length 1)}}
             <div class="fleetops-nof-line">
-                <Toggle @label="Go back to the pickup at the end" @isToggled={{this.returnsToStart}} @onToggle={{this.toggleReturn}} aria-label="Go back to the pickup at the end" />
+                <Toggle @label={{t "fleetops-ui.go-back-to-the-pickup-at-the"}} @isToggled={{this.returnsToStart}} @onToggle={{this.toggleReturn}} aria-label={{t "fleetops-ui.go-back-to-the-pickup-at-the"}} />
                 <span class="fleetops-nof-muted">{{this.backLeg}}</span>
             </div>
         {{/if}}
@@ -113,12 +113,12 @@
             {{/each}}
         </div>
         <div class="fleetops-nof-return">
-            <InputGroup @name="Return, optional" @wrapperClass="fleetops-nof-field">
+            <InputGroup @name={{t "fleetops-ui.return-optional"}} @wrapperClass="fleetops-nof-field">
                 <ModelSelect
                     @modelName="place"
                     @selectedItemComponent={{component "select-option/place" compact=true}}
                     @selectedModel={{@resource.payload.return}}
-                    @placeholder="Return address"
+                    @placeholder={{t "fleetops-ui.return-address"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @customSearchEndpoint="places/search"

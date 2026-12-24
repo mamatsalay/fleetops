@@ -1,8 +1,8 @@
 {{! Carriers: a stat strip, then bookings, what waits for a yes, the accounts and the overflow rules; the installed carriers in a rail. }}
 <div class="fleetops-hub fleetops-carriers" data-test-carriers {{window-claim}} ...attributes>
     {{! The sections sit in the window bar; without a bar (the classic layout) they render in place. }}
-    <Layout::Window::Controls @label="Carrier sections" @inPlace={{true}}>
-        <nav class="fb-window-segment" aria-label="Carrier sections" data-test-carrier-tabs>
+    <Layout::Window::Controls @label={{t "fleetops-ui.carrier-sections"}} @inPlace={{true}}>
+        <nav class="fb-window-segment" aria-label={{t "fleetops-ui.carrier-sections"}} data-test-carrier-tabs>
             {{#each this.tabs key="id" as |tab|}}
                 <button type="button" class="fb-window-segment-option" aria-current={{if tab.isOn "page"}} data-test-carrier-tab={{tab.id}} {{on "click" (fn this.show tab.id)}}>
                     {{tab.label}}{{#if tab.count}} <span class="fleetops-carriers-count">{{tab.count}}</span>{{/if}}
@@ -18,7 +18,7 @@
                     <span class="fleetops-stat-value" title={{stat.value}}>{{stat.value}}</span>
                     <span class="fleetops-stat-help">
                         {{stat.help}}
-                        {{#if stat.tab}}· <button type="button" class="fleetops-stat-action" {{on "click" (fn this.runStat stat)}}>Review →</button>{{/if}}
+                        {{#if stat.tab}}· <button type="button" class="fleetops-stat-action" {{on "click" (fn this.runStat stat)}}>{{t "fleetops-ui.review"}}</button>{{/if}}
                     </span>
                 </div>
             {{/each}}
@@ -29,19 +29,19 @@
                 <input
                     type="search"
                     class="form-input fleetops-carriers-search"
-                    placeholder="Order, reference or tracking number"
-                    aria-label="Search bookings"
+                    placeholder={{t "fleetops-ui.order-reference-or-tracking-number"}}
+                    aria-label={{t "fleetops-ui.search-bookings"}}
                     value={{this.query}}
                     {{on "change" this.search}}
                 />
-                <select class="form-select form-input fleetops-carriers-select" aria-label="Status" {{on "change" this.filterStatus}}>
-                    <option value="" selected={{not this.statusFilter}}>Every status</option>
-                    <option value="open" selected={{eq this.statusFilter "open"}}>With a carrier now</option>
-                    <option value="delivered" selected={{eq this.statusFilter "delivered"}}>Delivered</option>
-                    <option value="cancelled" selected={{eq this.statusFilter "cancelled"}}>Cancelled</option>
-                    <option value="exception" selected={{eq this.statusFilter "exception"}}>Problem</option>
+                <select class="form-select form-input fleetops-carriers-select" aria-label={{t "fleetops-ui.status"}} {{on "change" this.filterStatus}}>
+                    <option value="" selected={{not this.statusFilter}}>{{t "fleetops-ui.every-status"}}</option>
+                    <option value="open" selected={{eq this.statusFilter "open"}}>{{t "fleetops-ui.with-a-carrier-now"}}</option>
+                    <option value="delivered" selected={{eq this.statusFilter "delivered"}}>{{t "fleetops-ui.delivered"}}</option>
+                    <option value="cancelled" selected={{eq this.statusFilter "cancelled"}}>{{t "fleetops-ui.cancelled"}}</option>
+                    <option value="exception" selected={{eq this.statusFilter "exception"}}>{{t "fleetops-ui.problem"}}</option>
                 </select>
-                <nav class="fb-window-segment" aria-label="Period">
+                <nav class="fb-window-segment" aria-label={{t "fleetops-ui.period"}}>
                     {{#each this.dayOptions key="days" as |option|}}
                         <button type="button" class="fb-window-segment-option" aria-current={{if option.isOn "page"}} {{on "click" (fn this.setDays option.days)}}>{{option.label}}</button>
                     {{/each}}
@@ -49,9 +49,9 @@
             {{/if}}
             <span class="fleetops-carriers-grow"></span>
             {{#if (eq this.tab "rules")}}
-                <Button @size="sm" @type="primary" @icon="plus" @text="New rule" @disabled={{not this.canChange}} @onClick={{this.newRule}} data-test-carrier-new-rule />
+                <Button @size="sm" @type="primary" @icon="plus" @text={{t "fleetops-ui.new-rule"}} @disabled={{not this.canChange}} @onClick={{this.newRule}} data-test-carrier-new-rule />
             {{/if}}
-            <Button @size="sm" @icon="refresh" @helpText="Reload" @isLoading={{this.load.isRunning}} @onClick={{perform this.load}} />
+            <Button @size="sm" @icon="refresh" @helpText={{t "fleetops-ui.reload"}} @isLoading={{this.load.isRunning}} @onClick={{perform this.load}} />
         </div>
 
         <div class="fleetops-carriers-body">
@@ -59,8 +59,7 @@
                 <div class="fb-settings-notice is-danger" role="alert"><FaIcon @icon="circle-exclamation" /><span class="fb-settings-notice-text">{{this.loadError}}</span></div>
             {{/if}}
             {{#unless this.isReady}}
-                <div class="fb-settings-notice is-warning"><FaIcon @icon="database" /><span class="fb-settings-notice-text">The carrier tables are not there yet. An administrator has to run
-                        the migrations first.</span></div>
+                <div class="fb-settings-notice is-warning"><FaIcon @icon="database" /><span class="fb-settings-notice-text">{{t "fleetops-ui.the-carrier-tables-are-not-there-yet"}}</span></div>
             {{/unless}}
 
             {{#if (eq this.tab "bookings")}}
@@ -69,16 +68,16 @@
                         <table class="fb-settings-table fleetops-carriers-table" data-test-carrier-bookings>
                             <thead>
                                 <tr>
-                                    <th scope="col">Order</th>
-                                    <th scope="col">Carrier</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Driver</th>
-                                    <th scope="col">Arrives</th>
-                                    <th scope="col" class="is-number">Carrier's price</th>
-                                    <th scope="col" class="is-number">Service Quote</th>
-                                    <th scope="col" class="is-number">Margin</th>
-                                    <th scope="col">Booked</th>
-                                    <th scope="col"><span class="sr-only">Actions</span></th>
+                                    <th scope="col">{{t "fleetops-ui.order"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.carrier"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.status"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.driver"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.arrives"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.carrier-s-price"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.service-quote"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.margin"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.booked"}}</th>
+                                    <th scope="col"><span class="sr-only">{{t "fleetops-ui.actions"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -101,19 +100,19 @@
                                                     href={{booking.tracking_url}}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                >Track</a>{{/if}}
+                                                >{{t "fleetops-ui.track"}}</a>{{/if}}
                                             {{#if booking.is_open}}
                                                 <Button
                                                     @size="xs"
                                                     @icon="arrows-rotate"
-                                                    @helpText="Ask the carrier now"
+                                                    @helpText={{t "fleetops-ui.ask-the-carrier-now"}}
                                                     @isLoading={{eq this.busy booking.id}}
                                                     @onClick={{fn this.refreshBooking booking}}
                                                 />
                                                 {{#if booking.can_cancel}}<Button
                                                         @size="xs"
                                                         @type="danger"
-                                                        @text="Cancel"
+                                                        @text={{t "fleetops-ui.cancel"}}
                                                         @disabled={{not this.canBook}}
                                                         @onClick={{fn this.cancelBooking booking}}
                                                     />{{/if}}
@@ -125,10 +124,9 @@
                         </table>
                     </div>
                 {{else if this.load.isRunning}}
-                    <div class="fb-settings-empty">Loading…</div>
+                    <div class="fb-settings-empty">{{t "fleetops-ui.loading"}}</div>
                 {{else}}
-                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">No order went to a carrier in this period</span>Send one from an order's assign step, or let an
-                        overflow rule do it.</div>
+                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">{{t "fleetops-ui.no-order-went-to-a-carrier-in"}}</span>{{t "fleetops-ui.send-one-from-an-order-s-assign"}}</div>
                 {{/if}}
             {{/if}}
 
@@ -138,14 +136,14 @@
                         <table class="fb-settings-table fleetops-carriers-table" data-test-carrier-approvals>
                             <thead>
                                 <tr>
-                                    <th scope="col">Order</th>
-                                    <th scope="col">Rule</th>
-                                    <th scope="col">Carrier</th>
-                                    <th scope="col">Why it asks</th>
-                                    <th scope="col">Arrives</th>
-                                    <th scope="col" class="is-number">Carrier's price</th>
-                                    <th scope="col" class="is-number">Service Quote</th>
-                                    <th scope="col"><span class="sr-only">Actions</span></th>
+                                    <th scope="col">{{t "fleetops-ui.order"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.rule"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.carrier"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.why-it-asks"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.arrives"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.carrier-s-price"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.service-quote"}}</th>
+                                    <th scope="col"><span class="sr-only">{{t "fleetops-ui.actions"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -164,13 +162,13 @@
                                             <Button
                                                 @size="xs"
                                                 @type="primary"
-                                                @text="Book"
+                                                @text={{t "fleetops-ui.book"}}
                                                 @disabled={{not this.canBook}}
                                                 @isLoading={{eq this.busy proposal.id}}
                                                 @onClick={{fn this.approve proposal}}
                                                 data-test-carrier-approve
                                             />
-                                            <Button @size="xs" @text="Skip" @disabled={{not this.canBook}} @onClick={{fn this.skip proposal}} data-test-carrier-skip />
+                                            <Button @size="xs" @text={{t "fleetops-ui.skip"}} @disabled={{not this.canBook}} @onClick={{fn this.skip proposal}} data-test-carrier-skip />
                                         </td>
                                     </tr>
                                 {{/each}}
@@ -178,8 +176,7 @@
                         </table>
                     </div>
                 {{else}}
-                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">Nothing waits for a yes</span>A rule asks here when a booking would cost more than it may spend
-                        alone.</div>
+                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">{{t "fleetops-ui.nothing-waits-for-a-yes"}}</span>{{t "fleetops-ui.a-rule-asks-here-when-a-booking"}}</div>
                 {{/if}}
             {{/if}}
 
@@ -189,13 +186,13 @@
                         <table class="fb-settings-table fleetops-carriers-table" data-test-carrier-accounts>
                             <thead>
                                 <tr>
-                                    <th scope="col">Account</th>
-                                    <th scope="col">Carrier</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Added to the carrier's price</th>
-                                    <th scope="col" class="is-number">Open bookings</th>
-                                    <th scope="col">Last said</th>
-                                    <th scope="col"><span class="sr-only">Actions</span></th>
+                                    <th scope="col">{{t "fleetops-ui.account"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.carrier"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.status"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.added-to-the-carrier-s-price"}}</th>
+                                    <th scope="col" class="is-number">{{t "fleetops-ui.open-bookings"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.last-said"}}</th>
+                                    <th scope="col"><span class="sr-only">{{t "fleetops-ui.actions"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -203,7 +200,7 @@
                                     <tr>
                                         <td><span class="fleetops-carriers-name">{{#if account.logo}}<img src={{account.logo}} alt="" />{{/if}}<b
                                                     title={{account.name}}
-                                                >{{account.name}}</b>{{#if account.is_sandbox}}<span class="fb-settings-tag">Test mode</span>{{/if}}</span></td>
+                                                >{{account.name}}</b>{{#if account.is_sandbox}}<span class="fb-settings-tag">{{t "fleetops-ui.test-mode"}}</span>{{/if}}</span></td>
                                         <td>{{account.carrier_name}}</td>
                                         <td><span class="fb-settings-tag is-{{account.state.tone}}">{{account.state.label}}</span></td>
                                         <td>{{account.markup}}</td>
@@ -213,12 +210,12 @@
                                             {{#unless account.is_missing}}
                                                 <Button
                                                     @size="xs"
-                                                    @text="Test"
+                                                    @text={{t "fleetops-ui.test"}}
                                                     @isLoading={{eq this.busy account.id}}
                                                     @disabled={{not this.canChange}}
                                                     @onClick={{fn this.testAccount account}}
                                                 />
-                                                <Button @size="xs" @text="Change" @disabled={{not this.canChange}} @onClick={{fn this.editAccount account}} data-test-carrier-edit-account />
+                                                <Button @size="xs" @text={{t "fleetops-ui.change"}} @disabled={{not this.canChange}} @onClick={{fn this.editAccount account}} data-test-carrier-edit-account />
                                                 <Button
                                                     @size="xs"
                                                     @text={{if (and account.is_enabled account.fleetops.is_on) "Turn off" "Turn on"}}
@@ -226,7 +223,7 @@
                                                     @onClick={{fn this.turnAccount account}}
                                                 />
                                             {{/unless}}
-                                            <Button @size="xs" @type="danger" @icon="trash" @helpText="Remove" @disabled={{not this.canChange}} @onClick={{fn this.removeAccount account}} />
+                                            <Button @size="xs" @type="danger" @icon="trash" @helpText={{t "fleetops-ui.remove"}} @disabled={{not this.canChange}} @onClick={{fn this.removeAccount account}} />
                                         </td>
                                     </tr>
                                 {{/each}}
@@ -234,13 +231,13 @@
                         </table>
                     </div>
                 {{else}}
-                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">No account is connected</span>{{if
+                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">{{t "fleetops-ui.no-account-is-connected"}}</span>{{if
                             this.carriers.length
                             "Connect an account of a carrier on the right to send orders to it."
                             "No carrier extension is installed. Install one, such as DHL Express or Lalamove, to send orders to it."
                         }}</div>
                 {{/if}}
-                <p class="fleetops-carriers-foot">Keys are kept encrypted and are never shown again after they are saved.</p>
+                <p class="fleetops-carriers-foot">{{t "fleetops-ui.keys-are-kept-encrypted-and-are-never"}}</p>
             {{/if}}
 
             {{#if (eq this.tab "rules")}}
@@ -249,26 +246,26 @@
                         <table class="fb-settings-table fleetops-carriers-table" data-test-carrier-rules>
                             <thead>
                                 <tr>
-                                    <th scope="col">Rule</th>
-                                    <th scope="col">Which orders</th>
-                                    <th scope="col">Goes to</th>
-                                    <th scope="col">Without asking</th>
-                                    <th scope="col">Spent today</th>
-                                    <th scope="col"><span class="sr-only">Actions</span></th>
+                                    <th scope="col">{{t "fleetops-ui.rule"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.which-orders"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.goes-to"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.without-asking"}}</th>
+                                    <th scope="col">{{t "fleetops-ui.spent-today"}}</th>
+                                    <th scope="col"><span class="sr-only">{{t "fleetops-ui.actions"}}</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {{#each this.ruleRows key="id" as |rule|}}
                                     <tr class={{unless rule.is_enabled "is-off"}}>
-                                        <td><b>{{rule.name}}</b>{{#unless rule.is_enabled}} <span class="fb-settings-tag">Off</span>{{/unless}}</td>
+                                        <td><b>{{rule.name}}</b>{{#unless rule.is_enabled}} <span class="fb-settings-tag">{{t "fleetops-ui.off"}}</span>{{/unless}}</td>
                                         <td>{{rule.when}}</td>
                                         <td>{{rule.to}}</td>
                                         <td>{{rule.limit}}</td>
                                         <td>{{rule.budget}}</td>
                                         <td class="fb-settings-table-actions">
-                                            <Button @size="xs" @text="Change" @disabled={{not this.canChange}} @onClick={{fn this.editRule rule}} />
+                                            <Button @size="xs" @text={{t "fleetops-ui.change"}} @disabled={{not this.canChange}} @onClick={{fn this.editRule rule}} />
                                             <Button @size="xs" @text={{if rule.is_enabled "Turn off" "Turn on"}} @disabled={{not this.canChange}} @onClick={{fn this.turnRule rule}} />
-                                            <Button @size="xs" @type="danger" @icon="trash" @helpText="Remove" @disabled={{not this.canChange}} @onClick={{fn this.removeRule rule}} />
+                                            <Button @size="xs" @type="danger" @icon="trash" @helpText={{t "fleetops-ui.remove"}} @disabled={{not this.canChange}} @onClick={{fn this.removeRule rule}} />
                                         </td>
                                     </tr>
                                 {{/each}}
@@ -276,16 +273,15 @@
                         </table>
                     </div>
                 {{else}}
-                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">No overflow rule yet</span>A rule sends orders nobody of your own took to a carrier: by itself up to
-                        a price you set, and with your yes above it.</div>
+                    <div class="fb-settings-empty"><span class="fb-settings-empty-title">{{t "fleetops-ui.no-overflow-rule-yet"}}</span>{{t "fleetops-ui.a-rule-sends-orders-nobody-of-your"}}</div>
                 {{/if}}
-                <p class="fleetops-carriers-foot">An order always waits for your own drivers first. Rules are tried from the top; the first one that fits an order places it.</p>
+                <p class="fleetops-carriers-foot">{{t "fleetops-ui.an-order-always-waits-for-your-own"}}</p>
             {{/if}}
         </div>
     </div>
 
-    <aside class="fleetops-hub-rail" aria-label="Carriers" data-test-carrier-rail>
-        <h4 class="fleetops-hub-rail-title">Carriers <span class="fb-settings-muted">{{this.carriers.length}}</span></h4>
+    <aside class="fleetops-hub-rail" aria-label={{t "fleetops-ui.carriers"}} data-test-carrier-rail>
+        <h4 class="fleetops-hub-rail-title">{{t "fleetops-ui.carriers"}} <span class="fb-settings-muted">{{this.carriers.length}}</span></h4>
         {{#each this.carriers key="key" as |carrier|}}
             <div class="fleetops-hub-provider">
                 <span class="fleetops-hub-provider-icon {{unless carrier.logo 'is-glyph'}}">{{#if carrier.logo}}<img src={{carrier.logo}} alt="" />{{else}}<FaIcon
@@ -305,7 +301,7 @@
                 />
             </div>
         {{else}}
-            <p class="fleetops-carriers-foot">No carrier extension is installed.</p>
+            <p class="fleetops-carriers-foot">{{t "fleetops-ui.no-carrier-extension-is-installed"}}</p>
         {{/each}}
     </aside>
 

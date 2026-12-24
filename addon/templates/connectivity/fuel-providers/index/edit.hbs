@@ -2,8 +2,8 @@
 <Sheet @title={{concat "Edit " (or @model.name @model.provider)}} @width="lg" @onClose={{this.cancel}} class="fleetops-fi-sheet" data-test-fuel-edit-sheet>
     <:header as |sheet|>
         <div class="fleetops-fi-sheet-head">
-            <h2 id={{sheet.titleId}} class="fb-sheet-title">Edit {{or @model.name @model.provider}}</h2>
-            <button type="button" class="fb-window-tool" data-test-fuel-view {{on "click" this.view}}><FaIcon @icon="eye" @size="xs" /> View</button>
+            <h2 id={{sheet.titleId}} class="fb-sheet-title">{{t "fleetops-ui.edit"}} {{or @model.name @model.provider}}</h2>
+            <button type="button" class="fb-window-tool" data-test-fuel-view {{on "click" this.view}}><FaIcon @icon="eye" @size="xs" /> {{t "fleetops-ui.view"}}</button>
         </div>
     </:header>
     <:body>

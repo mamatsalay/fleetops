@@ -4,10 +4,10 @@
     </:body>
     <:footer>
         <div class="fleetops-tm-foot">
-            <Button @icon="plug" @text="Test connection" @size="sm" @onClick={{this.openConnectionTestDialog}} data-test-telematic-edit-test />
-            <Button @icon="eye" @text="View" @size="sm" @onClick={{this.view}} data-test-telematic-edit-view />
+            <Button @icon="plug" @text={{t "fleetops-ui.test-connection"}} @size="sm" @onClick={{this.openConnectionTestDialog}} data-test-telematic-edit-test />
+            <Button @icon="eye" @text={{t "fleetops-ui.view"}} @size="sm" @onClick={{this.view}} data-test-telematic-edit-view />
             <span class="fleetops-tm-foot-gap"></span>
-            <Button @text="Cancel" @size="sm" @onClick={{this.cancel}} data-test-telematic-cancel />
+            <Button @text={{t "fleetops-ui.cancel"}} @size="sm" @onClick={{this.cancel}} data-test-telematic-cancel />
             <Button
                 @icon="save"
                 @text={{if this.save.isRunning "Saving changes" "Save changes"}}

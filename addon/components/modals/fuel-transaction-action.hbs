@@ -10,10 +10,10 @@
                     </div>
                     <p class="mt-1 text-xs text-muted">{{purchase.provider}} · {{purchase.date}} · {{purchase.station}}</p>
                     <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
-                        <div><dt class="text-muted">Provider plate</dt><dd class="text-text">{{purchase.plate}}</dd></div>
-                        <div><dt class="text-muted">Current vehicle</dt><dd class="text-text">{{purchase.vehicle}}</dd></div>
-                        <div><dt class="text-muted">Current order</dt><dd class="text-text">{{purchase.order}}</dd></div>
-                        <div><dt class="text-muted">Fuel Report</dt><dd class="text-text">{{purchase.report}}</dd></div>
+                        <div><dt class="text-muted">{{t "fleetops-ui.provider-plate"}}</dt><dd class="text-text">{{purchase.plate}}</dd></div>
+                        <div><dt class="text-muted">{{t "fleetops-ui.current-vehicle"}}</dt><dd class="text-text">{{purchase.vehicle}}</dd></div>
+                        <div><dt class="text-muted">{{t "fleetops-ui.current-order"}}</dt><dd class="text-text">{{purchase.order}}</dd></div>
+                        <div><dt class="text-muted">{{t "fleetops-ui.fuel-report"}}</dt><dd class="text-text">{{purchase.report}}</dd></div>
                     </dl>
                 </section>
             {{/each}}
@@ -41,7 +41,7 @@
                     </ModelSelect>
                 </InputGroup>
             </div>
-            {{#if this.selected}}<p class="text-sm text-text">New match: <strong>{{this.selectedName}}</strong>. Confirm to save this selection.</p>{{/if}}
+            {{#if this.selected}}<p class="text-sm text-text">{{t "fleetops-ui.new-match"}} <strong>{{this.selectedName}}</strong>{{t "fleetops-ui.confirm-to-save-this-selection"}}</p>{{/if}}
         {{/if}}
         {{#if this.error}}<p class="text-sm text-critical" role="alert">{{this.error}}</p>{{/if}}
     </div>

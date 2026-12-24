@@ -41,7 +41,7 @@
             />
             <Order::Form::CanvasSection
                 @id="items"
-                @title="Items"
+                @title={{t "fleetops-ui.items-2"}}
                 @icon="box"
                 @chevron="chevron-right"
                 @value={{this.itemsLine}}
@@ -85,8 +85,8 @@
         {{/if}}
 
         {{#if this.isItemsOpen}}
-            <SheetFlyout @title="Items" @width={{420}} @onClose={{this.closeFlyout}} @bodyClass="fleetops-nof-ui" data-test-items-flyout>
-                <:badge><span class="fleetops-nof-muted">whole order</span></:badge>
+            <SheetFlyout @title={{t "fleetops-ui.items-2"}} @width={{420}} @onClose={{this.closeFlyout}} @bodyClass="fleetops-nof-ui" data-test-items-flyout>
+                <:badge><span class="fleetops-nof-muted">{{t "fleetops-ui.whole-order"}}</span></:badge>
                 <:body>
                     <div class="fleetops-nof-part">
                         <Order::Form::CanvasItems @resource={{@resource}} @controller={{@controller}} @stops={{this.stops}} />

@@ -4,7 +4,7 @@
     </:lead>
     <:body>
         <section class="fleetops-od-section">
-            <h3>Time {{#if this.badge}}<span class="fleetops-sheet-pill is-{{this.badge.tone}}">● {{this.badge.label}}</span>{{/if}}</h3>
+            <h3>{{t "fleetops-ui.time"}} {{#if this.badge}}<span class="fleetops-sheet-pill is-{{this.badge.tone}}">● {{this.badge.label}}</span>{{/if}}</h3>
             {{#if this.times.length}}
                 <dl class="fleetops-od-facts">
                     {{#each this.times key="key" as |fact|}}
@@ -12,13 +12,13 @@
                     {{/each}}
                 </dl>
             {{else}}
-                <p class="fleetops-od-none">No times yet.</p>
+                <p class="fleetops-od-none">{{t "fleetops-ui.no-times-yet"}}</p>
             {{/if}}
         </section>
 
         <section class="fleetops-od-section">
-            <h3>People
-                {{#if this.canEditPlace}}<button type="button" class="fleetops-od-edit" data-test-stop-edit-place {{on "click" this.editPlace}}>Edit place</button>{{/if}}
+            <h3>{{t "fleetops-ui.people"}}
+                {{#if this.canEditPlace}}<button type="button" class="fleetops-od-edit" data-test-stop-edit-place {{on "click" this.editPlace}}>{{t "fleetops-ui.edit-place"}}</button>{{/if}}
             </h3>
             {{#if this.customer}}
                 <div class="fleetops-od-person">
@@ -35,12 +35,12 @@
                         <span>{{if this.isOwnCustomer "Customer at this stop" "Customer of the order"}}</span>
                     </span>
                     {{#if (and this.isOwnCustomer @trackingUrl)}}
-                        <button type="button" class="fleetops-od-icon" aria-label="Copy tracking link" title="Copy tracking link" {{on "click" @onCopyLink}}><FaIcon
+                        <button type="button" class="fleetops-od-icon" aria-label={{t "fleetops-ui.copy-tracking-link"}} title={{t "fleetops-ui.copy-tracking-link"}} {{on "click" @onCopyLink}}><FaIcon
                                 @icon="link"
                                 @size="sm"
                             /></button>
                     {{/if}}
-                    <button type="button" class="fleetops-od-icon" aria-label="Message {{this.customer.name}}" title="Message" {{on "click" (fn @onMessage this.customer.record)}}><FaIcon
+                    <button type="button" class="fleetops-od-icon" aria-label="Message {{this.customer.name}}" title={{t "fleetops-ui.message"}} {{on "click" (fn @onMessage this.customer.record)}}><FaIcon
                             @icon="message"
                             @size="sm"
                         /></button>
@@ -49,19 +49,19 @@
             {{#if this.phone}}
                 <div class="fleetops-od-person">
                     <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon="user" /></span>
-                    <span class="fleetops-od-person-main"><strong>{{this.phone}}</strong><span>Phone at this address</span></span>
-                    <a href="tel:{{this.phone}}" class="fleetops-od-icon" aria-label="Call {{this.phone}}" title="Call"><FaIcon @icon="phone" @size="sm" /></a>
+                    <span class="fleetops-od-person-main"><strong>{{this.phone}}</strong><span>{{t "fleetops-ui.phone-at-this-address"}}</span></span>
+                    <a href="tel:{{this.phone}}" class="fleetops-od-icon" aria-label="Call {{this.phone}}" title={{t "fleetops-ui.call"}}><FaIcon @icon="phone" @size="sm" /></a>
                 </div>
             {{/if}}
-            {{#unless this.phone}}<p class="fleetops-od-none" data-test-stop-no-phone>No phone number at this address. A carrier's driver calls the
+            {{#unless this.phone}}<p class="fleetops-od-none" data-test-stop-no-phone>{{t "fleetops-ui.no-phone-number-at-this-address-a"}}
                     {{if this.isPickup "organization" "customer"}}
-                    instead.</p>{{/unless}}
+                    {{t "fleetops-ui.instead"}}</p>{{/unless}}
             {{#if this.address}}<p class="fleetops-od-address">{{this.address}}</p>{{/if}}
         </section>
 
         {{#if this.items.length}}
             <section class="fleetops-od-section">
-                <h3>Items <span>{{this.itemsLine}}</span></h3>
+                <h3>{{t "fleetops-ui.items-2"}} <span>{{this.itemsLine}}</span></h3>
                 <div class="fleetops-od-table">
                     <table>
                         <tbody>
@@ -80,7 +80,7 @@
         {{/if}}
 
         <section class="fleetops-od-section">
-            <h3>Proof of delivery</h3>
+            <h3>{{t "fleetops-ui.proof-of-delivery"}}</h3>
             {{#if this.proofs.length}}
                 <Order::Details::ProofTiles @proofs={{this.proofs}} />
             {{else}}
@@ -90,21 +90,21 @@
 
         {{#if (or this.trackingNumber this.note)}}
             <section class="fleetops-od-section">
-                <h3>Tracking and note</h3>
+                <h3>{{t "fleetops-ui.tracking-and-note"}}</h3>
                 <dl class="fleetops-od-facts">
-                    {{#if this.trackingNumber}}<div><dt>Tracking number</dt><dd class="is-mono" title={{this.trackingNumber}}>{{this.trackingNumber}}</dd></div>{{/if}}
-                    {{#if this.note}}<div class="is-wide"><dt>Note for the driver</dt><dd class="is-text">{{this.note}}</dd></div>{{/if}}
+                    {{#if this.trackingNumber}}<div><dt>{{t "fleetops-ui.tracking-number"}}</dt><dd class="is-mono" title={{this.trackingNumber}}>{{this.trackingNumber}}</dd></div>{{/if}}
+                    {{#if this.note}}<div class="is-wide"><dt>{{t "fleetops-ui.note-for-the-driver"}}</dt><dd class="is-text">{{this.note}}</dd></div>{{/if}}
                 </dl>
             </section>
         {{/if}}
     </:body>
     <:footer>
         {{#if this.canMark}}
-            <Button @size="sm" @icon="check" @text="Update" @permission="fleet-ops update order" @onClick={{fn @onUpdateActivity this.stop}} />
+            <Button @size="sm" @icon="check" @text={{t "fleetops-ui.update"}} @permission="fleet-ops update order" @onClick={{fn @onUpdateActivity this.stop}} />
         {{/if}}
-        <Button @size="sm" @icon="pencil" @text="Edit stop" @disabled={{@isClosed}} @permission="fleet-ops update order" @onClick={{this.editRoute}} />
+        <Button @size="sm" @icon="pencil" @text={{t "fleetops-ui.edit-stop"}} @disabled={{@isClosed}} @permission="fleet-ops update order" @onClick={{this.editRoute}} />
         {{#if this.labelId}}
-            <Button @size="sm" @icon="print" @text="Label" @permission="fleet-ops view order" @onClick={{this.viewLabel}} />
+            <Button @size="sm" @icon="print" @text={{t "fleetops-ui.label"}} @permission="fleet-ops view order" @onClick={{this.viewLabel}} />
         {{/if}}
     </:footer>
 </SheetFlyout>

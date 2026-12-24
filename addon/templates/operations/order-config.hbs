@@ -10,11 +10,11 @@
     as |Action Context|
 >
     <div class="fleetops-oc" {{window-claim}}>
-        <aside class="fleetops-oc-list" aria-label="Order configs">
+        <aside class="fleetops-oc-list" aria-label={{t "fleetops-ui.order-configs"}}>
             <div class="fleetops-oc-list-head">
                 <label class="fleetops-oc-search">
                     <FaIcon @icon="magnifying-glass" @size="xs" />
-                    <input type="search" placeholder="Find a config" aria-label="Find a config" value={{this.configQuery}} data-test-oc-search {{on "input" this.setConfigQuery}} />
+                    <input type="search" placeholder={{t "fleetops-ui.find-a-config"}} aria-label={{t "fleetops-ui.find-a-config"}} value={{this.configQuery}} data-test-oc-search {{on "input" this.setConfigQuery}} />
                 </label>
                 <Button
                     @type="primary"
@@ -42,7 +42,7 @@
                             </span>
                         </button>
                     {{else}}
-                        <div class="fb-settings-empty">No configs match.</div>
+                        <div class="fb-settings-empty">{{t "fleetops-ui.no-configs-match"}}</div>
                     {{/each}}
                 {{else}}
                     <div class="fleetops-oc-list-loading"><Spinner /></div>
@@ -59,7 +59,7 @@
                             <div class="fleetops-oc-head-title">
                                 <h2 data-test-oc-name>{{Context.currentConfig.name}}</h2>
                                 {{#if Context.currentConfig.core_service}}
-                                    <span class="fb-settings-tag"><FaIcon @icon="lock" @size="xs" /> System · read-only</span>
+                                    <span class="fb-settings-tag"><FaIcon @icon="lock" @size="xs" /> {{t "fleetops-ui.system-read-only"}}</span>
                                 {{else if Context.currentConfig.status}}
                                     <span class="fb-settings-tag is-success">{{humanize Context.currentConfig.status}}</span>
                                 {{/if}}
@@ -67,11 +67,11 @@
                             <div class="fleetops-oc-head-meta">
                                 <code>{{Context.currentConfig.key}}</code>
                                 {{#if Context.currentConfig.version}}· v{{Context.currentConfig.version}}{{/if}}
-                                {{#if Context.currentConfig.updated_at}}· edited {{Context.currentConfig.updatedAgo}}{{/if}}
+                                {{#if Context.currentConfig.updated_at}}{{t "fleetops-ui.edited"}} {{Context.currentConfig.updatedAgo}}{{/if}}
                             </div>
                         </div>
                     </div>
-                    <nav class="fleetops-oc-tabs" aria-label="Order config sections">
+                    <nav class="fleetops-oc-tabs" aria-label={{t "fleetops-ui.order-config-sections"}}>
                         {{#each Context.tabs as |tab|}}
                             <button
                                 type="button"

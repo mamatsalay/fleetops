@@ -1,8 +1,8 @@
-<Order::Form::CanvasSection @id="quote" @title="Service Quote" @icon="coins" @value={{@value}} @was={{@was}} @isOpen={{eq @section "quote"}} @onToggle={{@onToggle}}>
+<Order::Form::CanvasSection @id="quote" @title={{t "fleetops-ui.service-quote"}} @icon="coins" @value={{@value}} @was={{@was}} @isOpen={{eq @section "quote"}} @onToggle={{@onToggle}}>
     {{#if this.carrierQuote}}
         <dl class="fleetops-nof-breakdown" data-test-order-form-carrier-quote>
             <div><dt>{{this.carrierQuote.name}}</dt><dd>{{this.carrierQuote.cost}}</dd></div>
-            <div><dt>Added to the carrier's price</dt><dd>{{this.carrierQuote.added}}</dd></div>
+            <div><dt>{{t "fleetops-ui.added-to-the-carrier-s-price"}}</dt><dd>{{this.carrierQuote.added}}</dd></div>
             <div class="is-total"><dt>{{t "common.total"}}</dt><dd>{{this.carrierQuote.total}}</dd></div>
         </dl>
         <p class="fleetops-nof-note">{{if
@@ -26,15 +26,15 @@
         {{/if}}
     {{else}}
         <Toggle
-            @label="Use a service rate"
+            @label={{t "fleetops-ui.use-a-service-rate"}}
             @isToggled={{@resource.servicable}}
             @onToggle={{perform this.queryServiceRates}}
             @disabled={{or (cannot-write @resource) (not this.isServicable)}}
-            aria-label="Use a service rate"
+            aria-label={{t "fleetops-ui.use-a-service-rate"}}
         />
-        {{#unless this.isServicable}}<p class="fleetops-nof-note">Choose the order type and two places first.</p>{{/unless}}
+        {{#unless this.isServicable}}<p class="fleetops-nof-note">{{t "fleetops-ui.choose-the-order-type-and-two-places"}}</p>{{/unless}}
         {{#if @resource.servicable}}
-            <InputGroup @name="Service rate" @wrapperClass="fleetops-nof-field">
+            <InputGroup @name={{t "fleetops-ui.service-rate-2"}} @wrapperClass="fleetops-nof-field">
                 <div class="fleetbase-model-select fleetbase-power-select ember-model-select">
                     <PowerSelect
                         @options={{this.serviceRates}}
@@ -57,14 +57,14 @@
     {{/if}}
 
     {{#if this.hasCustomerPerStop}}
-        <InputGroup @name="Bill to" @required={{true}} @wrapperClass="fleetops-nof-field">
-            <select class="form-select form-input" aria-label="Bill to" {{on "change" this.billTo}} data-test-bill-to>
+        <InputGroup @name={{t "fleetops-ui.bill-to"}} @required={{true}} @wrapperClass="fleetops-nof-field">
+            <select class="form-select form-input" aria-label={{t "fleetops-ui.bill-to"}} {{on "change" this.billTo}} data-test-bill-to>
                 {{#each this.customers key="id" as |entry|}}
                     <option value={{entry.id}} selected={{eq entry.id this.billToId}}>{{entry.customer.name}}</option>
                 {{/each}}
             </select>
         </InputGroup>
-        <p class="fleetops-nof-note">Needed because stops have different customers. One invoice, to this customer.</p>
+        <p class="fleetops-nof-note">{{t "fleetops-ui.needed-because-stops-have-different-customers-on"}}</p>
     {{/if}}
 
     {{#if (and @resource.servicable (not this.hasServiceQuoteOverride))}}

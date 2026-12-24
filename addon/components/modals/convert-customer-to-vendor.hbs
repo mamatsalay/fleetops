@@ -1,15 +1,15 @@
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
     <div class="modal-body-container">
         <div class="mb-4 rounded-md border border-warn bg-warn-subtle p-3 text-sm text-warn">
-            <div class="mb-1 font-semibold">Create a company customer account</div>
+            <div class="mb-1 font-semibold">{{t "fleetops-ui.create-a-company-customer-account"}}</div>
             <div>
-                This action will create a vendor, assign
+                {{t "fleetops-ui.this-action-will-create-a-vendor-assign"}}
                 {{this.customer.name}}
-                as admin personnel, and migrate any customer-owned portal history to the vendor account.
+                {{t "fleetops-ui.as-admin-personnel-and-migrate-any-customer"}}
             </div>
         </div>
 
-        <InputGroup @name="Primary Personnel" @wrapperClass="mb-0i">
+        <InputGroup @name={{t "fleetops-ui.primary-personnel"}} @wrapperClass="mb-0i">
             <div class="flex items-start rounded-md border border-border bg-subtle px-3 py-2">
                 <Image src={{resource-image this.customer.photo_url "customer"}} @fallbackSrc={{(placeholder-image "customer")}} alt={{this.customer.name}} class="mr-2 h-6 w-6 rounded-md" />
                 <div class="min-w-0">
@@ -20,9 +20,9 @@
         </InputGroup>
 
         <div class="mt-4 grid grid-cols-1 gap-3 text-xs lg:grid-cols-2">
-            <InputGroup @name="Vendor Name" @value={{this.vendorName}} @placeholder="Company name" @wrapperClass="mb-0i" />
-            <InputGroup @name="Email" @type="email" @value={{this.vendorEmail}} @placeholder="billing@example.com" @wrapperClass="mb-0i" />
-            <InputGroup @name="Phone" @wrapperClass="mb-0i">
+            <InputGroup @name={{t "fleetops-ui.vendor-name"}} @value={{this.vendorName}} @placeholder={{t "fleetops-ui.company-name"}} @wrapperClass="mb-0i" />
+            <InputGroup @name={{t "fleetops-ui.email"}} @type="email" @value={{this.vendorEmail}} @placeholder="billing@example.com" @wrapperClass="mb-0i" />
+            <InputGroup @name={{t "fleetops-ui.phone"}} @wrapperClass="mb-0i">
                 <PhoneInput @value={{this.vendorPhone}} @onInput={{fn (mut this.vendorPhone)}} class="form-input w-full" />
             </InputGroup>
         </div>

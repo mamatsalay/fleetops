@@ -1,60 +1,60 @@
 {{! NV1: the Navigator app this instance serves. The link and QR, the address and token it carries, the update policy every organization inherits, and the build identity. Review access and Share link are per organization: Fleet-Ops settings › Navigator app. }}
 <div class="fleetops-nv" data-test-navigator-instance>
-    <Settings::Section @title="App link" data-test-navigator-instance-link>
+    <Settings::Section @title={{t "fleetops-ui.app-link"}} data-test-navigator-instance-link>
         {{#if this.loadLink.isRunning}}
             <Settings::Row><Skeleton @width="50%" @height="12px" /></Settings::Row>
         {{else if this.linkFailed}}
-            <Settings::Row @label="The link could not be made" @sub="The server has no organization or platform token to put in it yet." />
+            <Settings::Row @label={{t "fleetops-ui.the-link-could-not-be-made"}} @sub="The server has no organization or platform token to put in it yet." />
         {{else if this.link}}
             <div class="fb-settings-row fleetops-nv-link">
-                <img src={{this.link.qrCode}} alt="QR code that points the Navigator app at this server" width="126" height="126" class="fleetops-nv-qr" />
+                <img src={{this.link.qrCode}} alt={{t "fleetops-ui.qr-code-that-points-the-navigator-app"}} width="126" height="126" class="fleetops-nv-qr" />
                 <div class="fleetops-nv-link-body">
-                    <span class="fb-settings-muted">Drivers scan this to point the Navigator app at this server; they then sign in to their own organization.</span>
+                    <span class="fb-settings-muted">{{t "fleetops-ui.drivers-scan-this-to-point-the-navigator"}}</span>
                     <div class="fleetops-nv-field">
-                        <span class="fleetops-nv-field-label">Deep link</span>
+                        <span class="fleetops-nv-field-label">{{t "fleetops-ui.deep-link"}}</span>
                         <span class="fleetops-nv-mono-box" title={{this.link.deepLink}}>{{this.link.deepLink}}</span>
                     </div>
                     <div class="fleetops-nv-actions">
-                        <Button @size="xs" @icon="copy" @text="Copy deep link" @onClick={{fn this.copy this.link.deepLink "Deep link copied."}} />
-                        <Button @size="xs" @icon="copy" @text="Copy web link · 30 min" @onClick={{fn this.copy this.link.linkUrl "Web link copied. It works for 30 minutes."}} />
-                        <Button @size="xs" @icon="download" @text="Download QR" @onClick={{this.downloadQrCode}} />
+                        <Button @size="xs" @icon="copy" @text={{t "fleetops-ui.copy-deep-link"}} @onClick={{fn this.copy this.link.deepLink "Deep link copied."}} />
+                        <Button @size="xs" @icon="copy" @text={{t "fleetops-ui.copy-web-link-30-min"}} @onClick={{fn this.copy this.link.linkUrl "Web link copied. It works for 30 minutes."}} />
+                        <Button @size="xs" @icon="download" @text={{t "fleetops-ui.download-qr"}} @onClick={{this.downloadQrCode}} />
                     </div>
                 </div>
             </div>
             <Settings::Row @sub={{this.serverSub}} data-test-navigator-instance-host>
                 <:label>
-                    Server address in the link
-                    <span class="console-admin-pill is-violet">backend gap</span>
+                    {{t "fleetops-ui.server-address-in-the-link"}}
+                    <span class="console-admin-pill is-violet">{{t "fleetops-ui.backend-gap"}}</span>
                 </:label>
                 <:default>
                     {{#if this.hostMismatch}}
-                        <span class="console-admin-pill is-warn" title="The link sends phones to a different address than the one the API answers on"><span
+                        <span class="console-admin-pill is-warn" title={{t "fleetops-ui.the-link-sends-phones-to-a-different"}}><span
                                 class="console-admin-pill-dot"
-                            ></span>Check</span>
+                            ></span>{{t "fleetops-ui.check"}}</span>
                     {{else}}
-                        <span class="console-admin-pill is-ok"><span class="console-admin-pill-dot"></span>Matches</span>
+                        <span class="console-admin-pill is-ok"><span class="console-admin-pill-dot"></span>{{t "fleetops-ui.matches"}}</span>
                     {{/if}}
-                    <Button @size="xs" @text="Override…" @disabled={{true}} @helpText="Needs a host override setting on the server (backend gap). Today the link uses url()->secure." />
+                    <Button @size="xs" @text={{t "fleetops-ui.override"}} @disabled={{true}} @helpText={{t "fleetops-ui.needs-a-host-override-setting-on-the"}} />
                 </:default>
             </Settings::Row>
-            <Settings::Row @label="Platform token" @sub={{this.tokenSub}}>
+            <Settings::Row @label={{t "fleetops-ui.platform-token"}} @sub={{this.tokenSub}}>
                 {{#if this.tokenConfigured}}
-                    <span class="console-admin-pill is-ok"><span class="console-admin-pill-dot"></span>Configured</span>
+                    <span class="console-admin-pill is-ok"><span class="console-admin-pill-dot"></span>{{t "fleetops-ui.configured"}}</span>
                 {{else}}
-                    <span class="console-admin-pill is-warn"><span class="console-admin-pill-dot"></span>Not set</span>
+                    <span class="console-admin-pill is-warn"><span class="console-admin-pill-dot"></span>{{t "fleetops-ui.not-set"}}</span>
                 {{/if}}
-                <Button @size="xs" @icon="arrow-up-right-from-square" @text="API access" @onClick={{this.openApiAccess}} />
+                <Button @size="xs" @icon="arrow-up-right-from-square" @text={{t "fleetops-ui.api-access"}} @onClick={{this.openApiAccess}} />
             </Settings::Row>
         {{/if}}
     </Settings::Section>
 
-    <Settings::Section @title="Update policy" data-test-navigator-update-policy>
+    <Settings::Section @title={{t "fleetops-ui.update-policy"}} data-test-navigator-update-policy>
         <:actions>
             {{#if this.isEditingPolicy}}
-                <Button @size="xs" @text="Cancel" @onClick={{this.cancelPolicy}} @disabled={{this.savePolicy.isRunning}} />
-                <Button @size="xs" @type="primary" @icon="check" @text="Save policy" @onClick={{perform this.savePolicy}} @isLoading={{this.savePolicy.isRunning}} />
+                <Button @size="xs" @text={{t "fleetops-ui.cancel"}} @onClick={{this.cancelPolicy}} @disabled={{this.savePolicy.isRunning}} />
+                <Button @size="xs" @type="primary" @icon="check" @text={{t "fleetops-ui.save-policy"}} @onClick={{perform this.savePolicy}} @isLoading={{this.savePolicy.isRunning}} />
             {{else}}
-                <Button @size="xs" @icon="sliders" @text="Edit policy" @onClick={{this.editPolicy}} @disabled={{this.loadPolicy.isRunning}} />
+                <Button @size="xs" @icon="sliders" @text={{t "fleetops-ui.edit-policy"}} @onClick={{this.editPolicy}} @disabled={{this.loadPolicy.isRunning}} />
             {{/if}}
         </:actions>
         <:default>
@@ -62,12 +62,12 @@
                 <table class="fb-settings-table fleetops-nv-policy {{if this.isEditingPolicy 'is-editing'}}">
                     <thead>
                         <tr>
-                            <th>Platform</th>
-                            <th>Minimum</th>
-                            <th>Latest</th>
-                            <th>Required from</th>
-                            <th>Store URL</th>
-                            <th>Install URL</th>
+                            <th>{{t "fleetops-ui.platform"}}</th>
+                            <th>{{t "fleetops-ui.minimum"}}</th>
+                            <th>{{t "fleetops-ui.latest"}}</th>
+                            <th>{{t "fleetops-ui.required-from"}}</th>
+                            <th>{{t "fleetops-ui.store-url"}}</th>
+                            <th>{{t "fleetops-ui.install-url"}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -126,7 +126,7 @@
                     </tbody>
                 </table>
             </div>
-            <Settings::Row @label="Release notes" @sub="Up to 3 “what’s new” lines shown with the update, 120 characters each" @stacked={{this.isEditingPolicy}}>
+            <Settings::Row @label={{t "fleetops-ui.release-notes"}} @sub="Up to 3 “what’s new” lines shown with the update, 120 characters each" @stacked={{this.isEditingPolicy}}>
                 {{#if this.isEditingPolicy}}
                     <div class="fleetops-version-notes">
                         {{#each this.notes as |note index|}}
@@ -136,7 +136,7 @@
                                 class="form-input"
                                 aria-label="What's new line {{index}}"
                                 value={{note}}
-                                placeholder="Faster sign-in"
+                                placeholder={{t "fleetops-ui.faster-sign-in"}}
                                 {{on "input" (fn this.setNote index)}}
                             />
                         {{/each}}
@@ -145,28 +145,28 @@
                     {{#if this.notesCount}}
                         <span class="console-admin-pill">{{this.notesCount}} {{if (eq this.notesCount 1) "line" "lines"}}</span>
                     {{else}}
-                        <span class="console-admin-pill">None</span>
+                        <span class="console-admin-pill">{{t "fleetops-ui.none"}}</span>
                     {{/if}}
-                    <Button @size="xs" @text="Edit" @onClick={{this.editPolicy}} />
+                    <Button @size="xs" @text={{t "fleetops-ui.edit"}} @onClick={{this.editPolicy}} />
                 {{/if}}
             </Settings::Row>
-            <Settings::Row @label="Organizations overriding this" @sub="Fleet-Ops org settings › Navigator app › App version">
-                <span class="console-admin-pill" title="No endpoint counts the organizations with their own version override yet (backend gap)">Unknown</span>
+            <Settings::Row @label={{t "fleetops-ui.organizations-overriding-this"}} @sub="Fleet-Ops org settings › Navigator app › App version">
+                <span class="console-admin-pill" title={{t "fleetops-ui.no-endpoint-counts-the-organizations-with-their"}}>{{t "fleetops-ui.unknown"}}</span>
             </Settings::Row>
         </:default>
     </Settings::Section>
 
-    <Settings::Section @title="Build and push identity (read only)" data-test-navigator-identity>
-        <Settings::Row @label="Link scheme · app identifier" @sub="NAVIGATOR_APP_LINK_SCHEME, NAVIGATOR_APP_IDENTIFIER">
+    <Settings::Section @title={{t "fleetops-ui.build-and-push-identity-read-only"}} data-test-navigator-identity>
+        <Settings::Row @label={{t "fleetops-ui.link-scheme-app-identifier"}} @sub="NAVIGATOR_APP_LINK_SCHEME, NAVIGATOR_APP_IDENTIFIER">
             <span class="fleetops-nv-mono">{{this.linkScheme}}</span>
         </Settings::Row>
         <Settings::Row @sub="APN_* and FIREBASE_CREDENTIALS from env">
             <:label>
-                Default push (APNs, FCM)
-                <span class="console-admin-pill is-violet">backend gap</span>
+                {{t "fleetops-ui.default-push-apns-fcm"}}
+                <span class="console-admin-pill is-violet">{{t "fleetops-ui.backend-gap"}}</span>
             </:label>
             <:default>
-                <span class="console-admin-pill">Not shown today</span>
+                <span class="console-admin-pill">{{t "fleetops-ui.not-shown-today"}}</span>
             </:default>
         </Settings::Row>
     </Settings::Section>

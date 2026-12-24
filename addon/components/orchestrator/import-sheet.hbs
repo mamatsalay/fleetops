@@ -91,7 +91,7 @@
                                             aria-label={{mapping.label}}
                                             {{on "change" (fn this.setColumnMapping mapping.key)}}
                                         >
-                                            <option value="" selected={{not mapping.mappedColumn}}>— skip —</option>
+                                            <option value="" selected={{not mapping.mappedColumn}}>{{t "fleetops-ui.skip-2"}}</option>
                                             {{#each this.fileColumns as |col|}}
                                                 <option value={{col}} selected={{eq col mapping.mappedColumn}}>{{col}}</option>
                                             {{/each}}

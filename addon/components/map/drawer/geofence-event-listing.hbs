@@ -3,20 +3,20 @@
         {{#if this.events.length}}
             <span class="fleetops-route-listing-muted">{{this.events.length}}</span>
         {{/if}}
-        <button type="button" class="fleetops-scope-tool-button" data-test-geofence-clear {{on "click" this.clearFeed}}>Clear</button>
+        <button type="button" class="fleetops-scope-tool-button" data-test-geofence-clear {{on "click" this.clearFeed}}>{{t "fleetops-ui.clear"}}</button>
     </Map::Drawer::Toolbar>
 
     {{#if this.isLoading}}
         <div class="flex items-center justify-center py-8">
             <Spinner class="w-5 h-5 text-accent" />
-            <span class="ml-2 text-sm text-muted">Loading events…</span>
+            <span class="ml-2 text-sm text-muted">{{t "fleetops-ui.loading-events"}}</span>
         </div>
     {{else if (eq this.events.length 0)}}
         <div class="flex flex-col items-center justify-center py-10 px-4 text-center">
             <FaIcon @icon="map-pin" class="w-8 h-8 text-muted mb-3" />
-            <p class="text-sm font-medium text-muted">No geofence events yet</p>
+            <p class="text-sm font-medium text-muted">{{t "fleetops-ui.no-geofence-events-yet"}}</p>
             <p class="text-xs text-muted mt-1">
-                Events will appear here in real time as drivers and vehicles cross zone and service area boundaries.
+                {{t "fleetops-ui.events-will-appear-here-in-real-time"}}
             </p>
         </div>
     {{else}}
@@ -99,7 +99,7 @@
                                     </div>
                                     {{#if event.isNew}}
                                         <div class="mt-1 text-[10px] font-medium uppercase tracking-wide text-accent">
-                                            Live
+                                            {{t "fleetops-ui.live"}}
                                         </div>
                                     {{/if}}
                                 </div>

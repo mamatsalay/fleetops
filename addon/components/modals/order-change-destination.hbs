@@ -18,11 +18,11 @@
                             <div class="flex items-center justify-between gap-2">
                                 <div class="truncate text-sm font-semibold">{{option.title}} - {{or option.waypoint.name option.waypoint.id}}</div>
                                 {{#if option.isCurrent}}
-                                    <Badge @status="info" class="uppercase">Current</Badge>
+                                    <Badge @status="info" class="uppercase">{{t "fleetops-ui.current"}}</Badge>
                                 {{else if option.isSelected}}
-                                    <Badge @status="success" class="uppercase">Selected</Badge>
+                                    <Badge @status="success" class="uppercase">{{t "fleetops-ui.selected"}}</Badge>
                                 {{else if option.waypoint.complete}}
-                                    <Badge @status="completed" class="uppercase">Complete</Badge>
+                                    <Badge @status="completed" class="uppercase">{{t "fleetops-ui.complete"}}</Badge>
                                 {{else if option.waypoint.status_code}}
                                     <Badge @status={{dasherize option.waypoint.status_code}} class="uppercase">{{option.waypoint.status_code}}</Badge>
                                 {{else if option.waypoint.status}}
@@ -38,7 +38,7 @@
                 </button>
             {{else}}
                 <div class="rounded-md border border-dashed border-border p-6 text-center text-sm text-muted">
-                    No waypoint destinations are available.
+                    {{t "fleetops-ui.no-waypoint-destinations-are-available"}}
                 </div>
             {{/each}}
         </div>

@@ -2,12 +2,12 @@
     <:lead><span class="fleetops-nof-number {{if @stop.isPickup 'is-pickup'}}">{{@stop.label}}</span></:lead>
     <:body>
         <div class="fleetops-nof-part">
-            <InputGroup @name="Place" @required={{true}} @wrapperClass="fleetops-nof-field">
+            <InputGroup @name={{t "fleetops-ui.place"}} @required={{true}} @wrapperClass="fleetops-nof-field">
                 <ModelSelect
                     @modelName="place"
                     @selectedItemComponent={{component "select-option/place" compact=true}}
                     @selectedModel={{@stop.place}}
-                    @placeholder="Address or saved place"
+                    @placeholder={{t "fleetops-ui.address-or-saved-place"}}
                     @triggerClass="form-select form-input"
                     @infiniteScroll={{false}}
                     @customSearchEndpoint="places/search"
@@ -25,15 +25,15 @@
             {{#if this.addressLine}}<p class="fleetops-nof-note">{{this.addressLine}}</p>{{/if}}
             {{#if @stop.place.hasInvalidCoordinates}}<p class="fleetops-nof-note is-warn">{{t "order.fields.invalid-coordinates"}}</p>{{/if}}
             <div class="fleetops-nof-line">
-                <Button @size="sm" @icon="crosshairs" @text="Pick on map" @onClick={{fn @onPick @stop}} data-test-pick-on-map />
-                {{#if @stop.place}}<Button @size="sm" @icon="pencil" @text="Edit address" @onClick={{fn @onEditPlace @stop.place}} data-test-edit-place />{{/if}}
+                <Button @size="sm" @icon="crosshairs" @text={{t "fleetops-ui.pick-on-map"}} @onClick={{fn @onPick @stop}} data-test-pick-on-map />
+                {{#if @stop.place}}<Button @size="sm" @icon="pencil" @text={{t "fleetops-ui.edit-address"}} @onClick={{fn @onEditPlace @stop.place}} data-test-edit-place />{{/if}}
             </div>
         </div>
 
         {{#unless this.hides.customer}}
             <div class="fleetops-nof-part">
                 {{#if this.record}}
-                    <InputGroup @name="Customer at this stop" @wrapperClass="fleetops-nof-field">
+                    <InputGroup @name={{t "fleetops-ui.customer-at-this-stop"}} @wrapperClass="fleetops-nof-field">
                         <ModelSelect
                             @modelName="customer"
                             @selectedItemComponent={{component "select-option/customer" compact=true}}
@@ -52,25 +52,25 @@
                         </ModelSelect>
                     </InputGroup>
                     {{#if this.otherCustomer}}
-                        <button type="button" class="fleetops-nof-link" {{on "click" (fn this.setCustomer this.otherCustomer)}} data-test-use-order-customer>Use
+                        <button type="button" class="fleetops-nof-link" {{on "click" (fn this.setCustomer this.otherCustomer)}} data-test-use-order-customer>{{t "fleetops-ui.use"}}
                             {{this.otherCustomer.name}}
                             again</button>
                     {{else if this.customer}}
-                        <p class="fleetops-nof-note">Same as the order</p>
+                        <p class="fleetops-nof-note">{{t "fleetops-ui.same-as-the-order"}}</p>
                     {{/if}}
                     <Order::Form::Was @of={{@was}} @key={{this.wasKey "customer"}} />
                 {{else}}
-                    <InputGroup @name="Customer" @wrapperClass="fleetops-nof-field">
+                    <InputGroup @name={{t "fleetops-ui.customer"}} @wrapperClass="fleetops-nof-field">
                         <div class="fleetops-nof-off"><span>{{or @resource.customer.name "No customer yet"}}</span></div>
                     </InputGroup>
-                    <p class="fleetops-nof-note">The order’s customer.{{#if @resource.isNew}} Switch to Multiple stops for a customer per stop.{{/if}}</p>
+                    <p class="fleetops-nof-note">{{t "fleetops-ui.the-order-s-customer"}}{{#if @resource.isNew}} {{t "fleetops-ui.switch-to-multiple-stops-for-a-customer"}}{{/if}}</p>
                 {{/if}}
             </div>
         {{/unless}}
 
         {{#if (or this.contacts.length this.windowRecord)}}
             <div class="fleetops-nof-part">
-                <h4>Contact and time</h4>
+                <h4>{{t "fleetops-ui.contact-and-time"}}</h4>
                 {{#if this.contacts.length}}
                     <dl class="fleetops-nof-facts">
                         {{#each this.contacts as |contact|}}<div><dt>{{contact.label}}</dt><dd title={{contact.value}}>{{contact.value}}</dd></div>{{/each}}
@@ -78,14 +78,14 @@
                 {{/if}}
                 {{#if this.windowRecord}}
                     <div class="fleetops-nof-grid">
-                        <InputGroup @name="Earliest" @wrapperClass="fleetops-nof-field">
-                            <input type="time" class="form-input" value={{this.earliest}} aria-label="Earliest" {{on "change" (fn this.setTime "time_window_start")}} />
+                        <InputGroup @name={{t "fleetops-ui.earliest"}} @wrapperClass="fleetops-nof-field">
+                            <input type="time" class="form-input" value={{this.earliest}} aria-label={{t "fleetops-ui.earliest"}} {{on "change" (fn this.setTime "time_window_start")}} />
                         </InputGroup>
-                        <InputGroup @name="Latest" @wrapperClass="fleetops-nof-field">
-                            <input type="time" class="form-input" value={{this.latest}} aria-label="Latest" {{on "change" (fn this.setTime "time_window_end")}} />
+                        <InputGroup @name={{t "fleetops-ui.latest"}} @wrapperClass="fleetops-nof-field">
+                            <input type="time" class="form-input" value={{this.latest}} aria-label={{t "fleetops-ui.latest"}} {{on "change" (fn this.setTime "time_window_end")}} />
                         </InputGroup>
                         {{#if this.record}}
-                            <InputGroup @name="Time at stop" @wrapperClass="fleetops-nof-field">
+                            <InputGroup @name={{t "fleetops-ui.time-at-stop"}} @wrapperClass="fleetops-nof-field">
                                 <div class="fleetops-nof-suffixed">
                                     <input
                                         type="number"
@@ -93,7 +93,7 @@
                                         class="fleetops-nof-bare"
                                         value={{this.minutes}}
                                         placeholder="0"
-                                        aria-label="Minutes at the stop"
+                                        aria-label={{t "fleetops-ui.minutes-at-the-stop"}}
                                         {{on "change" this.setMinutes}}
                                     />
                                     <span class="fleetops-nof-unit">min</span>
@@ -109,11 +109,10 @@
 
         {{#unless this.hides.items}}
             <div class="fleetops-nof-part">
-                <h4>Items <span>{{if this.isCollecting this.orderItems.kgLine this.items.kgLine}}</span></h4>
+                <h4>{{t "fleetops-ui.items-2"}} <span>{{if this.isCollecting this.orderItems.kgLine this.items.kgLine}}</span></h4>
                 {{#if this.isCollecting}}
                     <p class="fleetops-nof-note">
-                        {{#if this.orderItems.count}}Collects {{this.orderItems.countLine}} for {{this.dropCount}} {{if (eq this.dropCount 1) "drop" "drops"}}. {{/if}}Items belong to the
-                        stop they are dropped at.
+                        {{#if this.orderItems.count}}{{t "fleetops-ui.collects"}} {{this.orderItems.countLine}} for {{this.dropCount}} {{if (eq this.dropCount 1) "drop" "drops"}}. {{/if}}{{t "fleetops-ui.items-belong-to-the-stop-they-are"}}
                     </p>
                 {{else}}
                     {{#if @itemsLock}}<p class="fleetops-nof-note">{{@itemsLock}}</p>{{/if}}
@@ -128,9 +127,9 @@
             <div class="fleetops-nof-part">
                 <h4>{{t "order.fields.proof-delivery"}}</h4>
                 <div class="fleetops-nof-grid">
-                    <InputGroup @name="Proof here" @wrapperClass="fleetops-nof-field">
-                        <select class="form-select form-input" aria-label="Proof here" {{on "change" this.setProof}}>
-                            <option value="" selected={{not this.record.pod_method}}>Same as the order</option>
+                    <InputGroup @name={{t "fleetops-ui.proof-here"}} @wrapperClass="fleetops-nof-field">
+                        <select class="form-select form-input" aria-label={{t "fleetops-ui.proof-here"}} {{on "change" this.setProof}}>
+                            <option value="" selected={{not this.record.pod_method}}>{{t "fleetops-ui.same-as-the-order"}}</option>
                             {{#each this.proofMethods as |method|}}<option value={{method.value}} selected={{eq method.value this.record.pod_method}}>{{method.label}}</option>{{/each}}
                         </select>
                     </InputGroup>
@@ -141,31 +140,31 @@
         {{/if}}
         {{#if this.record}}
             <div class="fleetops-nof-part">
-                <h4>Note for the driver</h4>
-                <Textarea @value={{this.record.notes}} rows="2" class="form-input" placeholder="Gate code, where to park, who to ask for" aria-label="Note for the driver" />
+                <h4>{{t "fleetops-ui.note-for-the-driver"}}</h4>
+                <Textarea @value={{this.record.notes}} rows="2" class="form-input" placeholder={{t "fleetops-ui.gate-code-where-to-park-who-to"}} aria-label={{t "fleetops-ui.note-for-the-driver"}} />
                 <Order::Form::Was @of={{@was}} @key={{this.wasKey "note"}} />
             </div>
         {{/if}}
     </:body>
     <:footer>
         {{#if this.record}}
-            <div class="fleetops-nof-segmented" role="group" aria-label="What happens here">
-                <button type="button" class={{if @stop.isPickup "is-on"}} aria-pressed={{if @stop.isPickup "true" "false"}} {{on "click" (fn @onType @stop "pickup")}}>Pickup</button>
-                <button type="button" class={{unless @stop.isPickup "is-on"}} aria-pressed={{if @stop.isPickup "false" "true"}} {{on "click" (fn @onType @stop "dropoff")}}>Drop-off</button>
+            <div class="fleetops-nof-segmented" role="group" aria-label={{t "fleetops-ui.what-happens-here"}}>
+                <button type="button" class={{if @stop.isPickup "is-on"}} aria-pressed={{if @stop.isPickup "true" "false"}} {{on "click" (fn @onType @stop "pickup")}}>{{t "fleetops-ui.pickup"}}</button>
+                <button type="button" class={{unless @stop.isPickup "is-on"}} aria-pressed={{if @stop.isPickup "false" "true"}} {{on "click" (fn @onType @stop "dropoff")}}>{{t "fleetops-ui.drop-off"}}</button>
             </div>
             <span class="fleetops-nof-grow"></span>
-            <button type="button" class="fleetops-nof-quiet" {{on "click" (fn @onDuplicate @stop)}}>Duplicate</button>
+            <button type="button" class="fleetops-nof-quiet" {{on "click" (fn @onDuplicate @stop)}}>{{t "fleetops-ui.duplicate"}}</button>
             <button
                 type="button"
                 class="fleetops-nof-quiet is-critical"
                 disabled={{@isFixed}}
                 title={{if @isFixed "A route needs two stops"}}
                 {{on "click" (fn @onRemove @stop)}}
-            >Remove</button>
+            >{{t "fleetops-ui.remove"}}</button>
         {{else}}
             <span class="fleetops-nof-muted">{{if @stop.isPickup "Pickup" "Drop-off"}}</span>
             <span class="fleetops-nof-grow"></span>
-            {{#if (and @stop.place (not @isFixed))}}<button type="button" class="fleetops-nof-quiet is-critical" {{on "click" (fn @onRemove @stop)}}>Clear</button>{{/if}}
+            {{#if (and @stop.place (not @isFixed))}}<button type="button" class="fleetops-nof-quiet is-critical" {{on "click" (fn @onRemove @stop)}}>{{t "fleetops-ui.clear"}}</button>{{/if}}
         {{/if}}
     </:footer>
 </SheetFlyout>

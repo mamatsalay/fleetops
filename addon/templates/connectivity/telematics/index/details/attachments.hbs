@@ -3,27 +3,27 @@
     <section class="fleetops-tm-table-card">
         <header class="fleetops-tm-table-head is-stacked">
             <div class="fleetops-tm-table-heading">
-                <h3 class="fleetops-tm-table-title">Attachments</h3>
-                <span class="fleetops-tm-muted">{{this.syncedDevices.length}} of {{this.totalSyncedDevices}} synced devices loaded</span>
+                <h3 class="fleetops-tm-table-title">{{t "fleetops-ui.attachments"}}</h3>
+                <span class="fleetops-tm-muted">{{this.syncedDevices.length}} of {{this.totalSyncedDevices}} {{t "fleetops-ui.synced-devices-loaded"}}</span>
             </div>
             <div class="fleetops-tm-attach-filters">
                 <Input
                     @value={{this.query}}
                     @type="text"
                     class="form-input form-input-sm"
-                    aria-label="Search assets or devices"
-                    placeholder="Search assets or devices"
+                    aria-label={{t "fleetops-ui.search-assets-or-devices"}}
+                    placeholder={{t "fleetops-ui.search-assets-or-devices"}}
                     {{on "input" this.updateQuery}}
                 />
-                <select class="form-select form-select-sm" aria-label="Device status" {{on "change" this.updateStatus}}>
-                    <option value="" selected={{not this.status}}>Any status</option>
-                    <option value="active" selected={{eq this.status "active"}}>Active</option>
-                    <option value="online" selected={{eq this.status "online"}}>Online</option>
-                    <option value="recently_offline" selected={{eq this.status "recently_offline"}}>Recently offline</option>
-                    <option value="offline" selected={{eq this.status "offline"}}>Offline</option>
-                    <option value="long_offline" selected={{eq this.status "long_offline"}}>Long offline</option>
-                    <option value="never_connected" selected={{eq this.status "never_connected"}}>Never connected</option>
-                    <option value="inactive" selected={{eq this.status "inactive"}}>Inactive</option>
+                <select class="form-select form-select-sm" aria-label={{t "fleetops-ui.device-status"}} {{on "change" this.updateStatus}}>
+                    <option value="" selected={{not this.status}}>{{t "fleetops-ui.any-status"}}</option>
+                    <option value="active" selected={{eq this.status "active"}}>{{t "fleetops-ui.active"}}</option>
+                    <option value="online" selected={{eq this.status "online"}}>{{t "fleetops-ui.online"}}</option>
+                    <option value="recently_offline" selected={{eq this.status "recently_offline"}}>{{t "fleetops-ui.recently-offline"}}</option>
+                    <option value="offline" selected={{eq this.status "offline"}}>{{t "fleetops-ui.offline"}}</option>
+                    <option value="long_offline" selected={{eq this.status "long_offline"}}>{{t "fleetops-ui.long-offline"}}</option>
+                    <option value="never_connected" selected={{eq this.status "never_connected"}}>{{t "fleetops-ui.never-connected"}}</option>
+                    <option value="inactive" selected={{eq this.status "inactive"}}>{{t "fleetops-ui.inactive"}}</option>
                 </select>
                 <div class="fleetops-tm-attach-vehicle">
                     <ModelSelect
@@ -31,7 +31,7 @@
                         @selectedItemComponent={{component "select-option/vehicle" compact=true}}
                         @query={{hash telematic_uuid=this.telematic.id}}
                         @selectedModel={{this.selectedVehicle}}
-                        @placeholder="Any vehicle"
+                        @placeholder={{t "fleetops-ui.any-vehicle"}}
                         @triggerClass="fleetops-attachments-vehicle-filter-trigger form-select form-select-sm w-full"
                         @infiniteScroll={{false}}
                         @renderInPlace={{false}}
@@ -42,7 +42,7 @@
                         <SelectOption::Vehicle @option={{vehicle}} />
                     </ModelSelect>
                 </div>
-                <Button @icon="refresh" @size="sm" @helpText="Refresh" @isLoading={{this.isRefreshing}} @disabled={{this.isRefreshing}} @onClick={{this.refresh}} />
+                <Button @icon="refresh" @size="sm" @helpText={{t "fleetops-ui.refresh"}} @isLoading={{this.isRefreshing}} @disabled={{this.isRefreshing}} @onClick={{this.refresh}} />
             </div>
         </header>
 
@@ -67,15 +67,15 @@
                 <div class="fleetops-tm-attach-pane is-unattached" data-test-telematic-unattached>
                     <div class="fleetops-tm-attach-pane-head">
                         <span class="fleetops-tm-attach-pane-text">
-                            <b>Unattached <span class="fleetops-tm-muted">{{this.filteredUnattachedCount}}</span></b>
+                            <b>{{t "fleetops-ui.unattached"}} <span class="fleetops-tm-muted">{{this.filteredUnattachedCount}}</span></b>
                             {{#if this.selectedDevice}}
-                                <span class="fleetops-tm-accent">Selected {{this.selectedDeviceName}}. Choose an asset on the right.</span>
+                                <span class="fleetops-tm-accent">{{t "fleetops-ui.selected"}} {{this.selectedDeviceName}}{{t "fleetops-ui.choose-an-asset-on-the-right"}}</span>
                             {{else}}
-                                <span class="fleetops-tm-muted">Select a device, then choose a vehicle or trailer.</span>
+                                <span class="fleetops-tm-muted">{{t "fleetops-ui.select-a-device-then-choose-a-vehicle"}}</span>
                             {{/if}}
                         </span>
                         {{#if this.selectedDevice}}
-                            <Button @icon="times" @size="xs" @helpText="Clear selection" @onClick={{this.clearSelectedDevice}} />
+                            <Button @icon="times" @size="xs" @helpText={{t "fleetops-ui.clear-selection"}} @onClick={{this.clearSelectedDevice}} />
                         {{/if}}
                     </div>
 
@@ -91,16 +91,16 @@
                                     <span class="fleetops-tm-muted fleetops-tm-mono">{{or device.public_id device.device_id device.serial_number device.imei device.id}}</span>
                                 </span>
                                 <span class="fleetops-tm-attach-device-actions">
-                                    <Button @icon="eye" @size="xs" @helpText="View device" @onClick={{fn this.deviceActions.transition.view device}} />
+                                    <Button @icon="eye" @size="xs" @helpText={{t "fleetops-ui.view-device"}} @onClick={{fn this.deviceActions.transition.view device}} />
                                     {{#if (eq this.selectedDevice device)}}
-                                        <Button @icon="link" @text="Attach" @size="xs" @type="primary" @onClick={{fn this.openAttachDeviceModal device}} />
+                                        <Button @icon="link" @text={{t "fleetops-ui.attach"}} @size="xs" @type="primary" @onClick={{fn this.openAttachDeviceModal device}} />
                                     {{else}}
-                                        <Button @icon="link" @size="xs" @helpText="Attach" @onClick={{fn this.openAttachDeviceModal device}} />
+                                        <Button @icon="link" @size="xs" @helpText={{t "fleetops-ui.attach"}} @onClick={{fn this.openAttachDeviceModal device}} />
                                     {{/if}}
                                 </span>
                             </div>
                         {{else}}
-                            <div class="fleetops-tm-attach-note is-success">All visible synced devices are mapped to assets.</div>
+                            <div class="fleetops-tm-attach-note is-success">{{t "fleetops-ui.all-visible-synced-devices-are-mapped-to"}}</div>
                         {{/each}}
                     </div>
                 </div>
@@ -108,11 +108,11 @@
                 <div class="fleetops-tm-attach-pane" data-test-telematic-assets>
                     <div class="fleetops-tm-attach-pane-head">
                         <span class="fleetops-tm-attach-pane-text">
-                            <b>Assets <span class="fleetops-tm-muted">{{this.assetGroups.length}}</span></b>
+                            <b>{{t "fleetops-ui.assets"}} <span class="fleetops-tm-muted">{{this.assetGroups.length}}</span></b>
                             {{#if this.selectedDevice}}
-                                <span class="fleetops-tm-accent">Choose an asset for {{this.selectedDeviceName}}</span>
+                                <span class="fleetops-tm-accent">{{t "fleetops-ui.choose-an-asset-for"}} {{this.selectedDeviceName}}</span>
                             {{else}}
-                                <span class="fleetops-tm-muted">Attached devices grouped by vehicle or trailer.</span>
+                                <span class="fleetops-tm-muted">{{t "fleetops-ui.attached-devices-grouped-by-vehicle-or-trailer"}}</span>
                             {{/if}}
                         </span>
                     </div>
@@ -137,7 +137,7 @@
                                         </span>
                                     </span>
                                     {{#if this.selectedDevice}}
-                                        <Button @icon="link" @text="Attach here" @size="xs" @type="primary" @onClick={{fn this.attachSelectedDeviceToGroup group}} />
+                                        <Button @icon="link" @text={{t "fleetops-ui.attach-here"}} @size="xs" @type="primary" @onClick={{fn this.attachSelectedDeviceToGroup group}} />
                                     {{/if}}
                                 </div>
                                 <div class="fleetops-tm-attach-asset-devices">
@@ -155,16 +155,16 @@
                                                 </span>
                                             </span>
                                             <span class="fleetops-tm-attach-device-actions">
-                                                <Button @icon="eye" @size="xs" @helpText="View device" @onClick={{fn this.deviceActions.transition.view device}} />
-                                                <Button @icon="shuffle" @size="xs" @helpText="Move to another asset" @onClick={{fn this.openAttachDeviceModal device}} />
-                                                <Button @icon="unlink" @size="xs" @type="danger" @helpText="Detach" @onClick={{fn this.detachDevice device}} />
+                                                <Button @icon="eye" @size="xs" @helpText={{t "fleetops-ui.view-device"}} @onClick={{fn this.deviceActions.transition.view device}} />
+                                                <Button @icon="shuffle" @size="xs" @helpText={{t "fleetops-ui.move-to-another-asset"}} @onClick={{fn this.openAttachDeviceModal device}} />
+                                                <Button @icon="unlink" @size="xs" @type="danger" @helpText={{t "fleetops-ui.detach"}} @onClick={{fn this.detachDevice device}} />
                                             </span>
                                         </div>
                                     {{/each}}
                                 </div>
                             </div>
                         {{else}}
-                            <div class="fleetops-tm-attach-note">No visible asset groups. Attach a device from the left pane or adjust the filters.</div>
+                            <div class="fleetops-tm-attach-note">{{t "fleetops-ui.no-visible-asset-groups-attach-a-device"}}</div>
                         {{/each}}
                     </div>
                 </div>

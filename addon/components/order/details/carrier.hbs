@@ -20,21 +20,21 @@
 
         {{#if this.failure}}
             <div class="fleetops-od-carrier-ask is-failed" role="alert" data-test-order-carrier-failure {{did-insert this.reveal}}>
-                <p><b>{{this.failure.carrierName}} did not take this order.</b> {{this.failure.reason}}</p>
-                <p>The order is created and nobody has it. Correct what the carrier names on the order, then choose a carrier again.</p>
+                <p><b>{{this.failure.carrierName}} {{t "fleetops-ui.did-not-take-this-order"}}</b> {{this.failure.reason}}</p>
+                <p>{{t "fleetops-ui.the-order-is-created-and-nobody-has"}}</p>
                 <div class="fleetops-od-carrier-actions">
-                    {{#if this.canSend}}<Button @size="sm" @type="primary" @icon="truck-fast" @text="Choose a carrier again" @onClick={{this.compare}} data-test-order-carrier-retry />{{/if}}
-                    <Button @size="sm" @text="Dismiss" @onClick={{this.dismissFailure}} />
+                    {{#if this.canSend}}<Button @size="sm" @type="primary" @icon="truck-fast" @text={{t "fleetops-ui.choose-a-carrier-again"}} @onClick={{this.compare}} data-test-order-carrier-retry />{{/if}}
+                    <Button @size="sm" @text={{t "fleetops-ui.dismiss"}} @onClick={{this.dismissFailure}} />
                 </div>
             </div>
         {{/if}}
 
         {{#if this.proposal}}
             <div class="fleetops-od-carrier-ask" data-test-order-carrier-proposal>
-                <p><b>A rule wants to send this order to a carrier.</b> {{this.proposalLine}}</p>
+                <p><b>{{t "fleetops-ui.a-rule-wants-to-send-this-order"}}</b> {{this.proposalLine}}</p>
                 <div class="fleetops-od-carrier-actions">
-                    <Button @size="sm" @type="primary" @text="Book" @disabled={{not this.canBook}} @isLoading={{this.isBusy}} @onClick={{this.approve}} />
-                    <Button @size="sm" @text="Skip" @disabled={{or (not this.canBook) this.isBusy}} @onClick={{this.skip}} />
+                    <Button @size="sm" @type="primary" @text={{t "fleetops-ui.book"}} @disabled={{not this.canBook}} @isLoading={{this.isBusy}} @onClick={{this.approve}} />
+                    <Button @size="sm" @text={{t "fleetops-ui.skip"}} @disabled={{or (not this.canBook) this.isBusy}} @onClick={{this.skip}} />
                 </div>
             </div>
         {{/if}}
@@ -42,7 +42,7 @@
         {{#if (and this.booking this.showsDetails)}}
             <div class="fleetops-od-carrier" data-test-order-carrier-booking>
                 <div class="fleetops-od-carrier-top">
-                    <span>Reference</span>
+                    <span>{{t "fleetops-ui.reference"}}</span>
                     {{#if this.booking.reference}}
                         <button
                             type="button"
@@ -53,9 +53,9 @@
                             {{on "click" this.copyReference}}
                         ><span>{{this.booking.reference}}</span><FaIcon @icon="copy" @size="xs" /></button>
                     {{else}}
-                        <em>Not given yet</em>
+                        <em>{{t "fleetops-ui.not-given-yet"}}</em>
                     {{/if}}
-                    {{#if this.booking.tracking_url}}<a class="fleetops-od-edit" href={{this.booking.tracking_url}} target="_blank" rel="noopener noreferrer">Track
+                    {{#if this.booking.tracking_url}}<a class="fleetops-od-edit" href={{this.booking.tracking_url}} target="_blank" rel="noopener noreferrer">{{t "fleetops-ui.track"}}
                             <FaIcon @icon="arrow-up-right-from-square" @size="xs" /></a>{{/if}}
                 </div>
                 {{#if this.booking.status_note}}<p class="fleetops-od-carrier-note">{{this.booking.status_note}}</p>{{/if}}
@@ -76,7 +76,7 @@
                     {{/each}}
                 </dl>
                 {{#if this.events.length}}
-                    <ol class="fleetops-od-carrier-events" aria-label="What the carrier said">
+                    <ol class="fleetops-od-carrier-events" aria-label={{t "fleetops-ui.what-the-carrier-said"}}>
                         {{#each this.events key="key" as |event|}}
                             <li><time>{{event.time}}</time><span title={{event.text}}>{{event.text}}{{#if event.where}} · {{event.where}}{{/if}}</span></li>
                         {{/each}}
@@ -89,13 +89,13 @@
                 {{/if}}
                 {{#if this.booking.is_open}}
                     <div class="fleetops-od-carrier-actions">
-                        <Button @size="sm" @icon="arrows-rotate" @text="Refresh status" @isLoading={{this.isBusy}} @onClick={{this.refresh}} />
+                        <Button @size="sm" @icon="arrows-rotate" @text={{t "fleetops-ui.refresh-status"}} @isLoading={{this.isBusy}} @onClick={{this.refresh}} />
                         <span class="fleetops-carriers-grow"></span>
                         {{#if this.booking.can_cancel}}<Button
                                 @size="sm"
                                 @type="link"
                                 @textClass="fleetops-od-carrier-cancel"
-                                @text="Cancel booking"
+                                @text={{t "fleetops-ui.cancel-booking"}}
                                 @disabled={{not this.canBook}}
                                 @onClick={{this.cancel}}
                                 data-test-order-carrier-cancel

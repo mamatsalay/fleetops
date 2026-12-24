@@ -1,5 +1,5 @@
 <div class="details-wrapper" ...attributes>
-    <ContentPanel @title="Details" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.details"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
             <div class="field-info-container">
                 <div class="field-name">{{t "service-rate.fields.service-name"}}</div>
@@ -33,7 +33,7 @@
         </div>
     </ContentPanel>
 
-    <ContentPanel @title="Terms" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.terms"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
             {{#if @resource.isParcelService}}
                 <div class="field-info-container">
@@ -57,7 +57,7 @@
                         <div class="field-value">{{n-a @resource.max_distance}}</div>
                     </div>
                     <div class="field-info-container">
-                        <div class="field-name">Max Distance Unit</div>
+                        <div class="field-name">{{t "fleetops-ui.max-distance-unit"}}</div>
                         <div class="field-value">
                             {{#let (find-by "value" @resource.max_distance_unit (get-fleet-ops-options "longDistanceUnits")) as |unit|}}
                                 {{#if unit}}
@@ -88,7 +88,7 @@
                                 </tr>
                             {{else}}
                                 <tr>
-                                    <td colspan="2" class="text-center text-muted italic">No rate fees defined</td>
+                                    <td colspan="2" class="text-center text-muted italic">{{t "fleetops-ui.no-rate-fees-defined"}}</td>
                                 </tr>
                             {{/each}}
                         </tbody>
@@ -116,7 +116,7 @@
                             </tr>
                         {{else}}
                             <tr>
-                                <td colspan="3" class="text-center text-muted italic">No per drop fees defined</td>
+                                <td colspan="3" class="text-center text-muted italic">{{t "fleetops-ui.no-per-drop-fees-defined"}}</td>
                             </tr>
                         {{/each}}
                     </tbody>
@@ -124,17 +124,17 @@
             </div>
         </ContentPanel>
     {{else if @resource.isMultiZoneDistance}}
-        <ContentPanel @title="Multi-zone Distance" @open={{true}} @wrapperClass="bordered-top" @panelBodyWrapperClass="p-0i">
+        <ContentPanel @title={{t "fleetops-ui.multi-zone-distance"}} @open={{true}} @wrapperClass="bordered-top" @panelBodyWrapperClass="p-0i">
             <div class="next-table-wrapper h-auto table-fluid rounded-none overflow-x-auto">
                 <table class="table table-fixed w-full">
                     <thead>
                         <tr>
-                            <th>Label</th>
-                            <th>Geography Type</th>
-                            <th>Geography</th>
-                            <th>Priority</th>
-                            <th>Rate</th>
-                            <th>Unit</th>
+                            <th>{{t "fleetops-ui.label"}}</th>
+                            <th>{{t "fleetops-ui.geography-type"}}</th>
+                            <th>{{t "fleetops-ui.geography"}}</th>
+                            <th>{{t "fleetops-ui.priority"}}</th>
+                            <th>{{t "fleetops-ui.rate"}}</th>
+                            <th>{{t "fleetops-ui.unit"}}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -146,7 +146,7 @@
                                     {{#if (eq rateFee.geography_type "zone")}}
                                         <Zone::Pill @zone={{resource-relation rateFee "zone"}} @titleFallback={{n-a rateFee.zone.name}} @imageSize="20" @imageClass="w-5 h-5" @subtitle={{null}} />
                                     {{else if (eq rateFee.geography_type "fallback")}}
-                                        Unmatched route distance
+                                        {{t "fleetops-ui.unmatched-route-distance"}}
                                     {{else}}
                                         <ServiceArea::Pill @serviceArea={{resource-relation rateFee "service_area"}} @titleFallback={{n-a rateFee.service_area.name}} @imageSize="20" @imageClass="w-5 h-5" @subtitle={{null}} />
                                     {{/if}}
@@ -157,7 +157,7 @@
                             </tr>
                         {{else}}
                             <tr>
-                                <td colspan="6" class="text-center text-muted italic">No geographic pricing rules defined</td>
+                                <td colspan="6" class="text-center text-muted italic">{{t "fleetops-ui.no-geographic-pricing-rules-defined"}}</td>
                             </tr>
                         {{/each}}
                     </tbody>
@@ -186,7 +186,7 @@
                 </div>
 
                 <div class="field-info-container col-span-2">
-                    <div class="field-name">Calculation Formula</div>
+                    <div class="field-name">{{t "fleetops-ui.calculation-formula"}}</div>
                     <div class="field-value">
                         <code>({{@resource.per_meter_flat_rate_fee}}
                             * {distance}
@@ -199,7 +199,7 @@
     {{else if @resource.isAlgorithm}}
         <ContentPanel @title={{t "service-rate.fields.custom-algorithm-title"}} @open={{true}} @wrapperClass="bordered-top">
             <div class="field-info-container">
-                <div class="field-name">Algorithm Code</div>
+                <div class="field-name">{{t "fleetops-ui.algorithm-code"}}</div>
                 <div class="field-value">
                     <pre class="bg-subtle font-mono p-3 rounded text-xs overflow-x-auto"><code class="font-mono text-xs whitespace-break-spaces">{{n-a @resource.algorithm}}</code></pre>
                 </div>
@@ -294,7 +294,7 @@
                     </div>
                 {{else}}
                     <div class="col-span-2">
-                        <span class="text-muted text-sm italic">No parcel fees configured</span>
+                        <span class="text-muted text-sm italic">{{t "fleetops-ui.no-parcel-fees-configured"}}</span>
                     </div>
                 {{/each}}
             </div>
@@ -321,10 +321,10 @@
         </div>
     </ContentPanel>
 
-    <ContentPanel @title="Additional Fees" @open={{true}} @wrapperClass="bordered-top">
+    <ContentPanel @title={{t "fleetops-ui.additional-fees"}} @open={{true}} @wrapperClass="bordered-top">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
             <div class="field-info-container">
-                <div class="field-name">Cash on Delivery (COD)</div>
+                <div class="field-name">{{t "fleetops-ui.cash-on-delivery-cod"}}</div>
                 <div class="field-value">
                     {{#if @resource.cod_calculation_method}}
                         {{#let (find-by "value" @resource.cod_calculation_method (get-fleet-ops-options "serviceRateCodCalculationMethods")) as |method|}}
@@ -334,19 +334,19 @@
                                     {{#if @resource.hasCodFlatFee}}
                                         <div class="mt-1">{{format-currency @resource.cod_flat_fee @resource.currency}}</div>
                                     {{else if @resource.hasCodPercentageFee}}
-                                        <div class="mt-1">{{@resource.cod_percent}}% of order value</div>
+                                        <div class="mt-1">{{@resource.cod_percent}}{{t "fleetops-ui.of-order-value"}}</div>
                                     {{/if}}
                                 </div>
                             {{/if}}
                         {{/let}}
                     {{else}}
-                        <span class="text-muted italic">Not configured</span>
+                        <span class="text-muted italic">{{t "fleetops-ui.not-configured"}}</span>
                     {{/if}}
                 </div>
             </div>
 
             <div class="field-info-container">
-                <div class="field-name">Peak Hours Surcharge</div>
+                <div class="field-name">{{t "fleetops-ui.peak-hours-surcharge"}}</div>
                 <div class="field-value">
                     {{#if @resource.peak_hours_calculation_method}}
                         {{#let (find-by "value" @resource.peak_hours_calculation_method (get-fleet-ops-options "serviceRatePeakHourCalculationMethods")) as |method|}}
@@ -356,13 +356,13 @@
                                     {{#if @resource.hasPeakHoursFlatFee}}
                                         <div class="mt-1">{{format-currency @resource.peak_hours_flat_fee @resource.currency}}</div>
                                     {{else if @resource.hasPeakHoursPercentageFee}}
-                                        <div class="mt-1">{{@resource.peak_hours_percent}}% surcharge</div>
+                                        <div class="mt-1">{{@resource.peak_hours_percent}}{{t "fleetops-ui.surcharge"}}</div>
                                     {{/if}}
                                 </div>
                             {{/if}}
                         {{/let}}
                     {{else}}
-                        <span class="text-muted italic">Not configured</span>
+                        <span class="text-muted italic">{{t "fleetops-ui.not-configured"}}</span>
                     {{/if}}
                 </div>
             </div>

@@ -1,7 +1,7 @@
 {{! Connectivity Hub: a stat strip, the connections as the window's table, and the providers in a rail beside it. }}
 <div class="fleetops-hub" ...attributes>
     {{#if this.healthWarningCount}}
-        <Layout::Window::Controls @label="Connectivity health">
+        <Layout::Window::Controls @label={{t "fleetops-ui.connectivity-health"}}>
             <span class="fb-settings-tag is-warning fleetops-hub-warnings" data-test-hub-warnings>{{this.healthWarningCount}}
                 {{if (eq this.healthWarningCount 1) "warning" "warnings"}}</span>
         </Layout::Window::Controls>
@@ -22,7 +22,7 @@
         </div>
         <Layout::Resource::Tabular
             @resource="telematic"
-            @title="Connections"
+            @title={{t "fleetops-ui.connections"}}
             @searchQuery={{@searchQuery}}
             @onSearch={{@onSearch}}
             @data={{@integrations}}
@@ -48,9 +48,9 @@
             }}
         />
     </div>
-    <aside class="fleetops-hub-rail" aria-label="Providers" data-test-hub-providers>
+    <aside class="fleetops-hub-rail" aria-label={{t "fleetops-ui.providers"}} data-test-hub-providers>
         <h4 class="fleetops-hub-rail-title">
-            Providers
+            {{t "fleetops-ui.providers"}}
             <span class="fb-settings-muted">{{if @providersLoading "…" this.providerCards.length}}</span>
         </h4>
         {{#each this.providerCards as |provider|}}
@@ -66,9 +66,9 @@
                         class="fb-settings-tag is-success fleetops-hub-provider-state"
                         data-test-hub-provider-manage={{provider.key}}
                         {{on "click" (fn this.openProvider provider)}}
-                    >Connected</button>
+                    >{{t "fleetops-ui.connected"}}</button>
                 {{else}}
-                    <Button @size="xs" @text="Connect" @permission="fleet-ops create telematic" @onClick={{fn this.openProvider provider}} data-test-hub-provider-connect={{provider.key}} />
+                    <Button @size="xs" @text={{t "fleetops-ui.connect"}} @permission="fleet-ops create telematic" @onClick={{fn this.openProvider provider}} data-test-hub-provider-connect={{provider.key}} />
                 {{/if}}
             </div>
         {{/each}}
