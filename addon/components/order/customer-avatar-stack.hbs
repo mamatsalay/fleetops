@@ -4,15 +4,15 @@
             <Image
                 src={{resource-image entry.photoUrl "customer"}}
                 @fallbackSrc={{(placeholder-image "customer")}}
-                alt={{or entry.name "Unknown customer"}}
+                alt={{or entry.name (t "fleetops-ui.unknown-customer")}}
                 class="{{this.sizeClass}} rounded-full ring-2 ring-border shadow transition-shadow hover:shadow-md focus:shadow-md"
                 role="img"
                 tabindex="0"
             />
             <Attach::Tooltip @class="clean" @animation="scale" @placement="right">
                 <InputInfo>
-                    <div class="text-xs font-semibold">{{n-a entry.name "No Customer"}}</div>
-                    <div class="text-xs">{{n-a entry.phone "No Phone"}}</div>
+                    <div class="text-xs font-semibold">{{n-a entry.name (t "fleetops-ui.no-customer")}}</div>
+                    <div class="text-xs">{{n-a entry.phone (t "fleetops-ui.no-phone")}}</div>
                     <div class="text-xs max-w-xs truncate">{{n-a entry.address}}</div>
                 </InputInfo>
             </Attach::Tooltip>

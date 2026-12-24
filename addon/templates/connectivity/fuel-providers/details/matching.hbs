@@ -17,7 +17,7 @@
             </Settings::Section>
             <Settings::Section @title={{t "fleetops-ui.after-matching"}}>
                 <Settings::Row @label={{t "fleetops-ui.create-fuel-reports"}} @sub="Each matched purchase becomes a Fuel Report">
-                    <span class="fb-settings-tag {{if @model.sync_settings.auto_create_fuel_reports 'is-success'}}">{{if @model.sync_settings.auto_create_fuel_reports "On" "Off"}}</span>
+                    <span class="fb-settings-tag {{if @model.sync_settings.auto_create_fuel_reports 'is-success'}}">{{if @model.sync_settings.auto_create_fuel_reports (t "fleetops-ui.on") (t "fleetops-ui.off")}}</span>
                 </Settings::Row>
             </Settings::Section>
         </div>

@@ -1,5 +1,5 @@
 <div class="mt-2 space-y-1 text-xs" data-test-device-telemetry {{did-update this.resourceChanged @resource.id}}>
-    <p><strong>{{if this.stale "Position stale" "Position current"}}</strong> · {{this.ageLabel}}</p>
+    <p><strong>{{if this.stale (t "fleetops-ui.position-stale") (t "fleetops-ui.position-current")}}</strong> · {{this.ageLabel}}</p>
     <p title={{@resource.meta.telemetry.position_at}}>{{t "fleetops-ui.device-position"}} {{this.positionTime}}</p>
     <p title={{@resource.meta.telemetry.provider_at}}>{{t "fleetops-ui.provider-transmission"}} {{this.providerTime}}</p>
     <details><summary>{{t "fleetops-ui.telemetry-timing-utc"}}</summary>

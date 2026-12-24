@@ -49,7 +49,7 @@
                     <Settings::Row @label={{t "fleetops-ui.environment"}}><span class="fb-settings-value">{{this.details.environmentLabel}}</span></Settings::Row>
                     <Settings::Row @label={{t "fleetops-ui.default-date-range"}}><span class="fb-settings-value">{{t "fleetops-ui.last"}} {{n-a @model.sync_settings.window_days}} days</span></Settings::Row>
                     <Settings::Row @label={{t "fleetops-ui.fuel-reports"}}>
-                        <span class="fb-settings-value">{{if @model.sync_settings.auto_create_fuel_reports "Automatic after matching" "Manual"}}</span>
+                        <span class="fb-settings-value">{{if @model.sync_settings.auto_create_fuel_reports (t "fleetops-ui.automatic-after-matching") (t "fleetops-ui.manual")}}</span>
                     </Settings::Row>
                 </:default>
             </Settings::Section>

@@ -13,7 +13,7 @@
         </span>
     </div>
 
-    <Settings::Section @title={{t "fleetops-ui.connection"}} @tip={{or @footerHelp "Provider identity is locked after the connection is created."}}>
+    <Settings::Section @title={{t "fleetops-ui.connection"}} @tip={{or @footerHelp (t "fleetops-ui.provider-identity-is-locked-after-the-connection")}}>
         <Settings::Row @label={{t "fleetops-ui.connection-name"}} @stacked={{true}}>
             <Input @value={{@resource.name}} placeholder={{t "fleetops-ui.name-this-connection"}} class="form-input" aria-label={{t "fleetops-ui.connection-name"}} data-test-telematic-name />
         </Settings::Row>

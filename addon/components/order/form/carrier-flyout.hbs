@@ -17,7 +17,7 @@
                                             @size="sm"
                                             @type="link"
                                             @icon="plug"
-                                            @text={{if this.isConnecting "Hide carriers" "Connect another carrier"}}
+                                            @text={{if this.isConnecting (t "fleetops-ui.hide-carriers") (t "fleetops-ui.connect-another-carrier")}}
                                             @onClick={{this.toggleConnecting}}
                                             data-test-carrier-connect-more
                                         />
@@ -37,7 +37,7 @@
                         {{/each}}
                         {{#if this.canConnect}}
                             <div class="fleetops-nof-line">
-                                <Button @size="sm" @type="link" @icon="plug" @text={{if this.isConnecting "Hide carriers" "Connect another carrier"}} @onClick={{this.toggleConnecting}} />
+                                <Button @size="sm" @type="link" @icon="plug" @text={{if this.isConnecting (t "fleetops-ui.hide-carriers") (t "fleetops-ui.connect-another-carrier")}} @onClick={{this.toggleConnecting}} />
                             </div>
                         {{/if}}
                     {{/if}}
@@ -55,7 +55,7 @@
                             <Button
                                 @size="sm"
                                 @icon="plug"
-                                @text={{if carrier.accounts "Add an account" "Connect"}}
+                                @text={{if carrier.accounts (t "fleetops-ui.add-an-account") (t "fleetops-ui.connect")}}
                                 @onClick={{fn this.connect carrier}}
                                 data-test-connect-carrier={{carrier.key}}
                             />
@@ -63,8 +63,8 @@
                     {{else}}
                         <p class="fleetops-nof-note">{{if
                                 this.findCarriers.isRunning
-                                "Looking for the carriers that are installed…"
-                                "No carrier extension is installed. Install one, such as DHL Express or Lalamove."
+                                (t "fleetops-ui.looking-for-the-carriers-that-are-installed")
+                                (t "fleetops-ui.no-carrier-extension-is-installed-install-one-2")
                             }}</p>
                     {{/each}}
                     <p class="fleetops-nof-note">{{t "fleetops-ui.keys-are-kept-encrypted-accounts-bookings-and"}}</p>

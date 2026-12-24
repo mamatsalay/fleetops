@@ -34,8 +34,8 @@
                     {{else}}
                         <tr class="is-empty"><td colspan="5">{{if
                                     this.load.isRunning
-                                    "Looking for orders…"
-                                    (if this.hasFailed "The orders could not be loaded." "No order matches.")
+                                    (t "fleetops-ui.looking-for-orders")
+                                    (if this.hasFailed (t "fleetops-ui.the-orders-could-not-be-loaded") (t "fleetops-ui.no-order-matches"))
                                 }}</td></tr>
                     {{/each}}
                 </tbody>

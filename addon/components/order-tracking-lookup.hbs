@@ -55,7 +55,7 @@
                                                                 <div class="flex-1">
                                                                     <div class="text-xs font-semibold">{{driver.name}}</div>
                                                                     <div class="text-xs">{{t "fleetops-ui.status-2"}}
-                                                                        <span class="{{if driver.online 'text-ok' 'text-critical'}}">{{if driver.online "Online" "Offline"}}</span></div>
+                                                                        <span class="{{if driver.online 'text-ok' 'text-critical'}}">{{if driver.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}}</span></div>
                                                                     <div class="text-xs truncate">{{t "fleetops-ui.pos"}} {{driver.positionString}}</div>
                                                                 </div>
                                                             </div>
@@ -64,7 +64,7 @@
                                                             <div class="flex items-center space-x-1">
                                                                 <div class="text-xs font-semibold">{{driver.name}}</div>
                                                                 <div>•</div>
-                                                                <div class="text-xs {{if driver.online 'text-ok' 'text-critical'}}">{{if driver.online "Online" "Offline"}}</div>
+                                                                <div class="text-xs {{if driver.online 'text-ok' 'text-critical'}}">{{if driver.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}}</div>
                                                             </div>
                                                             <div class="text-xs truncate"><FaIcon @icon="location-dot" @size="xs" class="mr-0.5" />{{driver.positionString}}</div>
                                                         </marker.tooltip>
@@ -172,7 +172,7 @@
                                                             <div class="flex-1">
                                                                 <div class="text-sm font-bold">{{n-a entity.name (concat "Item " (add index 1))}}</div>
                                                                 <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.description"}}</span>
-                                                                    {{n-a entity.description "No description provided."}}</div>
+                                                                    {{n-a entity.description (t "fleetops-ui.no-description-provided")}}</div>
                                                                 <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.tracking"}}</span> {{n-a entity.tracking}}</div>
                                                                 {{#if entity.price}}
                                                                     <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.price"}}</span>
@@ -198,7 +198,7 @@
                                                     <div class="flex-1">
                                                         <div class="text-sm font-bold">{{n-a entity.name (concat "Item " (add index 1))}}</div>
                                                         <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.description"}}</span>
-                                                            {{n-a entity.description "No description provided."}}</div>
+                                                            {{n-a entity.description (t "fleetops-ui.no-description-provided")}}</div>
                                                         <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.tracking"}}</span> {{n-a entity.tracking}}</div>
                                                         {{#if entity.price}}
                                                             <div class="text-xs"><span class="font-semibold">{{t "fleetops-ui.price"}}</span> {{format-currency entity.price entity.currency}}</div>

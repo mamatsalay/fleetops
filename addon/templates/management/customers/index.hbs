@@ -16,19 +16,19 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="user-tie"
-            title="Add your first customer"
-            description="Customers give orders an owner, contact details, and account context for service history."
-            filteredTitle="No customers match your filters"
-            filteredDescription="Adjust the search or filters to find another customer."
-            primaryText="New customer"
+            title=(t "fleetops-ui.add-your-first-customer")
+            description=(t "fleetops-ui.customers-give-orders-an-owner-contact-details")
+            filteredTitle=(t "fleetops-ui.no-customers-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-12")
+            primaryText=(t "fleetops-ui.new-customer")
             primaryIcon="plus"
             primaryAction=this.customerActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.customerActions.import
             docsSlug="fleet-ops/resources/contacts/overview"
-            docsTitle="Customers guide"
-            docsText="Customers guide"
+            docsTitle=(t "fleetops-ui.customers-guide")
+            docsText=(t "fleetops-ui.customers-guide")
             docsSource="fleet-ops-empty-customers"
         }}
     />

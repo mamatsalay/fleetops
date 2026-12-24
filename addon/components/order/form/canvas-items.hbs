@@ -42,7 +42,7 @@
                             >
                                 <div class="next-dd-menu" role="menu">
                                     <div class="px-1">
-                                        <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.open row.entity)}}>{{if row.isOpen "Close" "Edit here"}}</button>
+                                        <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.open row.entity)}}>{{if row.isOpen (t "fleetops-ui.close") (t "fleetops-ui.edit-here")}}</button>
                                         <button type="button" class="next-dd-item" {{on "click" (dropdown-fn dd this.editEntity row.entity)}}>{{t "fleetops-ui.all-fields"}}</button>
                                         <button type="button" class="next-dd-item text-danger" {{on "click" (dropdown-fn dd this.removeEntity row.entity)}}>{{t "fleetops-ui.remove"}}</button>
                                     </div>
@@ -55,7 +55,7 @@
         </tbody>
     </table>
 {{else}}
-    <p class="fleetops-nof-note">{{if this.isWhole "No items yet." "Nothing goes to this stop yet."}}</p>
+    <p class="fleetops-nof-note">{{if this.isWhole (t "fleetops-ui.no-items-yet") (t "fleetops-ui.nothing-goes-to-this-stop-yet")}}</p>
 {{/if}}
 
 <div class="fleetops-nof-line">
@@ -140,7 +140,7 @@
                 </InputGroup>
             </div>
             <div class="fleetops-nof-grid is-three">
-                {{#each (array (hash key="length" label="Length") (hash key="width" label="Width") (hash key="height" label="Height")) as |side|}}
+                {{#each (array (hash key="length" label=(t "fleetops-ui.length")) (hash key="width" label=(t "fleetops-ui.width")) (hash key="height" label=(t "fleetops-ui.height"))) as |side|}}
                     <InputGroup @name={{side.label}} @wrapperClass="fleetops-nof-field">
                         <div class="fleetops-nof-suffixed">
                             <input

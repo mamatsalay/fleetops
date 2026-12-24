@@ -16,21 +16,21 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="id-card"
-            title="Add your first driver"
-            description="Drivers power dispatching, live fleet visibility, assignments, and delivery activity."
-            filteredTitle="No drivers match your search"
-            filteredDescription="Adjust the search or filters to find another driver."
-            primaryText="New driver"
+            title=(t "fleetops-ui.add-your-first-driver")
+            description=(t "fleetops-ui.drivers-power-dispatching-live-fleet-visibility")
+            filteredTitle=(t "fleetops-ui.no-drivers-match-your-search")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-13")
+            primaryText=(t "fleetops-ui.new-driver")
             primaryIcon="plus"
             primaryAction=this.driverActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.driverActions.import
             docsSlug="fleet-ops/resources/drivers/overview"
-            docsTitle="Drivers guide"
+            docsTitle=(t "fleetops-ui.drivers-guide")
             linkText=(if this.sampleData.offerOnEmptyLists "Or fill it with sample data")
             linkAction=this.sampleData.fillFromEmptyList
-            docsText="Driver guide"
+            docsText=(t "fleetops-ui.driver-guide")
             docsSource="fleet-ops-empty-drivers"
         }}
     />

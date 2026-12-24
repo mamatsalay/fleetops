@@ -35,7 +35,7 @@
                     {{/if}}
                 </div>
             {{else}}
-                {{#unless this.load.isRunning}}<p class="fleetops-od-none">{{if this.query "Nothing found for that." "None yet."}}</p>{{/unless}}
+                {{#unless this.load.isRunning}}<p class="fleetops-od-none">{{if this.query (t "fleetops-ui.nothing-found-for-that") (t "fleetops-ui.none-yet")}}</p>{{/unless}}
             {{/each}}
         </div>
         <button type="button" class="fleetops-od-next" {{on "click" this.create}}>

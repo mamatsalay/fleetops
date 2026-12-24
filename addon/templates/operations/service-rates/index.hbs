@@ -14,19 +14,19 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="route"
-        title="Set up your first service rate"
-        description="Service rates define how Fleet-Ops prices routes, zones, distance, and other service rules."
-        filteredTitle="No service rates match your filters"
-        filteredDescription="Adjust the search or filters to find another service rate."
-        primaryText="New service rate"
+        title=(t "fleetops-ui.set-up-your-first-service-rate")
+        description=(t "fleetops-ui.service-rates-define-how-fleet-ops-prices")
+        filteredTitle=(t "fleetops-ui.no-service-rates-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-19")
+        primaryText=(t "fleetops-ui.new-service-rate")
         primaryIcon="plus"
         primaryAction=this.serviceRateActions.transition.create
-        secondaryText="Refresh"
+        secondaryText=(t "fleetops-ui.refresh")
         secondaryIcon="refresh"
         secondaryAction=this.serviceRateActions.refresh
         docsSlug="fleet-ops/operations/service-rates/overview"
-        docsTitle="Service rates guide"
-        docsText="Service rates guide"
+        docsTitle=(t "fleetops-ui.service-rates-guide")
+        docsText=(t "fleetops-ui.service-rates-guide")
         docsSource="fleet-ops-empty-service-rates"
     }}
 />

@@ -14,7 +14,7 @@
                             {{#if this.offerCoach}}
                                 <button type="button" role="listitem" class="fb-onboard-task is-coach" {{on "click" this.openCoach}} data-test-onboard-open-coach>
                                     <span class="fb-onboard-task-mark"><FaIcon @icon="truck-fast" /></span>
-                                    <span class="fb-onboard-task-title">{{if (eq this.state.coach "paused") "Carry on with your first delivery" "Send your first delivery"}}</span>
+                                    <span class="fb-onboard-task-title">{{if (eq this.state.coach "paused") (t "fleetops-ui.carry-on-with-your-first-delivery") (t "fleetops-ui.send-your-first-delivery")}}</span>
                                     <small>{{t "fleetops-ui.5-min"}}</small>
                                 </button>
                             {{/if}}
@@ -24,7 +24,7 @@
                                         {{#if step.completed}}<FaIcon @icon="check" />{{else}}{{add index 1}}{{/if}}
                                     </span>
                                     <span class="fb-onboard-task-title">{{step.title}}</span>
-                                    <small>{{if step.completed "Done" step.estimate}}</small>
+                                    <small>{{if step.completed (t "fleetops-ui.done") step.estimate}}</small>
                                 </button>
                             {{/each}}
                             <div class="fb-onboard-popover-foot">

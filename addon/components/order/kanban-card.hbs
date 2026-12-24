@@ -3,7 +3,7 @@
         <div class="fleetops-kanban-tile-head">
             <strong class="fleetops-kanban-tile-id">{{@card.tracking}}</strong>
             {{#if this.isFailed}}
-                <span class="fleetops-kanban-tile-tag is-critical" data-test-kanban-tile-tag>{{if (eq @card.status "canceled") "Canceled" "Failed"}}</span>
+                <span class="fleetops-kanban-tile-tag is-critical" data-test-kanban-tile-tag>{{if (eq @card.status "canceled") (t "fleetops-ui.canceled") (t "fleetops-ui.failed")}}</span>
             {{else if @card.tracker_data.insights.is_location_stale}}
                 <span class="fleetops-kanban-tile-tag is-warn" data-test-kanban-tile-tag>{{t "fleetops-ui.stale-gps"}}</span>
             {{/if}}
@@ -118,8 +118,8 @@
                         </div>
                         <div class="resource-assigned-details">
                             <div class="font-semibold text-xs">{{t "fleetops-ui.customer"}}</div>
-                            <div class="text-xs">{{n-a @card.customer.name "No Customer"}}</div>
-                            <div class="text-xs">{{n-a @card.customer.phone "No Phone"}}</div>
+                            <div class="text-xs">{{n-a @card.customer.name (t "fleetops-ui.no-customer")}}</div>
+                            <div class="text-xs">{{n-a @card.customer.phone (t "fleetops-ui.no-phone")}}</div>
                         </div>
                     </div>
                 </div>
@@ -136,8 +136,8 @@
                         </div>
                         <div class="resource-assigned-details">
                             <div class="font-semibold text-xs">{{t "fleetops-ui.driver-assigned"}}</div>
-                            <div class="text-xs">{{n-a @card.driver_assigned.name "No Driver"}}</div>
-                            <div class="text-xs">{{n-a @card.driver_assigned.phone "No Phone"}}</div>
+                            <div class="text-xs">{{n-a @card.driver_assigned.name (t "fleetops-ui.no-driver-2")}}</div>
+                            <div class="text-xs">{{n-a @card.driver_assigned.phone (t "fleetops-ui.no-phone")}}</div>
                         </div>
                     </div>
                 </div>

@@ -103,7 +103,7 @@
     {{#unless this.profile}}
         <footer class="fleetops-nof-foot">
             <div class="fleetops-nof-grow">
-                <b class="fleetops-nof-total">{{if this.selectedQuote (format-currency this.selectedQuote.amount this.selectedQuote.currency) (or this.carrierTotal "No Service Quote")}}</b>
+                <b class="fleetops-nof-total">{{if this.selectedQuote (format-currency this.selectedQuote.amount this.selectedQuote.currency) (or this.carrierTotal (t "fleetops-ui.no-service-quote"))}}</b>
                 {{#if this.requiredLine}}
                     <button type="button" class="fleetops-nof-link is-critical" {{on "click" this.goToRequired}} data-test-new-order-required>{{this.requiredLine}}</button>
                 {{else if this.warningLine}}
@@ -115,7 +115,7 @@
             <Button
                 @type="primary"
                 @icon={{if this.carrier "truck-fast" (if this.isDispatched "paper-plane" "check")}}
-                @text={{if this.carrier "Create and book" (if this.isDispatched "Create and dispatch" "Create order")}}
+                @text={{if this.carrier (t "fleetops-ui.create-and-book") (if this.isDispatched (t "fleetops-ui.create-and-dispatch") (t "fleetops-ui.create-order"))}}
                 @disabled={{not this.canCreate}}
                 @isLoading={{@isCreating}}
                 @onClick={{this.create}}

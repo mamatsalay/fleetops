@@ -25,7 +25,7 @@
                         @modelName={{this.mode}}
                         @selectedItemComponent={{if (resource-component "select-option" this.mode) (component (resource-component "select-option" this.mode) compact=true)}}
                         @selectedModel={{this.selected}}
-                        @placeholder={{if this.isVehicle "Search vehicles" "Search orders"}}
+                        @placeholder={{if this.isVehicle (t "fleetops-ui.search-vehicles") (t "fleetops-ui.search-orders")}}
                         @triggerClass="form-select form-input"
                         @onChange={{this.select}}
                         @allowClear={{true}}

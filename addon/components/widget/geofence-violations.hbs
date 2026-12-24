@@ -31,8 +31,8 @@
                 <div class="min-h-0 overflow-auto divide-y divide-border">
                     {{#each this.data.top_dwells as |dwell|}}
                         <div class="py-1">
-                            <div class="text-[11px] font-medium text-text truncate">{{or dwell.driver_name "Driver"}}</div>
-                            <div class="text-[10px] text-muted truncate">{{or dwell.zone_name "Zone"}} &middot; {{dwell.duration_minutes}}m</div>
+                            <div class="text-[11px] font-medium text-text truncate">{{or dwell.driver_name (t "fleetops-ui.driver")}}</div>
+                            <div class="text-[10px] text-muted truncate">{{or dwell.zone_name (t "fleetops-ui.zone")}} &middot; {{dwell.duration_minutes}}m</div>
                         </div>
                     {{else}}
                         <div class="text-center text-[10px] text-muted py-3">{{t "fleetops-ui.no-dwell-outliers"}}</div>

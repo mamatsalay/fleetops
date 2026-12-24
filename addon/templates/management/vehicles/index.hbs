@@ -16,21 +16,21 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="truck"
-            title="Add your first vehicle"
-            description="Vehicles connect assignments, live tracking, fleet capacity, maintenance, and compliance history."
-            filteredTitle="No vehicles match your filters"
-            filteredDescription="Adjust the search or filters to find another vehicle."
-            primaryText="New vehicle"
+            title=(t "fleetops-ui.add-your-first-vehicle")
+            description=(t "fleetops-ui.vehicles-connect-assignments-live-tracking-fleet")
+            filteredTitle=(t "fleetops-ui.no-vehicles-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-17")
+            primaryText=(t "fleetops-ui.new-vehicle")
             primaryIcon="plus"
             primaryAction=this.vehicleActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.vehicleActions.import
             docsSlug="fleet-ops/resources/vehicles/overview"
-            docsTitle="Vehicles guide"
+            docsTitle=(t "fleetops-ui.vehicles-guide")
             linkText=(if this.sampleData.offerOnEmptyLists "Or fill it with sample data")
             linkAction=this.sampleData.fillFromEmptyList
-            docsText="Vehicle guide"
+            docsText=(t "fleetops-ui.vehicle-guide")
             docsSource="fleet-ops-empty-vehicles"
         }}
     />

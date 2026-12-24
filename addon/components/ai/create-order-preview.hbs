@@ -4,7 +4,7 @@
             <div class="fleetbase-ai-action-title">{{this.preview.label}}</div>
             <div class="fleetbase-ai-action-message">{{this.preview.message}}</div>
         </div>
-        <span class="fleetbase-ai-action-status">{{if this.isCompleted "Completed" (if this.isCancelled "Cancelled" (if this.preview.ready "Ready" "Needs info"))}}</span>
+        <span class="fleetbase-ai-action-status">{{if this.isCompleted (t "fleetops-ui.completed") (if this.isCancelled (t "fleetops-ui.cancelled") (if this.preview.ready (t "fleetops-ui.ready") (t "fleetops-ui.needs-info")))}}</span>
     </div>
 
     {{#if @isApplying}}
@@ -63,7 +63,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingOrderType "xmark" "pen"}}
-                    @helpText={{if this.isEditingOrderType "Close editor" "Edit order type"}}
+                    @helpText={{if this.isEditingOrderType (t "fleetops-ui.close-editor") (t "fleetops-ui.edit-order-type")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingOrderType this.closeEditor (fn this.editField "orderType")}}
@@ -93,7 +93,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingSchedule "check" "pen"}}
-                    @helpText={{if this.isEditingSchedule "Done" "Edit schedule"}}
+                    @helpText={{if this.isEditingSchedule (t "fleetops-ui.done") (t "fleetops-ui.edit-schedule")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingSchedule this.closeEditor (fn this.editField "schedule")}}
@@ -125,7 +125,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingPickup "xmark" "pen"}}
-                    @helpText={{if this.isEditingPickup "Close editor" "Edit pickup"}}
+                    @helpText={{if this.isEditingPickup (t "fleetops-ui.close-editor") (t "fleetops-ui.edit-pickup")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingPickup this.closeEditor (fn this.editField "pickup")}}
@@ -157,7 +157,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingDropoff "xmark" "pen"}}
-                    @helpText={{if this.isEditingDropoff "Close editor" "Edit dropoff"}}
+                    @helpText={{if this.isEditingDropoff (t "fleetops-ui.close-editor") (t "fleetops-ui.edit-dropoff")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingDropoff this.closeEditor (fn this.editField "dropoff")}}
@@ -187,7 +187,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingDriver "xmark" "pen"}}
-                    @helpText={{if this.isEditingDriver "Close editor" "Edit driver"}}
+                    @helpText={{if this.isEditingDriver (t "fleetops-ui.close-editor") (t "fleetops-ui.edit-driver")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingDriver this.closeEditor (fn this.editField "driver")}}
@@ -217,7 +217,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingVehicle "xmark" "pen"}}
-                    @helpText={{if this.isEditingVehicle "Close editor" "Edit vehicle"}}
+                    @helpText={{if this.isEditingVehicle (t "fleetops-ui.close-editor") (t "fleetops-ui.edit-vehicle")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingVehicle this.closeEditor (fn this.editField "vehicle")}}
@@ -241,7 +241,7 @@
                 </div>
                 <Button
                     @icon={{if this.isEditingNotes "check" "pen"}}
-                    @helpText={{if this.isEditingNotes "Done" "Edit notes"}}
+                    @helpText={{if this.isEditingNotes (t "fleetops-ui.done") (t "fleetops-ui.edit-notes")}}
                     @wrapperClass="fleetbase-ai-create-order-preview__edit-wrapper"
                     class="fleetbase-ai-create-order-preview__edit-button"
                     @onClick={{if this.isEditingNotes this.closeEditor (fn this.editField "notes")}}

@@ -16,19 +16,19 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="toolbox"
-            title="Add your first equipment item"
-            description="Equipment records help track assigned assets, condition, service history, and operational readiness."
-            filteredTitle="No equipment matches your filters"
-            filteredDescription="Adjust the search or filters to find another equipment item."
-            primaryText="New equipment"
+            title=(t "fleetops-ui.add-your-first-equipment-item")
+            description=(t "fleetops-ui.equipment-records-help-track-assigned-assets-con")
+            filteredTitle=(t "fleetops-ui.no-equipment-matches-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-6")
+            primaryText=(t "fleetops-ui.new-equipment")
             primaryIcon="plus"
             primaryAction=this.equipmentActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.equipmentActions.import
             docsSlug="fleet-ops/maintenance/equipment/overview"
-            docsTitle="Equipment guide"
-            docsText="Equipment guide"
+            docsTitle=(t "fleetops-ui.equipment-guide")
+            docsText=(t "fleetops-ui.equipment-guide")
             docsSource="fleet-ops-empty-equipment"
         }}
     />

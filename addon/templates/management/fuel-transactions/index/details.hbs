@@ -31,7 +31,7 @@
                         {{#if @model.plate_number}}<span class="fb-settings-muted">{{t "fleetops-ui.plate-on-receipt"}} <code>{{@model.plate_number}}</code></span>{{/if}}
                     {{/if}}
                 </span>
-                <Button @text={{if @model.vehicle_uuid "Change" "Match"}} @type={{unless @model.vehicle_uuid "primary"}} @size="xs" @onClick={{fn this.confirmAction "vehicle"}} />
+                <Button @text={{if @model.vehicle_uuid (t "fleetops-ui.change") (t "fleetops-ui.match")}} @type={{unless @model.vehicle_uuid "primary"}} @size="xs" @onClick={{fn this.confirmAction "vehicle"}} />
             </div>
             <div class="fleetops-fuel-tx-match">
                 <span class="fleetops-fuel-tx-match-icon"><FaIcon @icon="route" @size="sm" /></span>
@@ -43,7 +43,7 @@
                         <span class="fb-settings-muted">{{t "fleetops-ui.not-matched"}}</span>
                     {{/if}}
                 </span>
-                <Button @text={{if @model.order_uuid "Change" "Match"}} @size="xs" @onClick={{fn this.confirmAction "order"}} />
+                <Button @text={{if @model.order_uuid (t "fleetops-ui.change") (t "fleetops-ui.match")}} @size="xs" @onClick={{fn this.confirmAction "order"}} />
             </div>
             <div class="fleetops-fuel-tx-match">
                 <span class="fleetops-fuel-tx-match-icon"><FaIcon @icon="file-lines" @size="sm" /></span>

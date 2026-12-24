@@ -32,7 +32,7 @@
                                 <strong>{{this.customer.name}}</strong>
                             {{/if}}
                         </span>
-                        <span>{{if this.isOwnCustomer "Customer at this stop" "Customer of the order"}}</span>
+                        <span>{{if this.isOwnCustomer (t "fleetops-ui.customer-at-this-stop") (t "fleetops-ui.customer-of-the-order")}}</span>
                     </span>
                     {{#if (and this.isOwnCustomer @trackingUrl)}}
                         <button type="button" class="fleetops-od-icon" aria-label={{t "fleetops-ui.copy-tracking-link"}} title={{t "fleetops-ui.copy-tracking-link"}} {{on "click" @onCopyLink}}><FaIcon

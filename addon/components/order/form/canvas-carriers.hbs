@@ -18,7 +18,7 @@
             </div>
             <p class="fleetops-nof-note">{{t "fleetops-ui.booked-with"}} {{this.chosen.carrierName}} {{t "fleetops-ui.when-the-order-is-created-if-its"}} {{this.chosenCost}} {{t "fleetops-ui.or-less"}}</p>
         {{else}}
-            <p class="fleetops-nof-note">{{if this.hasAccounts "Choose a carrier in the window beside the form." "Connect a carrier in the window beside the form."}}</p>
+            <p class="fleetops-nof-note">{{if this.hasAccounts (t "fleetops-ui.choose-a-carrier-in-the-window-beside") (t "fleetops-ui.connect-a-carrier-in-the-window-beside")}}</p>
         {{/if}}
     </Order::Form::OptionRow>
 {{else if this.isMissing}}

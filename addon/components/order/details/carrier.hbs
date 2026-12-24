@@ -6,15 +6,15 @@
                         @icon="truck-fast"
                     />{{/if}}</span>
             <span class="fleetops-od-person-main">
-                <strong>{{if this.booking this.booking.carrier_name "No carrier"}}</strong>
+                <strong>{{if this.booking this.booking.carrier_name (t "fleetops-ui.no-carrier")}}</strong>
                 <span title={{this.line}}>{{this.line}}</span>
             </span>
             {{#if this.booking}}
                 <span class="fleetops-sheet-pill is-{{this.booking.tone}}">● {{this.booking.statusLabel}}</span>
-                <Button @size="sm" @text={{if this.showsDetails "Hide" "Details"}} @onClick={{this.toggleDetails}} data-test-order-carrier-details />
+                <Button @size="sm" @text={{if this.showsDetails (t "fleetops-ui.hide") (t "fleetops-ui.details")}} @onClick={{this.toggleDetails}} data-test-order-carrier-details />
             {{/if}}
             {{#if this.canSend}}
-                <Button @size="sm" @text={{if this.booking "Send again" "Send"}} @onClick={{this.compare}} data-test-order-send-to-carrier />
+                <Button @size="sm" @text={{if this.booking (t "fleetops-ui.send-again") (t "fleetops-ui.send")}} @onClick={{this.compare}} data-test-order-send-to-carrier />
             {{/if}}
         </div>
 
@@ -83,7 +83,7 @@
                     </ol>
                     {{#if this.moreEvents}}<button type="button" class="fleetops-od-edit" {{on "click" this.toggleEvents}}>{{if
                                 this.isShowingAll
-                                "Show the latest only"
+                                (t "fleetops-ui.show-the-latest-only")
                                 (concat "See all, " this.moreEvents " more")
                             }}</button>{{/if}}
                 {{/if}}

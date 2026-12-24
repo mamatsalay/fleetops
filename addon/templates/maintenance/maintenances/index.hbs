@@ -14,14 +14,14 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="screwdriver-wrench"
-        title="No maintenance records yet"
-        description="Log maintenance events to keep service history, costs, and asset readiness visible."
-        filteredTitle="No maintenance records match your filters"
-        filteredDescription="Adjust the search or filters to find another maintenance record."
-        primaryText="New maintenance"
+        title=(t "fleetops-ui.no-maintenance-records-yet")
+        description=(t "fleetops-ui.log-maintenance-events-to-keep-service-history")
+        filteredTitle=(t "fleetops-ui.no-maintenance-records-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-7")
+        primaryText=(t "fleetops-ui.new-maintenance")
         primaryIcon="plus"
         primaryAction=this.maintenanceActions.transition.create
-        secondaryText="Import"
+        secondaryText=(t "fleetops-ui.import")
         secondaryIcon="upload"
         secondaryAction=this.maintenanceActions.import
     }}

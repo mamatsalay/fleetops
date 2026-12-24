@@ -106,7 +106,7 @@
                 {{#unless (eq @form.connectionState "testing")}}
                     <Button
                         @icon={{if (eq @form.connectionState "idle") "plug" "rotate"}}
-                        @text={{if (eq @form.connectionState "failed") "Retry test" (if (eq @form.connectionState "success") "Test again" "Test connection")}}
+                        @text={{if (eq @form.connectionState "failed") (t "fleetops-ui.retry-test") (if (eq @form.connectionState "success") (t "fleetops-ui.test-again") (t "fleetops-ui.test-connection"))}}
                         @type={{if (eq @form.connectionState "idle") "primary" "default"}}
                         @size="sm"
                         @isLoading={{@form.testConnection.isRunning}}
@@ -126,7 +126,7 @@
             <div class="fleetops-tm-diagnostics-bar">
                 <button type="button" class="fleetops-tm-link" aria-expanded={{if @form.showConnectionDiagnostics "true" "false"}} {{on "click" @form.toggleConnectionDiagnostics}}>
                     <FaIcon @icon={{if @form.showConnectionDiagnostics "chevron-up" "chevron-down"}} @size="xs" />
-                    {{if @form.showConnectionDiagnostics "Hide diagnostics" "Show diagnostics"}}
+                    {{if @form.showConnectionDiagnostics (t "fleetops-ui.hide-diagnostics") (t "fleetops-ui.show-diagnostics")}}
                 </button>
                 {{#if @form.showConnectionDiagnostics}}
                     <button type="button" class="fb-window-tool" disabled={{not @form.hasConnectionDiagnostics}} {{on "click" @form.copyConnectionDiagnostics}}>
@@ -192,13 +192,13 @@
                 </div>
                 <div class="fleetops-tm-kv-item">
                     <dt>{{t "fleetops-ui.credentials"}}</dt>
-                    <dd>{{if @form.areCredentialsValid "Complete" "Required fields missing"}}</dd>
+                    <dd>{{if @form.areCredentialsValid (t "fleetops-ui.complete") (t "fleetops-ui.required-fields-missing")}}</dd>
                 </div>
                 <div class="fleetops-tm-kv-item">
                     <dt>{{t "fleetops-ui.connection-test"}}</dt>
                     <dd>
                         <span class="fb-settings-tag {{if (eq @form.connectionState 'success') 'is-success'}} {{if (eq @form.connectionState 'failed') 'is-warning'}}">
-                            {{if (eq @form.connectionState "idle") "Not tested" @form.connectionStateTitle}}
+                            {{if (eq @form.connectionState "idle") (t "fleetops-ui.not-tested") @form.connectionStateTitle}}
                         </span>
                     </dd>
                 </div>

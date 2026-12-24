@@ -44,7 +44,7 @@
                         <span class="h-2 w-2 shrink-0 rounded-full {{if driver.online 'bg-ok' 'bg-yellow-300'}}"></span>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate leading-5">{{or driver.displayName driver.display_name driver.name driver.public_id}}</span>
-                            <span class="block truncate text-xs leading-4 text-muted">{{if driver.online "Online" "Offline"}} - {{or driver.vehicle_name driver.public_id driver.status}}</span>
+                            <span class="block truncate text-xs leading-4 text-muted">{{if driver.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}} - {{or driver.vehicle_name driver.public_id driver.status}}</span>
                         </span>
                     </button>
                     <div class="fleet-ops-operations-monitor-row-actions">
@@ -88,7 +88,7 @@
                         <span class="h-2 w-2 shrink-0 rounded-full {{if vehicle.online 'bg-ok' 'bg-yellow-300'}}"></span>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate leading-5">{{or vehicle.displayName vehicle.display_name vehicle.name vehicle.public_id}}</span>
-                            <span class="block truncate text-xs leading-4 text-muted">{{if vehicle.online "Online" "Offline"}} - {{or vehicle.driver_name vehicle.public_id vehicle.status}}</span>
+                            <span class="block truncate text-xs leading-4 text-muted">{{if vehicle.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}} - {{or vehicle.driver_name vehicle.public_id vehicle.status}}</span>
                         </span>
                     </button>
                     <div class="fleet-ops-operations-monitor-row-actions">
@@ -169,7 +169,7 @@
                         <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full {{if row.driver.online 'bg-ok' 'bg-yellow-300'}}"></span>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate leading-4">{{or row.driver.displayName row.driver.display_name row.driver.name row.driver.public_id}}</span>
-                            <span class="block truncate text-xs leading-4 text-muted">{{t "fleetops-ui.driver-2"}} {{if row.driver.online "Online" "Offline"}}</span>
+                            <span class="block truncate text-xs leading-4 text-muted">{{t "fleetops-ui.driver-2"}} {{if row.driver.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}}</span>
                         </span>
                     </button>
                 {{else}}
@@ -182,7 +182,7 @@
                         <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full {{if row.vehicle.online 'bg-ok' 'bg-yellow-300'}}"></span>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate leading-4">{{or row.vehicle.displayName row.vehicle.display_name row.vehicle.name row.vehicle.public_id}}</span>
-                            <span class="block truncate text-xs leading-4 text-muted">{{t "fleetops-ui.vehicle-2"}} {{if row.vehicle.online "Online" "Offline"}}</span>
+                            <span class="block truncate text-xs leading-4 text-muted">{{t "fleetops-ui.vehicle-2"}} {{if row.vehicle.online (t "fleetops-ui.online") (t "fleetops-ui.offline")}}</span>
                         </span>
                     </button>
                 {{/if}}

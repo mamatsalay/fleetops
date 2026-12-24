@@ -15,11 +15,11 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="receipt"
-            title=(if this.hasFilters "No transactions match your filters" "No imported transactions")
-            description=(if this.hasFilters "Adjust or clear the filters to see other transactions." "Fuel transactions appear here after this provider syncs bills.")
-            filteredTitle="No transactions match your filters"
-            filteredDescription="Adjust filters or sync the provider again to review imported transactions."
-            primaryText="Refresh"
+            title=(if this.hasFilters (t "fleetops-ui.no-transactions-match-your-filters") (t "fleetops-ui.no-imported-transactions"))
+            description=(if this.hasFilters (t "fleetops-ui.adjust-or-clear-the-filters-to-see") (t "fleetops-ui.fuel-transactions-appear-here-after-this-provide"))
+            filteredTitle=(t "fleetops-ui.no-transactions-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-filters-or-sync-the-provider-again")
+            primaryText=(t "fleetops-ui.refresh")
             primaryIcon="refresh"
             primaryAction=this.refresh
         }}

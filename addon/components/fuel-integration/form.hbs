@@ -137,7 +137,7 @@
                         <Button
                             data-test-fuel-test
                             @icon="plug"
-                            @text={{if (eq this.connectionState "success") "Test again" "Test connection"}}
+                            @text={{if (eq this.connectionState "success") (t "fleetops-ui.test-again") (t "fleetops-ui.test-connection")}}
                             @type={{unless (eq this.connectionState "success") "primary"}}
                             @size="xs"
                             @isLoading={{this.testConnection.isRunning}}
@@ -154,7 +154,7 @@
                             {{on "click" (fn (mut this.showDiagnostics) (not this.showDiagnostics))}}
                         >
                             <FaIcon @icon={{if this.showDiagnostics "chevron-up" "chevron-down"}} @size="xs" />
-                            {{if this.showDiagnostics "Hide diagnostics" "Show diagnostics"}}
+                            {{if this.showDiagnostics (t "fleetops-ui.hide-diagnostics") (t "fleetops-ui.show-diagnostics")}}
                         </button>
                         {{#if this.showDiagnostics}}
                             <Button @icon="copy" @text={{t "fleetops-ui.copy"}} @size="xs" @onClick={{this.copyDiagnostics}} />
@@ -174,7 +174,7 @@
             {{else if (eq this.activeStepKey "sync")}}
                 <Settings::Section @title={{t "fleetops-ui.import"}}>
                     <Settings::Row @label={{t "fleetops-ui.name"}} @sub="How this integration shows in lists" @for={{concat this.fieldId "-name"}}>
-                        <input id={{concat this.fieldId "-name"}} type="text" class="form-input" value={{@resource.name}} placeholder={{or this.selectedProvider.label "Name this connection"}} data-test-fuel-name-input {{on "input" this.setName}} />
+                        <input id={{concat this.fieldId "-name"}} type="text" class="form-input" value={{@resource.name}} placeholder={{or this.selectedProvider.label (t "fleetops-ui.name-this-connection")}} data-test-fuel-name-input {{on "input" this.setName}} />
                     </Settings::Row>
                     <Settings::Row
                         @label={{t "fleetops-ui.default-date-range"}}

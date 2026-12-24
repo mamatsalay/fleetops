@@ -1,5 +1,5 @@
 <div class="fleetops-od-route-row" data-test-route-row={{@row.label}}>
-    <span class="fleetops-od-route-grip {{if @row.canDrag 'can-drag'}}" title={{if @row.canDrag "Drag to another place in the route"}} draggable={{if @row.canDrag "true"}}>
+    <span class="fleetops-od-route-grip {{if @row.canDrag 'can-drag'}}" title={{if @row.canDrag (t "fleetops-ui.drag-to-another-place-in-the-route")}} draggable={{if @row.canDrag "true"}}>
         {{#if @row.canDrag}}<FaIcon @icon="grip-vertical" @size="sm" aria-hidden="true" />{{/if}}
     </span>
     <span class="fleetops-od-mark is-{{@row.mark}}">{{@row.label}}</span>
@@ -23,7 +23,7 @@
         type="button"
         class="fleetops-od-icon"
         aria-label="Take {{@row.name}} off the route"
-        title={{if @row.canRemove "Take it off the route" "A route needs two stops"}}
+        title={{if @row.canRemove (t "fleetops-ui.take-it-off-the-route") (t "fleetops-ui.a-route-needs-two-stops")}}
         disabled={{not @row.canRemove}}
         data-test-route-remove
         {{on "click" (fn @onRemove @row)}}

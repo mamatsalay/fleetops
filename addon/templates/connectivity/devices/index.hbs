@@ -14,19 +14,19 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="tablet-screen-button"
-        title="Add your first device"
-        description="Devices connect vehicles and assets to telemetry, events, tracking, and provider syncs."
-        filteredTitle="No devices match your filters"
-        filteredDescription="Adjust the search or filters to find another device."
-        primaryText="New device"
+        title=(t "fleetops-ui.add-your-first-device")
+        description=(t "fleetops-ui.devices-connect-vehicles-and-assets-to-telemetry")
+        filteredTitle=(t "fleetops-ui.no-devices-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-3")
+        primaryText=(t "fleetops-ui.new-device")
         primaryIcon="plus"
         primaryAction=this.deviceActions.transition.create
-        secondaryText="Import"
+        secondaryText=(t "fleetops-ui.import")
         secondaryIcon="upload"
         secondaryAction=this.deviceActions.import
         docsSlug="fleet-ops/connectivity/devices/overview"
-        docsTitle="Devices guide"
-        docsText="Device guide"
+        docsTitle=(t "fleetops-ui.devices-guide")
+        docsText=(t "fleetops-ui.device-guide")
         docsSource="fleet-ops-empty-devices"
     }}
 />

@@ -1,7 +1,7 @@
 <div class="fleetops-nof-row {{if @row.isOpen 'is-open'}} {{if @isLast 'is-last'}}" data-test-stop-row={{@row.label}}>
     <span
         class="fleetops-nof-number {{if @row.isPickup 'is-pickup'}} {{if @canDrag 'can-drag'}} {{if @row.needsPlace 'is-ghost'}}"
-        title={{if @canDrag "Drag to reorder"}}
+        title={{if @canDrag (t "fleetops-ui.drag-to-reorder")}}
         draggable={{if @canDrag "true"}}
     >{{@row.label}}</span>
     <button type="button" class="fleetops-nof-row-open" aria-expanded={{if @row.isOpen "true" "false"}} {{on "click" (fn @onOpen @row.key)}}>

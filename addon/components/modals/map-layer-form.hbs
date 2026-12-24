@@ -1,6 +1,6 @@
 <Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
     <div>
-        <ContentPanel @title={{if (eq @options.selectedLayerType "Zone") "Zone Details" "Service Area Details"}} @open={{true}} @wrapperClass="bordered-top">
+        <ContentPanel @title={{if (eq @options.selectedLayerType "Zone") (t "fleetops-ui.zone-details") (t "fleetops-ui.service-area-details")}} @open={{true}} @wrapperClass="bordered-top">
             <div class="space-y-2">
                 <InputGroup @name={{t "modals.map-layer-form.layer-type"}} @helpText={{t "modals.map-layer-form.layer-type-text"}}>
                     <Select

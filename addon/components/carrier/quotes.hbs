@@ -76,7 +76,7 @@
                                     <Button
                                         @size="xs"
                                         @type={{if row.isChosen "primary" "default"}}
-                                        @text={{if row.isChosen (or @chosenLabel "Chosen") (or @pickLabel "Choose")}}
+                                        @text={{if row.isChosen (or @chosenLabel (t "fleetops-ui.chosen")) (or @pickLabel (t "fleetops-ui.choose"))}}
                                         @isLoading={{row.isBusy}}
                                         @disabled={{or @disabled (and @busyKey (not row.isBusy))}}
                                         @onClick={{fn this.pick row}}
@@ -95,7 +95,7 @@
                     <dd class={{unless contact.phone "is-missing"}} title="{{contact.stop}} · {{contact.name}} · {{contact.whose}}">
                         <b>{{contact.stop}}</b>
                         <span>{{contact.name}}</span>
-                        <span class="fleetops-carrier-contacts-phone">{{or contact.phone "No number"}}</span>
+                        <span class="fleetops-carrier-contacts-phone">{{or contact.phone (t "fleetops-ui.no-number")}}</span>
                         <span class="fleetops-carrier-contacts-whose">{{contact.whose}}</span>
                     </dd>
                 {{/each}}

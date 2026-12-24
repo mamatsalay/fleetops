@@ -36,7 +36,7 @@
             {{/each}}
             <p class="fleetops-od-remark">
                 {{#if this.needs.vehicle_types.length}}{{t "fleetops-ui.only-drivers-with-a-vehicle-type-the"}} {{/if}}{{t "fleetops-ui.a-driver-who-accepts-has-the-order"}}
-                {{unless @order.dispatched "Offering it dispatches the order."}}
+                {{unless @order.dispatched (t "fleetops-ui.offering-it-dispatches-the-order")}}
             </p>
         </section>
     </:body>

@@ -14,19 +14,19 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="satellite-dish"
-        title="Add your first sensor"
-        description="Sensors capture telemetry signals that can power events, conditions, and operational visibility."
-        filteredTitle="No sensors match your filters"
-        filteredDescription="Adjust the search or filters to find another sensor."
-        primaryText="New sensor"
+        title=(t "fleetops-ui.add-your-first-sensor")
+        description=(t "fleetops-ui.sensors-capture-telemetry-signals-that-can-power")
+        filteredTitle=(t "fleetops-ui.no-sensors-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-2")
+        primaryText=(t "fleetops-ui.new-sensor")
         primaryIcon="plus"
         primaryAction=this.sensorActions.transition.create
-        secondaryText="Import"
+        secondaryText=(t "fleetops-ui.import")
         secondaryIcon="upload"
         secondaryAction=this.sensorActions.import
         docsSlug="fleet-ops/connectivity/sensors/overview"
-        docsTitle="Sensors guide"
-        docsText="Sensors guide"
+        docsTitle=(t "fleetops-ui.sensors-guide")
+        docsText=(t "fleetops-ui.sensors-guide")
         docsSource="fleet-ops-empty-sensors"
     }}
 />

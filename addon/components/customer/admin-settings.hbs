@@ -36,8 +36,8 @@
                     @icon={{if this.isStripeEnabled "check" "triangle-exclamation"}}
                     @text={{if
                         this.isStripeEnabled
-                        "Stripe is configured."
-                        "Stripe is NOT configured. The system administrator needs to configure stripe in order for customer payments to be accepted"
+                        (t "fleetops-ui.stripe-is-configured")
+                        (t "fleetops-ui.stripe-is-not-configured-the-system-administrato")
                     }}
                 />
             </div>

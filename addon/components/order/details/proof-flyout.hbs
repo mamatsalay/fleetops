@@ -18,7 +18,7 @@
                                 {{else}}
                                     <FileUpload @name={{name}} @for={{name}} @accept={{this.photoTypes}} @multiple={{true}} @onFileAdded={{fn (perform this.addProof) part.stop}}>
                                         <a tabindex={{0}} class="fleetops-od-upload"><FaIcon @icon="camera" @size="xs" aria-hidden="true" />
-                                            {{if part.tiles.length "Add another" "Add a photo"}}</a>
+                                            {{if part.tiles.length (t "fleetops-ui.add-another") (t "fleetops-ui.add-a-photo")}}</a>
                                     </FileUpload>
                                 {{/if}}
                             </FileDropzone>
@@ -36,7 +36,7 @@
 
         {{#let (file-queue name="order-details-files" onFileAdded=(perform this.queueFile) accept=(join "," this.acceptedFileTypes)) as |queue|}}
             <FileDropzone @queue={{queue}} class="fleetops-od-section fleetops-od-files" @disabled={{cannot-write @order}} data-test-order-files as |dropzone|>
-                <h3>{{t "fleetops-ui.files"}} {{#if dropzone.active}}<span>{{if dropzone.valid "Drop to upload" "This file type can’t be uploaded"}}</span>{{/if}}</h3>
+                <h3>{{t "fleetops-ui.files"}} {{#if dropzone.active}}<span>{{if dropzone.valid (t "fleetops-ui.drop-to-upload") (t "fleetops-ui.this-file-type-can-t-be-uploaded")}}</span>{{/if}}</h3>
                 {{#each @order.files key="id" as |file|}}
                     <div class="fleetops-od-person">
                         <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon={{this.iconFor file}} /></span>

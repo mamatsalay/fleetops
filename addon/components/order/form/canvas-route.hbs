@@ -8,7 +8,7 @@
     {{did-update this.followPayload @resource.payload.waypoints.length}}
 >
     <div class="fleetops-nof-route-head">
-        <h4>{{or this.profileTitle "Route"}} <span>{{if this.isDrawing "Working out the route…" (if this.hasNoRoute "No route found" this.routeSummary)}}</span></h4>
+        <h4>{{or this.profileTitle (t "fleetops-ui.route")}} <span>{{if this.isDrawing (t "fleetops-ui.working-out-the-route") (if this.hasNoRoute (t "fleetops-ui.no-route-found") this.routeSummary)}}</span></h4>
         {{#if (and this.multipleWaypoints (can "fleet-ops optimize order"))}}
             {{#if (gt this.routeOptimization.availableServices.length 1)}}
                 <DropdownButton
@@ -81,7 +81,7 @@
                         @modelName="place"
                         @selectedItemComponent={{component "select-option/place" compact=true}}
                         @selectedModel={{null}}
-                        @placeholder={{if count "Add a stop: address or saved place" "First stop: address or saved place"}}
+                        @placeholder={{if count (t "fleetops-ui.add-a-stop-address-or-saved-place") (t "fleetops-ui.first-stop-address-or-saved-place")}}
                         @triggerClass="form-select form-input"
                         @infiniteScroll={{false}}
                         @customSearchEndpoint="places/search"

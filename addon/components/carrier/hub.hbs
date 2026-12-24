@@ -218,7 +218,7 @@
                                                 <Button @size="xs" @text={{t "fleetops-ui.change"}} @disabled={{not this.canChange}} @onClick={{fn this.editAccount account}} data-test-carrier-edit-account />
                                                 <Button
                                                     @size="xs"
-                                                    @text={{if (and account.is_enabled account.fleetops.is_on) "Turn off" "Turn on"}}
+                                                    @text={{if (and account.is_enabled account.fleetops.is_on) (t "fleetops-ui.turn-off") (t "fleetops-ui.turn-on")}}
                                                     @disabled={{not this.canChange}}
                                                     @onClick={{fn this.turnAccount account}}
                                                 />
@@ -233,8 +233,8 @@
                 {{else}}
                     <div class="fb-settings-empty"><span class="fb-settings-empty-title">{{t "fleetops-ui.no-account-is-connected"}}</span>{{if
                             this.carriers.length
-                            "Connect an account of a carrier on the right to send orders to it."
-                            "No carrier extension is installed. Install one, such as DHL Express or Lalamove, to send orders to it."
+                            (t "fleetops-ui.connect-an-account-of-a-carrier-on")
+                            (t "fleetops-ui.no-carrier-extension-is-installed-install-one")
                         }}</div>
                 {{/if}}
                 <p class="fleetops-carriers-foot">{{t "fleetops-ui.keys-are-kept-encrypted-and-are-never"}}</p>
@@ -264,7 +264,7 @@
                                         <td>{{rule.budget}}</td>
                                         <td class="fb-settings-table-actions">
                                             <Button @size="xs" @text={{t "fleetops-ui.change"}} @disabled={{not this.canChange}} @onClick={{fn this.editRule rule}} />
-                                            <Button @size="xs" @text={{if rule.is_enabled "Turn off" "Turn on"}} @disabled={{not this.canChange}} @onClick={{fn this.turnRule rule}} />
+                                            <Button @size="xs" @text={{if rule.is_enabled (t "fleetops-ui.turn-off") (t "fleetops-ui.turn-on")}} @disabled={{not this.canChange}} @onClick={{fn this.turnRule rule}} />
                                             <Button @size="xs" @type="danger" @icon="trash" @helpText={{t "fleetops-ui.remove"}} @disabled={{not this.canChange}} @onClick={{fn this.removeRule rule}} />
                                         </td>
                                     </tr>
@@ -294,7 +294,7 @@
                 </span>
                 <Button
                     @size="xs"
-                    @text={{if carrier.accounts "Add" "Connect"}}
+                    @text={{if carrier.accounts (t "fleetops-ui.add") (t "fleetops-ui.connect")}}
                     @disabled={{or (not this.canChange) (not this.isReady)}}
                     @onClick={{fn this.connect carrier}}
                     data-test-carrier-connect={{carrier.key}}

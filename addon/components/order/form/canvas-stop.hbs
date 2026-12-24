@@ -61,7 +61,7 @@
                     <Order::Form::Was @of={{@was}} @key={{this.wasKey "customer"}} />
                 {{else}}
                     <InputGroup @name={{t "fleetops-ui.customer"}} @wrapperClass="fleetops-nof-field">
-                        <div class="fleetops-nof-off"><span>{{or @resource.customer.name "No customer yet"}}</span></div>
+                        <div class="fleetops-nof-off"><span>{{or @resource.customer.name (t "fleetops-ui.no-customer-yet")}}</span></div>
                     </InputGroup>
                     <p class="fleetops-nof-note">{{t "fleetops-ui.the-order-s-customer"}}{{#if @resource.isNew}} {{t "fleetops-ui.switch-to-multiple-stops-for-a-customer"}}{{/if}}</p>
                 {{/if}}
@@ -158,11 +158,11 @@
                 type="button"
                 class="fleetops-nof-quiet is-critical"
                 disabled={{@isFixed}}
-                title={{if @isFixed "A route needs two stops"}}
+                title={{if @isFixed (t "fleetops-ui.a-route-needs-two-stops")}}
                 {{on "click" (fn @onRemove @stop)}}
             >{{t "fleetops-ui.remove"}}</button>
         {{else}}
-            <span class="fleetops-nof-muted">{{if @stop.isPickup "Pickup" "Drop-off"}}</span>
+            <span class="fleetops-nof-muted">{{if @stop.isPickup (t "fleetops-ui.pickup") (t "fleetops-ui.drop-off")}}</span>
             <span class="fleetops-nof-grow"></span>
             {{#if (and @stop.place (not @isFixed))}}<button type="button" class="fleetops-nof-quiet is-critical" {{on "click" (fn @onRemove @stop)}}>{{t "fleetops-ui.clear"}}</button>{{/if}}
         {{/if}}

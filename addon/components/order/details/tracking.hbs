@@ -39,7 +39,7 @@
                     {{else if this.canPingDriver}}
                         <button type="button" class="tracking-intelligence-alert__cta" disabled={{this.pingDriver.isRunning}} {{on "click" (perform this.pingDriver)}}>
                             <FaIcon @icon="bell" @size="xs" />
-                            <span>{{if this.pingDriver.isRunning "Pinging..." "Ping driver app"}}</span>
+                            <span>{{if this.pingDriver.isRunning (t "fleetops-ui.pinging") (t "fleetops-ui.ping-driver-app")}}</span>
                         </button>
                     {{/if}}
                 </div>
@@ -191,7 +191,7 @@
                 <span>{{t "fleetops-ui.updated"}} {{n-a (format-date-fns @resource.tracker_data.generated_at "d MMM HH:mm")}}</span>
                 <button type="button" class="tracking-intelligence-footer__button" disabled={{this.loadTrackerData.isRunning}} {{on "click" (perform this.loadTrackerData)}}>
                     <FaIcon @icon="rotate" @size="xs" class={{if this.loadTrackerData.isRunning "fa-spin"}} />
-                    <span>{{if this.loadTrackerData.isRunning "Recalculating" "Recalculate"}}</span>
+                    <span>{{if this.loadTrackerData.isRunning (t "fleetops-ui.recalculating") (t "fleetops-ui.recalculate")}}</span>
                 </button>
             </div>
         </div>

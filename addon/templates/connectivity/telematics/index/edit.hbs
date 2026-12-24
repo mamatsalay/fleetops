@@ -10,7 +10,7 @@
             <Button @text={{t "fleetops-ui.cancel"}} @size="sm" @onClick={{this.cancel}} data-test-telematic-cancel />
             <Button
                 @icon="save"
-                @text={{if this.save.isRunning "Saving changes" "Save changes"}}
+                @text={{if this.save.isRunning (t "fleetops-ui.saving-changes") (t "fleetops-ui.save-changes-2")}}
                 @type="primary"
                 @size="sm"
                 @isLoading={{this.save.isRunning}}

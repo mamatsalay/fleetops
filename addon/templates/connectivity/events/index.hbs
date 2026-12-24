@@ -14,16 +14,16 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="bolt"
-        title="No connectivity events yet"
-        description="Events appear here after connected devices or providers begin sending telemetry signals."
-        filteredTitle="No events match your filters"
-        filteredDescription="Adjust the search, provider, device, or date filters to review other events."
-        primaryText="Refresh"
+        title=(t "fleetops-ui.no-connectivity-events-yet")
+        description=(t "fleetops-ui.events-appear-here-after-connected-devices-or")
+        filteredTitle=(t "fleetops-ui.no-events-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-provider-device-or-date")
+        primaryText=(t "fleetops-ui.refresh")
         primaryIcon="refresh"
         primaryAction=this.deviceEventActions.refresh
         docsSlug="fleet-ops/connectivity/events/overview"
-        docsTitle="Events guide"
-        docsText="Events guide"
+        docsTitle=(t "fleetops-ui.events-guide")
+        docsText=(t "fleetops-ui.events-guide")
         docsSource="fleet-ops-empty-events"
     }}
 />

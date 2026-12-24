@@ -11,7 +11,7 @@
                 <div class="fleetops-od-section">
                     <div class="fleetops-od-tip">
                         <FaIcon @icon="circle-info" @size="sm" aria-hidden="true" />
-                        <p><b>{{t "fleetops-ui.this-order-is-over"}}</b> {{if this.corrections.length "You can correct it if it was finished by mistake." "A canceled order stays canceled."}}</p>
+                        <p><b>{{t "fleetops-ui.this-order-is-over"}}</b> {{if this.corrections.length (t "fleetops-ui.you-can-correct-it-if-it-was") (t "fleetops-ui.a-canceled-order-stays-canceled")}}</p>
                     </div>
                 </div>
                 {{#if this.corrections.length}}
@@ -119,8 +119,8 @@
                                             <p class="fleetops-od-remark">{{t "fleetops-ui.the-driver-files"}} {{or card.inspection "an inspection"}} {{t "fleetops-ui.from-the-app-to-reach-this-step"}}</p>
                                             <button type="button" class="fleetops-od-edit is-start" {{on "click" (fn this.set "skipsInspection" (not this.skipsInspection))}}>{{if
                                                     this.skipsInspection
-                                                    "Ask for the inspection after all"
-                                                    "Carry on without the inspection"
+                                                    (t "fleetops-ui.ask-for-the-inspection-after-all")
+                                                    (t "fleetops-ui.carry-on-without-the-inspection")
                                                 }}</button>
                                         {{/if}}
                                         {{#if card.takesProof}}

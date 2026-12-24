@@ -11,8 +11,8 @@
                 <button
                     type="button"
                     class="fleetops-od-icon"
-                    aria-label={{if this.isPlaying "Pause the replay" "Replay the trip"}}
-                    title={{if this.isPlaying "Pause" "Replay the trip"}}
+                    aria-label={{if this.isPlaying (t "fleetops-ui.pause-the-replay") (t "fleetops-ui.replay-the-trip")}}
+                    title={{if this.isPlaying (t "fleetops-ui.pause") (t "fleetops-ui.replay-the-trip")}}
                     disabled={{this.startReplay.isRunning}}
                     data-test-order-replay
                     {{on "click" this.togglePlay}}
@@ -42,7 +42,7 @@
             {{/each}}
 
             {{#if this.isReplaying}}
-                <Button @size="sm" @icon="xmark" @text={{unless @isShort "End replay"}} @onClick={{this.endReplay}} aria-label={{t "fleetops-ui.end-replay"}} />
+                <Button @size="sm" @icon="xmark" @text={{unless @isShort (t "fleetops-ui.end-replay")}} @onClick={{this.endReplay}} aria-label={{t "fleetops-ui.end-replay"}} />
             {{else if @isZoomed}}
                 <Button @size="sm" @icon="route" @text={{t "fleetops-ui.whole-route"}} @onClick={{this.wholeRoute}} data-test-order-whole-route />
             {{else}}
@@ -50,7 +50,7 @@
                     <Button
                         @size="sm"
                         @icon="location-crosshairs"
-                        @text={{if this.isFollowing "Following" (if @isShort "Follow" "Follow driver")}}
+                        @text={{if this.isFollowing (t "fleetops-ui.following") (if @isShort (t "fleetops-ui.follow") (t "fleetops-ui.follow-driver"))}}
                         @onClick={{this.toggleFollow}}
                         class={{if this.isFollowing "is-on"}}
                         data-test-order-follow

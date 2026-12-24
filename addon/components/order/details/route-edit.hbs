@@ -6,13 +6,13 @@
     {{did-update this.flyoutMoved @flyout}}
     {{did-update this.orderChanged @draft.scheduled_at @draft.driver_assigned}}
 >
-    <h3>{{if @draft "Route" "Edit route"}}
-        <span class="is-note">{{if this.isDrawing "Working out the route…" (if this.hasNoRoute "No road found" (if this.toGo (concat this.toGo " to go")))}}</span>
+    <h3>{{if @draft (t "fleetops-ui.route") (t "fleetops-ui.edit-route")}}
+        <span class="is-note">{{if this.isDrawing (t "fleetops-ui.working-out-the-route") (if this.hasNoRoute (t "fleetops-ui.no-road-found") (if this.toGo (concat this.toGo " to go")))}}</span>
         {{#if this.canOptimize}}
             <Button
                 @size="sm"
                 @icon="wand-magic-sparkles"
-                @text={{if (and @draft this.doneRows.length) "Optimize the rest" "Optimize"}}
+                @text={{if (and @draft this.doneRows.length) (t "fleetops-ui.optimize-the-rest") (t "fleetops-ui.optimize")}}
                 @isLoading={{this.propose.isRunning}}
                 @onClick={{fn (perform this.propose) "windows" null}}
                 data-test-route-optimize

@@ -159,7 +159,7 @@
                         <div class="relative flex-shrink-0 mt-0.5">
                             <img
                                 src={{vehicle.photo_url}}
-                                alt={{or vehicle.display_name "Vehicle"}}
+                                alt={{or vehicle.display_name (t "fleetops-ui.vehicle")}}
                                 class="w-9 h-9 rounded object-cover bg-border"
                                 {{fallback-img-src (config "defaultValues.vehicleAvatar")}}
                             />
@@ -233,7 +233,7 @@
                         <div class="relative flex-shrink-0 mt-0.5">
                             <img
                                 src={{resource-image driver.photo_url "driver"}}
-                                alt={{or driver.name "Driver"}}
+                                alt={{or driver.name (t "fleetops-ui.driver")}}
                                 class="w-9 h-9 rounded-full object-cover bg-border"
                                 {{fallback-img-src (placeholder-image "driver")}}
                             />

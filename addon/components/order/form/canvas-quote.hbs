@@ -7,8 +7,8 @@
         </dl>
         <p class="fleetops-nof-note">{{if
                 this.carrierQuote.isReplaced
-                "A service rate is chosen below: its quote is the order's Service Quote, and the carrier's price stays on the booking."
-                "This becomes the order's Service Quote when the carrier takes it."
+                (t "fleetops-ui.a-service-rate-is-chosen-below-its")
+                (t "fleetops-ui.this-becomes-the-order-s-service-quote")
             }}</p>
     {{/if}}
     {{#if this.hasServiceQuoteOverride}}

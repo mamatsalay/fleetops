@@ -7911,3 +7911,327 @@ fleetops-ui:
     next-page: Next page
     no-payment-transactions-yet: No payment transactions yet
     completed-customer-payments-appear-here-once-str: Completed customer payments appear here once Stripe starts sending transaction records.
+    billed-per-request-to-the-platform-s-2: Billed per request to the platform's Google Maps key
+    hide-advanced: Hide advanced
+    advanced: Advanced
+    ready: Ready
+    needs-info: Needs info
+    close-editor: Close editor
+    edit-order-type: Edit order type
+    edit-schedule: Edit schedule
+    edit-pickup: Edit pickup
+    edit-dropoff: Edit dropoff
+    edit-driver: Edit driver
+    edit-vehicle: Edit vehicle
+    edit-notes: Edit notes
+    copied: Copied
+    turn-off: Turn off
+    turn-on: Turn on
+    connect-an-account-of-a-carrier-on: Connect an account of a carrier on the right to send orders to it.
+    no-carrier-extension-is-installed-install-one: 'No carrier extension is installed. Install one, such as DHL Express or Lalamove, to send orders to it.'
+    chosen: Chosen
+    no-number: No number
+    stripe-is-configured: Stripe is configured.
+    stripe-is-not-configured-the-system-administrato: Stripe is NOT configured. The system administrator needs to configure stripe in order for customer payments to be accepted
+    submit: Submit
+    no-description-provided: No description provided.
+    no-telemetry-events: No telemetry events
+    events-appear-after-this-device-reports-provider: Events appear after this device reports provider activity.
+    no-sensors-connected: No sensors connected
+    sensors-appear-here-after-provider-telemetry-lin: Sensors appear here after provider telemetry links them to this device.
+    position-stale: Position stale
+    position-current: Position current
+    test-again: Test again
+    hide-diagnostics: Hide diagnostics
+    show-diagnostics: Show diagnostics
+    no-fuel-integrations-yet: No fuel integrations yet
+    connect-a-fuel-card-provider-to-import: Connect a fuel card provider to import its purchases.
+    connect-integration: Connect integration
+    no-vehicle: No vehicle
+    no-driver: No driver
+    no-report-was-provided: No report was provided.
+    previous-close-date: Previous close date
+    closed-date: Closed date
+    previously-closed-by: Previously closed by
+    closed-by: Closed by
+    no-vehicle-linked: No vehicle linked
+    no-driver-linked: No driver linked
+    someone: Someone
+    download-file: Download file
+    no-device-events: No device events
+    events-appear-here-after-connected-devices-repor: Events appear here after connected devices report activity for the selected filters.
+    no-drivers-visible: No drivers visible
+    drivers-appear-here-when-they-are-available: Drivers appear here when they are available in the live map context.
+    no-drivers-match-this-search: No drivers match this search
+    adjust-the-search-to-find-another-driver: Adjust the search to find another driver.
+    no-places-visible: No places visible
+    places-appear-here-when-they-are-available: Places appear here when they are available in the current map context.
+    no-places-match-this-search: No places match this search
+    adjust-the-search-to-find-another-place: Adjust the search to find another place.
+    no-positions-loaded: No positions loaded
+    select-a-trackable-and-date-range-to: Select a trackable and date range to load position history for replay.
+    no-vehicles-visible: No vehicles visible
+    vehicles-appear-here-when-they-are-available: Vehicles appear here when they are available in the live map context.
+    no-vehicles-match-this-search: No vehicles match this search
+    adjust-the-search-to-find-another-vehicle: Adjust the search to find another vehicle.
+    no-customer: No Customer
+    no-phone: No Phone
+    no-driver-2: No Driver
+    looking-for-orders: Looking for orders…
+    the-orders-could-not-be-loaded: The orders could not be loaded.
+    no-order-matches: No order matches.
+    search-vehicles: Search vehicles
+    zone-details: Zone Details
+    carry-on-with-your-first-delivery: Carry on with your first delivery
+    unknown-customer: Unknown customer
+    nothing-found-for-that: Nothing found for that.
+    none-yet: None yet.
+    offering-it-dispatches-the-order: Offering it dispatches the order.
+    no-carrier: No carrier
+    send-again: Send again
+    send: Send
+    show-the-latest-only: Show the latest only
+    no-customer-2: No customer
+    no-facilitator: No facilitator
+    move-to-another-manifest: Move to another manifest
+    add-to-a-manifest: Add to a manifest
+    on-it: On it
+    drag-to-another-place-in-the-round: Drag to another place in the round
+    drag-the-blue-row-to-another-one: Drag the blue row to another one.
+    no-times-yet-nobody-has-said-when: 'No times yet: nobody has said when this round starts.'
+    measured-in-a-straight-line-as-no: 'Measured in a straight line, as no road routing answered.'
+    add-another: Add another
+    this-file-type-can-t-be-uploaded: This file type can’t be uploaded
+    service-quote-and-invoice: Service Quote and invoice
+    working-out-the-route: Working out the route…
+    no-road-found: No road found
+    optimize-the-rest: Optimize the rest
+    the-stops-are-in-the-best-order: The stops are in the best order already to be on time.
+    this-is-the-shortest-order-already: This is the shortest order already.
+    drag-to-another-place-in-the-route: Drag to another place in the route
+    take-it-off-the-route: Take it off the route
+    a-route-needs-two-stops: A route needs two stops
+    view-activity: View activity
+    customer-of-the-order: Customer of the order
+    pinging: Pinging...
+    ping-driver-app: Ping driver app
+    recalculating: Recalculating
+    you-can-correct-it-if-it-was: You can correct it if it was finished by mistake.
+    a-canceled-order-stays-canceled: A canceled order stays canceled.
+    ask-for-the-inspection-after-all: Ask for the inspection after all
+    carry-on-without-the-inspection: Carry on without the inspection
+    driver-offered-to-drivers-nearby: Driver · offered to drivers nearby
+    driver-needed-before-dispatch: Driver · needed before dispatch
+    assign: Assign
+    no-vehicle-yet: No vehicle yet
+    move: Move
+    facilitator: Facilitator
+    facilitator-no-outside-carrier: Facilitator · no outside carrier
+    customers: Customers
+    discard: Discard
+    choose-a-carrier-in-the-window-beside: Choose a carrier in the window beside the form.
+    connect-a-carrier-in-the-window-beside: Connect a carrier in the window beside the form.
+    edit-here: Edit here
+    no-items-yet: No items yet.
+    nothing-goes-to-this-stop-yet: Nothing goes to this stop yet.
+    off-while-a-carrier-takes-it: Off while a carrier takes it.
+    the-first-driver-to-accept-gets-it: The first driver to accept gets it.
+    you-choose-the-driver: You choose the driver.
+    the-driver-cannot-finish-a-stop-without: The driver cannot finish a stop without it.
+    stops-finish-without-proof: Stops finish without proof.
+    it-goes-out-the-moment-you-create: It goes out the moment you create it.
+    it-waits-for-its-dispatch-time-or: 'It waits for its dispatch time, or for you.'
+    a-service-rate-is-chosen-below-its: 'A service rate is chosen below: its quote is the order''s Service Quote, and the carrier''s price stays on the booking.'
+    this-becomes-the-order-s-service-quote: This becomes the order's Service Quote when the carrier takes it.
+    no-route-found: No route found
+    first-stop-address-or-saved-place: 'First stop: address or saved place'
+    no-skills-set: No skills set
+    no-drivers-yet-add-them-under-resources: 'No drivers yet. Add them under Resources, Drivers.'
+    set-the-first-stop-to-see-who: Set the first stop to see who is close.
+    drag-to-reorder: Drag to reorder
+    no-customer-yet: No customer yet
+    hide-carriers: Hide carriers
+    connect-another-carrier: Connect another carrier
+    add-an-account: Add an account
+    looking-for-the-carriers-that-are-installed: Looking for the carriers that are installed…
+    no-carrier-extension-is-installed-install-one-2: 'No carrier extension is installed. Install one, such as DHL Express or Lalamove.'
+    acme-logistics: Acme Logistics
+    full-name: Full name
+    change-photo: Change photo
+    save-and-use: Save and use
+    canceled: Canceled
+    pause-the-replay: Pause the replay
+    replay-the-trip: Replay the trip
+    following: Following
+    follow: Follow
+    follow-driver: Follow driver
+    no-service-quote: No Service Quote
+    create-and-book: Create and book
+    create-and-dispatch: Create and dispatch
+    this-provider-does-not-need-credentials: This provider does not need credentials.
+    retry-test: Retry test
+    required-fields-missing: Required fields missing
+    not-tested: Not tested
+    no-connections-yet: No connections yet
+    connect-a-provider-to-sync-its-devices: Connect a provider to sync its devices to your vehicles.
+    connect-provider: Connect provider
+    telematics-guide: Telematics guide
+    provider-identity-is-locked-after-the-connection: Provider identity is locked after the connection is created.
+    enabled: Enabled
+    disabled: Disabled
+    zone: Zone
+    maintenance: Maintenance
+    no-reports-yet: No reports yet
+    create-a-fleet-ops-report-to-start: 'Create a Fleet-Ops report to start tracking operational trends, utilization, and performance over time.'
+    no-reports-match-your-search: No reports match your search
+    adjust-the-search-or-filters-to-find: Adjust the search or filters to find an existing report.
+    new-report: New report
+    reports-guide: Reports guide
+    no-events-match-your-filters: No events match your filters
+    adjust-the-search-severity-or-date-filters: 'Adjust the search, severity, or date filters to review other events.'
+    no-sensors-match-your-filters: No sensors match your filters
+    adjust-the-search-or-filters-to-find-2: Adjust the search or filters to find another sensor.
+    add-your-first-device: Add your first device
+    devices-connect-vehicles-and-assets-to-telemetry: 'Devices connect vehicles and assets to telemetry, events, tracking, and provider syncs.'
+    no-devices-match-your-filters: No devices match your filters
+    adjust-the-search-or-filters-to-find-3: Adjust the search or filters to find another device.
+    new-device: New device
+    devices-guide: Devices guide
+    device-guide: Device guide
+    no-connectivity-events-yet: No connectivity events yet
+    events-appear-here-after-connected-devices-or: Events appear here after connected devices or providers begin sending telemetry signals.
+    adjust-the-search-provider-device-or-date: 'Adjust the search, provider, device, or date filters to review other events.'
+    events-guide: Events guide
+    automatic-after-matching: Automatic after matching
+    manual: Manual
+    no-transactions-match-your-filters: No transactions match your filters
+    no-imported-transactions: No imported transactions
+    adjust-or-clear-the-filters-to-see: Adjust or clear the filters to see other transactions.
+    fuel-transactions-appear-here-after-this-provide: Fuel transactions appear here after this provider syncs bills.
+    adjust-filters-or-sync-the-provider-again: Adjust filters or sync the provider again to review imported transactions.
+    add-your-first-sensor: Add your first sensor
+    sensors-capture-telemetry-signals-that-can-power: 'Sensors capture telemetry signals that can power events, conditions, and operational visibility.'
+    new-sensor: New sensor
+    sensors-guide: Sensors guide
+    no-synced-devices: No synced devices
+    run-a-provider-sync-or-adjust-filters: Run a provider sync or adjust filters to review devices from this connection.
+    adjust-the-search-or-filters-to-find-4: Adjust the search or filters to find another synced device.
+    events-appear-after-synced-devices-report-provid: Events appear after synced devices report provider activity.
+    no-sensor-readings: No sensor readings
+    sensor-readings-appear-after-devices-sync-teleme: Sensor readings appear after devices sync telemetry from this provider.
+    no-readings-match-your-filters: No readings match your filters
+    adjust-the-search-or-filters-to-find-5: Adjust the search or filters to find other sensor readings.
+    saving-changes: Saving changes
+    add-your-first-equipment-item: Add your first equipment item
+    equipment-records-help-track-assigned-assets-con: 'Equipment records help track assigned assets, condition, service history, and operational readiness.'
+    no-equipment-matches-your-filters: No equipment matches your filters
+    adjust-the-search-or-filters-to-find-6: Adjust the search or filters to find another equipment item.
+    new-equipment: New equipment
+    equipment-guide: Equipment guide
+    create-your-first-inspection-form: Create your first inspection form
+    build-dvir-and-safety-checklists-drivers-can: Build DVIR and safety checklists drivers can submit before defects become downtime.
+    no-inspection-forms-match-your-filters: No inspection forms match your filters
+    adjust-search-or-filters-to-find-another: Adjust search or filters to find another form.
+    new-form: New form
+    inspections-guide: Inspections guide
+    no-inspections-yet: No inspections yet
+    capture-dvir-submissions-and-turn-failed-items: Capture DVIR submissions and turn failed items into issues or work orders.
+    no-inspections-match-your-filters: No inspections match your filters
+    adjust-search-or-filters-to-find-another-2: Adjust search or filters to find another inspection.
+    new-inspection: New inspection
+    no-maintenance-records-yet: No maintenance records yet
+    log-maintenance-events-to-keep-service-history: 'Log maintenance events to keep service history, costs, and asset readiness visible.'
+    no-maintenance-records-match-your-filters: No maintenance records match your filters
+    adjust-the-search-or-filters-to-find-7: Adjust the search or filters to find another maintenance record.
+    new-maintenance: New maintenance
+    add-your-first-part: Add your first part
+    parts-keep-replacement-inventory-and-compatibili: Parts keep replacement inventory and compatibility details ready for maintenance work.
+    no-parts-match-your-filters: No parts match your filters
+    adjust-the-search-or-filters-to-find-8: Adjust the search or filters to find another part.
+    new-part: New part
+    parts-guide: Parts guide
+    create-your-first-maintenance-schedule: Create your first maintenance schedule
+    schedules-help-automate-preventive-work-and-keep: Schedules help automate preventive work and keep service intervals visible before assets fall behind.
+    no-maintenance-schedules-match-your-filters: No maintenance schedules match your filters
+    adjust-the-search-or-filters-to-find-9: Adjust the search or filters to find another schedule.
+    new-schedule: New schedule
+    schedules-guide: Schedules guide
+    create-work-orders-to-assign-maintenance-tasks: 'Create work orders to assign maintenance tasks, track progress, and close out repairs.'
+    no-work-orders-match-your-filters: No work orders match your filters
+    adjust-the-search-or-filters-to-find-10: Adjust the search or filters to find another work order.
+    new-work-order: New work order
+    work-orders-guide: Work orders guide
+    add-your-first-contact: Add your first contact
+    contacts-keep-customer-vendor-and-internal-stake: 'Contacts keep customer, vendor, and internal stakeholder details ready for orders and communication.'
+    no-contacts-match-your-filters: No contacts match your filters
+    adjust-the-search-or-filters-to-find-11: Adjust the search or filters to find another contact.
+    contacts-guide: Contacts guide
+    add-your-first-customer: Add your first customer
+    customers-give-orders-an-owner-contact-details: 'Customers give orders an owner, contact details, and account context for service history.'
+    no-customers-match-your-filters: No customers match your filters
+    adjust-the-search-or-filters-to-find-12: Adjust the search or filters to find another customer.
+    new-customer: New customer
+    customers-guide: Customers guide
+    add-your-first-driver: Add your first driver
+    drivers-power-dispatching-live-fleet-visibility: 'Drivers power dispatching, live fleet visibility, assignments, and delivery activity.'
+    no-drivers-match-your-search: No drivers match your search
+    adjust-the-search-or-filters-to-find-13: Adjust the search or filters to find another driver.
+    new-driver: New driver
+    drivers-guide: Drivers guide
+    driver-guide: Driver guide
+    create-your-first-fleet: Create your first fleet
+    fleets-help-group-vehicles-and-drivers-for: 'Fleets help group vehicles and drivers for dispatching, reporting, and operational coverage.'
+    no-fleets-match-your-filters: No fleets match your filters
+    adjust-the-search-or-filters-to-find-14: Adjust the search or filters to find another fleet.
+    new-fleet: New fleet
+    fleets-guide: Fleets guide
+    fleet-guide: Fleet guide
+    no-fuel-reports-yet: No fuel reports yet
+    create-fuel-reports-to-track-vehicle-fuel: 'Create fuel reports to track vehicle fuel usage, cost, and supporting transaction records.'
+    no-fuel-reports-match-your-filters: No fuel reports match your filters
+    adjust-the-search-or-filters-to-find-15: Adjust the search or filters to find another fuel report.
+    new-fuel-report: New fuel report
+    fuel-reports-guide: Fuel reports guide
+    match: Match
+    no-fuel-transactions: No fuel transactions
+    imported-fuel-card-bills-and-provider-purchase: Imported fuel card bills and provider purchase records appear here after provider syncs complete.
+    adjust-the-search-or-filters-to-review: Adjust the search or filters to review other imported transactions.
+    no-issues-reported: No issues reported
+    track-vehicle-driver-facility-and-service-issues: 'Track vehicle, driver, facility, and service issues here so follow-up work stays visible.'
+    no-issues-match-your-filters: No issues match your filters
+    clear-the-search-or-filters-to-review: Clear the search or filters to review other reported issues.
+    new-issue: New issue
+    issues-guide: Issues guide
+    add-your-first-place: Add your first place
+    places-keep-frequent-pickup-dropoff-facility-and: 'Places keep frequent pickup, dropoff, facility, and service locations ready for orders and routing.'
+    no-places-match-your-filters: No places match your filters
+    adjust-the-search-or-filters-to-find-16: Adjust the search or filters to find another saved location.
+    new-place: New place
+    places-guide: Places guide
+    add-your-first-vehicle: Add your first vehicle
+    vehicles-connect-assignments-live-tracking-fleet: 'Vehicles connect assignments, live tracking, fleet capacity, maintenance, and compliance history.'
+    no-vehicles-match-your-filters: No vehicles match your filters
+    adjust-the-search-or-filters-to-find-17: Adjust the search or filters to find another vehicle.
+    new-vehicle: New vehicle
+    vehicles-guide: Vehicles guide
+    vehicle-guide: Vehicle guide
+    add-your-first-vendor: Add your first vendor
+    vendors-let-your-team-manage-external-carriers: 'Vendors let your team manage external carriers, service providers, and operational partners.'
+    no-vendors-match-your-filters: No vendors match your filters
+    adjust-the-search-or-filters-to-find-18: Adjust the search or filters to find another vendor.
+    new-vendor: New vendor
+    vendors-guide: Vendors guide
+    vendor-guide: Vendor guide
+    create-your-first-order: Create your first order
+    orders-are-the-center-of-fleet-ops: 'Orders are the center of Fleet-Ops: plan routes, assign drivers and vehicles, track progress, and collect proof.'
+    no-orders-match-your-filters: No orders match your filters
+    adjust-the-search-bulk-search-or-filters: 'Adjust the search, bulk search, or filters to find another order.'
+    orders-guide: Orders guide
+    order-guide: Order guide
+    set-up-your-first-service-rate: Set up your first service rate
+    service-rates-define-how-fleet-ops-prices: 'Service rates define how Fleet-Ops prices routes, zones, distance, and other service rules.'
+    no-service-rates-match-your-filters: No service rates match your filters
+    adjust-the-search-or-filters-to-find-19: Adjust the search or filters to find another service rate.
+    new-service-rate: New service rate
+    service-rates-guide: Service rates guide
+    'on': 'On'

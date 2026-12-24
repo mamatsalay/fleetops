@@ -1,5 +1,5 @@
 <SheetFlyout
-    @title={{if @manifest "Move to another manifest" "Add to a manifest"}}
+    @title={{if @manifest (t "fleetops-ui.move-to-another-manifest") (t "fleetops-ui.add-to-a-manifest")}}
     @onClose={{@onClose}}
     class="fleetops-od-flyout"
     data-test-order-manifest-flyout
@@ -31,7 +31,7 @@
                         <i class="fleetops-od-radio" aria-hidden="true"></i>
                         <span class="fleetops-od-tile is-accent" aria-hidden="true">{{row.initials}}</span>
                         <span class="fleetops-od-person-main"><strong>{{row.name}}</strong><span>{{row.line}}</span></span>
-                        <b>{{if row.isCurrent "On it" row.short}}</b>
+                        <b>{{if row.isCurrent (t "fleetops-ui.on-it") row.short}}</b>
                     </button>
                     {{#if row.isChosen}}
                         <div class="fleetops-od-card-body">
@@ -49,7 +49,7 @@
                                                 <div>{{#each item.rows key="key" as |own|}}<Order::Details::ManifestStop @row={{own}} />{{/each}}</div>
                                                 <span
                                                     class="fleetops-od-round-grip {{if this.canMove 'can-drag'}}"
-                                                    title={{if this.canMove "Drag to another place in the round"}}
+                                                    title={{if this.canMove (t "fleetops-ui.drag-to-another-place-in-the-round")}}
                                                     draggable={{if this.canMove "true"}}
                                                 >{{#if this.canMove}}<FaIcon @icon="grip-vertical" @size="sm" aria-hidden="true" />{{/if}}</span>
                                             </div>
@@ -78,9 +78,9 @@
                                             data-test-manifest-best
                                             {{on "click" (fn this.moveTo this.fit.position)}}
                                         >{{t "fleetops-ui.back-to-the-best-place"}}</button>{{/if}}
-                                    {{if this.canMove "Drag the blue row to another one."}}
-                                    {{unless this.view.isTimed "No times yet: nobody has said when this round starts."}}
-                                    {{if (eq this.fit.measured "straight_line") "Measured in a straight line, as no road routing answered."}}
+                                    {{if this.canMove (t "fleetops-ui.drag-the-blue-row-to-another-one")}}
+                                    {{unless this.view.isTimed (t "fleetops-ui.no-times-yet-nobody-has-said-when")}}
+                                    {{if (eq this.fit.measured "straight_line") (t "fleetops-ui.measured-in-a-straight-line-as-no")}}
                                 </p>
                             {{else}}
                                 <div class="fleetops-od-waiting" role="status"><Spinner /> {{t "fleetops-ui.working-out-where-it-fits"}}</div>

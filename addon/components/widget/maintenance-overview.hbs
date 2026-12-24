@@ -29,7 +29,7 @@
                 {{#each this.data.upcoming as |item|}}
                     <div class="flex items-center justify-between py-1 hover:bg-subtle px-1">
                         <div class="min-w-0 flex-1">
-                            <div class="text-[11px] font-medium text-text truncate">{{or item.type "Maintenance"}}</div>
+                            <div class="text-[11px] font-medium text-text truncate">{{or item.type (t "fleetops-ui.maintenance")}}</div>
                             <div class="text-[10px] text-muted">{{format-date-fns item.scheduled_at "MMM d"}}</div>
                         </div>
                         {{#if item.priority}}

@@ -16,19 +16,19 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="building"
-            title="Add your first vendor"
-            description="Vendors let your team manage external carriers, service providers, and operational partners."
-            filteredTitle="No vendors match your filters"
-            filteredDescription="Adjust the search or filters to find another vendor."
-            primaryText="New vendor"
+            title=(t "fleetops-ui.add-your-first-vendor")
+            description=(t "fleetops-ui.vendors-let-your-team-manage-external-carriers")
+            filteredTitle=(t "fleetops-ui.no-vendors-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-18")
+            primaryText=(t "fleetops-ui.new-vendor")
             primaryIcon="plus"
             primaryAction=this.vendorActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.vendorActions.import
             docsSlug="fleet-ops/resources/vendors/overview"
-            docsTitle="Vendors guide"
-            docsText="Vendor guide"
+            docsTitle=(t "fleetops-ui.vendors-guide")
+            docsText=(t "fleetops-ui.vendor-guide")
             docsSource="fleet-ops-empty-vendors"
         }}
     />

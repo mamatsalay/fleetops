@@ -26,9 +26,9 @@
                     <InputGroup @name={{if this.isCompany "Company name" "Name"}} @required={{true}} @wrapperClass="fleetops-nof-field">
                         <Input
                             @value={{record.name}}
-                            placeholder={{if this.isCompany "Acme Logistics" "Full name"}}
+                            placeholder={{if this.isCompany (t "fleetops-ui.acme-logistics") (t "fleetops-ui.full-name")}}
                             class="form-input"
-                            aria-label={{if this.isCompany "Company name" "Name"}}
+                            aria-label={{if this.isCompany (t "fleetops-ui.company-name") (t "fleetops-ui.name")}}
                             {{did-insert this.focus}}
                             data-test-create-name
                         />
@@ -96,7 +96,7 @@
                                 @accept="image/*"
                                 @onFileAdded={{perform this.addPhoto}}
                                 @icon="upload"
-                                @buttonText={{if record.photo_uuid "Change photo" "Add a photo"}}
+                                @buttonText={{if record.photo_uuid (t "fleetops-ui.change-photo") (t "fleetops-ui.add-a-photo")}}
                             />
                         </div>
                     {{/unless}}
@@ -115,7 +115,7 @@
             @type="primary"
             @size="sm"
             @icon="check"
-            @text={{or @request.saveLabel "Save and use"}}
+            @text={{or @request.saveLabel (t "fleetops-ui.save-and-use")}}
             @disabled={{this.needs}}
             @isLoading={{this.save.isRunning}}
             @onClick={{perform this.save}}

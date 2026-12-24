@@ -4,7 +4,7 @@
             <Button
                 @icon="check"
                 @type="primary"
-                @text={{if (media "isMobile") "" "Submit"}}
+                @text={{if (media "isMobile") "" (t "fleetops-ui.submit")}}
                 @onClick={{perform this.createOrder}}
                 @isLoading={{this.createOrder.isRunning}}
                 @permission="fleet-ops create order"

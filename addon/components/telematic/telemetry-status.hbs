@@ -9,11 +9,11 @@
                 <dl class="fleetops-tm-kv is-two">
                     <div class="fleetops-tm-kv-item">
                         <dt>{{t "fleetops-ui.polling"}}</dt>
-                        <dd>{{if this.diagnostics.polling_enabled "Enabled" "Disabled"}}</dd>
+                        <dd>{{if this.diagnostics.polling_enabled (t "fleetops-ui.enabled") (t "fleetops-ui.disabled")}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
                         <dt>{{t "fleetops-ui.position-webhooks"}}</dt>
-                        <dd>{{if this.diagnostics.webhooks_enabled "Enabled" "Disabled"}} · {{smart-humanize this.diagnostics.webhook_state}}</dd>
+                        <dd>{{if this.diagnostics.webhooks_enabled (t "fleetops-ui.enabled") (t "fleetops-ui.disabled")}} · {{smart-humanize this.diagnostics.webhook_state}}</dd>
                     </div>
                     <div class="fleetops-tm-kv-item">
                         <dt>{{t "fleetops-ui.last-polling-sweep"}}</dt>

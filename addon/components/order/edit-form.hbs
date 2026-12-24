@@ -137,7 +137,7 @@
             {{#if this.missing}}<span class="fleetops-nof-warn" title={{this.missing}}>{{this.missing}}</span>{{/if}}
         </div>
         {{#if this.isOver}}<Button @icon="copy" @text={{t "fleetops-ui.duplicate-as-new"}} @permission="fleet-ops create order" @onClick={{this.duplicate}} data-test-order-duplicate />{{/if}}
-        <Button @text={{if this.changes.length "Discard" "Close"}} @onClick={{this.discard}} data-test-order-edit-discard />
+        <Button @text={{if this.changes.length (t "fleetops-ui.discard") (t "fleetops-ui.close")}} @onClick={{this.discard}} data-test-order-edit-discard />
         {{#if (or this.changes.length (not this.isOver))}}
             <Button
                 @type="primary"

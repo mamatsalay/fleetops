@@ -8,7 +8,7 @@
                 @tip="System-wide routing defaults. Organizations can override them from their own routing settings, but only with providers switched on here. A provider switched off is never called, even if an organization selected it; they fall back to the defaults below. Changes apply on every server within 30 seconds."
             >
                 {{#each this.providerAccessRows as |provider|}}
-                    <Settings::Row @label={{provider.label}} @sub={{if provider.billed "Billed per request to the platform's Google Maps key"}} data-test-provider-access={{provider.key}}>
+                    <Settings::Row @label={{provider.label}} @sub={{if provider.billed (t "fleetops-ui.billed-per-request-to-the-platform-s-2")}} data-test-provider-access={{provider.key}}>
                         <Toggle @isToggled={{provider.enabled}} @onToggle={{fn this.toggleProvider provider.key}} aria-label="Allow {{provider.label}}" />
                     </Settings::Row>
                 {{/each}}
@@ -108,7 +108,7 @@
                     <Button
                         @size="xs"
                         @icon={{if this.showTrackingAdvancedSettings "chevron-up" "chevron-down"}}
-                        @text={{if this.showTrackingAdvancedSettings "Hide advanced" "Advanced"}}
+                        @text={{if this.showTrackingAdvancedSettings (t "fleetops-ui.hide-advanced") (t "fleetops-ui.advanced")}}
                         @onClick={{this.toggleTrackingAdvancedSettings}}
                     />
                 </:actions>

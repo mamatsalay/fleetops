@@ -117,7 +117,7 @@
                                 readonly
                                 value={{this.account.webhook_url}}
                                 aria-label={{t "fleetops-ui.address-for-the-carrier-s-updates"}}
-                            /><Button @size="sm" @icon="copy" @text={{if this.isCopied "Copied" "Copy"}} @onClick={{this.copyAddress}} /></span>
+                            /><Button @size="sm" @icon="copy" @text={{if this.isCopied (t "fleetops-ui.copied") (t "fleetops-ui.copy")}} @onClick={{this.copyAddress}} /></span>
                     </Settings::Row>
                 </Settings::Section>
             {{/if}}
@@ -131,7 +131,7 @@
             <span class="fleetops-carriers-foot">{{t "fleetops-ui.the-connection-is-tested-when-it-is"}}</span>
             <span class="fleetops-carriers-grow"></span>
             <Button @size="sm" @text={{t "fleetops-ui.cancel"}} @onClick={{this.cancel}} />
-            <Button @size="sm" @type="primary" @text={{if this.account "Save" "Connect"}} @isLoading={{this.isSaving}} @onClick={{this.save}} data-test-carrier-account-save />
+            <Button @size="sm" @type="primary" @text={{if this.account (t "fleetops-ui.save") (t "fleetops-ui.connect")}} @isLoading={{this.isSaving}} @onClick={{this.save}} data-test-carrier-account-save />
         </div>
     </:footer>
 </Sheet>

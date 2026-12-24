@@ -117,7 +117,7 @@
         {{#if this.show.adhoc}}
             <Order::Form::OptionRow
                 @title={{t "fleetops-ui.offer-to-drivers-nearby"}}
-                @hint={{if this.carrier "Off while a carrier takes it." (if @resource.adhoc "The first driver to accept gets it." "You choose the driver.")}}
+                @hint={{if this.carrier (t "fleetops-ui.off-while-a-carrier-takes-it") (if @resource.adhoc (t "fleetops-ui.the-first-driver-to-accept-gets-it") (t "fleetops-ui.you-choose-the-driver"))}}
                 @icon="tower-broadcast"
                 @isOn={{@resource.adhoc}}
                 @onToggle={{this.toggleAdhoc}}
@@ -161,7 +161,7 @@
         {{#if this.show.pod}}
             <Order::Form::OptionRow
                 @title={{t "fleetops-ui.ask-for-proof-of-delivery"}}
-                @hint={{if @resource.pod_required "The driver cannot finish a stop without it." "Stops finish without proof."}}
+                @hint={{if @resource.pod_required (t "fleetops-ui.the-driver-cannot-finish-a-stop-without") (t "fleetops-ui.stops-finish-without-proof")}}
                 @icon="camera"
                 @isOn={{@resource.pod_required}}
                 @onToggle={{this.toggleProofOfDelivery}}
@@ -185,7 +185,7 @@
         {{#if (and this.show.dispatch (not @was))}}
             <Order::Form::OptionRow
                 @title={{t "fleetops-ui.dispatch-on-create"}}
-                @hint={{if @isDispatched "It goes out the moment you create it." "It waits for its dispatch time, or for you."}}
+                @hint={{if @isDispatched (t "fleetops-ui.it-goes-out-the-moment-you-create") (t "fleetops-ui.it-waits-for-its-dispatch-time-or")}}
                 @icon="paper-plane"
                 @isOn={{@isDispatched}}
                 @onToggle={{@onToggleDispatch}}

@@ -226,7 +226,7 @@
                                                                                 <div class="text-sm font-bold">{{n-a entity.name (concat "Item " (add index 1))}}</div>
                                                                                 <div class="text-xs">
                                                                                     <span class="font-semibold">{{t "fleetops-ui.description"}}</span>
-                                                                                    <span>{{n-a entity.description "No description provided."}}</span>
+                                                                                    <span>{{n-a entity.description (t "fleetops-ui.no-description-provided")}}</span>
                                                                                 </div>
                                                                                 <ClickToCopy @value={{entity.tracking}} class="text-xs"><span class="font-semibold">{{t "fleetops-ui.tracking"}}</span>
                                                                                     {{n-a entity.tracking}}
@@ -262,7 +262,7 @@
                                                                         <div class="text-sm font-bold">{{n-a entity.name (concat "Item " (add index 1))}}</div>
                                                                         <div class="text-xs">
                                                                             <span class="font-semibold">{{t "fleetops-ui.description"}}</span>
-                                                                            <span>{{n-a entity.description "No description provided."}}</span>
+                                                                            <span>{{n-a entity.description (t "fleetops-ui.no-description-provided")}}</span>
                                                                         </div>
                                                                         <ClickToCopy @value={{entity.tracking}} class="text-xs">
                                                                             <span class="font-semibold">{{t "fleetops-ui.tracking"}}</span>

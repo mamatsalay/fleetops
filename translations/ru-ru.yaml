@@ -7758,3 +7758,327 @@ fleetops-ui:
   next-page: Следующая страница
   no-payment-transactions-yet: Платежей пока нет
   completed-customer-payments-appear-here-once-str: 'Завершённые платежи клиентов появятся здесь, когда Stripe начнёт передавать транзакции.'
+  billed-per-request-to-the-platform-s-2: Каждый запрос оплачивается с ключа Google Maps платформы
+  hide-advanced: Скрыть дополнительное
+  advanced: Дополнительно
+  ready: Готово
+  needs-info: Не хватает данных
+  close-editor: Закрыть редактор
+  edit-order-type: Изменить тип заказа
+  edit-schedule: Изменить расписание
+  edit-pickup: Изменить погрузку
+  edit-dropoff: Изменить выгрузку
+  edit-driver: Изменить водителя
+  edit-vehicle: Изменить машину
+  edit-notes: Изменить заметки
+  copied: Скопировано
+  turn-off: Выключить
+  turn-on: Включить
+  connect-an-account-of-a-carrier-on: 'Подключите справа аккаунт перевозчика, чтобы отправлять ему заказы.'
+  no-carrier-extension-is-installed-install-one: 'Расширения перевозчиков не установлены. Установите, например, DHL Express или Lalamove, чтобы отправлять им заказы.'
+  chosen: Выбрано
+  no-number: Без номера
+  stripe-is-configured: Stripe настроен.
+  stripe-is-not-configured-the-system-administrato: 'Stripe НЕ настроен. Чтобы принимать оплату от клиентов, администратор системы должен настроить Stripe'
+  submit: Отправить
+  no-description-provided: Описания нет.
+  no-telemetry-events: Событий телеметрии нет
+  events-appear-after-this-device-reports-provider: 'События появятся, когда устройство начнёт передавать данные.'
+  no-sensors-connected: Датчики не подключены
+  sensors-appear-here-after-provider-telemetry-lin: 'Датчики появятся, когда телеметрия провайдера свяжет их с этим устройством.'
+  position-stale: Положение устарело
+  position-current: Положение актуально
+  test-again: Проверить снова
+  hide-diagnostics: Скрыть диагностику
+  show-diagnostics: Показать диагностику
+  no-fuel-integrations-yet: Топливных интеграций пока нет
+  connect-a-fuel-card-provider-to-import: 'Подключите провайдера топливных карт, чтобы загружать заправки.'
+  connect-integration: Подключить интеграцию
+  no-vehicle: Нет машины
+  no-driver: Нет водителя
+  no-report-was-provided: Отчёт не заполнен.
+  previous-close-date: Прежняя дата закрытия
+  closed-date: Дата закрытия
+  previously-closed-by: Кем было закрыто
+  closed-by: Кем закрыто
+  no-vehicle-linked: Машина не привязана
+  no-driver-linked: Водитель не привязан
+  someone: Кто-то
+  download-file: Скачать файл
+  no-device-events: Событий устройства нет
+  events-appear-here-after-connected-devices-repor: 'События появятся, когда подключённые устройства передадут данные по выбранным фильтрам.'
+  no-drivers-visible: Водителей не видно
+  drivers-appear-here-when-they-are-available: 'Водители появятся здесь, когда будут доступны на карте.'
+  no-drivers-match-this-search: Нет водителей по этому запросу
+  adjust-the-search-to-find-another-driver: 'Измените поиск, чтобы найти другого водителя.'
+  no-places-visible: Мест не видно
+  places-appear-here-when-they-are-available: 'Места появятся здесь, когда будут доступны на текущей карте.'
+  no-places-match-this-search: Нет мест по этому запросу
+  adjust-the-search-to-find-another-place: 'Измените поиск, чтобы найти другое место.'
+  no-positions-loaded: Положения не загружены
+  select-a-trackable-and-date-range-to: 'Выберите объект и период, чтобы загрузить историю положений для просмотра.'
+  no-vehicles-visible: Машин не видно
+  vehicles-appear-here-when-they-are-available: 'Машины появятся здесь, когда будут доступны на карте.'
+  no-vehicles-match-this-search: Нет машин по этому запросу
+  adjust-the-search-to-find-another-vehicle: 'Измените поиск, чтобы найти другую машину.'
+  no-customer: Нет клиента
+  no-phone: Нет телефона
+  no-driver-2: Нет водителя
+  looking-for-orders: Ищем заказы…
+  the-orders-could-not-be-loaded: Не удалось загрузить заказы.
+  no-order-matches: Подходящих заказов нет.
+  search-vehicles: Поиск машин
+  zone-details: Сведения о зоне
+  carry-on-with-your-first-delivery: Перейти к первой доставке
+  unknown-customer: Неизвестный клиент
+  nothing-found-for-that: Ничего не найдено.
+  none-yet: Пока нет.
+  offering-it-dispatches-the-order: 'Когда вы предложите заказ, он будет отправлен в работу.'
+  no-carrier: Нет перевозчика
+  send-again: Отправить снова
+  send: Отправить
+  show-the-latest-only: Показать только последние
+  no-customer-2: Нет клиента
+  no-facilitator: Нет исполнителя
+  move-to-another-manifest: Перенести в другой рейсовый лист
+  add-to-a-manifest: Добавить в рейсовый лист
+  on-it: Выполняет
+  drag-to-another-place-in-the-round: Перетащите на другое место в рейсе
+  drag-the-blue-row-to-another-one: Перетащите синюю строку на другую.
+  no-times-yet-nobody-has-said-when: 'Времени пока нет: не указано, когда начинается рейс.'
+  measured-in-a-straight-line-as-no: 'Измерено по прямой: сервис маршрутов не ответил.'
+  add-another: Добавить ещё
+  this-file-type-can-t-be-uploaded: Файл такого типа загрузить нельзя
+  service-quote-and-invoice: Расчёт стоимости и счёт
+  working-out-the-route: Строим маршрут…
+  no-road-found: Дорога не найдена
+  optimize-the-rest: Оптимизировать остальное
+  the-stops-are-in-the-best-order: 'Остановки уже стоят в лучшем порядке, чтобы успеть вовремя.'
+  this-is-the-shortest-order-already: Это уже самый короткий порядок.
+  drag-to-another-place-in-the-route: Перетащите на другое место в маршруте
+  take-it-off-the-route: Убрать из маршрута
+  a-route-needs-two-stops: Для маршрута нужны две остановки
+  view-activity: Показать действия
+  customer-of-the-order: Клиент заказа
+  pinging: Отправляем сигнал...
+  ping-driver-app: Отправить сигнал в приложение водителя
+  recalculating: Пересчитываем
+  you-can-correct-it-if-it-was: 'Если заказ завершён по ошибке, это можно исправить.'
+  a-canceled-order-stays-canceled: Отменённый заказ остаётся отменённым.
+  ask-for-the-inspection-after-all: Всё же запросить осмотр
+  carry-on-without-the-inspection: Продолжить без осмотра
+  driver-offered-to-drivers-nearby: Водитель · предлагается ближайшим
+  driver-needed-before-dispatch: Водитель · нужен до отправки
+  assign: Назначить
+  no-vehicle-yet: Машины пока нет
+  move: Переместить
+  facilitator: Исполнитель
+  facilitator-no-outside-carrier: Исполнитель · без внешнего перевозчика
+  customers: Клиенты
+  discard: Отменить изменения
+  choose-a-carrier-in-the-window-beside: Выберите перевозчика в окне рядом с формой.
+  connect-a-carrier-in-the-window-beside: Подключите перевозчика в окне рядом с формой.
+  edit-here: Изменить здесь
+  no-items-yet: Позиций пока нет.
+  nothing-goes-to-this-stop-yet: На эту остановку пока ничего не везут.
+  off-while-a-carrier-takes-it: 'Выключено, пока заказ у перевозчика.'
+  the-first-driver-to-accept-gets-it: 'Заказ получит водитель, который примет его первым.'
+  you-choose-the-driver: Водителя выбираете вы.
+  the-driver-cannot-finish-a-stop-without: Без этого водитель не сможет завершить остановку.
+  stops-finish-without-proof: Остановки завершаются без подтверждения.
+  it-goes-out-the-moment-you-create: Уйдёт в работу сразу после создания.
+  it-waits-for-its-dispatch-time-or: Ждёт времени отправки или вашей команды.
+  a-service-rate-is-chosen-below-its: 'Ниже выбран тариф: его сумма станет расчётом стоимости заказа, а цена перевозчика останется в его бронировании.'
+  this-becomes-the-order-s-service-quote: 'Станет расчётом стоимости заказа, когда перевозчик его примет.'
+  no-route-found: Маршрут не найден
+  first-stop-address-or-saved-place: 'Первая остановка: адрес или сохранённое место'
+  no-skills-set: Навыки не указаны
+  no-drivers-yet-add-them-under-resources: 'Водителей пока нет. Добавьте их в разделе «Ресурсы», «Водители».'
+  set-the-first-stop-to-see-who: 'Укажите первую остановку, чтобы увидеть, кто рядом.'
+  drag-to-reorder: 'Перетащите, чтобы изменить порядок'
+  no-customer-yet: Клиента пока нет
+  hide-carriers: Скрыть перевозчиков
+  connect-another-carrier: Подключить другого перевозчика
+  add-an-account: Добавить аккаунт
+  looking-for-the-carriers-that-are-installed: Ищем установленных перевозчиков…
+  no-carrier-extension-is-installed-install-one-2: 'Расширения перевозчиков не установлены. Установите, например, DHL Express или Lalamove.'
+  acme-logistics: ООО «Логистика»
+  full-name: Полное имя
+  change-photo: Сменить фото
+  save-and-use: Сохранить и использовать
+  canceled: Отменён
+  pause-the-replay: Приостановить просмотр
+  replay-the-trip: Просмотреть поездку
+  following: Следим
+  follow: Следить
+  follow-driver: Следить за водителем
+  no-service-quote: Нет расчёта стоимости
+  create-and-book: Создать и забронировать
+  create-and-dispatch: Создать и отправить
+  this-provider-does-not-need-credentials: Этому провайдеру не нужны данные для входа.
+  retry-test: Повторить проверку
+  required-fields-missing: Не заполнены обязательные поля
+  not-tested: Не проверено
+  no-connections-yet: Подключений пока нет
+  connect-a-provider-to-sync-its-devices: 'Подключите провайдера, чтобы связать его устройства с вашими машинами.'
+  connect-provider: Подключить провайдера
+  telematics-guide: Руководство по телематике
+  provider-identity-is-locked-after-the-connection: Провайдера нельзя сменить после создания подключения.
+  enabled: Включено
+  disabled: Отключено
+  zone: Зона
+  maintenance: Обслуживание
+  no-reports-yet: Отчётов пока нет
+  create-a-fleet-ops-report-to-start: 'Создайте отчёт Fleet-Ops, чтобы следить за работой, загрузкой и показателями.'
+  no-reports-match-your-search: Нет отчётов по этому запросу
+  adjust-the-search-or-filters-to-find: 'Измените поиск или фильтры, чтобы найти отчёт.'
+  new-report: Новый отчёт
+  reports-guide: Руководство по отчётам
+  no-events-match-your-filters: Нет событий по этим фильтрам
+  adjust-the-search-severity-or-date-filters: 'Измените поиск, важность или даты, чтобы увидеть другие события.'
+  no-sensors-match-your-filters: Нет датчиков по этим фильтрам
+  adjust-the-search-or-filters-to-find-2: 'Измените поиск или фильтры, чтобы найти другой датчик.'
+  add-your-first-device: Добавьте первое устройство
+  devices-connect-vehicles-and-assets-to-telemetry: 'Устройства связывают машины и имущество с телеметрией, событиями и отслеживанием.'
+  no-devices-match-your-filters: Нет устройств по этим фильтрам
+  adjust-the-search-or-filters-to-find-3: 'Измените поиск или фильтры, чтобы найти другое устройство.'
+  new-device: Новое устройство
+  devices-guide: Руководство по устройствам
+  device-guide: Руководство по устройствам
+  no-connectivity-events-yet: Событий связи пока нет
+  events-appear-here-after-connected-devices-or: 'События появятся, когда подключённые устройства или провайдеры начнут передавать данные.'
+  adjust-the-search-provider-device-or-date: 'Измените поиск, провайдера, устройство или даты, чтобы увидеть другие события.'
+  events-guide: Руководство по событиям
+  automatic-after-matching: Автоматически после сопоставления
+  manual: Вручную
+  no-transactions-match-your-filters: Нет операций по этим фильтрам
+  no-imported-transactions: Загруженных операций нет
+  adjust-or-clear-the-filters-to-see: 'Измените или сбросьте фильтры, чтобы увидеть другие операции.'
+  fuel-transactions-appear-here-after-this-provide: 'Заправки появятся, когда провайдер передаст счета.'
+  adjust-filters-or-sync-the-provider-again: Измените фильтры или загрузите данные провайдера ещё раз.
+  add-your-first-sensor: Добавьте первый датчик
+  sensors-capture-telemetry-signals-that-can-power: 'Датчики передают данные для событий, условий и контроля работы.'
+  new-sensor: Новый датчик
+  sensors-guide: Руководство по датчикам
+  no-synced-devices: Загруженных устройств нет
+  run-a-provider-sync-or-adjust-filters: 'Загрузите данные провайдера или измените фильтры, чтобы увидеть устройства этого подключения.'
+  adjust-the-search-or-filters-to-find-4: 'Измените поиск или фильтры, чтобы найти другое загруженное устройство.'
+  events-appear-after-synced-devices-report-provid: 'События появятся, когда загруженные устройства передадут данные.'
+  no-sensor-readings: Показаний датчиков нет
+  sensor-readings-appear-after-devices-sync-teleme: 'Показания появятся, когда устройства передадут телеметрию этого провайдера.'
+  no-readings-match-your-filters: Нет показаний по этим фильтрам
+  adjust-the-search-or-filters-to-find-5: 'Измените поиск или фильтры, чтобы найти другие показания.'
+  saving-changes: Сохраняем изменения
+  add-your-first-equipment-item: Добавьте первое оборудование
+  equipment-records-help-track-assigned-assets-con: 'Записи об оборудовании помогают следить за выдачей, состоянием, обслуживанием и готовностью.'
+  no-equipment-matches-your-filters: Нет оборудования по этим фильтрам
+  adjust-the-search-or-filters-to-find-6: 'Измените поиск или фильтры, чтобы найти другое оборудование.'
+  new-equipment: Новое оборудование
+  equipment-guide: Руководство по оборудованию
+  create-your-first-inspection-form: Создайте первую форму осмотра
+  build-dvir-and-safety-checklists-drivers-can: 'Создайте чек-листы осмотра, чтобы водители сообщали о неисправностях до поломки.'
+  no-inspection-forms-match-your-filters: Нет форм осмотра по этим фильтрам
+  adjust-search-or-filters-to-find-another: 'Измените поиск или фильтры, чтобы найти другую форму.'
+  new-form: Новая форма
+  inspections-guide: Руководство по осмотрам
+  no-inspections-yet: Осмотров пока нет
+  capture-dvir-submissions-and-turn-failed-items: Собирайте результаты осмотров и превращайте неисправности в проблемы или заказ-наряды.
+  no-inspections-match-your-filters: Нет осмотров по этим фильтрам
+  adjust-search-or-filters-to-find-another-2: 'Измените поиск или фильтры, чтобы найти другой осмотр.'
+  new-inspection: Новый осмотр
+  no-maintenance-records-yet: Записей об обслуживании пока нет
+  log-maintenance-events-to-keep-service-history: 'Записывайте обслуживание, чтобы видеть историю, расходы и готовность машин.'
+  no-maintenance-records-match-your-filters: Нет записей об обслуживании по этим фильтрам
+  adjust-the-search-or-filters-to-find-7: 'Измените поиск или фильтры, чтобы найти другую запись.'
+  new-maintenance: Новое обслуживание
+  add-your-first-part: Добавьте первую запчасть
+  parts-keep-replacement-inventory-and-compatibili: Здесь хранятся запас запчастей и сведения о совместимости для обслуживания.
+  no-parts-match-your-filters: Нет запчастей по этим фильтрам
+  adjust-the-search-or-filters-to-find-8: 'Измените поиск или фильтры, чтобы найти другую запчасть.'
+  new-part: Новая запчасть
+  parts-guide: Руководство по запчастям
+  create-your-first-maintenance-schedule: Создайте первый график обслуживания
+  schedules-help-automate-preventive-work-and-keep: Графики помогают вовремя проводить обслуживание и не пропускать сроки.
+  no-maintenance-schedules-match-your-filters: Нет графиков обслуживания по этим фильтрам
+  adjust-the-search-or-filters-to-find-9: 'Измените поиск или фильтры, чтобы найти другой график.'
+  new-schedule: Новый график
+  schedules-guide: Руководство по графикам
+  create-work-orders-to-assign-maintenance-tasks: 'Создавайте заказ-наряды, чтобы назначать работы, следить за ходом и завершать ремонт.'
+  no-work-orders-match-your-filters: Нет заказ-нарядов по этим фильтрам
+  adjust-the-search-or-filters-to-find-10: 'Измените поиск или фильтры, чтобы найти другой заказ-наряд.'
+  new-work-order: Новый заказ-наряд
+  work-orders-guide: Руководство по заказ-нарядам
+  add-your-first-contact: Добавьте первый контакт
+  contacts-keep-customer-vendor-and-internal-stake: 'Здесь хранятся данные клиентов, подрядчиков и сотрудников для заказов и связи.'
+  no-contacts-match-your-filters: Нет контактов по этим фильтрам
+  adjust-the-search-or-filters-to-find-11: 'Измените поиск или фильтры, чтобы найти другой контакт.'
+  contacts-guide: Руководство по контактам
+  add-your-first-customer: Добавьте первого клиента
+  customers-give-orders-an-owner-contact-details: 'Клиент связывает заказы с владельцем, контактами и историей обслуживания.'
+  no-customers-match-your-filters: Нет клиентов по этим фильтрам
+  adjust-the-search-or-filters-to-find-12: 'Измените поиск или фильтры, чтобы найти другого клиента.'
+  new-customer: Новый клиент
+  customers-guide: Руководство по клиентам
+  add-your-first-driver: Добавьте первого водителя
+  drivers-power-dispatching-live-fleet-visibility: 'Водители нужны для отправки заказов, отслеживания на карте, назначений и доставки.'
+  no-drivers-match-your-search: Нет водителей по этому запросу
+  adjust-the-search-or-filters-to-find-13: 'Измените поиск или фильтры, чтобы найти другого водителя.'
+  new-driver: Новый водитель
+  drivers-guide: Руководство по водителям
+  driver-guide: Руководство по водителям
+  create-your-first-fleet: Создайте первый автопарк
+  fleets-help-group-vehicles-and-drivers-for: Автопарки объединяют машины и водителей для отправки заказов и отчётов.
+  no-fleets-match-your-filters: Нет автопарков по этим фильтрам
+  adjust-the-search-or-filters-to-find-14: 'Измените поиск или фильтры, чтобы найти другой автопарк.'
+  new-fleet: Новый автопарк
+  fleets-guide: Руководство по автопаркам
+  fleet-guide: Руководство по автопаркам
+  no-fuel-reports-yet: Отчётов о топливе пока нет
+  create-fuel-reports-to-track-vehicle-fuel: 'Создавайте отчёты о топливе, чтобы следить за расходом, стоимостью и операциями.'
+  no-fuel-reports-match-your-filters: Нет отчётов о топливе по этим фильтрам
+  adjust-the-search-or-filters-to-find-15: 'Измените поиск или фильтры, чтобы найти другой отчёт о топливе.'
+  new-fuel-report: Новый отчёт о топливе
+  fuel-reports-guide: Руководство по отчётам о топливе
+  match: Подходит
+  no-fuel-transactions: Топливных операций нет
+  imported-fuel-card-bills-and-provider-purchase: Счета по топливным картам и заправки появятся после загрузки данных провайдера.
+  adjust-the-search-or-filters-to-review: 'Измените поиск или фильтры, чтобы увидеть другие операции.'
+  no-issues-reported: Проблем нет
+  track-vehicle-driver-facility-and-service-issues: 'Записывайте проблемы с машинами, водителями, объектами и обслуживанием, чтобы не забыть о них.'
+  no-issues-match-your-filters: Нет проблем по этим фильтрам
+  clear-the-search-or-filters-to-review: 'Сбросьте поиск или фильтры, чтобы увидеть другие проблемы.'
+  new-issue: Новая проблема
+  issues-guide: Руководство по проблемам
+  add-your-first-place: Добавьте первое место
+  places-keep-frequent-pickup-dropoff-facility-and: 'Здесь хранятся частые места погрузки, выгрузки и обслуживания для заказов и маршрутов.'
+  no-places-match-your-filters: Нет мест по этим фильтрам
+  adjust-the-search-or-filters-to-find-16: 'Измените поиск или фильтры, чтобы найти другое место.'
+  new-place: Новое место
+  places-guide: Руководство по местам
+  add-your-first-vehicle: Добавьте первую машину
+  vehicles-connect-assignments-live-tracking-fleet: 'Машины связывают назначения, отслеживание, загрузку парка, обслуживание и документы.'
+  no-vehicles-match-your-filters: Нет машин по этим фильтрам
+  adjust-the-search-or-filters-to-find-17: 'Измените поиск или фильтры, чтобы найти другую машину.'
+  new-vehicle: Новая машина
+  vehicles-guide: Руководство по машинам
+  vehicle-guide: Руководство по машинам
+  add-your-first-vendor: Добавьте первого подрядчика
+  vendors-let-your-team-manage-external-carriers: 'Здесь вы ведёте внешних перевозчиков, сервисы и партнёров.'
+  no-vendors-match-your-filters: Нет подрядчиков по этим фильтрам
+  adjust-the-search-or-filters-to-find-18: 'Измените поиск или фильтры, чтобы найти другого подрядчика.'
+  new-vendor: Новый подрядчик
+  vendors-guide: Руководство по подрядчикам
+  vendor-guide: Руководство по подрядчикам
+  create-your-first-order: Создайте первый заказ
+  orders-are-the-center-of-fleet-ops: 'Заказы — основа Fleet-Ops: стройте маршруты, назначайте водителей и машины, следите за ходом и собирайте подтверждения.'
+  no-orders-match-your-filters: Нет заказов по этим фильтрам
+  adjust-the-search-bulk-search-or-filters: 'Измените поиск, массовый поиск или фильтры, чтобы найти другой заказ.'
+  orders-guide: Руководство по заказам
+  order-guide: Руководство по заказам
+  set-up-your-first-service-rate: Настройте первый тариф
+  service-rates-define-how-fleet-ops-prices: 'Тарифы определяют, как Fleet-Ops считает цену маршрутов, зон, расстояния и других условий.'
+  no-service-rates-match-your-filters: Нет тарифов по этим фильтрам
+  adjust-the-search-or-filters-to-find-19: 'Измените поиск или фильтры, чтобы найти другой тариф.'
+  new-service-rate: Новый тариф
+  service-rates-guide: Руководство по тарифам
+  'on': Вкл.

@@ -39,15 +39,15 @@
                         <span class="fleetops-od-person-main">
                             <strong>{{row.name}}</strong>
                             <span>{{row.vehicleLine}}</span>
-                            <span class="fleetops-nof-skills" title={{row.skillsLine}}>{{or row.skillsLine "No skills set"}}</span>
+                            <span class="fleetops-nof-skills" title={{row.skillsLine}}>{{or row.skillsLine (t "fleetops-ui.no-skills-set")}}</span>
                         </span>
                         {{#if row.away}}<b class={{if row.isQuiet "is-quiet"}}>{{row.away}}</b>{{/if}}
                     </button>
                 {{else}}
                     <p class="fleetops-nof-note">{{if
                             this.findDrivers.isRunning
-                            "Working out who is close…"
-                            (if @startsAt "No drivers yet. Add them under Resources, Drivers." "Set the first stop to see who is close.")
+                            (t "fleetops-ui.working-out-who-is-close")
+                            (if @startsAt (t "fleetops-ui.no-drivers-yet-add-them-under-resources") (t "fleetops-ui.set-the-first-stop-to-see-who"))
                         }}</p>
                 {{/each}}
             </div>

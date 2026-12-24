@@ -52,19 +52,19 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="calendar-check"
-            title="Create your first maintenance schedule"
-            description="Schedules help automate preventive work and keep service intervals visible before assets fall behind."
-            filteredTitle="No maintenance schedules match your filters"
-            filteredDescription="Adjust the search or filters to find another schedule."
-            primaryText="New schedule"
+            title=(t "fleetops-ui.create-your-first-maintenance-schedule")
+            description=(t "fleetops-ui.schedules-help-automate-preventive-work-and-keep")
+            filteredTitle=(t "fleetops-ui.no-maintenance-schedules-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-9")
+            primaryText=(t "fleetops-ui.new-schedule")
             primaryIcon="plus"
             primaryAction=this.maintenanceScheduleActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.maintenanceScheduleActions.import
             docsSlug="fleet-ops/maintenance/schedules/overview"
-            docsTitle="Schedules guide"
-            docsText="Schedules guide"
+            docsTitle=(t "fleetops-ui.schedules-guide")
+            docsText=(t "fleetops-ui.schedules-guide")
             docsSource="fleet-ops-empty-maintenance-schedules"
         }}
     />

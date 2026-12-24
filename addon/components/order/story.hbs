@@ -50,10 +50,10 @@
                                         </a>
                                     {{else if (eq proof.type "photo")}}
                                         <a href={{proof.url}} target="_blank" rel="noopener noreferrer" class="fleetops-story-proof">
-                                            <img src={{proof.url}} alt={{or proof.remarks "Proof of delivery"}} />
+                                            <img src={{proof.url}} alt={{or proof.remarks (t "fleetops-ui.proof-of-delivery")}} />
                                         </a>
                                     {{else}}
-                                        <span class="fleetops-story-proof is-scan" title={{or proof.remarks "Scan"}}><FaIcon @icon="qrcode" /></span>
+                                        <span class="fleetops-story-proof is-scan" title={{or proof.remarks (t "fleetops-ui.scan")}}><FaIcon @icon="qrcode" /></span>
                                     {{/if}}
                                 {{/each}}
                             </div>

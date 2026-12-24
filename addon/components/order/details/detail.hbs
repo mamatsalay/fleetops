@@ -41,14 +41,14 @@
                 {{else}}
                     <div class="field-name">{{t "order.fields.customer"}}</div>
                     <div class="field-value">
-                        <Customer::Pill @customer={{@resource.customer}} @titleFallback={{n-a @resource.customer_name "No customer"}} @titleClass={{unless @resource.customer "text-muted"}} />
+                        <Customer::Pill @customer={{@resource.customer}} @titleFallback={{n-a @resource.customer_name (t "fleetops-ui.no-customer-2")}} @titleClass={{unless @resource.customer "text-muted"}} />
                     </div>
                 {{/if}}
             </div>
             <div class="field-info-container">
                 <div class="field-name">{{t "order.fields.facilitator"}}</div>
                 <div class="field-value">
-                    <Facilitator::Pill @facilitator={{@resource.facilitator}} @titleFallback={{n-a @resource.facilitator_name "No facilitator"}} @titleClass={{unless @resource.facilitator "text-muted"}} />
+                    <Facilitator::Pill @facilitator={{@resource.facilitator}} @titleFallback={{n-a @resource.facilitator_name (t "fleetops-ui.no-facilitator")}} @titleClass={{unless @resource.facilitator "text-muted"}} />
                 </div>
             </div>
         </div>

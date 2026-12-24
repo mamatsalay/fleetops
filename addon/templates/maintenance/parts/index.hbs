@@ -16,19 +16,19 @@
         @emptyStateComponent={{component
             "table/empty-state"
             icon="gears"
-            title="Add your first part"
-            description="Parts keep replacement inventory and compatibility details ready for maintenance work."
-            filteredTitle="No parts match your filters"
-            filteredDescription="Adjust the search or filters to find another part."
-            primaryText="New part"
+            title=(t "fleetops-ui.add-your-first-part")
+            description=(t "fleetops-ui.parts-keep-replacement-inventory-and-compatibili")
+            filteredTitle=(t "fleetops-ui.no-parts-match-your-filters")
+            filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-8")
+            primaryText=(t "fleetops-ui.new-part")
             primaryIcon="plus"
             primaryAction=this.partActions.transition.create
-            secondaryText="Import"
+            secondaryText=(t "fleetops-ui.import")
             secondaryIcon="upload"
             secondaryAction=this.partActions.import
             docsSlug="fleet-ops/maintenance/parts/overview"
-            docsTitle="Parts guide"
-            docsText="Parts guide"
+            docsTitle=(t "fleetops-ui.parts-guide")
+            docsText=(t "fleetops-ui.parts-guide")
             docsSource="fleet-ops-empty-parts"
         }}
     />

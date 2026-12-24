@@ -15,19 +15,19 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="chart-line"
-        title="No reports yet"
-        description="Create a Fleet-Ops report to start tracking operational trends, utilization, and performance over time."
-        filteredTitle="No reports match your search"
-        filteredDescription="Adjust the search or filters to find an existing report."
-        primaryText="New report"
+        title=(t "fleetops-ui.no-reports-yet")
+        description=(t "fleetops-ui.create-a-fleet-ops-report-to-start")
+        filteredTitle=(t "fleetops-ui.no-reports-match-your-search")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find")
+        primaryText=(t "fleetops-ui.new-report")
         primaryIcon="plus"
         primaryAction=this.reportActions.transition.create
-        secondaryText="Refresh"
+        secondaryText=(t "fleetops-ui.refresh")
         secondaryIcon="refresh"
         secondaryAction=this.reportActions.refresh
         docsSlug="fleet-ops/analytics/reports/overview"
-        docsTitle="Reports guide"
-        docsText="Reports guide"
+        docsTitle=(t "fleetops-ui.reports-guide")
+        docsText=(t "fleetops-ui.reports-guide")
         docsSource="fleet-ops-empty-reports"
     }}
 />

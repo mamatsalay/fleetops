@@ -211,14 +211,14 @@
                             <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon="user" /></span>
                             <span class="fleetops-od-person-main"><strong>{{t "fleetops-ui.no-driver-yet"}}</strong><span>{{if
                                         this.isOffered
-                                        "Driver · offered to drivers nearby"
-                                        "Driver · needed before dispatch"
+                                        (t "fleetops-ui.driver-offered-to-drivers-nearby")
+                                        (t "fleetops-ui.driver-needed-before-dispatch")
                                     }}</span></span>
                         {{/if}}
                         {{#unless @isClosed}}
                             <Button
                                 @size="sm"
-                                @text={{if this.driver "Change" "Assign"}}
+                                @text={{if this.driver (t "fleetops-ui.change") (t "fleetops-ui.assign")}}
                                 @type={{unless this.driver "primary"}}
                                 @permission="fleet-ops assign-driver-for order"
                                 @onClick={{fn this.open "assign:driver"}}
@@ -231,12 +231,12 @@
                             {{#if this.vehicle.record}}
                                 <button type="button" class="fleetops-od-name" {{on "click" (fn this.vehicleActions.panel.view this.vehicle.record)}}>{{this.vehicle.name}}</button>
                             {{else}}
-                                <strong>{{or this.vehicle.name "No vehicle yet"}}</strong>
+                                <strong>{{or this.vehicle.name (t "fleetops-ui.no-vehicle-yet")}}</strong>
                             {{/if}}
                             <span>{{this.vehicleLine}}</span>
                         </span>
                         {{#unless @isClosed}}
-                            <Button @size="sm" @text={{if this.vehicle "Change" "Assign"}} @permission="fleet-ops update order" @onClick={{fn this.open "assign:vehicle"}} />
+                            <Button @size="sm" @text={{if this.vehicle (t "fleetops-ui.change") (t "fleetops-ui.assign")}} @permission="fleet-ops update order" @onClick={{fn this.open "assign:vehicle"}} />
                         {{/unless}}
                     </div>
                     {{#if this.round}}
@@ -251,18 +251,18 @@
                                 {{/if}}
                             </span>
                             {{#unless @isClosed}}
-                                <Button @size="sm" @text={{if this.manifest "Move" "Add"}} @permission="fleet-ops assign-driver-for order" @onClick={{fn this.open "manifest"}} />
+                                <Button @size="sm" @text={{if this.manifest (t "fleetops-ui.move") (t "fleetops-ui.add")}} @permission="fleet-ops assign-driver-for order" @onClick={{fn this.open "manifest"}} />
                             {{/unless}}
                         </div>
                     {{/if}}
                     <div class="fleetops-od-person" data-test-order-facilitator>
                         <span class="fleetops-od-tile" aria-hidden="true">{{or this.facilitator.initials "–"}}</span>
                         <span class="fleetops-od-person-main">
-                            <strong>{{or this.facilitator.name "Our own fleet"}}</strong>
-                            <span>{{if this.facilitator "Facilitator" "Facilitator · no outside carrier"}}</span>
+                            <strong>{{or this.facilitator.name (t "fleetops-ui.our-own-fleet")}}</strong>
+                            <span>{{if this.facilitator (t "fleetops-ui.facilitator") (t "fleetops-ui.facilitator-no-outside-carrier")}}</span>
                         </span>
                         {{#unless @isClosed}}
-                            <Button @size="sm" @text={{if this.facilitator "Change" "Assign"}} @permission="fleet-ops update order" @onClick={{fn this.open "assign:facilitator"}} />
+                            <Button @size="sm" @text={{if this.facilitator (t "fleetops-ui.change") (t "fleetops-ui.assign")}} @permission="fleet-ops update order" @onClick={{fn this.open "assign:facilitator"}} />
                         {{/unless}}
                     </div>
                     <Order::Details::Carrier @order={{this.order}} @controller={{@controller}} />
@@ -272,7 +272,7 @@
             {{#if (this.shows "customers")}}
                 <section class="fleetops-od-section" data-test-order-customers>
                     <h3>
-                        {{if this.hasSeveralCustomers "Customers" "Customer"}}
+                        {{if this.hasSeveralCustomers (t "fleetops-ui.customers") (t "fleetops-ui.customer")}}
                         {{#if this.hasSeveralCustomers}}<span>{{this.customers.length}}{{t "fleetops-ui.by-stop"}}</span>{{/if}}
                     </h3>
                     {{#each this.customers key="id" as |entry|}}
@@ -420,7 +420,7 @@
                         <button type="button" class="fleetops-od-edit" {{on "click" (fn this.open "proof")}}>{{if
                                 this.proof.more
                                 (concat "See all, " this.proof.more " more")
-                                "Proof and files"
+                                (t "fleetops-ui.proof-and-files")
                             }}</button></h3>
                     {{#if this.proof.missing}}
                         <div class="fleetops-od-misfit is-first" data-test-proof-missing>
@@ -479,8 +479,8 @@
                         {{t "fleetops-ui.notes"}}
                         {{#if (and this.canUpdate (not this.isEditingNotes))}}<button type="button" class="fleetops-od-edit" {{on "click" this.editNotes}}>{{if
                                     this.order.notes
-                                    "Edit"
-                                    "Add"
+                                    (t "fleetops-ui.edit")
+                                    (t "fleetops-ui.add")
                                 }}</button>{{/if}}
                     </h3>
                     {{#if this.isEditingNotes}}
@@ -530,8 +530,8 @@
                         {{t "fleetops-ui.metadata"}}
                         {{#if (and this.canUpdate (not this.metaDraft))}}<button type="button" class="fleetops-od-edit" {{on "click" this.editMetadata}}>{{if
                                     this.metadata.length
-                                    "Edit"
-                                    "Add"
+                                    (t "fleetops-ui.edit")
+                                    (t "fleetops-ui.add")
                                 }}</button>{{/if}}
                     </h3>
                     {{#if this.metaDraft}}

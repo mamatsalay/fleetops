@@ -14,16 +14,16 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="list-check"
-        title="No inspections yet"
-        description="Capture DVIR submissions and turn failed items into issues or work orders."
-        filteredTitle="No inspections match your filters"
-        filteredDescription="Adjust search or filters to find another inspection."
-        primaryText="New inspection"
+        title=(t "fleetops-ui.no-inspections-yet")
+        description=(t "fleetops-ui.capture-dvir-submissions-and-turn-failed-items")
+        filteredTitle=(t "fleetops-ui.no-inspections-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-search-or-filters-to-find-another-2")
+        primaryText=(t "fleetops-ui.new-inspection")
         primaryIcon="plus"
         primaryAction=this.inspectionSubmissionActions.transition.create
         docsSlug="fleet-ops/maintenance/inspections/overview"
-        docsTitle="Inspections guide"
-        docsText="Inspections guide"
+        docsTitle=(t "fleetops-ui.inspections-guide")
+        docsText=(t "fleetops-ui.inspections-guide")
     }}
 />
 {{outlet}}

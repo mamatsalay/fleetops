@@ -14,19 +14,19 @@
     @emptyStateComponent={{component
         "table/empty-state"
         icon="location-dot"
-        title="Add your first place"
-        description="Places keep frequent pickup, dropoff, facility, and service locations ready for orders and routing."
-        filteredTitle="No places match your filters"
-        filteredDescription="Adjust the search or filters to find another saved location."
-        primaryText="New place"
+        title=(t "fleetops-ui.add-your-first-place")
+        description=(t "fleetops-ui.places-keep-frequent-pickup-dropoff-facility-and")
+        filteredTitle=(t "fleetops-ui.no-places-match-your-filters")
+        filteredDescription=(t "fleetops-ui.adjust-the-search-or-filters-to-find-16")
+        primaryText=(t "fleetops-ui.new-place")
         primaryIcon="plus"
         primaryAction=this.placeActions.transition.create
-        secondaryText="Import"
+        secondaryText=(t "fleetops-ui.import")
         secondaryIcon="upload"
         secondaryAction=this.placeActions.import
         docsSlug="fleet-ops/resources/places/overview"
-        docsTitle="Places guide"
-        docsText="Places guide"
+        docsTitle=(t "fleetops-ui.places-guide")
+        docsText=(t "fleetops-ui.places-guide")
         docsSource="fleet-ops-empty-places"
     }}
 />
