@@ -2057,7 +2057,7 @@ place:
     coordinates: Координаты
     phone: Телефон
   prompts:
-    vendor-assigned-success: {placeName}: новое место подрядчика.
+    vendor-assigned-success: '{placeName}: новое место подрядчика.'
   actions:
     locate-place: Найти место на карте
 service-area:
@@ -5079,6 +5079,7 @@ inspection:
     pin-sent-email: 'Ссылка и PIN отправлены по почте: {to}.'
     pin-sent-sms: 'Ссылка и PIN отправлены в SMS: {to}.'
     pin-not-sent: 'Ссылка и PIN не отправлены: {reason}'
+    pin-sent-by: '{via, select, email {Отправлено по почте} sms {Отправлено в SMS} other {Отправлено}}'
     wrong-pins: '{count, plural, one {неверных PIN: #} other {неверных PIN: #}}'
     no-pin: Без PIN. Ссылка создана до того, как появились PIN.
   public:
@@ -5104,6 +5105,7 @@ inspection:
     close: Закрыть
   defect:
     edit: Изменить дефект
+    photos: '{count, plural, one {# фото} few {# фото} many {# фото} other {# фото}}'
     comment: Комментарий
     needs-comment: Нужен комментарий
     needs-photo: Нужно фото
