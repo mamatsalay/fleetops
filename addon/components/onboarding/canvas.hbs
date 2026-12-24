@@ -220,7 +220,6 @@
                     {{/each}}
                 </ul>
                 <div class="fb-onboard-actions">
-                    <button type="button" class="fb-onboard-button" {{on "click" this.openExtensions}}>Browse extensions</button>
                     <button type="button" class="fb-onboard-button is-primary" {{on "click" (fn (mut this.view) "done")}}>Done</button>
                 </div>
             {{/if}}

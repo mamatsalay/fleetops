@@ -419,10 +419,6 @@ export default class OnboardingCanvasComponent extends Component {
         }
     }
 
-    @action openExtensions() {
-        this.hostRouter.transitionTo('console.extensions');
-    }
-
     @action addDrivers() {
         this.finishCoach();
         this.hostRouter.transitionTo('console.fleet-ops.management.drivers.index.new');
