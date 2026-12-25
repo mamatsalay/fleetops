@@ -83,6 +83,10 @@ export default class OrderPanelHeaderComponent extends SheetPanelHeaderComponent
     get timeLine() {
         const order = this.args.resource;
         const line = (label, value) => (dayTime(value) ? `${label} ${dayTime(value)}` : null);
-        return line('Dispatched', order?.dispatched_at) ?? line('Scheduled', order?.scheduled_at) ?? line('Created', order?.created_at);
+        return (
+            line(translate('fleetops-js.dispatched', 'Dispatched'), order?.dispatched_at) ??
+            line(translate('fleetops-js.scheduled', 'Scheduled'), order?.scheduled_at) ??
+            line(translate('fleetops-js.created', 'Created'), order?.created_at)
+        );
     }
 }

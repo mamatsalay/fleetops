@@ -159,9 +159,9 @@ export default class OrderDetailsViewComponent extends Component {
         const { controller } = this.args;
         const own = [
             { key: 'chat', label: translate('fleetops-js.chat', 'Chat'), icon: 'message', count: this.chat.unread > 99 ? '99+' : this.chat.unread || null, isLoud: true },
-            { key: 'activity', label: translate('fleetops-js.activity', 'Activity'), icon: 'wave-square' },
+            { key: 'activity', label: translate('fleetops-js.launch-activity', 'Activity'), icon: 'wave-square' },
             { key: 'items', label: translate('fleetops-js.items', 'Items'), icon: 'box', count: items || null },
-            { key: 'proof', label: translate('fleetops-js.proof', 'Proof'), icon: 'camera', count: proofs || null },
+            { key: 'proof', label: translate('fleetops-js.launch-proof', 'Proof'), icon: 'camera', count: proofs || null },
             { key: 'quote', label: translate('fleetops-js.quote', 'Quote'), icon: 'coins' },
         ].map((button) => ({
             ...button,
@@ -178,7 +178,9 @@ export default class OrderDetailsViewComponent extends Component {
         }));
         // A profile's sheet keeps only the fly-out buttons it names; extension pages always stay.
         const kept = this.sheet?.launchers;
-        const all = [...(kept ? own.filter(({ key }) => kept.includes(key)) : own), ...pages];
+        const shown = kept ? own.filter(({ key }) => kept.includes(key)) : own;
+        // Pages before the quote: what a load costs and earns is asked for more often than the tariff.
+        const all = [...shown.filter(({ key }) => key !== 'quote'), ...pages, ...shown.filter(({ key }) => key === 'quote')];
         if (all.length <= MOST_BUTTONS) {
             return { buttons: all, more: [] };
         }

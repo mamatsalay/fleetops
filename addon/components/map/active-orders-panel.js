@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking';
 import { inject as service } from '@ember/service';
 import { action } from '@ember/object';
 import { htmlSafe } from '@ember/template';
+import { translateText } from '@fleetbase/ember-ui/utils/translate';
 import { ORDER_GROUPS, driverNameOf, groupOrders, toneOf } from '../../utils/active-order-groups';
 
 /** The row actions shown as buttons on a row under the pointer; the rest are in its menu. */
@@ -12,7 +13,7 @@ function humanize(status) {
     const text = String(status ?? '')
         .replace(/[_-]+/g, ' ')
         .trim();
-    return text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+    return text ? translateText(text.charAt(0).toUpperCase() + text.slice(1)) : '';
 }
 
 function idOf(order) {

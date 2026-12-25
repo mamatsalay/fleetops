@@ -324,6 +324,10 @@ test('order config creation hooks build namespaces and contexts resolve waypoint
     }
     $connection->table('companies')->insert(['uuid' => 'company-boot-1', 'name' => 'Boot Logistics']);
     session(['company' => 'company-boot-1']);
+    // A template's config keeps the template's key: it is looked for by it, whatever its name is
+    $template = OrderConfig::create(['name' => 'Грузоперевозка', 'key' => 'freight', 'namespace' => 'system:order-config:freight', 'company_uuid' => 'company-boot-1']);
+    expect($template->key)->toBe('freight');
+
     // The creating hook slugs keys, versions and derives company namespaces
     $config = OrderConfig::create(['name' => 'Boot Flow', 'company_uuid' => 'company-boot-1']);
     expect($config->namespace)->toBe('boot-logistics:order-config:boot-flow')

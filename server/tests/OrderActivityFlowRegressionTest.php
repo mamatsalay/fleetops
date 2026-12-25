@@ -460,5 +460,5 @@ test('pod bypass is internal console only', function () {
         ->and($publicController)
         ->not->toContain('bypass_proof')
         ->and($consoleModal)
-        ->toContain('Bypass proof of delivery');
+        ->toContain('fleetops-ui.bypass-proof-of-delivery');
 });

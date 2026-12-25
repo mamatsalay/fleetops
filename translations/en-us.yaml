@@ -1867,6 +1867,13 @@ order-config-manager:
             fact-1: Orders are assigned or dispatched by your team
             fact-2: Every policy left at its Fleet-Ops default
             fact-3: No automatic notifications yet
+        freight:
+            name: 'Freight'
+            description: 'International loads with a hired carrier: loading, borders, customs, unloading. Step names are in Russian.'
+            name-placeholder: 'e.g. Export to Russia'
+            fact-1: 'A truck can pass several borders, or none'
+            fact-2: 'Fields for the truck body, border crossings, CMR and customs declaration'
+            fact-3: 'The customer is told when the load is on its way, at a border, at customs, released and delivered'
         passenger:
             name: Passenger
             description: 'On-demand trips booked by customers, offered to nearby drivers and priced from the actual trip.'
@@ -6220,6 +6227,7 @@ sample-data:
     menu: Sample data
 
 fleetops-ui:
+    stops-done-of: '{done} of {total} stops done'
     no-activity-events: No activity events
     select-and-add-events-to-fire-once: Select and add events to fire once activity is reached
     add-condition: Add condition
@@ -8237,6 +8245,27 @@ fleetops-ui:
     'on': 'On'
 
 fleetops-js:
+    records-a-failed-attempt: 'Records a failed attempt'
+    your-own-status-and-text: 'Your own status and text'
+    own-becomes-stop-status: 'It is written in the activity, and becomes the stop’s status.'
+    own-becomes-order-status: 'It is written in the activity, and becomes the order’s status.'
+    mark-as-status: 'Mark as {status}'
+    mark-as-status-without-proof: 'Mark as {status}, without proof'
+    save: 'Save'
+    it-should-not-have-been-delivered: 'It should not have been delivered'
+    go-back-to-an-earlier-step: 'Go back to an earlier step'
+    go-back-to-stop-name: 'Go back to stop {label}, {name}'
+    go-back-to-name: 'Go back to {name}'
+    hours-h-minutes-min: '{hours} h {minutes} min'
+    stop-label: 'Stop {label}'
+    in-window: 'in window'
+    in-minutesline: 'in {minutesLine}'
+    left: 'Left'
+    picked-up-countline: 'Picked up {countLine}'
+    pick-up-countline: 'Pick up {countLine}'
+    dropped-countline: 'Dropped {countLine}'
+    drop-countline: 'Drop {countLine}'
+    status-in-transit: In transit
     widget-fleet-ops-metrics-legacy: 'Fleet-Ops Metrics (Legacy)'
     widget-fleet-ops-kpis: 'Fleet-Ops KPIs'
     widget-earnings: 'Earnings'
@@ -10506,3 +10535,14 @@ fleetops-js:
     no-tolowercase: 'No {toLowerCase}'
     device-value: 'Device: {value}'
     devices-labels: 'Devices: {labels}'
+    loading: Loading
+    at-border: At border
+    customs: Customs
+    released: Released
+    unloading: Unloading
+    driver-enroute: Driver enroute
+    enroute: Enroute
+    preparing: Preparing
+    ready: Ready
+    launch-activity: Activity
+    launch-proof: Proof

@@ -188,7 +188,7 @@ export default class OrderConfigManagerComponent extends Component {
                 name: tr('name', template.name),
                 description: tr('description', template.description),
                 namePlaceholder: tr('name-placeholder', this.intl.t('order-config-manager.new-config.name-placeholder')),
-                icon: { transport: 'truck', passenger: 'user', blank: 'plus' }[template.key] ?? 'diagram-project',
+                icon: { transport: 'truck', freight: 'route', passenger: 'user', blank: 'plus' }[template.key] ?? 'diagram-project',
                 summaryText: summary
                     ? this.intl.t('order-config-manager.new-config.summary', { steps: summary.steps, policies: summary.policies, triggers: summary.triggers, fields: summary.custom_fields })
                     : this.intl.t('order-config-manager.new-config.summary-blank'),

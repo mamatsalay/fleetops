@@ -22,7 +22,7 @@ export function minutesLine(minutes) {
     if (!Number.isFinite(total)) {
         return null;
     }
-    return total < 60 ? translate('fleetops-js.total-min', '{total} min', { total }) : `${Math.floor(total / 60)} h ${String(total % 60).padStart(2, '0')} min`;
+    return total < 60 ? translate('fleetops-js.total-min', '{total} min', { total }) : translate('fleetops-js.hours-h-minutes-min', '{hours} h {minutes} min', { hours: Math.floor(total / 60), minutes: String(total % 60).padStart(2, '0') });
 }
 
 /** `Today 09:20`, `Yesterday 18:00`, `3 Dec, 09:20`. */
@@ -93,9 +93,11 @@ function itemsLine(stop, items) {
     }
     const { countLine } = itemTotals(items);
     if (isPickup(stop)) {
-        return `${stop.completed ? 'Picked up' : 'Pick up'} ${countLine}`;
+        return stop.completed
+            ? translate('fleetops-js.picked-up-countline', 'Picked up {countLine}', { countLine })
+            : translate('fleetops-js.pick-up-countline', 'Pick up {countLine}', { countLine });
     }
-    return `${stop.completed ? 'Dropped' : 'Drop'} ${countLine}`;
+    return stop.completed ? translate('fleetops-js.dropped-countline', 'Dropped {countLine}', { countLine }) : translate('fleetops-js.drop-countline', 'Drop {countLine}', { countLine });
 }
 
 const idOf = (record) => record?.uuid ?? record?.id ?? null;
@@ -159,7 +161,7 @@ export function stopRows(order, dispatch, now = new Date()) {
         let noteTone = 'muted';
         if (stop.completed) {
             time = clock(stop.doneAt);
-            note = 'Done';
+            note = translate('fleetops-js.done', 'Done');
             noteTone = 'ok';
         } else if (isLate) {
             note = translate('fleetops-js.minutesline-late', '{minutesLine} late', { minutesLine: minutesLine(-stop.spare) });
@@ -168,9 +170,9 @@ export function stopRows(order, dispatch, now = new Date()) {
             note = translate('fleetops-js.minutesline-to-spare', '{minutesLine} to spare', { minutesLine: minutesLine(stop.spare) });
             noteTone = 'warn';
         } else if (stop.isNext && stop.eta) {
-            note = `in ${minutesLine(minutesBetween(now, stop.eta))}`;
+            note = translate('fleetops-js.in-minutesline', 'in {minutesLine}', { minutesLine: minutesLine(minutesBetween(now, stop.eta)) });
         } else if (stop.eta && stop.window) {
-            note = 'in window';
+            note = translate('fleetops-js.in-window', 'in window');
         }
 
         const address = addressBeside(stop.name, stop.place?.address);
@@ -183,7 +185,7 @@ export function stopRows(order, dispatch, now = new Date()) {
             customerTone: several ? (customers.find(({ id }) => id === idOf(customer))?.tone ?? null) : null,
             address,
             mark: stop.completed ? 'done' : isLate ? 'late' : stop.isNext ? 'next' : 'ahead',
-            markLabel: stop.completed ? 'Done' : `Stop ${stop.label}`,
+            markLabel: stop.completed ? translate('fleetops-js.done', 'Done') : translate('fleetops-js.stop-label', 'Stop {label}', { label: stop.label }),
             sub: (several ? [customer?.name, line] : [line, stop.window]).filter(Boolean).join(' · ') || address,
             time,
             note,
@@ -470,7 +472,7 @@ export function liveBar(order, dispatch, rows, { isClosed = false, now = new Dat
         at: span > 0 ? Math.min(1, Math.max(0, (now.getTime() - started.getTime()) / span)) : null,
         facts: [
             toGo ? { key: 'to-go', label: translate('fleetops-js.to-go', 'To go'), value: toGo } : null,
-            Number(seconds) > 0 ? { key: 'driving', label: translate('fleetops-js.driving-left', 'Driving left'), short: 'Left', value: minutesLine(seconds / 60) } : null,
+            Number(seconds) > 0 ? { key: 'driving', label: translate('fleetops-js.driving-left', 'Driving left'), short: translate('fleetops-js.left', 'Left'), value: minutesLine(seconds / 60) } : null,
         ].filter(Boolean),
     };
 }
@@ -487,7 +489,7 @@ export function thinned(positions, most = 160) {
 /** What the map says beside a stop's marker, and the marker itself. */
 export function stopMarker(row, { isOpen = false } = {}) {
     const color = { done: '#15803d', late: '#b91c1c' }[row.mark] ?? '#2563eb';
-    const doneWord = isPickup(row) ? 'Picked up' : 'Delivered';
+    const doneWord = isPickup(row) ? translate('fleetops-js.picked-up', 'Picked up') : translate('fleetops-js.delivered', 'Delivered');
     return {
         waypointLabel: row.mark === 'done' ? '✓' : row.label,
         waypointColor: color,

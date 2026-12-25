@@ -14,14 +14,20 @@ class CompanyObserver
      */
     public function created(Company $company)
     {
-        // Add the default order configs: transport and passenger
+        // Add the default order configs: transport, freight and passenger
         $this->createTransportConfig($company);
+        $this->createFreightConfig($company);
         $this->createPassengerConfig($company);
     }
 
     protected function createTransportConfig(Company $company): void
     {
         FleetOps::createTransportConfig($company);
+    }
+
+    protected function createFreightConfig(Company $company): void
+    {
+        FleetOps::createFreightConfig($company);
     }
 
     protected function createPassengerConfig(Company $company): void

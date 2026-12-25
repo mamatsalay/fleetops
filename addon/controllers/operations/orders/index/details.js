@@ -19,7 +19,7 @@ import bareRoute from '../../../../utils/bare-route';
 import layoutMarkerCaptions from '../../../../utils/marker-captions';
 import { MAP_OBSTACLES } from '../../../../services/map-manager';
 import { trackingPath } from '../../../../components/tracking-page';
-import translate from '@fleetbase/ember-ui/utils/translate';
+import translate, { translateText } from '@fleetbase/ember-ui/utils/translate';
 
 /** The order window's width on the canvas (V1), and that of a fly-out beside it with the gaps. */
 const ORDER_SHEET_WIDTH = 460;
@@ -99,11 +99,12 @@ export default class OperationsOrdersIndexDetailsController extends Controller {
     /** The pages extensions add to an order, each a route below this one. */
     get extensionPages() {
         const items = this.menuService.getMenuItems('fleet-ops:component:order:details');
-        return (isArray(items) ? items : []).map((item) => ({
+        const allowed = (isArray(items) ? items : []).filter(({ permission }) => !permission || this.abilities.can(permission));
+        return allowed.map((item) => ({
             key: `page:${item.slug}`,
             slug: item.slug,
             view: item.view,
-            label: item.label ?? item.title,
+            label: translateText(item.label ?? item.title),
             icon: item.icon,
             route: item.route,
             permission: item.permission,

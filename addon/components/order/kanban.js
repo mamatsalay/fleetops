@@ -5,8 +5,7 @@ import { action } from '@ember/object';
 import { isArray } from '@ember/array';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
-import titleize from 'ember-cli-string-helpers/utils/titleize';
-import smartHumanize from '@fleetbase/ember-ui/utils/smart-humanize';
+import { humanizeStatus } from '../../utils/orders-canvas-context';
 import isUuid from '@fleetbase/ember-core/utils/is-uuid';
 
 export default class OrderKanbanComponent extends Component {
@@ -58,7 +57,7 @@ export default class OrderKanbanComponent extends Component {
 
         return final.map((status, index) => ({
             id: status,
-            title: titleize(smartHumanize(status)),
+            title: humanizeStatus(status),
             position: index,
             cards: this.#getOrdersByStatus(status, this.orders),
         }));
@@ -165,7 +164,7 @@ export default class OrderKanbanComponent extends Component {
         for (const status of isArray(this.statuses) ? this.statuses : []) {
             if (status && !seen.has(status)) {
                 seen.add(status);
-                columns.push({ id: status, title: titleize(smartHumanize(status)) });
+                columns.push({ id: status, title: humanizeStatus(status) });
             }
         }
 
@@ -174,7 +173,7 @@ export default class OrderKanbanComponent extends Component {
 
     #activityTitle(activity) {
         const label = typeof activity.status === 'string' ? activity.status.trim() : '';
-        return label && !label.includes('{') ? label : titleize(smartHumanize(activity.code));
+        return label && !label.includes('{') ? label : humanizeStatus(activity.code);
     }
 
     #getOrdersByStatus(status, orders = []) {

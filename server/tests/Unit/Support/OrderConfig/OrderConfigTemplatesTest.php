@@ -2,6 +2,7 @@
 
 use Fleetbase\FleetOps\Support\OrderConfig\OrderConfigPolicies;
 use Fleetbase\FleetOps\Support\OrderConfig\OrderConfigTemplates;
+use Fleetbase\FleetOps\Support\OrderConfig\Templates\FreightTemplate;
 use Fleetbase\FleetOps\Support\OrderConfig\Templates\PassengerTemplate;
 use Fleetbase\FleetOps\Support\OrderConfig\Templates\TransportTemplate;
 use Illuminate\Support\Arr;
@@ -49,6 +50,14 @@ test('the registry describes its templates and refuses unknown ones', function (
             'summary'     => ['steps' => 5, 'policies' => 0, 'triggers' => 0, 'custom_fields' => 0],
         ],
         [
+            'key'         => 'freight',
+            'name'        => 'Грузоперевозка',
+            'description' => (new FreightTemplate())->description(),
+            // The main path: the first way out of each step, up to the first one that comes round again.
+            'steps'       => ['Заявка принята', 'Перевозчик назначен', 'Едет на погрузку', 'На погрузке', 'В пути', 'На границе', 'На таможне', 'Выпущен таможней'],
+            'summary'     => ['steps' => 10, 'policies' => 0, 'triggers' => 5, 'custom_fields' => 4],
+        ],
+        [
             'key'         => 'passenger',
             'name'        => 'Passenger',
             'description' => (new PassengerTemplate())->description(),
@@ -90,6 +99,42 @@ test('the transport template is the default transport config it replaced', funct
         ])
         ->and(collect($attributes['flow'])->every(fn ($activity) => Str::isUuid($activity['internalId'])))->toBeTrue()
         ->and((new TransportTemplate())->customFields())->toBe([]);
+});
+
+test('the freight template passes any number of borders, or none, and is the company\'s own to change', function () {
+    $attributes = OrderConfigTemplates::attributes('freight');
+    $flow       = $attributes['flow'];
+
+    expect(Arr::only($attributes, ['name', 'key', 'namespace', 'core_service', 'meta']))->toBe([
+        'name'         => 'Грузоперевозка',
+        'key'          => 'freight',
+        'namespace'    => 'system:order-config:freight',
+        'core_service' => 0,
+        'meta'         => [],
+    ])
+        ->and(array_map(fn ($activity) => $activity['activities'], $flow))->toBe([
+            'created'    => ['dispatched'],
+            'dispatched' => ['started'],
+            'started'    => ['loading'],
+            'loading'    => ['in_transit', 'customs'],
+            'in_transit' => ['at_border', 'customs', 'unloading'],
+            'at_border'  => ['customs', 'in_transit'],
+            'customs'    => ['released'],
+            'released'   => ['in_transit', 'at_border', 'unloading'],
+            'unloading'  => ['completed'],
+            'completed'  => [],
+        ])
+        ->and(array_keys(array_filter($flow, fn ($activity) => $activity['complete'])))->toBe(['completed'])
+        ->and(array_keys(array_filter($flow, fn ($activity) => $activity['actions'] !== [])))->toBe(['in_transit', 'at_border', 'customs', 'released', 'completed'])
+        ->and(array_column((new FreightTemplate())->customFields(), 'name'))->toBe(['truck_body', 'border_crossing', 'cmr_number', 'customs_declaration'])
+        ->and(array_unique(array_column((new FreightTemplate())->customFields(), 'required')))->toBe([false]);
+
+    // two borders in one trip: every move is a configured one
+    $config = new Fleetbase\FleetOps\Models\OrderConfig(['flow' => $flow]);
+    $trip   = ['created', 'dispatched', 'started', 'loading', 'in_transit', 'at_border', 'customs', 'released', 'in_transit', 'at_border', 'in_transit', 'unloading', 'completed'];
+    foreach (array_slice($trip, 1) as $index => $code) {
+        expect($config->canTransition($trip[$index], $code))->toBeTrue();
+    }
 });
 
 test('the passenger template is a strict flow ending in completed, canceled or no-show', function () {
@@ -178,15 +223,15 @@ test('the passenger template asks how many people are travelling', function () {
 });
 
 /** A template an extension might add. */
-class OrderConfigTemplatesFreightTemplate extends Fleetbase\FleetOps\Support\OrderConfig\Templates\Template
+class OrderConfigTemplatesPalletsTemplate extends Fleetbase\FleetOps\Support\OrderConfig\Templates\Template
 {
-    protected string $key         = 'freight';
-    protected string $name        = 'Freight';
+    protected string $key         = 'pallets';
+    protected string $name        = 'Pallets';
     protected string $description = 'Pallets, picked up and delivered.';
 
     public function attributes(): array
     {
-        return ['tags' => ['freight'], 'flow' => ['created' => static::activity('created', 'Order Created', 'New order was created.')]];
+        return ['tags' => ['pallets'], 'flow' => ['created' => static::activity('created', 'Order Created', 'New order was created.')]];
     }
 }
 
@@ -195,16 +240,16 @@ test('extensions register their own templates by key, and an unknown template ma
     $before   = $registry->getValue();
 
     try {
-        OrderConfigTemplates::register(OrderConfigTemplatesFreightTemplate::class);
+        OrderConfigTemplates::register(OrderConfigTemplatesPalletsTemplate::class);
 
-        expect(OrderConfigTemplates::has('freight'))->toBeTrue()
-            ->and(OrderConfigTemplates::get('freight'))->toBeInstanceOf(OrderConfigTemplatesFreightTemplate::class)
-            ->and(array_column(OrderConfigTemplates::describe(), 'key'))->toBe(['transport', 'passenger', 'freight'])
-            ->and(Arr::only(OrderConfigTemplates::attributes('freight'), ['name', 'key', 'namespace', 'tags']))->toBe([
-                'name'      => 'Freight',
-                'key'       => 'freight',
-                'namespace' => 'system:order-config:freight',
-                'tags'      => ['freight'],
+        expect(OrderConfigTemplates::has('pallets'))->toBeTrue()
+            ->and(OrderConfigTemplates::get('pallets'))->toBeInstanceOf(OrderConfigTemplatesPalletsTemplate::class)
+            ->and(array_column(OrderConfigTemplates::describe(), 'key'))->toBe(['transport', 'freight', 'passenger', 'pallets'])
+            ->and(Arr::only(OrderConfigTemplates::attributes('pallets'), ['name', 'key', 'namespace', 'tags']))->toBe([
+                'name'      => 'Pallets',
+                'key'       => 'pallets',
+                'namespace' => 'system:order-config:pallets',
+                'tags'      => ['pallets'],
             ]);
     } finally {
         $registry->setValue(null, $before);
@@ -212,5 +257,5 @@ test('extensions register their own templates by key, and an unknown template ma
 
     // Refused before any config is looked up or made.
     expect(fn () => OrderConfigTemplates::create('limousine', new Fleetbase\Models\Company()))->toThrow(InvalidArgumentException::class, 'No order config template named limousine.')
-        ->and(OrderConfigTemplates::has('freight'))->toBeFalse();
+        ->and(OrderConfigTemplates::has('pallets'))->toBeFalse();
 });

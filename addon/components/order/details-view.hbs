@@ -78,7 +78,7 @@
                 {{#let this.progress as |progress|}}
                     <section class="fleetops-od-progress" aria-label={{t "fleetops-ui.progress"}} data-test-order-progress>
                         <div class="fleetops-od-progress-line">
-                            <strong>{{progress.done}} of {{progress.total}} {{if (eq progress.total 1) "stop" "stops"}} done</strong>
+                            <strong>{{t "fleetops-ui.stops-done-of" done=progress.done total=progress.total}}</strong>
                             {{#if progress.ends}}<span>{{progress.endsLabel}} <b>{{progress.ends}}</b></span>{{/if}}
                         </div>
                         <div class="fleetops-od-segments" aria-hidden="true">

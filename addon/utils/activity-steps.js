@@ -38,7 +38,7 @@ export function stepCards(answer) {
         icon: changeKind(step).icon,
         title: step._resolved_status || step.status,
         line: step._resolved_details || step.details || null,
-        short: index === 0 ? 'Next' : null,
+        short: index === 0 ? translate('fleetops-js.next', 'Next') : null,
         effects: step.effects ?? [],
         needsProof: Boolean(step.require_pod),
         takesProof: Boolean(step.require_pod || step.complete),
@@ -52,7 +52,7 @@ export function stepCards(answer) {
                   kind: 'attempt',
                   icon: 'triangle-exclamation',
                   title: translate('fleetops-js.could-not-deliver', 'Could not deliver'),
-                  line: 'Records a failed attempt',
+                  line: translate('fleetops-js.records-a-failed-attempt', 'Records a failed attempt'),
                   effects: answer.attempt.effects ?? [],
                   takesProof: false,
               },
@@ -67,8 +67,15 @@ export function stepCards(answer) {
                       kind: 'own',
                       icon: 'pencil',
                       title: translate('fleetops-js.something-else', 'Something else'),
-                      line: 'Your own status and text',
-                      effects: [{ icon: 'wave-square', text: `It is written in the activity, and becomes the ${answer.by_stop ? 'stop' : 'order'}’s status.` }],
+                      line: translate('fleetops-js.your-own-status-and-text', 'Your own status and text'),
+                      effects: [
+                          {
+                              icon: 'wave-square',
+                              text: answer.by_stop
+                                  ? translate('fleetops-js.own-becomes-stop-status', 'It is written in the activity, and becomes the stop’s status.')
+                                  : translate('fleetops-js.own-becomes-order-status', 'It is written in the activity, and becomes the order’s status.'),
+                          },
+                      ],
                       takesProof: false,
                   },
               ];
@@ -110,7 +117,7 @@ export function missingFrom(card, draft) {
 /** What the button says. */
 export function saveLabel(card, draft) {
     if (!card) {
-        return 'Save';
+        return translate('fleetops-js.save', 'Save');
     }
     if (card.kind === 'attempt') {
         return translate('fleetops-js.record-the-attempt', 'Record the attempt');
@@ -118,9 +125,12 @@ export function saveLabel(card, draft) {
     if (card.kind === 'own') {
         return translate('fleetops-js.add-activity', 'Add activity');
     }
-    return `Mark as ${String(card.title)
+    const status = String(card.title)
         .replace(/^order\s+/i, '')
-        .toLowerCase()}${card.needsProof && draft.skipsProof ? ', without proof' : ''}`;
+        .toLowerCase();
+    return card.needsProof && draft.skipsProof
+        ? translate('fleetops-js.mark-as-status-without-proof', 'Mark as {status}, without proof', { status })
+        : translate('fleetops-js.mark-as-status', 'Mark as {status}', { status });
 }
 
 /** A finished order's steps to go back to, each with what that means. */
@@ -130,10 +140,12 @@ export function correctionCards(answer, stops = []) {
         ...step,
         line:
             step.code === 'canceled'
-                ? 'It should not have been delivered'
+                ? translate('fleetops-js.it-should-not-have-been-delivered', 'It should not have been delivered')
                 : index === 0 && last
-                  ? `Go back to ${stops.length > 2 ? `stop ${last.label}, ` : ''}${last.name}`
-                  : 'Go back to an earlier step',
+                  ? stops.length > 2
+                      ? translate('fleetops-js.go-back-to-stop-name', 'Go back to stop {label}, {name}', { label: last.label, name: last.name })
+                      : translate('fleetops-js.go-back-to-name', 'Go back to {name}', { name: last.name })
+                  : translate('fleetops-js.go-back-to-an-earlier-step', 'Go back to an earlier step'),
     }));
 }
 

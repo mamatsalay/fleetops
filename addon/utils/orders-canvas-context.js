@@ -1,4 +1,4 @@
-import translate from '@fleetbase/ember-ui/utils/translate';
+import translate, { translateText } from '@fleetbase/ember-ui/utils/translate';
 /**
  * Canvas shell context (crumbs, chips, backdrop request) for the orders pages.
  */
@@ -114,11 +114,15 @@ export function orderDetailsCrumbs(ordersLabel, order) {
  * @returns {String}
  */
 export function humanizeStatus(code) {
-    return String(code ?? '')
+    const words = String(code ?? '')
         .split(/[_-]/)
-        .filter(Boolean)
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+        .filter(Boolean);
+    const [first = '', ...rest] = words;
+    // The modules' texts name a status the way badges write it: "In transit".
+    const text = [first.charAt(0).toUpperCase() + first.slice(1), ...rest].join(' ');
+    const translated = translateText(text);
+
+    return translated === text ? words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : translated;
 }
 
 /**

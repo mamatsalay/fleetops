@@ -88,7 +88,7 @@ test('user observer deletes scoped driver records for the removed user', functio
         ->and(Driver::withTrashed()->withoutGlobalScopes()->where('user_uuid', 'other-user')->whereNull('deleted_at')->count())->toBe(1);
 });
 
-test('company observer creates the default transport and passenger order configs', function () {
+test('company observer creates the default transport, freight and passenger order configs', function () {
     fleetopsObserverHelperConnection();
 
     $company = new Company();
@@ -121,7 +121,8 @@ test('company observer creates the default transport and passenger order configs
 
     (new CompanyObserver())->created($company);
 
-    expect(OrderConfig::where('company_uuid', 'company-uuid')->where('key', 'passenger')->count())->toBe(1);
+    expect(OrderConfig::where('company_uuid', 'company-uuid')->where('key', 'passenger')->count())->toBe(1)
+        ->and(OrderConfig::where('company_uuid', 'company-uuid')->where('key', 'freight')->count())->toBe(1);
 });
 
 test('zone observer invalidates service area cache only when a service area is present', function () {

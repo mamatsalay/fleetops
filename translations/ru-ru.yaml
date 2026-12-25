@@ -1827,6 +1827,13 @@ order-config-manager:
       fact-1: Заказы назначает и отправляет ваша команда
       fact-2: Все правила Fleet-Ops по умолчанию
       fact-3: Автоматических уведомлений пока нет
+    freight:
+      name: 'Грузоперевозка'
+      description: 'Международная перевозка наёмным транспортом: погрузка, границы, таможня, разгрузка.'
+      name-placeholder: 'например, Экспорт в Россию'
+      fact-1: 'Машина может пройти несколько границ или ни одной'
+      fact-2: 'Поля для типа кузова, погранпереходов, CMR и таможенной декларации'
+      fact-3: 'Клиент получает уведомления: в пути, на границе, на таможне, выпущен, доставлен'
     passenger:
       name: Пассажиры
       description: 'Поездки по заказу клиентов: предлагаются водителям поблизости, цена считается по факту.'
@@ -6067,6 +6074,7 @@ sample-data:
   menu: Пример данных
 
 fleetops-ui:
+  stops-done-of: 'Пройдено остановок: {done} из {total}'
   no-activity-events: Нет событий активности
   select-and-add-events-to-fire-once: 'Выберите и добавьте события, которые сработают при достижении активности'
   add-condition: Добавить условие
@@ -8084,6 +8092,27 @@ fleetops-ui:
   'on': Вкл.
 
 fleetops-js:
+  records-a-failed-attempt: 'Запишет неудачную попытку'
+  your-own-status-and-text: 'Свой статус и текст'
+  own-becomes-stop-status: 'Запишется в историю и станет статусом остановки.'
+  own-becomes-order-status: 'Запишется в историю и станет статусом заказа.'
+  mark-as-status: 'Отметить: {status}'
+  mark-as-status-without-proof: 'Отметить: {status}, без фото'
+  save: 'Сохранить'
+  it-should-not-have-been-delivered: 'Заказ не должен был быть доставлен'
+  go-back-to-an-earlier-step: 'Вернуться к предыдущему шагу'
+  go-back-to-stop-name: 'Вернуться к остановке {label}, {name}'
+  go-back-to-name: 'Вернуться: {name}'
+  hours-h-minutes-min: '{hours} ч {minutes} мин'
+  stop-label: 'Остановка {label}'
+  in-window: 'вовремя'
+  in-minutesline: 'через {minutesLine}'
+  left: 'Осталось'
+  picked-up-countline: 'Забрано: {countLine}'
+  pick-up-countline: 'Забрать: {countLine}'
+  dropped-countline: 'Выгружено: {countLine}'
+  drop-countline: 'Выгрузить: {countLine}'
+  status-in-transit: В пути
   widget-fleet-ops-metrics-legacy: 'Показатели Fleet-Ops (старый)'
   widget-fleet-ops-kpis: 'Главные показатели Fleet-Ops'
   widget-earnings: 'Доход'
@@ -8955,7 +8984,7 @@ fleetops-js:
   changes-saved: Изменения сохранены.
   route-saved: Маршрут сохранён.
   driver-has-the-new-route: '{driver} получил(а) новый маршрут.'
-  update-activity: Обновить активность
+  update-activity: Статус
   label: Этикетка
   edit-details: Изменить данные
   unassign-driver: Снять водителя
@@ -10353,3 +10382,14 @@ fleetops-js:
   no-tolowercase: 'Нет: {toLowerCase}'
   device-value: 'Устройство: {value}'
   devices-labels: 'Устройства: {labels}'
+  loading: На погрузке
+  at-border: На границе
+  customs: На таможне
+  released: Выпущен таможней
+  unloading: На выгрузке
+  driver-enroute: Водитель едет
+  enroute: В пути
+  preparing: Готовится
+  ready: Готов
+  launch-activity: История
+  launch-proof: Фото

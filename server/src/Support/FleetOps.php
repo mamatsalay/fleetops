@@ -24,6 +24,16 @@ class FleetOps
     }
 
     /**
+     * Creates or retrieves the company's freight configuration, from the `freight` order config
+     * template: international road freight with borders and customs. Unlike the others it is the
+     * company's own to edit or delete.
+     */
+    public static function createFreightConfig(Company $company): OrderConfig
+    {
+        return OrderConfigTemplates::create('freight', $company);
+    }
+
+    /**
      * Creates or retrieves the company's passenger configuration, from the `passenger` order
      * config template. Like transport it is a system config: it can't be deleted and its flow
      * is read-only.

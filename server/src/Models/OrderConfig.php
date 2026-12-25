@@ -126,7 +126,9 @@ class OrderConfig extends Model
             $model->namespace = empty($model->namespace) ? static::createNamespace($model->name) : $model->namespace;
             $model->version   = '0.0.1';
             $model->status    = 'private';
-            $model->key       = Str::slug($model->name);
+            // A template's config is found again by the template's key, whatever language its name is in.
+            $isTemplate = $model->key && str_starts_with($model->namespace, 'system:order-config:');
+            $model->key = $isTemplate ? $model->key : Str::slug($model->name);
         });
 
         static::saving(fn ($model) => $model->normalizePolicies());
