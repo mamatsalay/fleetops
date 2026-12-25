@@ -116,7 +116,7 @@ export default class MapSettingsService extends Service {
 
     /**
      * The company's settings with the user's own map look over them. Google Maps only
-     * when the company has a key for it.
+     * when there is a key for it, whoever chose it: without one it shows an error page.
      *
      * @return {Object}
      */
@@ -130,7 +130,12 @@ export default class MapSettingsService extends Service {
             override.leafletDarkTileUrl = '';
         }
 
-        return { ...this.settings, ...override };
+        const view = { ...this.settings, ...override };
+        if (view.mapProvider === 'google' && !this.googleMapsApiKey) {
+            view.mapProvider = 'leaflet';
+        }
+
+        return view;
     }
 
     /**

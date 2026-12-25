@@ -983,7 +983,7 @@ class SettingController extends Controller
         }
 
         $leafletTilePreset = data_get($settings, 'leafletTilePreset', '');
-        if (!in_array($leafletTilePreset, ['osm', 'stadia', 'maptiler', 'custom'], true)) {
+        if (!in_array($leafletTilePreset, ['openfreemap', 'osm', 'stadia', 'maptiler', 'custom'], true)) {
             $leafletTilePreset = '';
         }
 

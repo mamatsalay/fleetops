@@ -89,7 +89,7 @@ module('Unit | Controller | settings/map', function (hooks) {
             settings: {
                 mapProvider: 'google',
                 mapTheme: 'auto',
-                leafletTilePreset: 'osm',
+                leafletTilePreset: 'openfreemap',
                 stadiaApiKey: '',
                 maptilerApiKey: '',
                 leafletTileUrl: '',
@@ -200,7 +200,7 @@ module('Unit | Controller | settings/map', function (hooks) {
         );
         assert.deepEqual(
             controller.leafletTilePresetOptions.map((o) => o.value),
-            ['osm', 'stadia', 'maptiler', 'custom']
+            ['openfreemap', 'osm', 'stadia', 'maptiler', 'custom']
         );
 
         controller.selectMapTheme('light');

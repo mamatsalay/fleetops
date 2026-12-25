@@ -727,6 +727,7 @@ map:
     provider-leaflet: Leaflet
     provider-google: Google
     tiles: Подложка
+    tiles-openfreemap: OpenFreeMap
     tiles-osm: OSM
     tiles-stadia: Stadia
     tiles-maptiler: MapTiler
@@ -4150,7 +4151,7 @@ settings:
     theme-light: Светлая
     theme-dark: Тёмная
     tile-style: Стиль карты
-    tile-style-help-text: Для OpenStreetMap ключ не нужен, а тёмный вид получается перекрашиванием той же карты. У Stadia Maps и MapTiler есть свои светлые и тёмные стили, для них нужен API-ключ вашей организации. «Своя» использует указанные вами адреса.
+    tile-style-help-text: OpenFreeMap бесплатна, работает без ключа и подписывает места на языке консоли. Для OpenStreetMap ключ тоже не нужен, но для коммерческих сервисов доступ могут закрыть. У Stadia Maps и MapTiler есть свои светлые и тёмные стили, для них нужен API-ключ вашей организации. «Своя» использует указанные вами адреса.
     tile-style-custom: Своя
     stadia-api-key: API-ключ Stadia Maps
     stadia-api-key-help-text: API-ключ Stadia Maps вашей организации. На localhost Stadia работает без ключа, в остальных случаях добавьте ключ или зарегистрируйте свой домен в Stadia. Ключ передаётся с каждым запросом карты, поэтому ограничьте его своими доменами.

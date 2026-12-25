@@ -188,7 +188,7 @@ module('Integration | Component | map/layers-panel › map style', function (hoo
         assert.dom('[data-test-layers-row="provider"]').doesNotExist('no Google Maps without a key');
         assert.deepEqual(
             findAll('[data-test-layers-tiles]').map((button) => button.getAttribute('data-test-layers-tiles')),
-            ['osm', 'custom'],
+            ['openfreemap', 'osm', 'custom'],
             "Stadia Maps and MapTiler need the company's keys"
         );
 
@@ -215,7 +215,7 @@ module('Integration | Component | map/layers-panel › map style', function (hoo
         assert.deepEqual(pressed('data-test-layers-provider'), ['leaflet']);
         assert.deepEqual(
             findAll('[data-test-layers-tiles]').map((button) => button.getAttribute('data-test-layers-tiles')),
-            ['osm', 'stadia', 'maptiler', 'custom']
+            ['openfreemap', 'osm', 'stadia', 'maptiler', 'custom']
         );
 
         await click('[data-test-layers-tiles="stadia"]');

@@ -47,7 +47,7 @@ export default class MapLayersPanelComponent extends MapServiceAreasPanelCompone
             themes: MAP_THEMES.map((theme) => option('theme', theme, settings.mapTheme === theme)),
             providers: settings.googleMapsApiKey ? ['leaflet', 'google'].map((provider) => option('provider', provider, settings.mapProvider === provider)) : null,
             isLeaflet: settings.mapProvider !== 'google',
-            presets: ['osm', company.stadiaApiKey && 'stadia', company.maptilerApiKey && 'maptiler', 'custom'].filter(Boolean).map((name) => option('tiles', name, preset === name)),
+            presets: ['openfreemap', 'osm', company.stadiaApiKey && 'stadia', company.maptilerApiKey && 'maptiler', 'custom'].filter(Boolean).map((name) => option('tiles', name, preset === name)),
             isCustom: preset === 'custom',
             lightUrl: view.leafletTileUrl ?? '',
             darkUrl: view.leafletDarkTileUrl ?? '',

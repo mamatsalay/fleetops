@@ -38,7 +38,7 @@ export default class SettingsMapController extends Controller {
      */
     @tracked mapProvider = 'leaflet';
     @tracked mapTheme = 'auto';
-    @tracked leafletTilePreset = 'osm';
+    @tracked leafletTilePreset = 'openfreemap';
     @tracked stadiaApiKey = '';
     @tracked maptilerApiKey = '';
     @tracked leafletTileUrl = '';
@@ -92,13 +92,14 @@ export default class SettingsMapController extends Controller {
     }
 
     /**
-     * The Leaflet tile styles. Only OpenStreetMap needs no key.
+     * The Leaflet tile styles. OpenFreeMap and OpenStreetMap need no key.
      *
      * @memberof SettingsMapController
      * @return {Array}
      */
     get leafletTilePresetOptions() {
         return [
+            { label: 'OpenFreeMap', value: 'openfreemap' },
             { label: 'OpenStreetMap', value: 'osm' },
             { label: 'Stadia Maps', value: 'stadia' },
             { label: 'MapTiler', value: 'maptiler' },

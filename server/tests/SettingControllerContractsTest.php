@@ -685,6 +685,9 @@ test('map settings keep only a known theme and tile preset, and well-formed tile
             'maptilerApiKey'    => '',
         ]);
 
+    $free = fleetopsJsonPayload($controller->saveMapSettings(new Request(['settings' => ['leafletTilePreset' => 'openfreemap']])));
+    expect($free['leafletTilePreset'])->toBe('openfreemap');
+
     $invalid = fleetopsJsonPayload($controller->saveMapSettings(new Request([
         'settings' => [
             'mapTheme'          => 'sepia',

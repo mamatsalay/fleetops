@@ -177,6 +177,9 @@ module("Unit | Service | map-settings › the user's own map style", function (h
         service.setViewOverride({ mapProvider: 'google' });
         assert.strictEqual(service.mapProvider, 'leaflet', 'no key: Leaflet');
 
+        service.applySettings({ mapProvider: 'google' });
+        assert.strictEqual(service.mapProvider, 'leaflet', 'nor when the company chose it and has none');
+
         service.applySettings({ googleMapsApiKey: 'g' });
         assert.strictEqual(service.mapProvider, 'google');
         assert.true(service.isGoogleMaps);
