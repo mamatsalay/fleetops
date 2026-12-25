@@ -630,7 +630,12 @@ export default class OrderActionsService extends ResourceActionService {
         return body.proof ?? body.data ?? body;
     }
 
-    @action async viewLabel(order, { title, every } = {}) {
+    /** A consignment note or the carrier's order, ready to print. */
+    @action viewPaper(order, kind, title) {
+        return this.viewLabel(order, { title, path: `orders/${order.public_id}/papers/${kind}/pdf` });
+    }
+
+    @action async viewLabel(order, { title, every, path } = {}) {
         // render dialog to display label within
         this.modalsManager.show(`modals/order-label`, {
             title: title ?? this.intl.t('order.fields.order-label'),
@@ -644,7 +649,7 @@ export default class OrderActionsService extends ResourceActionService {
             // load the pdf label from base64
             // eslint-disable-next-line no-undef
             const fileReader = new FileReader();
-            const { data: pdfStream } = await this.fetch.get(`orders/label/${order.public_id}?format=base64${every ? `&every=${every}` : ''}`);
+            const { data: pdfStream } = await this.fetch.get(path ?? `orders/label/${order.public_id}?format=base64${every ? `&every=${every}` : ''}`);
             // eslint-disable-next-line no-undef
             const base64 = await fetch(`data:application/pdf;base64,${pdfStream}`);
             const blob = await base64.blob();

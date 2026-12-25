@@ -719,6 +719,13 @@ Route::prefix(config('fleetops.api.routing.prefix'))->namespace('Fleetbase\Fleet
                                 // Everything changed in the order's edit form, in one save.
                                 $router->get('{id}/edit', 'OrderEditController@show');
                                 $router->post('{id}/edit', 'OrderEditController@save');
+                                // Consignment note, the carrier's order, and scans of what travels with the load.
+                                $router->get('{id}/papers', 'OrderPaperController@index');
+                                $router->get('{id}/papers/{kind}', 'OrderPaperController@show');
+                                $router->put('{id}/papers/{kind}', 'OrderPaperController@save');
+                                $router->get('{id}/papers/{kind}/pdf', 'OrderPaperController@pdf');
+                                $router->post('{id}/papers/{kind}/files', 'OrderPaperController@attach');
+                                $router->delete('{id}/papers/{kind}/files/{file}', 'OrderPaperController@removeFile');
                                 // The driver's round the order is on, or could be on.
                                 $router->get('{id}/manifest', 'OrderManifestController@show');
                                 $router->post('{id}/manifest', 'OrderManifestController@add');

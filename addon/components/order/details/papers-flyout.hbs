@@ -1,0 +1,128 @@
+<SheetFlyout @title={{this.title}} @onClose={{@onClose}} class="fleetops-od-flyout" data-test-order-papers-flyout>
+    <:body>
+        {{#if this.draft}}
+            <section class="fleetops-od-section" data-test-paper-form={{this.draft.kind}}>
+                <div class="fleetops-od-paper">
+                    {{#each this.fields key="name" as |field|}}
+                        {{#if field.isGoods}}
+                            <div class="fleetops-od-field">
+                                <span>{{t field.label}}</span>
+                                {{#each this.draft.data.goods key="@identity" as |row index|}}
+                                    <div class="fleetops-od-goods" role="group" aria-label={{t "order-papers.goods-row" number=(add index 1)}} data-test-goods-row>
+                                        {{#each this.goodsFields as |name|}}
+                                            <label class="fleetops-od-field {{if (eq name 'name') 'is-wide'}}">
+                                                <span>{{t (concat "order-papers.goods." name)}}</span>
+                                                <input
+                                                    type="text"
+                                                    class="form-input"
+                                                    maxlength="500"
+                                                    value={{get row name}}
+                                                    data-test-goods={{name}}
+                                                    {{on "input" (fn this.setGoods row name)}}
+                                                />
+                                            </label>
+                                        {{/each}}
+                                        <button type="button" class="fleetops-od-edit" data-test-remove-goods {{on "click" (fn this.removeGoods row)}}>{{t "order-papers.remove-row"}}</button>
+                                    </div>
+                                {{/each}}
+                                {{#if this.canAddGoods}}
+                                    <button type="button" class="fleetops-od-upload" data-test-add-goods {{on "click" this.addGoods}}><FaIcon @icon="plus" @size="xs" aria-hidden="true" />
+                                        {{t "order-papers.add-row"}}</button>
+                                {{/if}}
+                            </div>
+                        {{else if field.rows}}
+                            <label class="fleetops-od-field">
+                                <span>{{t field.label}}</span>
+                                <textarea
+                                    class="form-input"
+                                    rows={{field.rows}}
+                                    maxlength="3000"
+                                    value={{field.value}}
+                                    data-test-paper-field={{field.name}}
+                                    {{on "input" (fn this.setField field.name)}}
+                                ></textarea>
+                            </label>
+                        {{else}}
+                            <label class="fleetops-od-field">
+                                <span>{{t field.label}}</span>
+                                <input type="text" class="form-input" maxlength="500" value={{field.value}} data-test-paper-field={{field.name}} {{on "input" (fn this.setField field.name)}} />
+                            </label>
+                        {{/if}}
+                    {{/each}}
+                </div>
+            </section>
+        {{else if this.failed}}
+            <section class="fleetops-od-section" role="alert" data-test-papers-failed>
+                <p class="fleetops-od-none">{{t "order-papers.failed"}}
+                    <button type="button" class="fleetops-od-edit" {{on "click" (perform this.load)}}>{{t "order-papers.try-again"}}</button></p>
+            </section>
+        {{else if this.papers}}
+            {{#each this.rows key="kind" as |paper|}}
+                <section class="fleetops-od-section" data-test-paper={{paper.kind}}>
+                    <h3>{{paper.name}} {{#if paper.state}}<span data-test-paper-state>{{paper.state}}</span>{{/if}}</h3>
+                    {{#each paper.files key="id" as |file|}}
+                        <div class="fleetops-od-person" data-test-paper-file>
+                            <span class="fleetops-od-tile" aria-hidden="true"><FaIcon @icon="file-lines" /></span>
+                            <span class="fleetops-od-person-main">
+                                <a href={{file.url}} target="_blank" rel="noopener noreferrer" class="fleetops-od-name" title={{file.name}}>{{file.name}}</a>
+                                {{#if file.size}}<span>{{format-bytes file.size}}</span>{{/if}}
+                            </span>
+                            {{#if this.canUpdate}}
+                                <button
+                                    type="button"
+                                    class="fleetops-od-icon"
+                                    aria-label={{t "order-papers.delete-file" name=file.name}}
+                                    title={{t "order-papers.delete-file" name=file.name}}
+                                    disabled={{this.removeFile.isRunning}}
+                                    data-test-remove-file
+                                    {{on "click" (perform this.removeFile paper.kind file)}}
+                                ><FaIcon @icon="trash" @size="sm" /></button>
+                            {{/if}}
+                        </div>
+                    {{/each}}
+                    <div class="fleetops-od-row">
+                        {{#if paper.is_written}}
+                            {{#if this.canUpdate}}
+                                <Button
+                                    @size="sm"
+                                    @icon="pen"
+                                    @text={{if paper.is_filled (t "order-papers.change") (t "order-papers.fill-in")}}
+                                    @disabled={{this.write.isRunning}}
+                                    @onClick={{perform this.write paper.kind}}
+                                    data-test-write-paper
+                                />
+                            {{/if}}
+                            <Button @size="sm" @icon="print" @text={{t "order-papers.print"}} @onClick={{fn this.print paper.kind}} data-test-print-paper />
+                        {{/if}}
+                        {{#if this.canUpdate}}
+                            {{#if paper.isUploading}}
+                                <Spinner />
+                            {{else}}
+                                {{#let (concat "order-paper-" paper.kind) as |name|}}
+                                    <FileUpload @name={{name}} @for={{name}} @accept={{this.accept}} @multiple={{true}} @onFileAdded={{fn (perform this.addFile) paper.kind}}>
+                                        <a tabindex={{0}} class="fleetops-od-upload"><FaIcon @icon="upload" @size="xs" aria-hidden="true" />
+                                            {{if paper.is_written (t "order-papers.add-signed") (t "order-papers.add-file")}}</a>
+                                    </FileUpload>
+                                {{/let}}
+                            {{/if}}
+                        {{/if}}
+                    </div>
+                </section>
+            {{/each}}
+            <section class="fleetops-od-section">
+                <p class="fleetops-od-none">{{t "order-papers.who-sees"}}</p>
+            </section>
+        {{else}}
+            <div class="fleetops-od-section"><Spinner /></div>
+        {{/if}}
+    </:body>
+    <:footer>
+        {{#if this.draft}}
+            <Button @size="sm" @text={{t "order-papers.back"}} @disabled={{this.save.isRunning}} @onClick={{this.closeDraft}} data-test-paper-back />
+            <span class="fleetops-od-push fleetops-od-paper-buttons">
+                <Button @size="sm" @icon="print" @text={{t "order-papers.print"}} title={{t "order-papers.save-and-print"}} @disabled={{this.save.isRunning}} @onClick={{perform this.save true}} data-test-paper-print />
+                <Button @type="primary" @size="sm" @icon="check" @text={{t "order-papers.save"}} @isLoading={{this.save.isRunning}} @onClick={{perform this.save false}} data-test-paper-save />
+            </span>
+        {{/if}}
+    </:footer>
+</SheetFlyout>

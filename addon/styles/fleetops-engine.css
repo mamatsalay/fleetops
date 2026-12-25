@@ -32722,6 +32722,45 @@ body[data-theme] .fleetops-od-search input {
     font-size: 12px;
 }
 
+/* A paper being filled in: one line under another, its goods in cards. */
+.fleetops-od-paper {
+    display: grid;
+    gap: 10px;
+}
+
+.fleetops-od-goods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 9px 10px;
+    border: 1px solid var(--fb-border);
+    border-radius: 9px;
+}
+
+.fleetops-od-goods > .is-wide {
+    grid-column: 1 / -1;
+}
+
+.fleetops-od-goods > .fleetops-od-edit {
+    align-self: end;
+    justify-self: end;
+    padding-bottom: 8px;
+}
+
+.fleetops-od-field > .fleetops-od-upload {
+    align-self: flex-start;
+    padding: 0;
+}
+
+.fleetops-od-paper-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.fleetops-od-flyout .fb-flyout-footer:not(:has(*)) {
+    display: none;
+}
+
 .fleetops-od-field em {
     color: var(--fb-critical);
     font-style: normal;

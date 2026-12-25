@@ -622,6 +622,8 @@
                 @onChange={{perform this.loadProofs}}
                 @onClose={{@controller.closeFlyout}}
             />
+        {{else if (eq this.flyout "papers")}}
+            <Order::Details::PapersFlyout @order={{this.order}} @onClose={{@controller.closeFlyout}} />
         {{else if (eq this.flyout "manifest")}}
             <Order::Details::ManifestFlyout
                 @order={{this.order}}

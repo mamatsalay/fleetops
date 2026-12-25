@@ -8091,7 +8091,77 @@ fleetops-ui:
   service-rates-guide: Руководство по тарифам
   'on': Вкл.
 
+order-papers:
+  title: "Документы по грузу"
+  filled-in: "заполнено"
+  not-filled-in: "ещё не заполнено"
+  none-yet: "нет файла"
+  fill-in: "Заполнить"
+  change: "Изменить"
+  print: "Печать"
+  add-file: "Приложить файл"
+  add-signed: "Приложить скан"
+  save: "Сохранить"
+  save-and-print: "Сохранить и печать"
+  back: "Назад"
+  saved: "Документ сохранён."
+  add-row: "Добавить груз"
+  remove-row: "Убрать"
+  goods-row: "Груз {number}"
+  delete-file: "Удалить {name}"
+  wrong-type: "Приложите PDF, фото, файл Word, Excel или ZIP."
+  failed: "Не удалось загрузить документы."
+  try-again: "Повторить"
+  who-sees: "Эти документы видят только ваши сотрудники, водитель и клиент – нет."
+  kind:
+    cmr: "CMR (накладная)"
+    carrier_order: "Заявка перевозчику"
+    invoice: "Инвойс на груз"
+    packing_list: "Упаковочный лист"
+    declaration: "Таможенная декларация"
+    other: "Другие документы"
+  field:
+    number: "Номер"
+    date: "Дата"
+    sender: "Отправитель: название, адрес, страна"
+    consignee: "Получатель: название, адрес, страна"
+    loading_place: "Место погрузки"
+    loading_date: "Дата погрузки"
+    delivery_place: "Место разгрузки"
+    delivery_date: "Срок доставки"
+    documents: "Прилагаемые документы"
+    goods: "Груз"
+    instructions: "Указания отправителя, таможня"
+    payment: "Условия оплаты перевозки"
+    carrier: "Перевозчик: название, адрес, ИНН, банк"
+    vehicle: "Тягач"
+    trailer: "Полуприцеп"
+    successive_carriers: "Последующие перевозчики"
+    reservations: "Оговорки перевозчика"
+    agreements: "Особые условия"
+    made_in: "Где составлена"
+    made_on: "Дата составления"
+    customer: "Мы: название, адрес, ИНН, банк"
+    borders: "Погранпереходы"
+    cargo: "Груз"
+    weight: "Вес брутто, кг"
+    truck_body: "Тип кузова"
+    driver: "Водитель, телефон"
+    price: "Стоимость перевозки"
+    payment_terms: "Порядок оплаты"
+    terms: "Условия"
+  goods:
+    name: "Наименование"
+    packages: "Кол-во мест"
+    packing: "Упаковка"
+    weight: "Вес брутто, кг"
+    volume: "Объём, м³"
+    code: "Код ТН ВЭД"
+    marks: "Знаки и номера"
 fleetops-js:
+  launch-papers: Бумаги
+  weight-in-kg: '{kg} кг'
+  count-items: '{count, plural, one {# место} few {# места} many {# мест} other {# места}}'
   records-a-failed-attempt: 'Запишет неудачную попытку'
   your-own-status-and-text: 'Свой статус и текст'
   own-becomes-stop-status: 'Запишется в историю и станет статусом остановки.'

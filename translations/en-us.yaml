@@ -8244,7 +8244,77 @@ fleetops-ui:
     service-rates-guide: Service rates guide
     'on': 'On'
 
+order-papers:
+    title: "Papers"
+    filled-in: "filled in"
+    not-filled-in: "not filled in yet"
+    none-yet: "not added yet"
+    fill-in: "Fill in"
+    change: "Change"
+    print: "Print"
+    add-file: "Add a file"
+    add-signed: "Add a scan"
+    save: "Save"
+    save-and-print: "Save and print"
+    back: "Back"
+    saved: "The paper was saved."
+    add-row: "Add goods"
+    remove-row: "Remove"
+    goods-row: "Goods {number}"
+    delete-file: "Delete {name}"
+    wrong-type: "Add a PDF, a picture, or a Word, Excel or ZIP file."
+    failed: "The papers could not be loaded."
+    try-again: "Try again"
+    who-sees: "Only your staff sees these papers. The driver and the customer do not."
+    kind:
+        cmr: "CMR consignment note"
+        carrier_order: "Order to the carrier"
+        invoice: "Commercial invoice"
+        packing_list: "Packing list"
+        declaration: "Customs declaration"
+        other: "Other papers"
+    field:
+        number: "Number"
+        date: "Date"
+        sender: "Sender: name, address, country"
+        consignee: "Consignee: name, address, country"
+        loading_place: "Loading place"
+        loading_date: "Loading date"
+        delivery_place: "Unloading place"
+        delivery_date: "Deliver by"
+        documents: "Documents attached"
+        goods: "Goods"
+        instructions: "Sender's instructions, customs"
+        payment: "Payment for carriage"
+        carrier: "Carrier: name, address, tax number, bank"
+        vehicle: "Truck"
+        trailer: "Trailer"
+        successive_carriers: "Successive carriers"
+        reservations: "Carrier's reservations"
+        agreements: "Special agreements"
+        made_in: "Made out in"
+        made_on: "Made out on"
+        customer: "Us: name, address, tax number, bank"
+        borders: "Border crossings"
+        cargo: "Cargo"
+        weight: "Gross weight, kg"
+        truck_body: "Truck body"
+        driver: "Driver, phone"
+        price: "Price"
+        payment_terms: "Payment terms"
+        terms: "Terms"
+    goods:
+        name: "Name of the goods"
+        packages: "Packages"
+        packing: "Packing"
+        weight: "Gross weight, kg"
+        volume: "Volume, m³"
+        code: "HS code"
+        marks: "Marks and numbers"
 fleetops-js:
+    launch-papers: Papers
+    weight-in-kg: '{kg} kg'
+    count-items: '{count, plural, one {# item} other {# items}}'
     records-a-failed-attempt: 'Records a failed attempt'
     your-own-status-and-text: 'Your own status and text'
     own-becomes-stop-status: 'It is written in the activity, and becomes the stop’s status.'

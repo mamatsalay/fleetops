@@ -1,3 +1,5 @@
+import translate from '@fleetbase/ember-ui/utils/translate';
+
 /**
  * How many of an item there are. Kept in the item's `meta.quantity`, where Storefront's
  * orders have it too; an item without one is a single piece.
@@ -31,7 +33,7 @@ export function itemTotals(entities) {
     const count = items.reduce((sum, entity) => sum + quantityOf(entity), 0);
     const kg = items.reduce((sum, entity) => sum + itemKg(entity), 0);
     const value = items.reduce((sum, entity) => sum + (Number(entity.declared_value) || 0) * quantityOf(entity), 0);
-    const kgLine = kg > 0 ? `${Number(kg.toFixed(1)).toLocaleString()} kg` : null;
-    const countLine = `${count} ${count === 1 ? 'item' : 'items'}`;
+    const kgLine = kg > 0 ? translate('fleetops-js.weight-in-kg', '{kg} kg', { kg: Number(kg.toFixed(1)).toLocaleString() }) : null;
+    const countLine = translate('fleetops-js.count-items', count === 1 ? '{count} item' : '{count} items', { count });
     return { count, kg, value, kgLine, countLine, line: [countLine, kgLine].filter(Boolean).join(' · ') };
 }
